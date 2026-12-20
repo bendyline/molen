@@ -15,7 +15,7 @@ Seven existing shared 256-square brick/limestone/slate/copper/raw-stone/bronze/w
 
 ## Model and axes
 
-16,157 triangles; 48,471 vertices; 8 material groups; 1,943,516 bytes. Native bounds: -47.000, -0.584, -22.557 to 43.871, 91.600, 22.592. Source hash: `sha256:6d1deff8e275df3c631217c70be1cdc4680bd0590e9ba793bdc24c198e18a391`.
+16,157 triangles; 48,471 vertices; 8 material groups; 1,943,516 bytes. Native bounds: -47.000, -0.584, -22.557 to 43.871, 91.600, 22.592. Source hash: `sha256:c7c6e743e89b023586196453bf6f6d15e78014ef39387dba5128ec4d575cc4fd`.
 
 {"x":"east along nave from western tower","y":"up","z":"south across aisles"}
 

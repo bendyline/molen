@@ -15,7 +15,7 @@ Six existing shared 256² brick, raw limestone, mosaic tile, lime plaster, marbl
 
 ## Model and axes
 
-12,388 triangles; 37,164 vertices; 7 material groups; 1,490,776 bytes. Native bounds: -34.211, -3.220, -38.104 to 80.163, 44.190, 42.912. Source hash: `sha256:84ddc9854ced2ab8b90c5bcb25bd5b674f55e40c4b4fa04215193c135b13453c`.
+12,054 triangles; 36,162 vertices; 7 material groups; 1,450,696 bytes. Native bounds: -34.211, -3.220, -38.104 to 80.163, 44.190, 42.912. Source hash: `sha256:a5ff0f58a179482d515307517259c2cbb6b59200951e1bba99635d951af3d30e`.
 
 {"x":"northeast along first court edge","y":"up","z":"southeast"}
 

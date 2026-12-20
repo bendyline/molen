@@ -14,4 +14,4 @@ The model shows the excavated remains. Adjacent votive base placements, localize
 
 No intact historical dome or sculptures are reconstructed. Separate Saidu Sharif I is outside the model scope.
 
-Build: `node content/worldgen/source/places/tw/tw5/butkara_stupa/models/generate-butkara-stupa.mjs`. Add `--check` to verify exact regeneration. 9956 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tw/tw5/butkara_stupa/models/generate-butkara-stupa.mjs`. Add `--check` to verify exact regeneration. 10440 triangles; 5 materials; no embedded photographs.

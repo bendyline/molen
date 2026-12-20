@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.hoboken_terminal",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hoboken_terminal",
-    "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91"
+    "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a"
   },
-  "sourceHash": "sha256:3874e13f0a14d34a658ecfb7645b9ef39732276bbb00a83f1561affc8202956b",
-  "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:a6fa2f93c2ff62194fd6c29814f5670400f72f2595fb0d4bbf32ce33f6c41bd3",
+  "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d66a28db0fa3d23705e794e5efc10daf340d35a309c0d7073a3af0dcd1c2401d",
-      "bytes": 60144,
-      "gzipBytes": 11196,
-      "triangles": 764,
-      "cpuBytes": 58728,
-      "gpuBytes": 58728,
+      "hash": "sha256:0c6914094878d7b79a9cba0717327b48d9c045284ee9514c5d0cd1d38db43c1b",
+      "bytes": 77880,
+      "gzipBytes": 18605,
+      "triangles": 966,
+      "cpuBytes": 70668,
+      "gpuBytes": 70668,
       "errorMeters": 3,
-      "drawCalls": 1
+      "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c03d81b96cee60b8fd328ff799f0d0ffe7e80c759b96db23595cdfd21916a9f6",
-      "bytes": 227728,
-      "gzipBytes": 47677,
-      "triangles": 2957,
-      "cpuBytes": 219344,
-      "gpuBytes": 219344,
+      "hash": "sha256:ca361943e2abb4b78b223c73b07be57a75be135829cdf0cab81ffdc967f215a8",
+      "bytes": 260728,
+      "gzipBytes": 53300,
+      "triangles": 3445,
+      "cpuBytes": 252332,
+      "gpuBytes": 252332,
       "errorMeters": 1,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:cd5d7c43ea455da8338f41c0c90206107676db533abc4aed1709e01236e9c1e3",
-      "bytes": 1183280,
-      "gzipBytes": 258418,
-      "triangles": 15595,
-      "cpuBytes": 1173572,
-      "gpuBytes": 1173572,
+      "hash": "sha256:6fe7c62dec6ee475619a63cbc2cc3400230f98e3e617077e007f26118e4e328e",
+      "bytes": 1212240,
+      "gzipBytes": 264776,
+      "triangles": 15999,
+      "cpuBytes": 1202528,
+      "gpuBytes": 1202528,
       "errorMeters": 0.4,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
-      "bytes": 7670868,
-      "gzipBytes": 1325352,
-      "triangles": 63889,
-      "cpuBytes": 7666680,
-      "gpuBytes": 7666680,
+      "hash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
+      "bytes": 7684068,
+      "gzipBytes": 1330811,
+      "triangles": 63999,
+      "cpuBytes": 7679880,
+      "gpuBytes": 7679880,
       "errorMeters": 0,
       "drawCalls": 8
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0e72c805251b0f3c7586eef930fa247491dd6c059b4f24b762dfe1387ab207be",
+      "hash": "sha256:f1cc57041eb2cfbf847f2a401e3193c8ce0790a60eae12d4d42d1b1e54ef3e83",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -114,43 +123,51 @@
         "position": [
           -190.37324504360623,
           72.89,
-          -32.2920791822377
+          -32.1855791822377
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1a38553c15ca19a740207631fc555c21f66b8fc0460728c2973ad7e23d6c0490",
+      "hash": "sha256:09b319763300309633a3afae0bf3e412d846eac0978960ff99da473092bf8d73",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -159,43 +176,51 @@
         "position": [
           -190.37324504360623,
           72.89,
-          -32.2920791822377
+          -32.1855791822377
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4700967d31ace38d95cccc515cce3efef52a21727a3bfa095ec1f45af5fa18e3",
+      "hash": "sha256:144aa3da0c65ce560ac62ef718b84882a14228e51e13e875beb796eddfaa67a4",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -204,43 +229,51 @@
         "position": [
           -190.37324504360623,
           72.89,
-          -32.2920791822377
+          -32.1855791822377
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ff362bd41d7aaf2cd80fc8393a961bae569a40924d5a6b3d96b82441dd131872",
+      "hash": "sha256:7eb8608fd5083a53342dc5ed9e0bde5757b293d04e1fedfbf448523efd8ae070",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -249,43 +282,51 @@
         "position": [
           -190.37324504360623,
           72.89,
-          -32.2920791822377
+          -32.1855791822377
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:055fbcf2d77433357e94e29d755d65891c82fcba8a4046d3f2e2030c0519c096",
+      "hash": "sha256:2251519a6f294bf599420ff178bd24296a842ed3c5c5cec403c2bd4fe598bdf8",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:c03d81b96cee60b8fd328ff799f0d0ffe7e80c759b96db23595cdfd21916a9f6",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:ca361943e2abb4b78b223c73b07be57a75be135829cdf0cab81ffdc967f215a8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 17391,
+        "triangles": 17879,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -294,43 +335,51 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:212316aa9a41f20d448064324be71629e0b886ace0ae8092022368009a9352c8",
+      "hash": "sha256:ecee1e98d4a8cdf9a41f4f46c15b20695b433cf06037241f057f90a987011fd9",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:c03d81b96cee60b8fd328ff799f0d0ffe7e80c759b96db23595cdfd21916a9f6",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:ca361943e2abb4b78b223c73b07be57a75be135829cdf0cab81ffdc967f215a8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17391,
+        "triangles": 17879,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -339,43 +388,51 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:325891b5ed61e6d1de8e2e7833d4c68c2f2a5b63f97c5adc2fb3529e804d7b24",
+      "hash": "sha256:8cc64bee43c01d6c7417e2d84dc37ad3ed5c86f77a618567f3d9102d40109d3e",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:c03d81b96cee60b8fd328ff799f0d0ffe7e80c759b96db23595cdfd21916a9f6",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:ca361943e2abb4b78b223c73b07be57a75be135829cdf0cab81ffdc967f215a8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 17391,
+        "triangles": 17879,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -384,43 +441,51 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:74a80d23acd4a7171eff1d99bdb851a9a50f4bcc36225a89f9b31fd2e66b377c",
+      "hash": "sha256:a78c0392d62af2d62d11eba22628bc8f9ede3337ad7d003f8f90eec1f5b75265",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:c03d81b96cee60b8fd328ff799f0d0ffe7e80c759b96db23595cdfd21916a9f6",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:ca361943e2abb4b78b223c73b07be57a75be135829cdf0cab81ffdc967f215a8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17391,
+        "triangles": 17879,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -429,43 +494,51 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dfbad63890cc9dbfa0b8c558f0b0482b2a0253acca2d6cd35630a84dc7b4aa73",
+      "hash": "sha256:668d35c08ede0018f700163d51dd527337f5c1a44a6cddd417d5da37e39b187d",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:d66a28db0fa3d23705e794e5efc10daf340d35a309c0d7073a3af0dcd1c2401d",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:0c6914094878d7b79a9cba0717327b48d9c045284ee9514c5d0cd1d38db43c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 15198,
+        "drawCalls": 12,
+        "triangles": 15400,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -474,43 +547,51 @@
         "position": [
           -617.5370555382806,
           191.29,
-          -221.93141846517747
+          -221.8249184651775
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:41aa9c7aeca4c5a962a19744d18b1432a7653d36fa1edbf14d9a776c93b80c6d",
+      "hash": "sha256:4c8cb248e2642f6e51522193bbec9c07e256997769912cd5b675f6c777ec894e",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:d66a28db0fa3d23705e794e5efc10daf340d35a309c0d7073a3af0dcd1c2401d",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:0c6914094878d7b79a9cba0717327b48d9c045284ee9514c5d0cd1d38db43c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15198,
+        "drawCalls": 12,
+        "triangles": 15400,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -519,43 +600,51 @@
         "position": [
           -617.5370555382806,
           191.29,
-          -221.93141846517747
+          -221.8249184651775
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a692108526d07c39bcffc9d2de81b29dba65e5d54ad94f033501d09c007d15ac",
+      "hash": "sha256:503e82a97e91432a22ad87ee09200316e7a1594e376c7e6d6a70847d36699ed9",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:d66a28db0fa3d23705e794e5efc10daf340d35a309c0d7073a3af0dcd1c2401d",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:0c6914094878d7b79a9cba0717327b48d9c045284ee9514c5d0cd1d38db43c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 15198,
+        "drawCalls": 12,
+        "triangles": 15400,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -564,43 +653,51 @@
         "position": [
           -617.5370555382806,
           191.29,
-          -221.93141846517747
+          -221.8249184651775
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d8585a1b93384477830dc4ecb1e783855e7db6979638ed3419838efe61e6bf0c",
+      "hash": "sha256:08c3ca39527ab7090cb2bc954e257babce5234403cfbdb256ff152efd281fcf7",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:d66a28db0fa3d23705e794e5efc10daf340d35a309c0d7073a3af0dcd1c2401d",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:0c6914094878d7b79a9cba0717327b48d9c045284ee9514c5d0cd1d38db43c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15198,
+        "drawCalls": 12,
+        "triangles": 15400,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -609,43 +706,51 @@
         "position": [
           -617.5370555382806,
           191.29,
-          -221.93141846517747
+          -221.8249184651775
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d39c67e3d8f4db6b61a6606d75c8aead8afd66139ab895bc5d38eeb6b8c8314a",
+      "hash": "sha256:16ac45972e0eb00f193a9483da72daa39d0269dc2b1cf682587b0d77c331c668",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:d66a28db0fa3d23705e794e5efc10daf340d35a309c0d7073a3af0dcd1c2401d",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:0c6914094878d7b79a9cba0717327b48d9c045284ee9514c5d0cd1d38db43c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
-        "triangles": 8958,
+        "drawCalls": 8,
+        "triangles": 9160,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -654,43 +759,51 @@
         "position": [
           -617.5370555382806,
           191.29,
-          -221.93141846517747
+          -221.8249184651775
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/clock-case.png",
-      "hash": "sha256:d72f533592419edd59efe400f5cb559eaa999cf882ca059b377a2cdcff4b262f",
+      "hash": "sha256:0d7df82fc1e25feb0715d9ec5e56119067eb85eea16f6de3db57ccbd3ef8178e",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -711,31 +824,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/belfry-craft.png",
-      "hash": "sha256:e97e261dbc0247c7c26bf9981f9c2dbaa4a94fe54a859c2069eb70af184abd2a",
+      "hash": "sha256:9d75323c4f48607a9e76282c00fc6e7e8294736d8cc7e5914b291773e732461a",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -756,31 +877,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front.png",
-      "hash": "sha256:b3d7d28247ada98cf33e2772e2bdc0158bc286410fb1f82337461382443e295d",
+      "hash": "sha256:7a93655076de7e15eebd199fac9209395fad7529291d9860453eaa6fb3439ace",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -801,31 +930,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-detail.png",
-      "hash": "sha256:896121528665093b59099049cc3615756660c4af2f757fe5b2b64ab5d82d362b",
+      "hash": "sha256:516e262591a2a61daabd5b252d5f8168535593cf465d589adcebcf84e0c9d135",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -846,31 +983,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/back.png",
-      "hash": "sha256:52a24d8821d8fb4ec15f4862186a38e25406f1b613e08c29e7795f075011845a",
+      "hash": "sha256:d1fcf83dc0ca27f0c34f1a3023309e2c5ee47447992d9dfaabea58039c03a57d",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -891,31 +1036,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/base-detail.png",
-      "hash": "sha256:d4d1bfc9197c270ebd99471ef394fa173b63f5b894443b242daa6aa1053ca08b",
+      "hash": "sha256:1df244fa9edb8f4a0bd2c296c25f6c0003085c6b7b313495ce007aa5b35a0c76",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -936,31 +1089,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ferry-detail.png",
-      "hash": "sha256:02bc47b19f198f9db2dc04e84e051cbf1c614a2bfc53b60cc8b1ac482d2dbf86",
+      "hash": "sha256:fe4b276107cd0f26063a7756a655f775a3fff70a0974a4b60d5cc6a78d2e42d1",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -981,31 +1142,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/plaza-detail.png",
-      "hash": "sha256:50e0e0e8eb824bf24a5eca51799e76b4f8d2fc1c2b10fdd9e9c1c8ba27a579e2",
+      "hash": "sha256:14e56d5ffab72291cbffd50e628c638f56644ee3b9434c2571ccc2c61bb10bd5",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -1026,31 +1195,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-detail.png",
-      "hash": "sha256:f681efa8fb066258c39c6614181ac6f1138c2e7a3bbfca9d037aaacf482d5190",
+      "hash": "sha256:d686d8839a8e57436956874aa1a7f03b57b68593ebccc7b27ec682f56a9e19fb",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -1071,31 +1248,39 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bca3cb768caa30eb853029a6906afbf1bd67888e7c0a7e4b481b88c3cf4af25d",
+      "hash": "sha256:4b23fff17d2d9a3204a351665bae3257cb5e77cf86e5262808ba9f1f30f71586",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:d66a28db0fa3d23705e794e5efc10daf340d35a309c0d7073a3af0dcd1c2401d",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:0c6914094878d7b79a9cba0717327b48d9c045284ee9514c5d0cd1d38db43c1b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15198,
+        "drawCalls": 12,
+        "triangles": 15400,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -1104,43 +1289,51 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:212316aa9a41f20d448064324be71629e0b886ace0ae8092022368009a9352c8",
+      "hash": "sha256:ecee1e98d4a8cdf9a41f4f46c15b20695b433cf06037241f057f90a987011fd9",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:c03d81b96cee60b8fd328ff799f0d0ffe7e80c759b96db23595cdfd21916a9f6",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:ca361943e2abb4b78b223c73b07be57a75be135829cdf0cab81ffdc967f215a8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17391,
+        "triangles": 17879,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -1149,43 +1342,51 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:daff14eb43f401c9bc1f841df19e0b3783fe201575a89b17ebadd8a4cad7e3d2",
+      "hash": "sha256:0486396356c225d5bc82a1e6131a7feb3ae65ffe396050a7a17c2d47fe12cc75",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:cd5d7c43ea455da8338f41c0c90206107676db533abc4aed1709e01236e9c1e3",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:6fe7c62dec6ee475619a63cbc2cc3400230f98e3e617077e007f26118e4e328e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 30029,
+        "triangles": 30433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -1194,43 +1395,51 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:924159dfcb3994365b4bc5e8e42c48a21f7bd8a631bb466229818fc09c2e9b32",
+      "hash": "sha256:e904318d40a9465aa03e32678b72b299628e0b5d1148f7041e9ea6c8fb0b2e65",
       "state": {
         "assetId": "molen.worldgen.structure.hoboken_terminal",
-        "runtimeHash": "sha256:c76e531c1b5a1c55fd93aaf930184f530dd64aa70a84704f58fffc1e23086c91",
-        "lodHash": "sha256:52fa987de70613351113d6ae25e03e266eaad136d2412fd14ef9a7ec0c7505de",
+        "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+        "lodHash": "sha256:da5ada5341ed2a27539ca89a8840130c5733416da3bd2c7adc32a710e113f6c1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 78323,
+        "triangles": 78433,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/hoboken_terminal/terrain-review.terrain.json",
@@ -1239,37 +1448,38 @@
         "position": [
           -333.82032776914025,
           130.49,
-          -96.05330923258875
+          -95.94680923258875
         ],
         "lookAt": [
           -50.1036,
           48.89,
-          29.8248
+          29.9313
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -50.1036,
+          31.29,
+          29.9313
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.512,
         "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "referenceOnlyRebind": {
-    "originalInputHash": "sha256:b5ac19becd48b22a0283f935bc2d0291de98c9013adb1f4e5979c35b64286612",
-    "newReviewInputHash": "sha256:5fba9be97be6421e3d8ed1648b3961190e1465558a551d4e6f5ad2e013f5a77f",
-    "sourceRuntimeUnchanged": true,
-    "renderedImagesUnchanged": true,
-    "newCapture": false
-  }
+  "errors": []
 }

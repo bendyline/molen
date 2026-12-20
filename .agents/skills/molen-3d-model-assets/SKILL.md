@@ -51,6 +51,12 @@ commercial reuse. That rules out Google, Esri, Bing, Apple, Maxar or other comme
 Street View, and all-rights-reserved, NC or ND images. See the root `AGENTS.md`,
 `content/worldgen/source/AGENTS.md` and "Source licences" in `content/ASSET-PACKS.md`.
 
+A structure in `content/worldgen/source/` is finished only when
+`node packages/tooling/scripts/check-structure-models.mjs --ids=<id>` passes, before its review
+pictures are taken. Read "Faults a still hides" in `content/worldgen/source/AGENTS.md` before writing
+its geometry. For any other model the same rules of construction hold: faces look outward, two looks
+never share a plane, and every detail level still has every part.
+
 Prefer the CLI/MCP operations over source inspection. If a durable generator would need imports
 from another package's private `node_modules`, record that as missing authoring infrastructure
 instead of presenting the dependency as a stable public workflow.

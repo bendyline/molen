@@ -1,6 +1,12 @@
 /** Hash-bound, resumable lit and turntable captures. Images still require visual inspection. */
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
+import {
+  readModelChecks,
+  structureModels,
+  uncheckedModels,
+  uncheckedProblem,
+} from '../../../scripts/structure-model-checks.mjs';
 import { screenshotAsset, screenshotScene } from '../../tooling/dist/index.mjs';
 import { hashEvidenceText, matchesEvidenceText } from './evidence-text-hash.mjs';
 import {
@@ -14,7 +20,7 @@ import {
 } from './structure-model-files.mjs';
 
 const usage =
-  'Usage: node packages/worldgen/scripts/capture-structure-models.mjs [--ids=stari_most,pont_de_normandie] [--reflections] [--antialias] [--fit-shadows] [--force]\n       Add --color-review with --ids for a matched-camera color comparison in .artifacts.\n       Add --camera=<qa-camera-name> to use an existing detail view, or --front-light to illuminate the visible façade.';
+  'Usage: node packages/worldgen/scripts/capture-structure-models.mjs [--ids=stari_most,pont_de_normandie] [--reflections] [--antialias] [--fit-shadows] [--force] [--skip-model-check]\n       Add --color-review with --ids for a matched-camera color comparison in .artifacts.\n       Add --camera=<qa-camera-name> to use an existing detail view, or --front-light to illuminate the visible façade.';
 if (process.argv.includes('--help')) {
   console.log(usage);
   process.exit(0);
@@ -26,6 +32,7 @@ for (const arg of process.argv.slice(2)) {
       '--antialias',
       '--fit-shadows',
       '--force',
+      '--skip-model-check',
       '--color-review',
       '--front-light',
     ].includes(arg) &&
@@ -142,7 +149,15 @@ async function captureColorComparison(dir, id, scene, inputs) {
   console.log(`${id}: color comparison in ${output}`);
 }
 
-for (const { dir, spec, sourceHash, inputHash } of await authoredModels()) {
+const models = await authoredModels();
+// Pictures of a model that still has to be rebuilt are wasted, and so is the look at them.
+if (!colorReview && !process.argv.includes('--skip-model-check')) {
+  const wanted = new Set(models.map(({ spec }) => spec.assetId));
+  const built = (await structureModels(root)).filter(({ assetId }) => wanted.has(assetId));
+  const problem = uncheckedProblem(uncheckedModels(built, await readModelChecks(root)));
+  if (problem) throw new Error(`${problem}\n(--skip-model-check takes the pictures anyway.)`);
+}
+for (const { dir, spec, sourceHash, inputHash } of models) {
   const sidecarPath = project?.assets?.[spec.assetId];
   if (!sidecarPath) throw new Error(`${spec.id}: runtime asset is not registered`);
   const sidecar = await readOptionalJson(resolve(content, sidecarPath));

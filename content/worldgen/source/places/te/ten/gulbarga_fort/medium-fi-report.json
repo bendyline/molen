@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.gulbarga_fort",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.gulbarga_fort",
-    "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af"
+    "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08"
   },
-  "sourceHash": "sha256:312da8933268db7171e9ef22dce699a9f1bcc98a62367602e72b8fe8626b7a59",
-  "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:ddf98a0b3688cbc118a77fda257c68da3f58c2ee4ea8cb2fde299eeb097f21aa",
+  "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
-      "bytes": 86096,
-      "gzipBytes": 30294,
-      "triangles": 929,
-      "cpuBytes": 80996,
-      "gpuBytes": 80996,
+      "hash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
+      "bytes": 94016,
+      "gzipBytes": 33297,
+      "triangles": 1000,
+      "cpuBytes": 88912,
+      "gpuBytes": 88912,
       "errorMeters": 15.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f6b70b0e0b7274f26f20075ff3be05a27f97ba6338c4eeb72c04aabc26399c97",
-      "bytes": 348924,
-      "gzipBytes": 112202,
-      "triangles": 3926,
-      "cpuBytes": 343776,
-      "gpuBytes": 343776,
+      "hash": "sha256:3e558dc111628555cc5df55e64cd2649d35978e9d7e946d1e8ed1211d5e87296",
+      "bytes": 372736,
+      "gzipBytes": 129347,
+      "triangles": 4000,
+      "cpuBytes": 367588,
+      "gpuBytes": 367588,
       "errorMeters": 4.9,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:896325fffd39cf9e86e72a79a2937162f5dd250429dd9a331d8e6d8091fff41b",
-      "bytes": 1211580,
-      "gzipBytes": 372473,
-      "triangles": 13893,
-      "cpuBytes": 1206416,
-      "gpuBytes": 1206416,
+      "hash": "sha256:5f890e9c42aeca704e416c6ee065602e0986c7778065d3ff79a50529f760748e",
+      "bytes": 1440336,
+      "gzipBytes": 479623,
+      "triangles": 16000,
+      "cpuBytes": 1435168,
+      "gpuBytes": 1435168,
       "errorMeters": 0.82,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
-      "bytes": 2602156,
-      "gzipBytes": 757973,
-      "triangles": 30150,
-      "cpuBytes": 2596968,
-      "gpuBytes": 2596968,
+      "hash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
+      "bytes": 3357832,
+      "gzipBytes": 1036413,
+      "triangles": 38597,
+      "cpuBytes": 3352640,
+      "gpuBytes": 3352640,
       "errorMeters": 0.22,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:01febc67de43b851c3a2cc7b7b62b085326ad42ff5f1d93a5ad980bcaa296000",
+      "hash": "sha256:be438812c160271d56277c296f99533ecef502ca99afab95ed51d82551dcba51",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ff7eac947a3592e2b491fc7d6e3274937f98b7ba81e29d79f486c1346beaffc5",
+      "hash": "sha256:5207dd540d9da40ab45c1c0a0a65ce98efd2adc899f3d2986dbe32b8023f7681",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f2e146fd1f0a750fddb7957aa0e0f62221914b0de5aa55edcc8f9b05a0efd64c",
+      "hash": "sha256:63a5c786a63e5c464ec5f67e379991fd32bf2e690feb951bd1b10654761b5384",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:17880377d82e6c3de05bec83e3de8cc90874fec17b5a8a680dbea3170857e9b5",
+      "hash": "sha256:6f934e9895aa70969c5b4e4d5151f7852c813f744cc525ca7f1822850e1e6d10",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4a82b0402af879db94a06abba93d7b89c35add1de6060ac2c57e010380be2a04",
+      "hash": "sha256:f878474665f1d7b08882a1ead565f61059913d98321b98f86e910302b5be7066",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:f6b70b0e0b7274f26f20075ff3be05a27f97ba6338c4eeb72c04aabc26399c97",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:3e558dc111628555cc5df55e64cd2649d35978e9d7e946d1e8ed1211d5e87296",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 82368,
+        "triangles": 82442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8a8f1dac30823e78dcbbd7a130541d9d789f02ed5e4ab75a64ac6502416f8012",
+      "hash": "sha256:94cb174503ebfa29db4dc003872474b638b2d32ea8bc45c7888d90f505c55ba3",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:f6b70b0e0b7274f26f20075ff3be05a27f97ba6338c4eeb72c04aabc26399c97",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:3e558dc111628555cc5df55e64cd2649d35978e9d7e946d1e8ed1211d5e87296",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 82368,
+        "triangles": 82442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:22b28a1735b9029c9432c42009f17d7d1f5c22acca099db889d913f9120da062",
+      "hash": "sha256:09f27e6be25f81072b390669dbe10c60193fc2394c55209c2fa1dc1407ff31fa",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:f6b70b0e0b7274f26f20075ff3be05a27f97ba6338c4eeb72c04aabc26399c97",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:3e558dc111628555cc5df55e64cd2649d35978e9d7e946d1e8ed1211d5e87296",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 82368,
+        "triangles": 82442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:38199665900f9bc576f2c4627914f5455912f214a089db858ec5e9f48dd58eb4",
+      "hash": "sha256:c34f7df81ef317d924407e06659f49e63ef9d8eaef36803078b0121123422bb3",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:f6b70b0e0b7274f26f20075ff3be05a27f97ba6338c4eeb72c04aabc26399c97",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:3e558dc111628555cc5df55e64cd2649d35978e9d7e946d1e8ed1211d5e87296",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 82368,
+        "triangles": 82442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b7725be462466a9be4019c9a837d5d3e5a402b9ed3dda0c43ce9088898ad1b30",
+      "hash": "sha256:387890045ef7fff79b7390d1f83c94d2b8635e44dcda89076ab548f15f87c27d",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 79371,
+        "triangles": 79442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:dd60e9217177902710a174f6fa823cf9e942d1e64ca08a030040bfe0d7b2adde",
+      "hash": "sha256:e9e3ea38aba616b5ec7e908b023628de16a90f6311866743dd0f716ecceb6795",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79371,
+        "triangles": 79442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f7fe4215dc586c5defbd1b706ca928c13ca433106bf616cd5aa7e0de9f8656e9",
+      "hash": "sha256:437ab1cc0f292bf5a117fdd2261d5c7654d8238f10ae77c6d70cad960895690e",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 79371,
+        "triangles": 79442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0cd823c95ae86dd579d4151dabb3c8ffd2bd31c1520062aab26cc9e5a6bbacf8",
+      "hash": "sha256:9b85610b0cf41968464262f233d28d901f282dee881e9a08e05c18d7fac1005e",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79371,
+        "triangles": 79442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:497bb1fbe5bd1c94892887a08718ada66cc864b89381dd71c153ce634f4699ae",
+      "hash": "sha256:843a126c7fe517b524879c58d38b662fe5246836854f5baa508dc73b38c62981",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 73131,
+        "triangles": 73202,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-double-fortifications.png",
-      "hash": "sha256:36890364ca6d5a7c5f75f3251347797a09bdb070227d3d394d3b5d4a9e84a317",
+      "hash": "sha256:b706596b3323ffdd8e33119048557035f783f14742affb809eda39061b8feaf1",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-and-jama-masjid.png",
-      "hash": "sha256:b7645523062ff214539c88e55af2057953052ce4bdae50e4d819489e04a5dfa4",
+      "hash": "sha256:f46cdfca120dde214dfebd05c388322866e48e51447cbec05cfca21e4756a7f1",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jama-masjid-domes-and-north-arcade.png",
-      "hash": "sha256:25061b7178b9de19a7208f083c870120704b6c554b8950cc2d496fffec0165b0",
+      "hash": "sha256:d92540c5794b72f9721a070299f127c495a4c4e5104756b3448a9a05ab9d4247",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-gate-and-citadel.png",
-      "hash": "sha256:6cf726565b83291838ef3da8a2cf81e328db24e154959a7f6f7d54b219eb3a39",
+      "hash": "sha256:38afa50f4b36b7dcb62bd1fa4efa121fc9811a5a1bf555de91cb3925d24a2353",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gulbarga-fort-skyline.png",
-      "hash": "sha256:84ab519cfc6b926c4d3746989a77540a4bbe26acc306cecad6832077a54c56e1",
+      "hash": "sha256:05f4b2e15dd2cd949d24638f3d8356eaebf1ab3959206034980350e4ec31568a",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79371,
+        "triangles": 79442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gulbarga-fort-district.png",
-      "hash": "sha256:7913f82b08b8241a2b02bff828545caa4d5a7011ce7ccbef315ddb799ca4f658",
+      "hash": "sha256:417914de785b492f703c0d4825edae187c1b58dddb94af1d4e41bcf545f0c426",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:f6b70b0e0b7274f26f20075ff3be05a27f97ba6338c4eeb72c04aabc26399c97",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:3e558dc111628555cc5df55e64cd2649d35978e9d7e946d1e8ed1211d5e87296",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 82368,
+        "triangles": 82442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gulbarga-fort-street.png",
-      "hash": "sha256:52194e3b30da1dd20d4b17329d54668ecd0d1a2a824452eedc0feba1cdbdcead",
+      "hash": "sha256:898a255616525c42c16623042d41921044de6ab9019ed454467fbac20650b888",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:896325fffd39cf9e86e72a79a2937162f5dd250429dd9a331d8e6d8091fff41b",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:5f890e9c42aeca704e416c6ee065602e0986c7778065d3ff79a50529f760748e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 92335,
+        "triangles": 94442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gulbarga-fort-closeup.png",
-      "hash": "sha256:b3fb14dfebabe078dbb7cfcd834fe0f92f55050b675e66ee81dc441e760a1aa3",
+      "hash": "sha256:27c57f93cb55d1197b7679ef955a01d5250dd2d38e13560837695833ebd82b5f",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ae2015c3f935db2b5f294eaea803af67cde4e19403f251e7fb103dc237811575",
+      "hash": "sha256:d9910a588fffdaff48e8b83ef6967a10ef2b61211097c27454b24e98e4d07311",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:1159d8137841160e988efe838731bbd123fa9f691f115507f954d2a0da93834f",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:b90f78c2b6da8c510e451976fba053b327d756143c42012525f59106ef8d95c8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79371,
+        "triangles": 79442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8a8f1dac30823e78dcbbd7a130541d9d789f02ed5e4ab75a64ac6502416f8012",
+      "hash": "sha256:94cb174503ebfa29db4dc003872474b638b2d32ea8bc45c7888d90f505c55ba3",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:f6b70b0e0b7274f26f20075ff3be05a27f97ba6338c4eeb72c04aabc26399c97",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:3e558dc111628555cc5df55e64cd2649d35978e9d7e946d1e8ed1211d5e87296",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 82368,
+        "triangles": 82442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:84de688f5d3384befa6a5a603e8ad18b19b65a564910744c30c2cadb7ac7ad99",
+      "hash": "sha256:5acfa148b5b9a84edf1bbf215c49d7dadf42e310ffd5cb5b2f4ff962901ba10e",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:896325fffd39cf9e86e72a79a2937162f5dd250429dd9a331d8e6d8091fff41b",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:5f890e9c42aeca704e416c6ee065602e0986c7778065d3ff79a50529f760748e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 92335,
+        "triangles": 94442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1316,22 +1323,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:078f934dd7898d96b8d6d6124ca01199ddcafcaf093e0732887e29c32500b91b",
+      "hash": "sha256:e75dbf52976a7cab9b0ad2e3bb1cc99ad1d93d106b53eff2a6b5ad8565633969",
       "state": {
         "assetId": "molen.worldgen.structure.gulbarga_fort",
-        "runtimeHash": "sha256:c0622a305fb3d9ba1f6f78e4cdc3c8aec26348a9be21415abbd51c61886da5af",
-        "lodHash": "sha256:5bc918add1855976478b62bb37bcef1dcd01adad4c395e486655a4f11bb83474",
+        "runtimeHash": "sha256:95d4757939693608876d10d85fdaf5c4d09ea50c4f00bc8a123ca4431ba6dd08",
+        "lodHash": "sha256:31d645761ea4eb8b8f376685f77fd4c345cf1f7b103f9d23cba59b99356125d0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 108592,
+        "triangles": 117039,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/ten/gulbarga_fort/terrain-review.terrain.json",
@@ -1367,7 +1374,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

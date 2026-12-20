@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-    "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be"
+    "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2"
   },
-  "sourceHash": "sha256:c7be8cf6e2e6b0497002f2106a847aebcc616ec90f1836f4596f6fef45cf1014",
-  "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:fdf79a9a3c3084a2d3edd56e81541696349d9ff9ebb526be26e677af0742a72b",
+  "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e8226e94f286f3e41c51f12c271e7009fdd4af82d33af27f8f356cb3c0ead468",
-      "bytes": 272320,
-      "gzipBytes": 73868,
-      "triangles": 3706,
-      "cpuBytes": 266100,
-      "gpuBytes": 266100,
+      "hash": "sha256:6ef6c00636061a603e41a27483f226c68169f53d0ac2b5d99322db988fa192d8",
+      "bytes": 295252,
+      "gzipBytes": 81119,
+      "triangles": 4000,
+      "cpuBytes": 289032,
+      "gpuBytes": 289032,
       "errorMeters": 0.78,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4dc4083ad910e62940b3bf09557cdc0d01f70ca61805a90d099db4e5902777c1",
-      "bytes": 549408,
-      "gzipBytes": 136235,
-      "triangles": 7658,
-      "cpuBytes": 543180,
-      "gpuBytes": 543180,
+      "hash": "sha256:32eaf220777dbec26c11e5465d49701bc8da0809316eb1eba1d3e311245a0937",
+      "bytes": 643012,
+      "gzipBytes": 155019,
+      "triangles": 8858,
+      "cpuBytes": 636780,
+      "gpuBytes": 636780,
       "errorMeters": 0.23,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
-      "bytes": 1684736,
-      "gzipBytes": 427670,
-      "triangles": 22358,
-      "cpuBytes": 1678476,
-      "gpuBytes": 1678476,
+      "hash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
+      "bytes": 1778336,
+      "gzipBytes": 447850,
+      "triangles": 23558,
+      "cpuBytes": 1772076,
+      "gpuBytes": 1772076,
       "errorMeters": 0.062,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5e46a5191d4e75ec023f192a55f75998ab5f227962afac75962188f5a07c77bd",
+      "hash": "sha256:c8aa8b075ac26b2df02f80d8a07b27ce3a03dce163234e7750d0634a3c738fa3",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 36372,
+        "triangles": 37572,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -155,17 +162,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ff041f8d6cd27305643ce8de0e6e16f341e06d1ee0035766605ea3eb220094b7",
+      "hash": "sha256:3d8d0b672e2b49d4e8a1e5a4ee87236514e7862b6cf569a5043fb663741504f4",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36372,
+        "triangles": 37572,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -206,17 +213,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:679d3c3e86c57888c186a91a95791242627d877ecbb6a1d7184e2c3de4e66e3d",
+      "hash": "sha256:0b0eab978875c6984819d6791b36c78014766224a9f8681c5e8b5fdb35edcce4",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 36372,
+        "triangles": 37572,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -257,17 +264,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8846910c217082c9cced9b40b2b102f641e5b8744ec640648294e6a194a54464",
+      "hash": "sha256:0c907e68a99368de404bc087fbedc6f6f67f6351d5b5ee823829bb31490f5820",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36372,
+        "triangles": 37572,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -308,17 +315,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:017fb84618967a8f2c7e574cb65285a3f23e187507e9e314120a15feb85a5317",
+      "hash": "sha256:cbabaf233bf24b045ef170c70cd4607d3d908bff4fdc40cc863afb12526e662d",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:e8226e94f286f3e41c51f12c271e7009fdd4af82d33af27f8f356cb3c0ead468",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:6ef6c00636061a603e41a27483f226c68169f53d0ac2b5d99322db988fa192d8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 18140,
+        "triangles": 18434,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -359,17 +366,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:99a0b8995739db2db4f05472793aeda10d72fdb95007f5ff38767ddf83b18ba0",
+      "hash": "sha256:bf91ea8c13f288d4441c18718f74fa665501510dce69729699e51fc167511495",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:e8226e94f286f3e41c51f12c271e7009fdd4af82d33af27f8f356cb3c0ead468",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:6ef6c00636061a603e41a27483f226c68169f53d0ac2b5d99322db988fa192d8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18140,
+        "triangles": 18434,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -410,17 +417,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4f822dffed1b1c3f78bc3c5f992b3ba6c4a0252f243dbf958ccab290323ab392",
+      "hash": "sha256:83b92288acc956de44b2e3976ef27db1a705a0e99ad4bd03b6c601dcf564330a",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:e8226e94f286f3e41c51f12c271e7009fdd4af82d33af27f8f356cb3c0ead468",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:6ef6c00636061a603e41a27483f226c68169f53d0ac2b5d99322db988fa192d8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 18140,
+        "triangles": 18434,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -461,17 +468,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d142facebe70e2af59ce58e900c2673705c9492d543bbd16342ffb41ef76c713",
+      "hash": "sha256:e4968ee7b783b89acdeaf2d6273336a62b1d6cc966626d61f07acb392f6959a8",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:e8226e94f286f3e41c51f12c271e7009fdd4af82d33af27f8f356cb3c0ead468",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:6ef6c00636061a603e41a27483f226c68169f53d0ac2b5d99322db988fa192d8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18140,
+        "triangles": 18434,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -512,10 +519,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:667e127968fbc28272ab6d33ce83e1a9e0840b200bbabe201646f75a8358c27c",
+      "hash": "sha256:3297389f2bac41b412319a0468b96d0e2995d6321a59143762ce198462c11cd7",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
         "lodHash": "sha256:4e3e1b6196c4a73e4b832fc51795dbd306e41c9e17e1c0530fc6e8889762598e",
         "level": "skyline",
         "distance": "skyline",
@@ -563,10 +570,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2afd061bb742d4314d11d4d3ecf4f36274dcfd568f8e1d3af84081dff260abc8",
+      "hash": "sha256:75f75b05687596559567595a7e39ebf8f3c2649e2615d4389c4cbe6339b019b7",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
         "lodHash": "sha256:4e3e1b6196c4a73e4b832fc51795dbd306e41c9e17e1c0530fc6e8889762598e",
         "level": "skyline",
         "distance": "skyline",
@@ -614,10 +621,10 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:283b8ccf5838517d334f561bf3bea811abcd0a9c263e88584d001637fc509cba",
+      "hash": "sha256:394bf8379ff9838e5a6d60756db7116e48cc48266bad3aa761d63134c69f801d",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
         "lodHash": "sha256:4e3e1b6196c4a73e4b832fc51795dbd306e41c9e17e1c0530fc6e8889762598e",
         "level": "skyline",
         "distance": "skyline",
@@ -665,10 +672,10 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bc83e495852d0c94c7e368f718ecc0351705652b3f79988b475674a93e30a901",
+      "hash": "sha256:1c61e676755206ca1bd5b26e921349f02c942fecd9e121f90d090a2a8673e6ea",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
         "lodHash": "sha256:4e3e1b6196c4a73e4b832fc51795dbd306e41c9e17e1c0530fc6e8889762598e",
         "level": "skyline",
         "distance": "skyline",
@@ -716,10 +723,10 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7fa44e4e0b5b761fae184040f5cef0568124629af410af1ff8f6e291dbf03f89",
+      "hash": "sha256:c651e6290710e4fedb114e4f5270b85ac09a6ccf616d21b405448e5c8e41762d",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
         "lodHash": "sha256:4e3e1b6196c4a73e4b832fc51795dbd306e41c9e17e1c0530fc6e8889762598e",
         "level": "skyline",
         "distance": "skyline",
@@ -767,17 +774,17 @@
     },
     {
       "path": "medium-fi/bergpark-masonry-and-layout.png",
-      "hash": "sha256:65a6ad06c895627a9530a867a15619a40250f99187adbc380a3b56f578fd4e94",
+      "hash": "sha256:d7ffe6c1525dfac09b372572e07e6bd08cb86e5d074d830537cd2a53448676dd",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36792,
+        "triangles": 37992,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -818,17 +825,17 @@
     },
     {
       "path": "medium-fi/octagon-pyramid-and-copper-figure.png",
-      "hash": "sha256:b7f87f3edf7e39dee4f1814a9d4c520f5ec99ef4ebad196fcd4e73101fa2fdd6",
+      "hash": "sha256:925bd9218812f4721ceb15a91372d38903b8b508cdcc41883857327e514a98b8",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36792,
+        "triangles": 37992,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -869,17 +876,17 @@
     },
     {
       "path": "medium-fi/opposite-elevation-and-terraces.png",
-      "hash": "sha256:b7ecf993f6ca2310ad8806936e837205dd21f066336002fdaea8e62efb8ed10b",
+      "hash": "sha256:1f0a086fabfcd61876eb4bd4694e4113f7705515876c83a7066d99ce4df3d126",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36372,
+        "triangles": 37572,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -920,10 +927,10 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:83335cd95cb0d77252bc2651a26e542f12ddbe0692592e895b34fe319d874a43",
+      "hash": "sha256:40dcc941db6bc0a62996182ac16acdf360cbe6b4c6f7b8c2e145badee3e15ff6",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
         "lodHash": "sha256:4e3e1b6196c4a73e4b832fc51795dbd306e41c9e17e1c0530fc6e8889762598e",
         "level": "skyline",
         "distance": "block",
@@ -971,17 +978,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:99a0b8995739db2db4f05472793aeda10d72fdb95007f5ff38767ddf83b18ba0",
+      "hash": "sha256:bf91ea8c13f288d4441c18718f74fa665501510dce69729699e51fc167511495",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:e8226e94f286f3e41c51f12c271e7009fdd4af82d33af27f8f356cb3c0ead468",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:6ef6c00636061a603e41a27483f226c68169f53d0ac2b5d99322db988fa192d8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18140,
+        "triangles": 18434,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -1022,17 +1029,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:40a87800662db8c20639288c90ce606e0287bf7d21236c0484e48cc26951acc9",
+      "hash": "sha256:82fa3c8239ec049f0f09cc3803350bc6cdb4518ad06fbfb69c39ec57b23c70e6",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:4dc4083ad910e62940b3bf09557cdc0d01f70ca61805a90d099db4e5902777c1",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:32eaf220777dbec26c11e5465d49701bc8da0809316eb1eba1d3e311245a0937",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22092,
+        "triangles": 23292,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",
@@ -1073,17 +1080,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:36c8f668b057d9fc0d40f00052fdd53b37471908aae0da6b35c234701a48f5fc",
+      "hash": "sha256:f2a5ed8fefd91fd780b3066770c3b72506590f7ea76599d998f81e9e969d7064",
       "state": {
         "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
-        "runtimeHash": "sha256:751dfaf0e36b84d4cafb9ea62fae06fa4f47f01aff3ff3d2cb5abf21d9f082be",
-        "lodHash": "sha256:8c0632d7d6d56a93bd6d42754cc940113cda6fe893e2d8239cbcd0a39b82d281",
+        "runtimeHash": "sha256:429db2a0f8fa1f83161b16e8536dcc96122ea7be899cfd55ca50a22c84324cb2",
+        "lodHash": "sha256:8b21a27ad0ff61878f9a1866c5c6741499c9733af77d121ddd6e9c970ca5fbc9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36792,
+        "triangles": 37992,
         "groundY": -128,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1n/bergpark_hercules_and_grand_cascade/terrain-review.terrain.json",

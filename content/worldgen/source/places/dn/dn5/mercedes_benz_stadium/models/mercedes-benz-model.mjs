@@ -18,6 +18,7 @@ import {
 } from '../../../../../structure-catalog/football-stadium-geometry.mjs';
 import { standFrame, straightTier } from '../../../../../structure-catalog/grandstand-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.95 },
@@ -278,8 +279,8 @@ function build(out, level) {
   roof(out, mesh, level);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered((out) => build(out, 0));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

@@ -3,6 +3,7 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import survey from '../survey.json' with { type: 'json' };
@@ -64,7 +65,6 @@ function windowAt(out, w, x, y, width, height, d, detail) {
   }
 }
 function exterior(out, detail) {
-  const sideThickness = [8.35, 8.35, 6.45, 8.35, 8.35, 8.35, 8.35, 8.35, 8.35, 8.35, 8.35, 6.3];
   const streetEdges = [0, 1, 2, 3, 4, 5, 6, 7, 8, 11];
   for (const i of streetEdges) {
     const p = outer[i],
@@ -73,7 +73,7 @@ function exterior(out, detail) {
     const axis = [(q[0] - p[0]) / length, (q[1] - p[1]) / length];
     const norm = [axis[1], -axis[0]];
     const w = wall(p, axis, norm),
-      y = sideThickness[i];
+      y = eave;
     panel(out, w, 'rubble', 0, length, footing, y, 0, c.rubble);
     if (detail >= 1) lintel(out, w, 'stone', 0, length, y - 0.17, 0.035, 0.235, 0.21, c.stone);
     const n = Math.max(1, Math.floor(length / 5.6));
@@ -106,6 +106,55 @@ function exterior(out, detail) {
     }
   }
 }
+/** What the arcades leave open of the two court walls: their outer ends and the corners beside them. */
+function courtEnds(out, detail) {
+  const [from, to] = [outer[10], outer[11]],
+    length = Math.hypot(to[0] - from[0], to[1] - from[1]),
+    axis = [(to[0] - from[0]) / length, (to[1] - from[1]) / length],
+    w = wall(from, axis, [axis[1], -axis[0]]),
+    end = (arcadeEnd.west - from[0]) / axis[0],
+    z = from[1] + axis[1] * end;
+  panel(out, w, 'rubble', end, length, footing, eave, 0, c.rubble);
+  if (detail >= 1) lintel(out, w, 'stone', end, length, eave - 0.17, 0.035, 0.235, 0.21, c.stone);
+  const side = (z0, z1, y0, y1, color, x) =>
+    face(
+      out,
+      'rubble',
+      [z0, z1].flatMap((z, i) => [
+        [arcadeEnd.west, i ? y1 : y0, z],
+        [arcadeEnd.west, i ? y0 : y1, z],
+      ]),
+      color,
+      [x, 0, 0],
+    );
+  side(4.62, 6.48, footing, galleryLevel, c.base, -1);
+  side(4.62, z, galleryLevel, eave, c.rubble, 1);
+  const [a, b] = [[10.9, arcadeEnd.north], outer[9]];
+  face(
+    out,
+    'rubble',
+    [
+      [a[0], footing, a[1]],
+      [b[0], footing, b[1]],
+      [b[0], eave, b[1]],
+      [a[0], eave, a[1]],
+    ],
+    c.rubble,
+    [-1, 0, 0],
+  );
+  // Where the two arcades meet.
+  const meeting = wall([0, 6.48], [1, 0], [0, 1]);
+  panel(out, meeting, 'rubble', 10.44, 10.9, footing, galleryLevel, 0, c.base);
+  panel(out, meeting, 'plaster', 10.44, 10.9, galleryLevel, eave, 0, c.plaster);
+  const floor = (x, z) => [x, galleryLevel, z];
+  face(
+    out,
+    'stone',
+    [floor(10.44, 4.6), floor(12.78, 4.6), floor(12.78, 6.29), floor(10.44, 6.29)],
+    c.stone,
+    [0, 1, 0],
+  );
+}
 function archOpening(out, w, a, b, base, spring, rise, top, detail) {
   const mid = (a + b) / 2,
     half = (b - a) / 2,
@@ -124,6 +173,7 @@ function archOpening(out, w, a, b, base, spring, rise, top, detail) {
   }
   jamb(out, w, 'stone', a, base, spring, 0, 0.42, 0.57, c.stone);
 }
+const arcadeEnd = { west: -23.32, north: 32.89 };
 const stairs = { a: -11.14, b: -1.65, z0: 6.45, z1: 9.36, x: -6.4, landingHalf: 1.03 };
 function courtStair(out, detail) {
   const { a, b, z0, z1, x, landingHalf } = stairs,
@@ -170,8 +220,8 @@ function arcades(out, detail) {
   const west = wall([0, 6.48], [1, 0], [0, 1]);
   const north = wall([10.9, 0], [0, 1], [-1, 0]);
   for (const [w, a, b, bays, doors] of [
-    [west, -23.32, 10.44, 7, [7.85]],
-    [north, 6.29, 32.89, 6, [7.27, 25.91]],
+    [west, arcadeEnd.west, 10.44, 7, [7.85]],
+    [north, 6.29, arcadeEnd.north, 6, [7.27, 25.91]],
   ]) {
     lintel(out, w, 'stone', a, b, galleryLevel, 0.045, 0.23, 0.19, c.stone);
     lintel(out, w, 'stone', a, b, eave - 0.12, 0.075, 0.28, 0.23, c.stone);
@@ -200,7 +250,7 @@ function arcades(out, detail) {
       panel(out, w, 'plaster', left, left + trim, galleryLevel, eave - 0.21, 0, c.plaster);
       panel(out, w, 'plaster', right - trim, right, galleryLevel, eave - 0.21, 0, c.plaster);
       const a0 = i === 0 ? left - 1.7 : left,
-        a1 = i === bays - 1 ? right + 1.7 : right;
+        a1 = i === bays - 1 ? right + (w === west ? 1.7 : 0.7) : right;
       panel(out, w, 'plaster', a0, a1, galleryLevel, eave, -1.86, c.inner);
       windowAt(out, w, (left + right) / 2, galleryLevel + 1.08, 0.84, 1.54, -1.81, detail);
     }
@@ -261,6 +311,14 @@ function roof(out, x0, x1, z0, z1, y, rise, axis) {
   loft(out, 'roof', [base, high], c.roof);
 }
 function roofscape(out, detail) {
+  // The hips are drawn on straight rectangles: under them a flat roof reaches out to the mapped walls.
+  const plan = outer.filter((_, i) => i !== 5 && i !== 6),
+    corners = earcut(plan.flat());
+  for (let i = 0; i < corners.length && detail > 0; i += 3) {
+    const points = corners.slice(i, i + 3).map((k) => [plan[k][0], eave - 0.01, plan[k][1]]);
+    if (normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle('roof', 'palette:#ffffff', points, [0, 1, 0], [[0, 0], [1, 0], [0, 1]], c.roof);
+  }
   roof(out, -32.15, 11.05, -4.65, 6.74, 8.35, 2.42, 'x');
   roof(out, 10.67, 22.32, -16.64, 32.73, 8.35, 2.46, 'z');
   roof(out, 21.67, 25.58, -1.57, 8.87, 8.05, 1.14, 'z');
@@ -276,6 +334,7 @@ function roofscape(out, detail) {
 }
 function build(out, detail) {
   exterior(out, detail);
+  courtEnds(out, detail);
   arcades(out, detail);
   roofscape(out, detail);
 }

@@ -14,4 +14,4 @@ The mapped outline fixes the petal rim positions and compass directions. The hei
 
 The original regional elevation field provides the surrounding waterfront grade. The reflecting pool and access thresholds are represented approximately.
 
-Build: `node content/worldgen/source/places/w2/w21/artscience_museum/models/generate-artscience-museum.mjs`. Add `--check` to verify exact regeneration. 9014 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w2/w21/artscience_museum/models/generate-artscience-museum.mjs`. Add `--check` to verify exact regeneration. 9179 triangles; 6 materials; no embedded photographs.

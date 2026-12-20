@@ -14,4 +14,4 @@ The marquee’s decorative pattern and lettering are model geometry. The message
 
 The connected Centre Building and adjacent Art Museum are separate structures.
 
-Build: `node content/worldgen/source/places/9t/9ts/plaza_theatre_el_paso/models/generate-plaza-theatre-el-paso.mjs`. Add `--check` to verify exact regeneration. 5563 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9t/9ts/plaza_theatre_el_paso/models/generate-plaza-theatre-el-paso.mjs`. Add `--check` to verify exact regeneration. 5543 triangles; 8 materials; no embedded photographs.

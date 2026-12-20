@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.baikovsky_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.baikovsky_bridge",
-    "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240"
+    "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c"
   },
-  "sourceHash": "sha256:d10a178e4c5f70643db462992b572af4c9496c74499ce756b3cc89d7cb50d3f0",
-  "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:e6f5908db4b1aae2d82e8eb2e212da294331670f1b77721e23672bf05abf3778",
+  "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
-      "bytes": 78480,
-      "gzipBytes": 20966,
-      "triangles": 866,
-      "cpuBytes": 72372,
-      "gpuBytes": 72372,
+      "hash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
+      "bytes": 91532,
+      "gzipBytes": 24122,
+      "triangles": 1000,
+      "cpuBytes": 85420,
+      "gpuBytes": 85420,
       "errorMeters": 0.85,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3168059f1a8bec4405e77dc8dcddd0bda0a6c5d213c3294242e9a78ad12c8aa5",
-      "bytes": 152108,
-      "gzipBytes": 36116,
-      "triangles": 1818,
-      "cpuBytes": 144900,
-      "gpuBytes": 144900,
+      "hash": "sha256:716bf76c31b8055a1a01c303663fef5ffef733569728d7b4c0cdb5e4d2ab194b",
+      "bytes": 186188,
+      "gzipBytes": 43496,
+      "triangles": 2245,
+      "cpuBytes": 178968,
+      "gpuBytes": 178968,
       "errorMeters": 0.45,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:056ef9dfe3ba32af8bf14f8d28ddd97d7f42f5394c22f5056c276e9aeb5dbf2d",
-      "bytes": 263812,
-      "gzipBytes": 62478,
-      "triangles": 3262,
-      "cpuBytes": 256596,
-      "gpuBytes": 256596,
+      "hash": "sha256:099e8d2002756e1d30b1cebc50e45a7594a87ce1f24ca9049d0e5cb0cd93fd6d",
+      "bytes": 314700,
+      "gzipBytes": 72783,
+      "triangles": 3904,
+      "cpuBytes": 307468,
+      "gpuBytes": 307468,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
-      "bytes": 382284,
-      "gzipBytes": 88665,
-      "triangles": 4898,
-      "cpuBytes": 375060,
-      "gpuBytes": 375060,
+      "hash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
+      "bytes": 447164,
+      "gzipBytes": 102318,
+      "triangles": 5723,
+      "cpuBytes": 439920,
+      "gpuBytes": 439920,
       "errorMeters": 0.045,
       "drawCalls": 6
     }
@@ -95,17 +102,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3e6b7ba135e139e9a5fb04116cf5bd0c5d604ea7447ab8c852a5fa3e65058423",
+      "hash": "sha256:8284aa8bb2b99c911031d74a027ec138ffeadab27e2debdc5986ff3de7d4f4b3",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -139,22 +146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ef8b68cddc1bb08657cbe2f1554190e19f26073283e1c7989457a19a761be79c",
+      "hash": "sha256:ae024592664e3c646eabba113993d675e8a9622a26a5cacdba1ee166fd2f05b2",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -188,22 +195,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2ef30dbbf7d3f7412ded6bc5f040e2245e5f2aafae7eafea0ab8b7f68c1118d5",
+      "hash": "sha256:ff7da8593133519fa4ef6ce157829115211da9f6bb5825abed59d61c80fd2473",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -237,22 +244,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f43f3d295a7aa57f3d725d5696451d8465a9ca71fadb22cdc0cf357af0bbb18e",
+      "hash": "sha256:9643de22ba4c2d3ef64d588800a95c9cb027b69c6a2ff39a727a98f726c80c3e",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -286,22 +293,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2d4543489b192e917f984199c4aebba07e33ec78af755feaa9745d3683e2e463",
+      "hash": "sha256:6994df404f9e2e4f34b60cb58f1292adacf34548e8d51db6682adc4934146cb9",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:3168059f1a8bec4405e77dc8dcddd0bda0a6c5d213c3294242e9a78ad12c8aa5",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:716bf76c31b8055a1a01c303663fef5ffef733569728d7b4c0cdb5e4d2ab194b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 8060,
+        "triangles": 8487,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -335,22 +342,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2805ef62be4868c1c82cb8a3dd4dc31726204436ccaf4f368deb921e5543bcb4",
+      "hash": "sha256:dc5de87d9e0737b67531d6ebba52f0bf9ee8d7beac4e121e9b6bef31bb7522a3",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:3168059f1a8bec4405e77dc8dcddd0bda0a6c5d213c3294242e9a78ad12c8aa5",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:716bf76c31b8055a1a01c303663fef5ffef733569728d7b4c0cdb5e4d2ab194b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8060,
+        "triangles": 8487,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -384,22 +391,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:62630ee44147ec4ad2f9653124a4d5f7ef634048b36b1a1fb7162ec3f4dab785",
+      "hash": "sha256:9a8df52db36b9f22344aa77b66a4ce9ed7b5fc940ce6c290f226c534b25dc5cc",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:3168059f1a8bec4405e77dc8dcddd0bda0a6c5d213c3294242e9a78ad12c8aa5",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:716bf76c31b8055a1a01c303663fef5ffef733569728d7b4c0cdb5e4d2ab194b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 8060,
+        "triangles": 8487,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -433,22 +440,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:bdd9108acdf58997b2d96c51e46a4287daf37ebd43c1334a37e0cb30b2b0618a",
+      "hash": "sha256:8b4231b3ff35c60a00970277520fff82ed21f93dfb4d49b87c1334f01acec1d9",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:3168059f1a8bec4405e77dc8dcddd0bda0a6c5d213c3294242e9a78ad12c8aa5",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:716bf76c31b8055a1a01c303663fef5ffef733569728d7b4c0cdb5e4d2ab194b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8060,
+        "triangles": 8487,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -482,22 +489,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:143ba5fed2e070e7e8a860e6464e35b3f7b580a65111cc1ad9a28edfec1d4a5c",
+      "hash": "sha256:28c575f2a7bcd24525edae4b6a78a2ef0b31662db2f2158ba45cc62f8f137e95",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7108,
+        "triangles": 7242,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5b77c4495a16f7867069f3250ea91029cc5ba88b5e0b495c7c5e3fd6aae27139",
+      "hash": "sha256:3252cb4689b87fe821ee622b243b650a68736599cee2cd6a3cdb48186e6c28a5",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7108,
+        "triangles": 7242,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -580,22 +587,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:88b804c216cc72c87bc43f834980dc4aa686f9025336211de9b43aee49be792c",
+      "hash": "sha256:9a4793ebfa44a04be0cd3ce15f034cc5bbc3b6dd49721eb646f2f2dc24151949",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7108,
+        "triangles": 7242,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fc2109457628b95e5e3117ed9a241023283974f5178425c66c07d6d1336c71f3",
+      "hash": "sha256:bacc4a0e50bd1c728ceb67e4e3d4dfb33522f5581a4764f605cea98881bf9c06",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7108,
+        "triangles": 7242,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -678,22 +685,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bdfd4f207fbed1a811b603ce50272782bd9c4c11fb027a5cfb2c6fb526c8c19a",
+      "hash": "sha256:13c53dc795a9ddcf75c9b6c4a720eff97e3c0a96e314a1bc1e88a23560a5d9e7",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 868,
+        "triangles": 1002,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -727,22 +734,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-portal.png",
-      "hash": "sha256:19ae89d8800193c56c0f37102da8bfef69810dce50ffcb47f160ded0703d8aa6",
+      "hash": "sha256:c288b8c7eabe8eb9db68c26ee42bcbf2d440a688c0b4317053e0ad414cee4afa",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -776,22 +783,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/barrel-interior.png",
-      "hash": "sha256:ad7974f3a77c85dda1a2cf04b6654de6014d2abf01a77c9e78412e99eed12e42",
+      "hash": "sha256:abf38c19c1496a8e0ff4cca96bfb314ec767057c5ff5b17ecf49043c787075c4",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -825,22 +832,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/avenue-and-lanterns.png",
-      "hash": "sha256:a29803960c84d775a2eaf370c8eefec4d578cdca11d4c8d8ad9d23ad0a5196f0",
+      "hash": "sha256:c4460e264e8b98447dd9de3296025a3ed9e98cd48a263d26b6f506f50dbd4339",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -874,22 +881,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baikovsky-bridge-skyline.png",
-      "hash": "sha256:2c39f0236a662a31a4759809714848d37ccadf44ff87a85e504456c532c3d0df",
+      "hash": "sha256:fadcb89816754e513b598ba60d14be0bc6ed97e5db4d037a42aed5c38694e807",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7108,
+        "triangles": 7242,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -923,22 +930,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baikovsky-bridge-district.png",
-      "hash": "sha256:e91000352c01491d8f05f652934d8c1e29be339e332cd93f0b1878f2a1e1f6fa",
+      "hash": "sha256:85d9e61561dd5f3d61936943fd6cab2012818e081c7d813cafff3d4fd4fbc41b",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:3168059f1a8bec4405e77dc8dcddd0bda0a6c5d213c3294242e9a78ad12c8aa5",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:716bf76c31b8055a1a01c303663fef5ffef733569728d7b4c0cdb5e4d2ab194b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8060,
+        "triangles": 8487,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -972,22 +979,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baikovsky-bridge-street.png",
-      "hash": "sha256:74a9fbbf182912b772d626f2ca1e4414113a1c42454809a157a8af25c0c9def9",
+      "hash": "sha256:a241a6cbac49d2d5b4914074bb7db5fa1a18f667471851221ffcef1c147f34f8",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:056ef9dfe3ba32af8bf14f8d28ddd97d7f42f5394c22f5056c276e9aeb5dbf2d",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:099e8d2002756e1d30b1cebc50e45a7594a87ce1f24ca9049d0e5cb0cd93fd6d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9504,
+        "triangles": 10146,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -1021,22 +1028,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baikovsky-bridge-closeup.png",
-      "hash": "sha256:5e14f857225fbb54a5f716bfb5c18c19c81bb39ea75f333b5cb559fc9e8db45b",
+      "hash": "sha256:caa1e8e6579c5d2b472672e1fdb9f708f2fe902993564ff68e7cee8b84745f78",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -1070,22 +1077,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5632275370d6e0891a7c6d1722f35fdae7aeca61cd031346d45ef0907e3e04de",
+      "hash": "sha256:6b980eeda1bc1a507b30b07aedb2a09e3e111c4760156eb43cff11be28349cbf",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:a7e75f4b456245ec74a8bee325cda21f8bc720e7de604f29fc105f274314dd80",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:5854010651efeede512b5ff8fac9a13b86ebc136a66bda23f3b9a854278ee905",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7108,
+        "triangles": 7242,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2805ef62be4868c1c82cb8a3dd4dc31726204436ccaf4f368deb921e5543bcb4",
+      "hash": "sha256:dc5de87d9e0737b67531d6ebba52f0bf9ee8d7beac4e121e9b6bef31bb7522a3",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:3168059f1a8bec4405e77dc8dcddd0bda0a6c5d213c3294242e9a78ad12c8aa5",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:716bf76c31b8055a1a01c303663fef5ffef733569728d7b4c0cdb5e4d2ab194b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8060,
+        "triangles": 8487,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -1168,22 +1175,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1a230d602f3dc47973d7fd27aab6ecc72520d4494f2530136e0258b1a42cf204",
+      "hash": "sha256:d13316696363abfbee1c81af716d2fe1d66d73b797a8968efc1795f30bc36154",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:056ef9dfe3ba32af8bf14f8d28ddd97d7f42f5394c22f5056c276e9aeb5dbf2d",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:099e8d2002756e1d30b1cebc50e45a7594a87ce1f24ca9049d0e5cb0cd93fd6d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9504,
+        "triangles": 10146,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -1217,22 +1224,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:62fb1423d7423ad88eda5f480cae9efb7501931fa012142344a8ba10ab38cc56",
+      "hash": "sha256:b2dede79e26e05fcc307fa19b4c993243e127f247ad9fc1dd386ef73876ad8e3",
       "state": {
         "assetId": "molen.worldgen.structure.baikovsky_bridge",
-        "runtimeHash": "sha256:0be848589079d29e4f5e84587143333a706db862516136b23f298763cc1f8240",
-        "lodHash": "sha256:8dd3b627d6a72515c5695acc770ab8a6aca20af20270641567316e592ac0d631",
+        "runtimeHash": "sha256:16a45053120d652ac223705e02c3f575daa5f992bd2ae5f9fa97ec2e373cd90c",
+        "lodHash": "sha256:1df6d24d1ee2f874677e9f89e2294239235896444b8e0e9118cbf0f1f4e0298b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 11140,
+        "triangles": 11965,
         "groundY": -4.18,
         "terrainFixture": null,
         "position": [
@@ -1266,7 +1273,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

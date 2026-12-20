@@ -86,7 +86,13 @@ batches of about 10–25 from the queue, not the whole list at once.
    triangles, district 4,000, street 16,000, closeup 64,000. Faces are drawn from the front only, so
    one that looks the wrong way, or a sheet without a back, is a hole:
    `node packages/worldgen/scripts/check-outward-faces.mjs --ids=<id>` lists them, and wrapping the
-   recipe's builders in `outward()` (`packages/worldgen/scripts/outward-faces.mjs`) mends them.
+   recipe's builders in `outward()` (`packages/worldgen/scripts/outward-faces.mjs`) mends them. Two
+   colors or materials on one plane, such as a roof laid on its wall block at the block's own height,
+   flicker: wrap the builders in `layered()` (`layered-faces.mjs`, outside `outward()`) and name what
+   lies on what. A master with every chair, pane or cable drawn cannot be simplified to the far
+   levels: façades vanish, roofs tear and painted bands run together. Model those levels in
+   `models/runtime-lods.mjs` from the master's own dimensions, named by `runtimeLodOverlay` in
+   `review-scope.json`; `stadium-level-kit.mjs` has the parts, the Maracanã is the example.
    When you move a placement, edit its record under
    `content/earth/source/placements/`. Keep the world-fixed `buildingCutout` over the same
    ground, move `bounds` and `terrainReference` with the model, correct a sea-level elevation by

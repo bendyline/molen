@@ -557,7 +557,17 @@ function ranges(out, p) {
       for (const u of [l * 0.09, l * 0.91])
         band(out, f, u - 0.23, u + 0.24, 0.15, y - 0.3, 0.025, 0.16, mortar, 'stone');
     }
-    if (a[1] < 5 !== b[1] < 5) pane(out, 'plaster', f, 0, l, 10.17, 11.41, 0.004, white);
+    // Along the rear range the wall top comes down with the eaves.
+    if (a[1] < 5 !== b[1] < 5)
+      quad4(
+        out,
+        'plaster',
+        f.P(0, 10.17, 0.004),
+        f.P(l, 10.17, 0.004),
+        f.P(l, top(b), 0.004),
+        f.P(0, top(a), 0.004),
+        white,
+      );
   }
   const A = [-7.34, 11.35, -20.58],
     L = [-7.68, 11.35, -6.57],
@@ -568,6 +578,10 @@ function ranges(out, p) {
   strips(out, L, A, ridgeA, ridgeB, 'roof', tile, p, 3);
   strips(out, D, R, ridgeB, ridgeA, 'roof', tile, p, 4);
   T(out, 'roof', D, A, ridgeA, color(tile, 0.95));
+  // The wall between the towers, from the front's cornice up to the eave of the nave roof.
+  Q(out, 'plaster', [4, 8.9, -20.57], [-3.95, 8.9, -20.57], [-3.95, 11.36, -20.57], [4, 11.36, -20.57], white);
+  // The back gable of the front roof, over the lower roof of the rear range.
+  T(out, 'plaster', L, R, ridgeB, white);
   const west1 = [-6.17, 11.28, -7.19],
     west2 = [-6.03, 10.12, 28.01];
   const east1 = [5.95, 11.28, -7.19],

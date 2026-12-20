@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:01ef379fa56d601bdf3099efb78e276d79f688e398ebe4cd5d5ce8f28297ae62",
   "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
-      "bytes": 62748,
-      "gzipBytes": 17529,
-      "triangles": 679,
-      "cpuBytes": 61316,
-      "gpuBytes": 61316,
+      "hash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
+      "bytes": 83856,
+      "gzipBytes": 23243,
+      "triangles": 891,
+      "cpuBytes": 82424,
+      "gpuBytes": 82424,
       "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:50a94b8c3b8d3d0fca4bb11a040eeea3f63659a2649df2d9afaef41e9619935f",
-      "bytes": 162780,
-      "gzipBytes": 42024,
-      "triangles": 1749,
-      "cpuBytes": 155360,
-      "gpuBytes": 155360,
+      "hash": "sha256:e1e4cea63988d413722284dcce8a3c624c6be4b5fad9bd961847934b8f4d8896",
+      "bytes": 193896,
+      "gzipBytes": 49265,
+      "triangles": 2074,
+      "cpuBytes": 186476,
+      "gpuBytes": 186476,
       "errorMeters": 1.2,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1f65551bbd3bc78de1f57dd01b0c044aff5232529a8071761a639c44c695ab2d",
-      "bytes": 918408,
-      "gzipBytes": 207233,
-      "triangles": 10191,
-      "cpuBytes": 910964,
-      "gpuBytes": 910964,
+      "hash": "sha256:94c27a9196fcfefa660b79d31b9942bcaf6227991f4d021ec15ccb116646590d",
+      "bytes": 1054332,
+      "gzipBytes": 244605,
+      "triangles": 11573,
+      "cpuBytes": 1046880,
+      "gpuBytes": 1046880,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
-      "bytes": 2731040,
-      "gzipBytes": 531168,
-      "triangles": 31439,
-      "cpuBytes": 2723576,
-      "gpuBytes": 2723576,
+      "hash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
+      "bytes": 3245552,
+      "gzipBytes": 661953,
+      "triangles": 35380,
+      "cpuBytes": 3238084,
+      "gpuBytes": 3238084,
       "errorMeters": 0.18,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:40ef5069696783b33e360460eba427359c82359ba1feb2fe77a65aa4b0e5b63b",
+      "hash": "sha256:65047b61c368ff8c343df4db9744fa1c673eb82b7045a0ae53180e312b386d06",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -136,8 +143,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -153,17 +168,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0e4d5ea102ad2c6b805e0dd9522783522361347735f91e82913f3ad97117df85",
+      "hash": "sha256:be5a41443618bd8acdae03c5a7303338354ef3ab08bbdaa29646ad16f54c56ce",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -192,8 +207,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -209,17 +232,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ceaa16adc0ee1737df24092bd0b3f8eafdaade4e3237356198c00aec32dd9e7e",
+      "hash": "sha256:06d142c849ae2aebd4a3a1758c22bd0e8702f9992a98c93aad7bd983c794f883",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -248,8 +271,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -265,17 +296,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b1712dad73a1919e405d0100ddda17cb8dc50186f60a18b2b97aae5edd3309c1",
+      "hash": "sha256:550658af7aebc55cb232e351369311afba0c6968b0bbf3ec65184f5e94f920a3",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -304,8 +335,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -321,17 +360,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fc7382f8311442cac2e634a4f5d057976a70023ec1e480ff451642f6b065b175",
+      "hash": "sha256:65bee854ff8f1715d0b833e39d5dc1f44237fbea519f1657b264b133c65c68f4",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:50a94b8c3b8d3d0fca4bb11a040eeea3f63659a2649df2d9afaef41e9619935f",
+        "lodHash": "sha256:e1e4cea63988d413722284dcce8a3c624c6be4b5fad9bd961847934b8f4d8896",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 138745,
+        "triangles": 139020,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -360,8 +399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -377,17 +424,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6580beb04c659fef1c3ec935373170cd0f94d71067886af35786b8e6827eb4b9",
+      "hash": "sha256:fab8807be8bb821c9cb8fd6bd5e20d2366d4ecc591d90190931d845591d72457",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:50a94b8c3b8d3d0fca4bb11a040eeea3f63659a2649df2d9afaef41e9619935f",
+        "lodHash": "sha256:e1e4cea63988d413722284dcce8a3c624c6be4b5fad9bd961847934b8f4d8896",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138745,
+        "triangles": 139020,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -416,8 +463,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -433,17 +488,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ceef3cdfe321c057e053ac6ed9ea29a1f291b9b6080a78280ea6231626286ed3",
+      "hash": "sha256:797734104854ba4afb9108ae52dff33f5382d764bd631bc870c9e84161017c6e",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:50a94b8c3b8d3d0fca4bb11a040eeea3f63659a2649df2d9afaef41e9619935f",
+        "lodHash": "sha256:e1e4cea63988d413722284dcce8a3c624c6be4b5fad9bd961847934b8f4d8896",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 138745,
+        "triangles": 139020,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -472,8 +527,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -489,17 +552,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4507184813d5157478ee6f1547cfa78de9018b537953242130c971fdad4965c0",
+      "hash": "sha256:f6bb95b5bb3bb54379d6760f4195716ff782820ba07a1f817f0ad29935b9e104",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:50a94b8c3b8d3d0fca4bb11a040eeea3f63659a2649df2d9afaef41e9619935f",
+        "lodHash": "sha256:e1e4cea63988d413722284dcce8a3c624c6be4b5fad9bd961847934b8f4d8896",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138745,
+        "triangles": 139020,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -528,8 +591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -545,17 +616,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2a0ac62e1e816a8e6a598e35cad8e63363300208b596ce87572949d3bab08d0e",
+      "hash": "sha256:c885f45ba9025f999887b453c3400c000b309977c510995617861c7ce638faba",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
+        "lodHash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137675,
+        "triangles": 137837,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -584,8 +655,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -601,17 +680,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e8eba79d46a134ebefd20792f1f8fcafd72b13b7f8da699b9e4af6854fcbe632",
+      "hash": "sha256:e53a6f426753d2d7d5667df84aee7c45cbd3d508369655184113b05f1fae0590",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
+        "lodHash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137675,
+        "triangles": 137837,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -640,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -657,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:680c12b61b1f808e43d17794d5cc05b3ad13b6e293de77bc19286093d036135a",
+      "hash": "sha256:ba53348b774e5e08389fcd6801e6829ba4a06ff2665d8a2acff0eb6c7d032926",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
+        "lodHash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137675,
+        "triangles": 137837,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -696,8 +783,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -713,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4544e789d3e00db187a48e182a4c059e18339486cb97bfd8f47505b45d964569",
+      "hash": "sha256:139e8422c984cb504490f2b8d162cc9e9d9ebb8c5f483c5eb3de6d4de30fa5de",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
+        "lodHash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137675,
+        "triangles": 137837,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -752,8 +847,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -769,17 +872,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:080f020777cdcb146341d65781bec82772458694cd562782c78607c88b1f91fb",
+      "hash": "sha256:5d2c985e24058538a56bfba20149573bc1fb7bac8873d8ed9864dd98e86ad645",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
+        "lodHash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 131979,
+        "triangles": 132141,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -808,8 +911,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -825,17 +936,17 @@
     },
     {
       "path": "medium-fi/grey-sided-station-office.png",
-      "hash": "sha256:41703c8f87b774d907390a8aada07bdaabd9a2244b7ad663e35a0e99fc9da0b8",
+      "hash": "sha256:6db5e8d371dbc5d78cd89b54820bbb8207932398d334b121d929d168ee0ada53",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -864,8 +975,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -881,17 +1000,17 @@
     },
     {
       "path": "medium-fi/blue-post-canopy-soffit.png",
-      "hash": "sha256:a57aa19360d7e9926610b938beab9e6b1e2d9c83afaeb9a0eecadef03f36bf48",
+      "hash": "sha256:fabbe04c3bb633dcf530d13c381cb201a48c2027ce42e744a2db24f14cfe0cdd",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 167713,
+        "triangles": 171592,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -920,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -937,17 +1064,17 @@
     },
     {
       "path": "medium-fi/whole-open-crossing-and-stairs.png",
-      "hash": "sha256:d0d05c683bfaf4d943d3b7708559cbbf3693f53165560e7722a6c80c2580fdd5",
+      "hash": "sha256:5b27cbaabbd97d58941d6610ee74ab15851bb4d3a9504a5ac5793a61749bb761",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -976,8 +1103,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -993,17 +1128,17 @@
     },
     {
       "path": "medium-fi/platform-stair-headroom.png",
-      "hash": "sha256:508d2c379ea5e24c42425f6956e28bf3adcc57286758bc0d3eac657f4fdb2c11",
+      "hash": "sha256:fa76e3926ced52223e18e2705a5e6a871af8719f4ed61d8ead69b4cce4c462f9",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1032,8 +1167,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1049,17 +1192,17 @@
     },
     {
       "path": "medium-fi/complete-station-service-buildings.png",
-      "hash": "sha256:60c9218de2203c0404834ef5a361499b85b8a873c7f2f4822f35ca12abdbef1b",
+      "hash": "sha256:902e294deec5929c76fc776a24a19f29554ec24aad1cae252ae760af43ca941b",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1088,8 +1231,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1105,17 +1256,17 @@
     },
     {
       "path": "medium-fi/whole-kuskovo-skyline.png",
-      "hash": "sha256:e5992c3b1a9af6a26643de6037b1bb20be4d375e87c53091728a3eafae5b6963",
+      "hash": "sha256:76dd0de95c76cbfa4b812c7dcd1a32f7d635c0f13a70abbea079b18662f0a998",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
+        "lodHash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137675,
+        "triangles": 137837,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1144,8 +1295,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1161,17 +1320,17 @@
     },
     {
       "path": "medium-fi/whole-kuskovo-district.png",
-      "hash": "sha256:4bfd9286e3238c4cfe718a559d1dc4e4d84a63b220cc0b1fcb4b7fb415bf5243",
+      "hash": "sha256:3fbf255945ce9ec507d3727698e57f32252cdd293e4cc43f95d0368f685cb439",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:50a94b8c3b8d3d0fca4bb11a040eeea3f63659a2649df2d9afaef41e9619935f",
+        "lodHash": "sha256:e1e4cea63988d413722284dcce8a3c624c6be4b5fad9bd961847934b8f4d8896",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138745,
+        "triangles": 139020,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1200,8 +1359,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1217,17 +1384,17 @@
     },
     {
       "path": "medium-fi/whole-kuskovo-street.png",
-      "hash": "sha256:e4f421214d340adbb335fe9a53c44628a86d7cf84c11093a73b5686efa531ca3",
+      "hash": "sha256:a3a181a452c37a7dfec43a5642807bbe743126775c5538afe9c090bb187257ac",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:1f65551bbd3bc78de1f57dd01b0c044aff5232529a8071761a639c44c695ab2d",
+        "lodHash": "sha256:94c27a9196fcfefa660b79d31b9942bcaf6227991f4d021ec15ccb116646590d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 147187,
+        "triangles": 148519,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1256,8 +1423,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1273,17 +1448,17 @@
     },
     {
       "path": "medium-fi/whole-kuskovo-closeup.png",
-      "hash": "sha256:6ba740f8f711b8fdbdedcad0c67113b2ffc42cfee8f7c148921d76a74b157444",
+      "hash": "sha256:86881f09b93fd29313bf5e4dcde2cc56cab22209e34f17b646e9ea26016ad9ed",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1312,8 +1487,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1329,17 +1512,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:12dd76124cdcb30f81d6cae1b7e07fe37420b44c00082db01a53c4c4597c91fe",
+      "hash": "sha256:a46ade592aae537b90364293bf45ad76a639582303e3bf2f5bcb59a714078ea8",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:c9ee6d9f4d2c38c166c7ac9760893caef0a9798df664d0ce1533f569f83571b5",
+        "lodHash": "sha256:b0e1e2f98420d5f57332fabf9dcd9de7ad741142b20e4ed42df458e108c44f12",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137675,
+        "triangles": 137837,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1368,8 +1551,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1385,17 +1576,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6580beb04c659fef1c3ec935373170cd0f94d71067886af35786b8e6827eb4b9",
+      "hash": "sha256:fab8807be8bb821c9cb8fd6bd5e20d2366d4ecc591d90190931d845591d72457",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:50a94b8c3b8d3d0fca4bb11a040eeea3f63659a2649df2d9afaef41e9619935f",
+        "lodHash": "sha256:e1e4cea63988d413722284dcce8a3c624c6be4b5fad9bd961847934b8f4d8896",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138745,
+        "triangles": 139020,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1424,8 +1615,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1441,17 +1640,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f0c7d3d9cd4fa977815df26aa9a2219026fad2ad10a68bd3e2c24e1b0a40569f",
+      "hash": "sha256:b3526d8ee3cad059773a37abb40395bcf303dfc571c643c4b1be4e05f1214b3f",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:1f65551bbd3bc78de1f57dd01b0c044aff5232529a8071761a639c44c695ab2d",
+        "lodHash": "sha256:94c27a9196fcfefa660b79d31b9942bcaf6227991f4d021ec15ccb116646590d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 147187,
+        "triangles": 148519,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1480,8 +1679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,
@@ -1497,17 +1704,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:145711cb5a7c1307ff8bb38b3334531af4f10102d37a8286a4e310cc9aadda69",
+      "hash": "sha256:ecc61865ab7f3cf77748177673856f226b81e68930d7b4f91a46ac3e8e68fed9",
       "state": {
         "assetId": "molen.worldgen.structure.kuskovo",
         "runtimeHash": "sha256:d8de2f7c3324a6ce524cff28d924d19e6cb56d541440f6aad1e3db2b003b11a5",
-        "lodHash": "sha256:603e948fd75b25d945f6dbacfc53bfac89720c55320958ad776a561be81b6f3a",
+        "lodHash": "sha256:fec7d9f126b1eb564360e14d98f885fa17d3928fb4f953a61eb86b9bd4dcf5d7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168435,
+        "triangles": 172326,
         "groundY": -9.377775000000014,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uc/ucf/kuskovo/terrain-review.terrain.json",
@@ -1536,8 +1743,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          -60.8682,
+          2.8,
+          -31.9967
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 70,
           "outlines": 9,

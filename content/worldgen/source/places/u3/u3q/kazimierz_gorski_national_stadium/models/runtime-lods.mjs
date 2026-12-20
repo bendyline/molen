@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
@@ -342,9 +343,9 @@ function build(out, detail) {
   approaches(out, detail);
 }
 
-export const buildSkyline = (out) =>
-  build(out, { facets: 18, stride: 6, radialBands: [0, 0.56, 1], panels: 3, rows: 1 });
-export const buildDistrict = (out) =>
+export const buildSkyline = outward((out) =>
+  build(out, { facets: 18, stride: 6, radialBands: [0, 0.56, 1], panels: 3, rows: 1 }), { open: ['clear'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) =>
   build(out, {
     facets: 36,
     stride: 3,
@@ -352,8 +353,8 @@ export const buildDistrict = (out) =>
     panels: 6,
     rows: 2,
     steps: 1,
-  });
-export const buildStreet = (out) =>
+  }), { open: ['clear'], maxTriangles: 4000 });
+export const buildStreet = outward((out) =>
   build(out, {
     facets: 72,
     stride: 2,
@@ -362,8 +363,8 @@ export const buildStreet = (out) =>
     rows: 8,
     steps: 11,
     cables: true,
-  });
-export const buildCloseup = (out) =>
+  }), { open: ['clear'], maxTriangles: 16000, dropUnseen: true, bowl: true });
+export const buildCloseup = outward((out) =>
   build(out, {
     facets: 144,
     stride: 1,
@@ -373,4 +374,4 @@ export const buildCloseup = (out) =>
     steps: 32,
     cables: true,
     woven: true,
-  });
+  }), { open: ['clear'], maxTriangles: 64000, dropUnseen: true, bowl: true });

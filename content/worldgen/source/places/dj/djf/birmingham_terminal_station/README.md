@@ -14,4 +14,4 @@ Architect’s drawings, dimensions, early exterior postcards and the 1911 survey
 
 The present-day original terrain is preserved as an independent reference. Historic floor elevations and the grade of the subway approach are approximate. A narrow modeled road cut reveals the original west portal in geographic views.
 
-Build: `node content/worldgen/source/places/dj/djf/birmingham_terminal_station/models/generate-birmingham-terminal-station.mjs`. Add `--check` to verify exact regeneration. 19643 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dj/djf/birmingham_terminal_station/models/generate-birmingham-terminal-station.mjs`. Add `--check` to verify exact regeneration. 19681 triangles; 6 materials; no embedded photographs.

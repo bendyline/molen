@@ -12,4 +12,4 @@ The model depicts the stadium before the announced future renovation.
 
 Mapped plan and surveyed grade set the placement. Stand heights, individual seat count, roofing divisions and glazing are approximate. Painted field graphics are shown at model scale.
 
-Build: `node content/worldgen/source/places/dj/djm/ben_hill_griffin_stadium/models/generate-ben-hill-griffin-stadium.mjs`. Add `--check` to verify exact regeneration. 32836 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dj/djm/ben_hill_griffin_stadium/models/generate-ben-hill-griffin-stadium.mjs`. Add `--check` to verify exact regeneration. 33167 triangles; 6 materials; no embedded photographs.

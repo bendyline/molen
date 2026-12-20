@@ -1,15 +1,17 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.chateau_de_chambord",
-  "inputHash": "sha256:af8527697c605c3471cf75f4a94c31bbb9fa4e3ec4abd331080d7da26a1b8994",
-  "sourceHash": "sha256:4bfac6fd78061041eb1072ab3a264a0fb2d9254c3ed28ff306abaa3f47db0acc",
-  "runtimeHash": "sha256:4e509aa2690a7628a875645c31cddc35381397729243ff256653458d4a3b7e62",
+  "inputHash": "sha256:bd4e8149ee631ec138fcf4a6a32145a0a9061cb8259fa0ac6481ec26be016cca",
+  "sourceHash": "sha256:7e6f25725b50a948a35984939ebf085fffc6bb69bd98a318017d09642f920ef3",
+  "runtimeHash": "sha256:14c08ff8b6bb5dc89b540296a8c8651c1b8fdd413dafbb8049cc159e34f42c93",
   "reviewGroundY": -4,
-  "fixtureHash": "sha256:e16e19650f374ade2a60468f37227b7900de3e824a00c4e59eecaf9f78a3d094",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:5588cff83bb4f9b7d7185f34c63be50e52b6e3a86f8466f29fa0e7ebcbede364",
   "footprintLabel": "Connected Chambord keep, chapel/royal wings, six tall roof lanterns, central lantern, open entry courtyard and low enclosure with flat front towers.",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:f55da64f0443fcc59ae5bd0e62dfdaee0689e5ae780445f91ff1cf95fe70538f",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_limestone": {
@@ -32,7 +34,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:dc57b2bdb65c7e2ecc8d06c68861ed7042c561720cf5795b2379a9875d5cc2e1",
+      "hash": "sha256:d78f7781c4d404dbd6f3c1036fac202b63a721ce5da2cd4cd597f6cee9d97848",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -48,25 +50,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -92,19 +94,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:ace3dce5b06d6e2fb457969e0e0c5be34a9619e1417145ec0dc72a93ddf8a8f5",
+      "hash": "sha256:0fbd9f3501ec7b804844c4386abfbe906f6b93a0010aad996e4eda1b338a8726",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -120,25 +131,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -164,19 +175,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:74ff5f84a297c102918299dba3cdcae85a44ff28f1955108af4e8f7afc0903e3",
+      "hash": "sha256:54c966e34cf4c864cadc711c5bcb2d4ce1ac3addd0191e1de45efbcbcea0a33f",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -192,25 +212,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -236,19 +256,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:f08074576ab423c2e12810b80ca24c52c8948fd0bd4948d01ed500b7bb3c7856",
+      "hash": "sha256:e6dcebc41301fd2bededcd44720c19335dd599ff0212369482af40becd5d3925",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -264,25 +293,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -308,19 +337,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/front.png",
-      "hash": "sha256:e2d1f9ddcd5182872fb230a1a350d8309a2025117e5a995b240d0adc6d527906",
+      "hash": "sha256:1698723ad7a485f85fc1061be9a1618f7c0196db3cc59f044a4d8ff3e3c904ff",
       "camera": {
         "name": "front",
         "position": [
@@ -345,25 +383,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -389,19 +427,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/keep-court.png",
-      "hash": "sha256:6dc16548e69f1a5f6d3fc9fe7347f709b4a011bf02bebdd0c099b7df3db8711f",
+      "hash": "sha256:bfa0bbf45eef8c7d9c2b580e870fe9268020885a50dd24db210f9709753aac33",
       "camera": {
         "name": "keep-court",
         "position": [
@@ -426,25 +473,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -470,19 +517,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/garden-front.png",
-      "hash": "sha256:1b39277d6871337e1932d9886d40f3f07d58e40a859cc3a766e84fee72dc9dbd",
+      "hash": "sha256:ace0d08dae62b15bef9f5faea6551766edd69476cdf5aceaf9c19231970f6972",
       "camera": {
         "name": "garden-front",
         "position": [
@@ -507,25 +563,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -551,19 +607,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/roof-village.png",
-      "hash": "sha256:dcd9e852c2f2fd8835faf0da562119cf3700226f71ca0072d6df85d709b23031",
+      "hash": "sha256:79aab8b618b6ebc54013d330daf2cd6044bc439e3651ec8df0d5cb098710e39d",
       "camera": {
         "name": "roof-village",
         "position": [
@@ -588,25 +653,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -632,19 +697,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/central-lantern.png",
-      "hash": "sha256:3150baeab08609b97428da514da14a76e6e31df0137d492c5625b700ceeac2f3",
+      "hash": "sha256:12dd536a7ec53affaea7ef1e6b3c1f12f7f501c032f3077ec5fdee45e41e0c45",
       "camera": {
         "name": "central-lantern",
         "position": [
@@ -669,25 +743,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -713,19 +787,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/royal-stair.png",
-      "hash": "sha256:eb77695bc2a598faadfcf28b0db3a2c9f5170f2d991cadee6325558be2d6147d",
+      "hash": "sha256:eaf8c8a40c4a32e7b244eb98b4852847885cf1eba8d4060e9f62fc3167abd378",
       "camera": {
         "name": "royal-stair",
         "position": [
@@ -750,25 +833,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -794,19 +877,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/chapel-wing.png",
-      "hash": "sha256:da5dc031f90a7916535a203bdb92b1fdeef586d6d9ffebdf885ab300941a1d8c",
+      "hash": "sha256:389f43d2b547eab8f636d0a6fc64ebf0af3bc5cc3366e52844fced2d2da1f0d6",
       "camera": {
         "name": "chapel-wing",
         "position": [
@@ -831,25 +923,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -875,19 +967,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/entry-portal.png",
-      "hash": "sha256:3dea3af18c72e853d5997b945817727b43be922f643e6329a394e9fcfc748642",
+      "hash": "sha256:4b50725d7c11c43844e3c29d7e5f0849f1408d6ff72d94bd34529c4b9e324a53",
       "camera": {
         "name": "entry-portal",
         "position": [
@@ -912,25 +1013,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -956,19 +1057,28 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 9,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:adbcebe33a9c411fd30d2397484c867d52306fb0aff2d2867680277d30d6b610",
+      "hash": "sha256:9d85d235cf54c4a913542e38dc26470eb4c0b1124ba78e182c29b7e1838e9794",
       "camera": {
         "name": "placement",
         "placement": true
@@ -984,25 +1094,25 @@
         ],
         "heading": 0.7207060929181248,
         "meshes": 8,
-        "triangles": 63940,
+        "triangles": 72200,
         "bounds": {
           "min": [
-            -82.77445207546847,
+            -77.89742240490932,
             -4,
-            -75.00353616002094
+            -70.6595144804396
           ],
           "max": [
-            110.011626721334,
+            105.25657959199789,
             56,
-            113.70623277395637
+            108.8733234909032
           ]
         },
         "reviewGroundY": -4,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "d64a01ce-71d4-4916-88f2-62dc370592fb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "788762cc-4db5-402e-8d7e-19250b5e0e0e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "60f0b816-8387-4fd1-8529-722b61a6059d",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f78896fc-5751-46f2-8702-ce59222a360b"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "da864df4-8820-4c0a-b8b7-1e844c26f933",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3d876343-333e-4ee0-a3f9-0f3eb2a0acc7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "61fda350-4259-4446-9ffa-e92605a81d41",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c072b29b-3eb4-438a-87ce-ee8f1763f7e5"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_chambord"
@@ -1028,14 +1138,23 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 10,
-        "renderedTriangles": 63942
+        "renderedTriangles": 72202
       }
     }
   ],
@@ -1049,12 +1168,5 @@
     "unchanged": true
   },
   "errors": [],
-  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity.",
-  "referenceOnlyRebind": {
-    "originalInputHash": "sha256:92f600e16575d800e7ff709da71b3c6f6d9531985365a24968b38e2d0fae5078",
-    "newReviewInputHash": "sha256:af8527697c605c3471cf75f4a94c31bbb9fa4e3ec4abd331080d7da26a1b8994",
-    "sourceRuntimeUnchanged": true,
-    "renderedImagesUnchanged": true,
-    "newCapture": false
-  }
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

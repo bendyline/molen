@@ -10,4 +10,4 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The native map fixes the compound plan and varied courtyard levels. The documented Bell Tower height controls the highest point. Other roof and tower heights, lower arcades on less visible sides and fine relief use reference proportions.
 
-Build: `node content/worldgen/source/places/u3/u36/ducal_castle_szczecin/models/generate-ducal-castle-szczecin.mjs`. Add `--check` to verify exact regeneration. 39555 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u3/u36/ducal_castle_szczecin/models/generate-ducal-castle-szczecin.mjs`. Add `--check` to verify exact regeneration. 40323 triangles; 8 materials; no embedded photographs.

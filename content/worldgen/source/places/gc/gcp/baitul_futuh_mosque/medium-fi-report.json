@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
-  "sourceHash": "sha256:6c8974284641f6a0a70d8e79dc6f35199d2ae68af0642f3a158224108257dc08",
-  "runtimeHash": "sha256:1786af1f9dc46ed0eaff13c0270bfd734625059a0b4bbf521c8a60c43e8c08ba",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+    "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991"
+  },
+  "sourceHash": "sha256:e0d4a505cea503c78858b652149e75a749ba126c213fd56ffb65592642bd2348",
+  "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:85972dab47bcdb615acd3a59d666d9ff8122166eedf6af0e51ab28cdebcf6024",
-      "bytes": 79024,
-      "gzipBytes": 13107,
-      "triangles": 824,
-      "cpuBytes": 77592,
-      "gpuBytes": 77592,
+      "hash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
+      "bytes": 79332,
+      "gzipBytes": 13203,
+      "triangles": 827,
+      "cpuBytes": 77900,
+      "gpuBytes": 77900,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ae4e57608b1dc29c93256fe85eef0fc6bc899fd8fef5e41a0704d960be7504fd",
-      "bytes": 179992,
-      "gzipBytes": 47569,
-      "triangles": 1875,
-      "cpuBytes": 171348,
-      "gpuBytes": 171348,
+      "hash": "sha256:c6a359c086eb838634a1d8f070a298baef85e9075283817811b9a12e6120a105",
+      "bytes": 180304,
+      "gzipBytes": 47702,
+      "triangles": 1878,
+      "cpuBytes": 171656,
+      "gpuBytes": 171656,
       "errorMeters": 1.1,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:033602de15418f4f154d5b998f20c898f9a054d43569f39edf8143d551ffcbca",
-      "bytes": 514148,
-      "gzipBytes": 153081,
-      "triangles": 5491,
-      "cpuBytes": 505452,
-      "gpuBytes": 505452,
+      "hash": "sha256:0483b8ffa03a7edd8555aba4156e19bce8314cc3d7c5cd6143a770732632fb8f",
+      "bytes": 514460,
+      "gzipBytes": 153482,
+      "triangles": 5494,
+      "cpuBytes": 505760,
+      "gpuBytes": 505760,
       "errorMeters": 0.45,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6b30044b58c5ba04c57aef55ba2f5ca641395af0860a1c98f28fc97f29709283",
-      "bytes": 554888,
-      "gzipBytes": 167357,
-      "triangles": 5879,
-      "cpuBytes": 546192,
-      "gpuBytes": 546192,
+      "hash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
+      "bytes": 555200,
+      "gzipBytes": 167759,
+      "triangles": 5882,
+      "cpuBytes": 546500,
+      "gpuBytes": 546500,
       "errorMeters": 0.22,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7d38ddd5052453e8c71dcb5f181970697ad2aabe9f08e71b2a89d276b167c767",
+      "hash": "sha256:2d5f8063b07c7b7b6f0b513aa413a378e7db0f83487688e8aaf7b1df88237e96",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -125,20 +142,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ed470eb5752e98bb3d0285743e875d3d1a027f88334c23e66b433ace0711252d",
+      "hash": "sha256:5fff125cb4c4bd7226aedbed9217d57fe80072572802c0461dc833da3bf72946",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -166,20 +205,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f1647397e4260424a9a771985b9438113f0f39d4f9bff2c410b313da06c2457e",
+      "hash": "sha256:62eb208e8956e0408b8b9e6ec06e25cc8802eb0718a08d8294ecc208c270550b",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -207,20 +268,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:144d96a986632b809838eed01bdcb11dc577ac67b193ee0d0567eb7a890966fe",
+      "hash": "sha256:9f93ae0054fd1a6361178c5cd9c129f87a1df6b18d8f564ed6895cd7a02799c0",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -248,20 +331,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:50b57da98a389e73950d8d0942c7551a83a8c8b46903cda0de526d130ec0bbe7",
+      "hash": "sha256:563a986b4078e5bd37a0db3edd5fd06c6b7043e9d7fd5b8127942e477b115cd1",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:c6a359c086eb838634a1d8f070a298baef85e9075283817811b9a12e6120a105",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 28373,
+        "triangles": 27647,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -289,20 +394,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:761d2f5eeaaf2b047282cefce93c51a9b3f2c26f57a20711545be8bc36b82602",
+      "hash": "sha256:0024b4ad9b40fbfd6ad91ffeef0361a714e315392b8e5e134205df4098ec4761",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:c6a359c086eb838634a1d8f070a298baef85e9075283817811b9a12e6120a105",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28373,
+        "triangles": 27647,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -330,20 +457,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:087dab495204aebed300f8aeab146fba4d7b1d5a6099d81d0d763e6f864cdfd4",
+      "hash": "sha256:3ee4c0f3be9a4c9650e776b1418c6b1eadfa13dd565d67a06fee6e61cbd016c8",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:c6a359c086eb838634a1d8f070a298baef85e9075283817811b9a12e6120a105",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 28373,
+        "triangles": 27647,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -371,20 +520,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:390740011570c3fbb5894c8b0c3e1e059c229978f98dd824f493e3494d67430f",
+      "hash": "sha256:454e64769ff45bb770fc2dbe04763e6bcdba322ab1b3ef2bf0d5941ab3940eab",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:c6a359c086eb838634a1d8f070a298baef85e9075283817811b9a12e6120a105",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28373,
+        "triangles": 27647,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -412,20 +583,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:399ed0ae80676c8f99b377e18e487be86a7ed87a9565fd7f71c4483932e7085a",
+      "hash": "sha256:fe59b454b010bb84f44497d13303722edc54268694a4b9fa8b66fabf37ec5c3f",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27322,
+        "triangles": 26596,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -453,20 +646,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b47ce420140050a1bc4c4280eda731cf2d8e76c1dc77cb753ac377ac431ee161",
+      "hash": "sha256:c362ee8ca916c52d693188ad551b7e4138f016aa9d26724156d4b324bad7e465",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27322,
+        "triangles": 26596,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -494,20 +709,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:290bc82cbccee8c641469a40ecdf35595f107e4d329f7e5b323b8aae67ba8a36",
+      "hash": "sha256:f19551eca0d19b36012107b65ee0327e694fb45342cc9f658705ebf507f6db62",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27322,
+        "triangles": 26596,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -535,20 +772,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5be58c6c934aa46c1d755fd524c84ebc0a21085105fd9102ac040296bac553dd",
+      "hash": "sha256:3a9aeed0a129313b623761c3978d37da9af31f0d19e79a8c0cd807b4d22fa53a",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27322,
+        "triangles": 26596,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -576,20 +835,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e81e7ef5fb0e7d3ae9d4f32bd215fbe9ce46a10ec11262afa0cceedb8e3c7436",
+      "hash": "sha256:6d448fbc91bafca5c56bc8213ec3b01f6f35918f76263bd501c533797c5b5c21",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21626,
+        "triangles": 20900,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -617,20 +898,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/new-arched-frontage.png",
-      "hash": "sha256:c72c3ade0fbfb93edbc1055cdaa4aa31ef8c704aa1145789a3b224b58c911b62",
+      "hash": "sha256:6523afd9591af8798c94121da6391a42a42354e67705864167a9e9e0e94c5ab1",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -658,20 +961,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gold-screen-and-pale-ribs.png",
-      "hash": "sha256:cee0c817260643e24e9bafad6161d28e243cdb59231b7ed34eec453ff29f0ef1",
+      "hash": "sha256:6d7597ec96c0cfb174358b948164e556046a29b94b489a30e23931ca6ac3621b",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -699,20 +1024,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/southern-prayer-hall.png",
-      "hash": "sha256:c8a0357c486b774f33d540e7e39a12aad7dd39ec923d64d230fc8cc2e2bc278e",
+      "hash": "sha256:95704dcbef6d84e3899d221ecf43b48d33ac16faf78c08093ab4b80f7ccb5e73",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -740,20 +1087,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silver-ribbed-dome.png",
-      "hash": "sha256:ec2fec35b5b52334f2b103591d5230f22249aee187616ecf077c50a0c695abd0",
+      "hash": "sha256:fc5af74d0bac7b1cf67e1248aabe1b67f765d9fb83a43280a0303a4283c599d5",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32316,
+        "triangles": 31590,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -781,20 +1150,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/closed-glazed-roof-turrets.png",
-      "hash": "sha256:af50e3442cd48d5091c03bca55d7660237efb5fb143a1659789305640df278ec",
+      "hash": "sha256:523958678a659a53b466c40d25b2a3ce6aef17ac404d717642e4cda2a1aaa220",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32316,
+        "triangles": 31590,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -822,20 +1213,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/retained-long-compound-plan.png",
-      "hash": "sha256:709781e4122b33f4c97459c2cd9de4070741fd5e3252df3a78943784c5566b1f",
+      "hash": "sha256:441b8069f8e482a6c1a0803ab11cdf7cc754f59d3bcf6324c6a390d9fb7c420e",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -863,20 +1276,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-futuh-skyline.png",
-      "hash": "sha256:0c28899434c1177d5b9192a3e1966d1144ad6f02cae50efcf100b4eeaf87deb5",
+      "hash": "sha256:fcdf00e4b7890137b7aae688724159c389c6b768c96ad35579dfe08df5620412",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27322,
+        "triangles": 26596,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -904,20 +1339,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-futuh-district.png",
-      "hash": "sha256:77ba7d041954a38c8cae9d6f9d4f8caad2e16aec98ffdc808dbd23dca72179a0",
+      "hash": "sha256:5d14e6865d549bf6ddcdd599824d221f14f4778965503d6f9fc79451ea7b87fc",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:c6a359c086eb838634a1d8f070a298baef85e9075283817811b9a12e6120a105",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28373,
+        "triangles": 27647,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -945,20 +1402,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-futuh-street.png",
-      "hash": "sha256:4163f816787d32f9ada330e1785ef74168fb3cdb7c99c69126b74d190affa607",
+      "hash": "sha256:493071520deb6099f5f739b0bd28268e8d07f0ce3099de8fe8b1e1e57a44f2d4",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:0483b8ffa03a7edd8555aba4156e19bce8314cc3d7c5cd6143a770732632fb8f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31989,
+        "triangles": 31263,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -986,20 +1465,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-futuh-closeup.png",
-      "hash": "sha256:83bab1ce4dc597ae1d128f550658c0b50635940930906d557ac594f1ded336bc",
+      "hash": "sha256:0b7f91953d2434313028e1655c163b285bd3908caaa6808d2c7a2246ee624984",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -1027,20 +1528,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:636dbf59069507c89318d57d07a1648c9020fa5155016174b82534459285b959",
+      "hash": "sha256:9964e434a2a62c95f8afe4a03225ce5af4da7622ef69a7e9d7da0892103b971d",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:82ce459a5f5f0dc0a808ff5fe872457037accb546cbe36c5102581183db1eb34",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27322,
+        "triangles": 26596,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -1068,20 +1591,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:761d2f5eeaaf2b047282cefce93c51a9b3f2c26f57a20711545be8bc36b82602",
+      "hash": "sha256:0024b4ad9b40fbfd6ad91ffeef0361a714e315392b8e5e134205df4098ec4761",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:c6a359c086eb838634a1d8f070a298baef85e9075283817811b9a12e6120a105",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28373,
+        "triangles": 27647,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -1109,20 +1654,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d84bcf20269e2126dbf9c8139b66cf253c91aba8087f853b9e06e837691f1e3d",
+      "hash": "sha256:1105ff69dd7038e22a5a86aaf8b964e1d87cb54488d2ccbbf80cabfd704f8a0e",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:0483b8ffa03a7edd8555aba4156e19bce8314cc3d7c5cd6143a770732632fb8f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31989,
+        "triangles": 31263,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -1150,20 +1717,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:504bd09a57e74a7efd329c1ba477e775801dd6235ff36bb0498eead29a8e80c4",
+      "hash": "sha256:8a072463ddbf09f73ecff27f0bffeadd346a623815c46e524735276218494ab5",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_futuh_mosque",
+        "runtimeHash": "sha256:9264aea13a564a63095a05d689a8eb874297e7b6832505391781b0944273b991",
+        "lodHash": "sha256:761fdd8ae3839a93a27444540e20e14317100580950ba1570e4a79a6c20df62b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32377,
+        "triangles": 31651,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/baitul_futuh_mosque/terrain-review.terrain.json",
@@ -1191,8 +1780,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          11.5957,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 35,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-    "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3"
+    "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5"
   },
-  "sourceHash": "sha256:8711d4c8eb5caea5ff7d0178afb7d48e14765697b4428e018efd613283d348ee",
-  "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:19c0040a228854dacfc01d3a5f7787c155de79a3cfc5d68787d74f1723f84603",
+  "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
-      "bytes": 87688,
-      "gzipBytes": 26312,
-      "triangles": 972,
-      "cpuBytes": 80248,
-      "gpuBytes": 80248,
+      "hash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
+      "bytes": 90772,
+      "gzipBytes": 27908,
+      "triangles": 1000,
+      "cpuBytes": 83332,
+      "gpuBytes": 83332,
       "errorMeters": 0.55,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6a996b7eda8f35f952d5db3984eeebb406637f8d1e3363630a6b9ac422250098",
-      "bytes": 304492,
-      "gzipBytes": 82826,
-      "triangles": 3870,
-      "cpuBytes": 297004,
-      "gpuBytes": 297004,
+      "hash": "sha256:f9370cfef60924c3f115bb4060f9c75a3113eee1a5fcc58e4ba211a46805bc86",
+      "bytes": 324096,
+      "gzipBytes": 92090,
+      "triangles": 3999,
+      "cpuBytes": 316604,
+      "gpuBytes": 316604,
       "errorMeters": 0.25,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1f111944417d982e9219465cb471a16b7f3734b79b9730873e2ee00f64bdd5dd",
-      "bytes": 675164,
-      "gzipBytes": 160461,
-      "triangles": 8696,
-      "cpuBytes": 667672,
-      "gpuBytes": 667672,
+      "hash": "sha256:ad1101eccc336aec2a8368b3b2e53f9a79440cb0e29c566abfde3c9aba69da93",
+      "bytes": 775996,
+      "gzipBytes": 189991,
+      "triangles": 9899,
+      "cpuBytes": 768492,
+      "gpuBytes": 768492,
       "errorMeters": 0.11,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
-      "bytes": 705024,
-      "gzipBytes": 169155,
-      "triangles": 9136,
-      "cpuBytes": 697528,
-      "gpuBytes": 697528,
+      "hash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
+      "bytes": 810416,
+      "gzipBytes": 201298,
+      "triangles": 10403,
+      "cpuBytes": 802908,
+      "gpuBytes": 802908,
       "errorMeters": 0.041,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d277aa73500ab07dad56b79729a399a28d96431653b29e8157b860844d02b16e",
+      "hash": "sha256:a2eaf3ce28439e3adee70b9d7ad8c5a847be0d19ddf0a50c300b6832fcffd70b",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e426196bf1950209827b94c40fdffbe49949f77ee350555b0134d09e7fee57ad",
+      "hash": "sha256:0860d8e157c9907b1bfc529ecf09e415eae025cc5c827d734f5df50150d16b1e",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:30d801dd14253f886040e778c113735291831cb2447fbfe605aadb0bdd9c74b8",
+      "hash": "sha256:1e87a741f8d935ea6fa08cce8cedd7667f756d4cdb42369576d677580f3de17e",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:349f0d9f4ac2bd5dcb1b8022b168717da0fb46951619ea28f325f429cccd6bc0",
+      "hash": "sha256:f975593e6c8fa343581a32496d0715cb5fa99924edcb7f342691259c0ec05497",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4eadd5cbc47e3cd4c51eca0fdbb59760e63c8c98b29ee9c569c08448fab9b6bd",
+      "hash": "sha256:fbab6fb9f49f8079bd3e98d48cea3f4f04f6339f9171162633a5470df58b0ab5",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:6a996b7eda8f35f952d5db3984eeebb406637f8d1e3363630a6b9ac422250098",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:f9370cfef60924c3f115bb4060f9c75a3113eee1a5fcc58e4ba211a46805bc86",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 141184,
+        "triangles": 141313,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:74d64157af24782db70aec732b0a3dff597a6987bca6839fda59edaecc2f9c8c",
+      "hash": "sha256:0d32ea8cdc46808711c8f3c0fd72d5850bef1826d08ccd38214ac29e2c021430",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:6a996b7eda8f35f952d5db3984eeebb406637f8d1e3363630a6b9ac422250098",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:f9370cfef60924c3f115bb4060f9c75a3113eee1a5fcc58e4ba211a46805bc86",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141184,
+        "triangles": 141313,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:fef2f81ab80bfee69bdb7065277365063a99991c8d1c620f7001d5e1e191e6e3",
+      "hash": "sha256:5201abb9b2ea62e5ae8bc1f2c73b8033fe260fcafe3becd58f3302c77d8b4305",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:6a996b7eda8f35f952d5db3984eeebb406637f8d1e3363630a6b9ac422250098",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:f9370cfef60924c3f115bb4060f9c75a3113eee1a5fcc58e4ba211a46805bc86",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 141184,
+        "triangles": 141313,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4948109045e2c60eb460503442de1bd3b9e1b57f2f1c0adff85b3a7a4abc7632",
+      "hash": "sha256:aef54ef5bed475fc9cf2e34785dbf2bef73519acb98f35b1ed95cafd41cec82a",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:6a996b7eda8f35f952d5db3984eeebb406637f8d1e3363630a6b9ac422250098",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:f9370cfef60924c3f115bb4060f9c75a3113eee1a5fcc58e4ba211a46805bc86",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141184,
+        "triangles": 141313,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6d5389389ad75afb1781ebb5bfc625dbdfde853c6e2899ae3ff9a4aa7d5bf790",
+      "hash": "sha256:14318115fd56e3e28b9c33af90b967d29840a7713642b28f5c42be7190aca709",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 138286,
+        "triangles": 138314,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0803c82d95ed66f848c869abb7c7e8b7b22096deec4cccb7fc65a5c4ac59f815",
+      "hash": "sha256:f487f7a9623194cc31201e331ba5d166f838b5cf2fb6c22326f7249bdd6635d8",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138286,
+        "triangles": 138314,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f5309c15f9775bdaf4a692e5d653eabb27c23a0610f99f50e0dbc7a0bf4465aa",
+      "hash": "sha256:fbd716704b7022e60f31c80b7e97eff72ec6cc095b00a4cb9614e0125a7410b2",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 138286,
+        "triangles": 138314,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3eed6a3230e8df98e0cb0393be83fc79091993cc966b9b05c80f161dc354f8da",
+      "hash": "sha256:fba5c69656fdaa93ad70938ffbff3c00dbf015bc9b0b2ce4ee662608f136f33f",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138286,
+        "triangles": 138314,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9fda1c34f1fcf3bd6c4a0b757d9e77ad1688c051470904a2580f262706f22672",
+      "hash": "sha256:dc774e3b42ab812cf8fffd641cf30a3f1fb9d8cf511cbc885c5d9da1049adce4",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 132046,
+        "triangles": 132074,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/granite-fortification-and-gate.png",
-      "hash": "sha256:4eb63b4590b96aa8f3ca737a739030247aa55ad786b2df2919ca2c6de90e7880",
+      "hash": "sha256:30789491e4ebc5f7bdce1d52ace65ccb60509bb461c25b4e352fe0a6ef794945",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/basilica-campanile-and-fatimid-minaret.png",
-      "hash": "sha256:313d98a5a6752004720d106a4a3749af959b4d2eb0d896ae01332499ec99bf7b",
+      "hash": "sha256:c1c8659940d07973cae5613b133ac75f080282c1575005b03c0172ddb6597b72",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-terrace-and-arcades.png",
-      "hash": "sha256:d7771fb638272f715fcfa0087f9ad30e63aa630b2cb1db4592b89a81a22fce24",
+      "hash": "sha256:00cb566c4a1e1b661459504ae4e77862404923e9339a99726ba027c05bfbecb0",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eastern-walls-and-terraced-ranges.png",
-      "hash": "sha256:0aff120fac782391b18fb47aacedaaf338020e04c330d8680e53f685e1e097fa",
+      "hash": "sha256:7659d08bda7054a767b2e10be2a569b0dbc4276bb6187badd5397f3e269ce88f",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sinai-monastery-skyline.png",
-      "hash": "sha256:8195d3d933952c518f377624121c71a8e1a00edf5a72c7251fb7eb81d5578ce9",
+      "hash": "sha256:21568e05ef80a77b3ed4696911033e7fe292fde3fb626d90e66972816e45b341",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138286,
+        "triangles": 138314,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sinai-monastery-district.png",
-      "hash": "sha256:2b92c7d03c42ac54baa45e598a382428e99f00bb0fba86e1e20cb64f7022723f",
+      "hash": "sha256:28cd5886e9328b3dec6116011911d957a3a4623ee6ad42fd61f454f99fe4c27d",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:6a996b7eda8f35f952d5db3984eeebb406637f8d1e3363630a6b9ac422250098",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:f9370cfef60924c3f115bb4060f9c75a3113eee1a5fcc58e4ba211a46805bc86",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141184,
+        "triangles": 141313,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sinai-monastery-street.png",
-      "hash": "sha256:8e75d14d34a2bcfdd858a9c48895555b0007e6f112761fbc313b00154a2f1780",
+      "hash": "sha256:811a1b8950f7ec87c1b682785c4fb1657a8ed902954b570e6c565f5c5152a51e",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:1f111944417d982e9219465cb471a16b7f3734b79b9730873e2ee00f64bdd5dd",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:ad1101eccc336aec2a8368b3b2e53f9a79440cb0e29c566abfde3c9aba69da93",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146010,
+        "triangles": 147213,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sinai-monastery-closeup.png",
-      "hash": "sha256:de2552483c6f8738c69e20f662bfbabdd35387790ff476c60ebcfd1a808bb05c",
+      "hash": "sha256:b8e9e8da08cf6cee764b2c5d6b240dadbe6ce33d7f28d1e21a2d6226e39744ac",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:66514e23fb90f923121b1f333ac9459c2b5045c4a9e0dd08c7a0fb7afc0849b0",
+      "hash": "sha256:38554f495281a42f5dff89e99e39e1500920ce910153d0c138d7ceb97045bae8",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:79e187d54b362a8d9961268ca7eb850fd823d0cf7a244cb975399e71f69612bb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:cdc7b3c9db75d08937e70125e54dec995831e826a6182974ea3111f9dc343792",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138286,
+        "triangles": 138314,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:74d64157af24782db70aec732b0a3dff597a6987bca6839fda59edaecc2f9c8c",
+      "hash": "sha256:0d32ea8cdc46808711c8f3c0fd72d5850bef1826d08ccd38214ac29e2c021430",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:6a996b7eda8f35f952d5db3984eeebb406637f8d1e3363630a6b9ac422250098",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:f9370cfef60924c3f115bb4060f9c75a3113eee1a5fcc58e4ba211a46805bc86",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 141184,
+        "triangles": 141313,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c328280dd4c25e689ab91ca1b1bc185dc4aefa01fe9cda8b65d5bde422130f4d",
+      "hash": "sha256:5a19acfb8ae8d0e66b5cf62110998ded12776d5f29d8b04bedc9d33599198d9a",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:1f111944417d982e9219465cb471a16b7f3734b79b9730873e2ee00f64bdd5dd",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:ad1101eccc336aec2a8368b3b2e53f9a79440cb0e29c566abfde3c9aba69da93",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146010,
+        "triangles": 147213,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1364,22 +1371,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1adcce9f395df2990a15dbee13b6098cec6abbc0ba0aaf14c786daaf233eddba",
+      "hash": "sha256:6dd89d1ef33005da1f7a7c7042b30ffb7e82eeb87fba843534031e2765a746f0",
       "state": {
         "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
-        "runtimeHash": "sha256:db96ce99d0027f6556046903d9961b0cb2c69dfa4fbf8a4655e3ee9efe286dc3",
-        "lodHash": "sha256:ba2cc9987b1c78c83bd49c59a499e219e69b1590d470eaccd6b603240acb2ddb",
+        "runtimeHash": "sha256:667fcbfbd51d4923dc41ce4b3ab2e2b9443a7e0a8c9491c6b8ea3138e2265ea5",
+        "lodHash": "sha256:141693c9f774f43e0b6b7476131583ecd8fe6bac2beece3c056f25bd8ed040b9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 146450,
+        "triangles": 147717,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/terrain-review.terrain.json",
@@ -1417,7 +1424,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

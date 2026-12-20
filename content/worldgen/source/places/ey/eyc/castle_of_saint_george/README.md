@@ -25,7 +25,7 @@ Five existing shared256-square limestone, ceramic tile, painted metal, timber an
 
 ## Model and axes
 
-6,923 triangles; 20,769 vertices; 7 material groups; 834,836 bytes. Native bounds: -74.554, -28.054, -79.530 to 43.949, 37.000, 145.569. Source hash: `sha256:502d5cfe8223e0c2732001af078cfc99103d62bc3037202f75c16b4a0c5ff44b`.
+7,044 triangles; 21,132 vertices; 7 material groups; 849,356 bytes. Native bounds: -74.554, -28.054, -79.530 to 43.949, 37.000, 145.569. Source hash: `sha256:85ba5559fe4007a106b9a208c7dfcb5547d5b25e88661d5a73bd82ba9df4e727`.
 
 {"up":"+Y","longitudinal":"Native+X east,+Z south, heading0; original footprint and gateway coordinates preserved.","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.belem_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.belem_tower",
-    "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3"
+    "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517"
   },
-  "sourceHash": "sha256:7dc2a8c55ce485d3c559d921597f61a81483a9756c2af280897c64a6bfeeb634",
-  "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-  "fixtureHash": "sha256:4cc8280a664feb8b3bbdcc1bd79515d9eee540bafe2b94936baedd428ec2ea21",
+  "sourceHash": "sha256:518d960e8c421b213d0224486039bae64666e727b4fe4a39d34043b95117104d",
+  "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5deeb97dc92ac0521153be4a820fbad9af17f9cea448f2d6d791f8683ca263c7",
-      "bytes": 92796,
-      "gzipBytes": 20286,
-      "triangles": 980,
-      "cpuBytes": 91380,
-      "gpuBytes": 91380,
+      "hash": "sha256:f3d0488ec78ac9007ef4fa26d54883228230c535cc5491ed04fba5dd7e8fbd0f",
+      "bytes": 98384,
+      "gzipBytes": 27891,
+      "triangles": 1000,
+      "cpuBytes": 93300,
+      "gpuBytes": 93300,
       "errorMeters": 3.2,
-      "drawCalls": 1
+      "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cf484807908ac884838b301c47e0bb841a5220e08809a848ee5bfa5f8d2b9064",
-      "bytes": 356564,
-      "gzipBytes": 100088,
-      "triangles": 3970,
-      "cpuBytes": 349260,
-      "gpuBytes": 349260,
+      "hash": "sha256:feae099c02740c5adb39702998f32f62dadce7e168947e523c23b4024fe9b8e6",
+      "bytes": 352204,
+      "gzipBytes": 100014,
+      "triangles": 4000,
+      "cpuBytes": 344908,
+      "gpuBytes": 344908,
       "errorMeters": 0.8,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:748873dc192105c91280568329603c4d4881053f57d39e4a01829e22db854602",
-      "bytes": 1295104,
-      "gzipBytes": 361236,
-      "triangles": 14999,
-      "cpuBytes": 1287752,
-      "gpuBytes": 1287752,
+      "hash": "sha256:caba27ab33cf17144545245b9c55dff07e0ecc300549fd21a10a626acf1c6da2",
+      "bytes": 1373440,
+      "gzipBytes": 392115,
+      "triangles": 16000,
+      "cpuBytes": 1366084,
+      "gpuBytes": 1366084,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
-      "bytes": 6514412,
-      "gzipBytes": 1454930,
-      "triangles": 54259,
-      "cpuBytes": 6511080,
-      "gpuBytes": 6511080,
+      "hash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
+      "bytes": 6818492,
+      "gzipBytes": 1516318,
+      "triangles": 56793,
+      "cpuBytes": 6815160,
+      "gpuBytes": 6815160,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:768db97e32bc304309cc79312c8b229b883ef7b91e4ff1425bad0e99473e0527",
+      "hash": "sha256:0b3dfbed2cf41b77f02ebeda7cae6f8403fbcc5be6c7bcf8fc6043025634e810",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -131,11 +140,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -147,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e74c859567b7c5e5f098faa3d09a7daa4a07d586f2798e53554cadb393834a42",
+      "hash": "sha256:76c61f46ce632feda836d81e2622059e73be4e1c2d70cd9c82d3e5ca3c4db3ff",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -183,11 +201,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -199,17 +226,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:65cd61a154a5b955f7c705f7997687aac806f07d57a3d7beb9da8d236f72acf7",
+      "hash": "sha256:ac73d7711815e6cc039588b8e2199c0367af68b87ea94f27249b81def2143783",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -235,11 +262,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -251,17 +287,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6ddaa6442fdef8e98bd1ae9e9e3f1c35635396feb32996243c1a642cd1d6615e",
+      "hash": "sha256:b14c3dd69b3a986bdc4c734eb6afd120fbdec212420a63c630a3041c5b78f53e",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -287,11 +323,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -303,17 +348,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f89fd7ecf7f6dcbcdc8f094149f6a468c6a35e579a24a23c6ba9631c6f3adb3c",
+      "hash": "sha256:002d7fe0d593ee538f38ee15f53e3215803c4ba2c51b6ba71a340efb11fdff19",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:cf484807908ac884838b301c47e0bb841a5220e08809a848ee5bfa5f8d2b9064",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:feae099c02740c5adb39702998f32f62dadce7e168947e523c23b4024fe9b8e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 139573,
+        "triangles": 139529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -339,11 +384,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -355,17 +409,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c5a95abe2d2a0d3c0453acc4e69eb4117615c4fceb5639203bba8fc071f3e46b",
+      "hash": "sha256:16ec009f3dc20616abe1479b89b355053cdc8a479f4cd308dcf068a31af2f3fe",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:cf484807908ac884838b301c47e0bb841a5220e08809a848ee5bfa5f8d2b9064",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:feae099c02740c5adb39702998f32f62dadce7e168947e523c23b4024fe9b8e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139573,
+        "triangles": 139529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -391,11 +445,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -407,17 +470,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c381d44515cd853a6515b006c05390dc8eff592446c80e24ddd00862c76f30ec",
+      "hash": "sha256:32dc09b14532eb631c830807d02a3a26b4bcaa96d8ae6200bae0da11b4ece51d",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:cf484807908ac884838b301c47e0bb841a5220e08809a848ee5bfa5f8d2b9064",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:feae099c02740c5adb39702998f32f62dadce7e168947e523c23b4024fe9b8e6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 139573,
+        "triangles": 139529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -443,11 +506,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -459,17 +531,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0dec827141fff822e5619b0eb906c1523809317b11b81433ddee7b88f958d334",
+      "hash": "sha256:5b1834ef66fc9575e8dc7d953565b2c67f6d75704f9dc089408fc570f6d3b581",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:cf484807908ac884838b301c47e0bb841a5220e08809a848ee5bfa5f8d2b9064",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:feae099c02740c5adb39702998f32f62dadce7e168947e523c23b4024fe9b8e6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139573,
+        "triangles": 139529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -495,11 +567,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -511,17 +592,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ec82839d4985ae74cbf8ff29e797ed954755eaa6cdaa33e4453cc5e992b42e81",
+      "hash": "sha256:07bb387979213dcae81a9d657224b9b696fa19fc0db92b3da806ebb9a15513b7",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:5deeb97dc92ac0521153be4a820fbad9af17f9cea448f2d6d791f8683ca263c7",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:f3d0488ec78ac9007ef4fa26d54883228230c535cc5491ed04fba5dd7e8fbd0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 136583,
+        "drawCalls": 10,
+        "triangles": 136529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -547,11 +628,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -563,17 +653,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:48a571c2fdc47c46a44e382d9f22abaf679c92cf21ed40c0d405485c975f51c9",
+      "hash": "sha256:a10d82faa48a54c996eac6a3078186d71aa109ea36a48d53f6e2f0aec3ddc07d",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:5deeb97dc92ac0521153be4a820fbad9af17f9cea448f2d6d791f8683ca263c7",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:f3d0488ec78ac9007ef4fa26d54883228230c535cc5491ed04fba5dd7e8fbd0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 136583,
+        "drawCalls": 10,
+        "triangles": 136529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -599,11 +689,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -615,17 +714,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:95d73eb2e91f615b4c71ff17b48de7e053d7cd648b350d6300e196a70732d45f",
+      "hash": "sha256:c1adda7c2d26fa56b3d6b9135749fc0e521dac525044320d2e877ae91fdd4a13",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:5deeb97dc92ac0521153be4a820fbad9af17f9cea448f2d6d791f8683ca263c7",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:f3d0488ec78ac9007ef4fa26d54883228230c535cc5491ed04fba5dd7e8fbd0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 136583,
+        "drawCalls": 10,
+        "triangles": 136529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -651,11 +750,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -667,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e78f6cf98babee16cb50dc8ce2c8cbe1d76fd3cfc199064856f8b42070320a15",
+      "hash": "sha256:0834cdff0f157854baaab5fdfc0887eb23d19f7428e338696d2cf340f135fb77",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:5deeb97dc92ac0521153be4a820fbad9af17f9cea448f2d6d791f8683ca263c7",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:f3d0488ec78ac9007ef4fa26d54883228230c535cc5491ed04fba5dd7e8fbd0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 136583,
+        "drawCalls": 10,
+        "triangles": 136529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -703,11 +811,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -719,17 +836,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5b2c567ee25450e0f170fd2cdec699330f9d14fee53e9453c55d4c6ca94e9168",
+      "hash": "sha256:8c384ec0e46dd82a78e808d0640648ecc8eeb8ab07c88255fb59cb2dd4e27651",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:5deeb97dc92ac0521153be4a820fbad9af17f9cea448f2d6d791f8683ca263c7",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:f3d0488ec78ac9007ef4fa26d54883228230c535cc5491ed04fba5dd7e8fbd0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
-        "triangles": 130343,
+        "drawCalls": 6,
+        "triangles": 130289,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -755,11 +872,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -771,17 +897,17 @@
     },
     {
       "path": "medium-fi/north-facade.png",
-      "hash": "sha256:163afc88e8d1c356120708b7bbeffe1ed1d1e43a12ee053fcbb7cfaaf2e2ceb5",
+      "hash": "sha256:eed08434f7e37d51cdd4f0102e6abf8c5ca6a231548b75694894ba997e5b2b1e",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -807,11 +933,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -823,17 +958,17 @@
     },
     {
       "path": "medium-fi/south-loggia.png",
-      "hash": "sha256:6b8a7c60e8ff46bd652c329571389cce710350729d2d054cefffc9feb1c76ff1",
+      "hash": "sha256:b3e69521426022db790b448da8c6dbbf91a29d5ef6a3683d571e274b458215f1",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -859,11 +994,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -875,17 +1019,17 @@
     },
     {
       "path": "medium-fi/west-bastion.png",
-      "hash": "sha256:60a27208d738083dfaa14ace047542db6a0d338fed03be8efe271eeed1e86cf7",
+      "hash": "sha256:308e26cf633ef6728a3e37ffad156c800a0c7dd252c19ec6cf3523c34f974a77",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -911,11 +1055,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -927,17 +1080,17 @@
     },
     {
       "path": "medium-fi/open-court.png",
-      "hash": "sha256:05767676333544b84c35c9b137aa2ed4cc4d2fd0bdba88eed7bb61994386cec1",
+      "hash": "sha256:52a3903a731e1d8735e07232c6125a01af48b958d76e056dc5eecb963ff0859f",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -963,11 +1116,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -979,17 +1141,17 @@
     },
     {
       "path": "medium-fi/bartizan.png",
-      "hash": "sha256:02ee800ddde31acd253ae638133790d0d60d2a0b638ab90f66485f83024f10bc",
+      "hash": "sha256:f1b6e0a3959b3efaca61dd909a5af9872de4d77b0c0232dc63729c66df81d7b7",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1015,11 +1177,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1031,17 +1202,17 @@
     },
     {
       "path": "medium-fi/roof-and-shields.png",
-      "hash": "sha256:7893a704d988b304d221d66e51205fd21a260a72cb21443484cb034555b2a0bb",
+      "hash": "sha256:55bbc076017138e5283ad4551b1dc559e43740ba91ca5390c82c60494a46cd5c",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1067,11 +1238,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1083,17 +1263,17 @@
     },
     {
       "path": "medium-fi/bridge-entry.png",
-      "hash": "sha256:0f18c43c8b85fe79668b9855ba9d39fa8a4a4a5ca345c3c24e9689eb917d09dc",
+      "hash": "sha256:79eb1c4ead0073f4f696149b50075b070a5ec133f585e94a6a12598cb0763cbb",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1119,11 +1299,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1135,17 +1324,17 @@
     },
     {
       "path": "medium-fi/overhead.png",
-      "hash": "sha256:b1e4a71e3e6e49f415f1384380dab1655c13594e93be5d1a6ba788ac677e77cf",
+      "hash": "sha256:9277b7ba2b0a1a99fe40b5fee18f73292b6f9c0ba09932628e7948a0b0ecd947",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1171,11 +1360,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1187,17 +1385,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:73282e3290ee24b4f38890504504c4547ad9660d948434eee588c73a31a89cc1",
+      "hash": "sha256:46c14b2b1dc7e07abce11c5a9c937afdccf1d333b0f74c36258228d6be3a8a20",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:5deeb97dc92ac0521153be4a820fbad9af17f9cea448f2d6d791f8683ca263c7",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:f3d0488ec78ac9007ef4fa26d54883228230c535cc5491ed04fba5dd7e8fbd0f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 136583,
+        "drawCalls": 10,
+        "triangles": 136529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1223,11 +1421,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1239,17 +1446,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c5a95abe2d2a0d3c0453acc4e69eb4117615c4fceb5639203bba8fc071f3e46b",
+      "hash": "sha256:16ec009f3dc20616abe1479b89b355053cdc8a479f4cd308dcf068a31af2f3fe",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:cf484807908ac884838b301c47e0bb841a5220e08809a848ee5bfa5f8d2b9064",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:feae099c02740c5adb39702998f32f62dadce7e168947e523c23b4024fe9b8e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139573,
+        "triangles": 139529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1275,11 +1482,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1291,17 +1507,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:46114afaad3a3002d2ce587f5ab5c7a2b8b253785f8165d6453867cf721cf8f4",
+      "hash": "sha256:a4d11131eda4a316e0b28928d59fbcc224589b932d871d85984e2a1638bf6d10",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:748873dc192105c91280568329603c4d4881053f57d39e4a01829e22db854602",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:caba27ab33cf17144545245b9c55dff07e0ecc300549fd21a10a626acf1c6da2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 150602,
+        "triangles": 151529,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1327,11 +1543,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1343,17 +1568,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:be43913aa3ebc6a97f8222319d77ce7828bbac0237a054b5a064e399eea4fdd9",
+      "hash": "sha256:ae0b212af3cfabf9b976cad0716aa475e71ac78282163c7cc677b0c95303331d",
       "state": {
         "assetId": "molen.worldgen.structure.belem_tower",
-        "runtimeHash": "sha256:e7138bbe7e06a41896466ca2f33e9e4b0ce2a880dc9de16bb36ddd93851ca2c3",
-        "lodHash": "sha256:2bac30e7e0e25a63068db3d14e40d161016bac62b96b3dfacd969f3c1e5443c1",
+        "runtimeHash": "sha256:6a9819b3a5e44ba8c8b354095eb46d32f635bf15c9b5ed85ad34a83824afa517",
+        "lodHash": "sha256:2fcb1e8ce2e1fc2eb2f9b936994fd322d0275be72f002fc44e3d44f0b22be3f6",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 189862,
+        "triangles": 192322,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/belem_tower/terrain-review.terrain.json",
@@ -1379,11 +1604,20 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.05,
+        "reviewCenter": [
+          6.7153,
+          10.6773,
+          -2.5413
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
           "points": 12,
-          "surfaces": 2,
+          "outlines": 1,
+          "surfaces": 1,
           "coverage": {
             "probes": 9,
             "covered": 0
@@ -1394,12 +1628,5 @@
       }
     }
   ],
-  "errors": [],
-  "referenceOnlyRebind": {
-    "originalInputHash": "sha256:810874e051a25970457f25fdaf94e6a6aaa983e9cccaea79b7fc36642821077a",
-    "newReviewInputHash": "sha256:c4f6415b9bcb7ad1ee38e84f8014ca0b4133014a334006fa6a355e18aa9d309c",
-    "sourceRuntimeUnchanged": true,
-    "renderedImagesUnchanged": true,
-    "newCapture": false
-  }
+  "errors": []
 }

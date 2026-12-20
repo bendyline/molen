@@ -17,12 +17,12 @@ const TAU = Math.PI * 2,
   glass = [0.22, 0.36, 0.43],
   red = [0.68, 0.035, 0.045],
   seatBlue = [0.07, 0.24, 0.43];
-const southA = 3.638,
+export const southA = 3.638,
   southB = 5.813;
 function isSouth(a) {
   return a > southA && a < southB;
 }
-function round(a, hx, hz, r, y = 0) {
+export function round(a, hx, hz, r, y = 0) {
   const dx = Math.abs(Math.sin(a)),
     dz = Math.abs(Math.cos(a));
   let t = Math.min(hx / (dx || 1e-9), hz / (dz || 1e-9));
@@ -59,7 +59,7 @@ function crossing(poly, a) {
   }
   return r;
 }
-function roofEnds(a) {
+export function roofEnds(a) {
   const hits = roofPolys.flatMap((p) => crossing(p, a)).sort((a, b) => a - b);
   if (hits.length < 2) {
     const p = round(a, 44, 85, 43),
@@ -68,7 +68,7 @@ function roofEnds(a) {
   }
   return [hits[0], hits.at(-1)];
 }
-function roofPoint(a, t, dy = 0) {
+export function roofPoint(a, t, dy = 0) {
   const [lo, hi] = roofEnds(a),
     r = lo + (hi - lo) * t,
     south = isSouth(a),

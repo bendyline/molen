@@ -2,149 +2,39 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.kavanagh_building",
   "status": "completed",
-  "reviewedOn": "2026-12-17",
-  "reviewedBy": "OpenAI Codex",
-  "inputHash": "sha256:e745fd944f05ab808eacc613c5353bade5bdb9093f0ee5408eaa51cfee447fba",
-  "sourceHash": "sha256:d6e5b1b513d2e94af8616238ef23a34069e5e93771961ea5ae7d2ce3e7de225b",
-  "runtimeHash": "sha256:384f68fee7e2dd4e4d210bbdfca283dcd9362b93feb59fffce8691750dce794f",
-  "captureReportHash": "sha256:50b208eb31824b4ca613da9c12fa1db647e96b618a73762609c8d75890cc23fd",
+  "reviewedOn": "2026-12-20",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:46322882428c24c96150323234156ae8d5f8fc4bbb5af4988392e27373dbadba",
+  "sourceHash": "sha256:b7527a6e0eb269b645fd32272b4bac5a5dbbcc091091915d4d2cc76eb922cd18",
+  "runtimeHash": "sha256:0eef6fd6962ac9a1a3782d9073236c0166010a6545e8d64443e9dd2bd6dd19ee",
+  "captureReportHash": "sha256:b304aab7b62e2c1044f26ba67dbd46de803fd561a78d2478546d175609ad4ad2",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:e745fd944f05ab808eacc613c5353bade5bdb9093f0ee5408eaa51cfee447fba",
-    "captureReportHash": "sha256:50b208eb31824b4ca613da9c12fa1db647e96b618a73762609c8d75890cc23fd",
-    "notes": "The front, rear, profile and detail frames show the chamfered window corners, ribbed faces, stepping low wings, terraces, recessed sash and the small antenna group. The frozen source terrain partly covers lower wall and door detail in several isolated views.",
+    "inputHash": "sha256:46322882428c24c96150323234156ae8d5f8fc4bbb5af4988392e27373dbadba",
+    "captureReportHash": "sha256:b304aab7b62e2c1044f26ba67dbd46de803fd561a78d2478546d175609ad4ad2",
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (trim on top; otherwise the smaller on the larger). In the worst of the views tried 0.18% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 7.36% of the closeup was seen through in its worst view before, 0.02% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The front, rear, profile and detail frames show the chamfered window corners, ribbed faces, stepping low wings, terraces, recessed sash and the small antenna group. The frozen source terrain partly covers lower wall and door detail in several isolated views.",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/whole-plaza-side-faceted-tower-and-stepped-low-wings.png",
-      "shots/opposite-rear-entire-native-envelope-and-hidden-estimated-setbacks.png",
-      "shots/long-street-front-full-height-ribbed-bays.png",
-      "shots/high-terrace-faceted-shaft-and-zigzag-parapet-crown.png",
-      "shots/recessed-sash-reveals-vertical-piers-and-small-service-units.png",
-      "shots/stepped-roof-terraces-low-wing-and-whole-native-back-line.png",
-      "shots/street-entrances-plinth-and-lower-window-bays.png"
+      "preview.png"
     ],
     "inspectedFrameHashes": [
       {
         "path": "preview.png",
-        "hash": "sha256:91cd514218e48dc27f75ff6376a80f17e613941f6a35e720b09b66205dd223bd"
-      },
-      {
-        "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:b2269bfcb29e6d5cdbeba6790970f55bb6f8c77554470da3019df5f15d668e28"
-      },
-      {
-        "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:035f7bb9477c09e72305a84348d1a684e78dfeb9dacce39b303b91b332076c3f"
-      },
-      {
-        "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:dbf5875547f785de738cf27744ff40039af0feb09cdf41e7509280bfd1a2ee89"
-      },
-      {
-        "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:ccedeea6b3d63b0f427d76e9fdd0bffb2c2131faa7c3c1d6ce531f56c87dbde1"
-      },
-      {
-        "path": "shots/whole-plaza-side-faceted-tower-and-stepped-low-wings.png",
-        "hash": "sha256:91cd514218e48dc27f75ff6376a80f17e613941f6a35e720b09b66205dd223bd"
-      },
-      {
-        "path": "shots/opposite-rear-entire-native-envelope-and-hidden-estimated-setbacks.png",
-        "hash": "sha256:bd28fd196beab0f17962c6210368c90a2eb38d0decc50351a6c5001fdae5204b"
-      },
-      {
-        "path": "shots/long-street-front-full-height-ribbed-bays.png",
-        "hash": "sha256:d618b959eb28bb95b4ab44e56db497ea62ecd353bf4da6735338af0aa4c6e445"
-      },
-      {
-        "path": "shots/high-terrace-faceted-shaft-and-zigzag-parapet-crown.png",
-        "hash": "sha256:e3e70fb94b6513b7077f01393add99d897653b00418ef4eb6d556aea0922a8ce"
-      },
-      {
-        "path": "shots/recessed-sash-reveals-vertical-piers-and-small-service-units.png",
-        "hash": "sha256:8fcf6d197f8b2b01d420ddf14add6e978ca951c15d5e356a130bb309506c6649"
-      },
-      {
-        "path": "shots/stepped-roof-terraces-low-wing-and-whole-native-back-line.png",
-        "hash": "sha256:ff29ed0b9bee0fee1280355801eb4d28b45f0c5416a8aa77b1915c5ec8654f41"
-      },
-      {
-        "path": "shots/street-entrances-plinth-and-lower-window-bays.png",
-        "hash": "sha256:c2e2e4598709d5b32d5cef1ab3c6806a7da452b52b15a249cee5f77cd56265d5"
+        "hash": "sha256:1706099c8c9259ced7d794f84ba6b517c733c2ddc1d4d32c4b9b9642851ae912"
       }
     ]
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:e745fd944f05ab808eacc613c5353bade5bdb9093f0ee5408eaa51cfee447fba",
-    "captureReportHash": "sha256:a829a779dad28a302b4e8c182e92d16ce1539fdfe6ecdce5778732b4d2100010",
-    "notes": "Shared daylight renders show muted warm-gray wall panels, slightly brighter ribs, charcoal cool windows and rough concrete terraces. On the flat staging ground the two doors, tiered rear perimeter and plinth are visible. The placement view and the unload check verify the same bounded pose and restore the underlying stage on eviction.",
+    "inputHash": "sha256:46322882428c24c96150323234156ae8d5f8fc4bbb5af4988392e27373dbadba",
+    "captureReportHash": "sha256:c63e8687b77e163a02a09498d44346da929e02ec379abfc8576b20ce618efbd6",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Shared daylight renders show muted warm-gray wall panels, slightly brighter ribs, charcoal cool windows and rough concrete terraces. On the flat staging ground the two doors, tiered rear perimeter and plinth are visible. The placement view and the unload check verify the same bounded pose and restore the underlying stage on eviction.",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/whole-plaza-side-faceted-tower-and-stepped-low-wings.png",
-      "shots/shared/opposite-rear-entire-native-envelope-and-hidden-estimated-setbacks.png",
-      "shots/shared/long-street-front-full-height-ribbed-bays.png",
-      "shots/shared/high-terrace-faceted-shaft-and-zigzag-parapet-crown.png",
-      "shots/shared/recessed-sash-reveals-vertical-piers-and-small-service-units.png",
-      "shots/shared/stepped-roof-terraces-low-wing-and-whole-native-back-line.png",
-      "shots/shared/street-entrances-plinth-and-lower-window-bays.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:a986e9daf215a9ea8466a4604e7d0eda6134241ee5e74c715ee016d104a7b4fc"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:3404c03ce72dd7771e3c24728b6f0ab11fd4d6eabf7ae65973c193e789a0ece2"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:756ed94a7380bfa83caf4a2d0ea8b934387957e462a258c45d8d07b775250fa2"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:71765cb715174ab97a9efc75cf397e19eff65f4b17bd10e70ae2dc9e7d347939"
-      },
-      {
-        "path": "shots/shared/whole-plaza-side-faceted-tower-and-stepped-low-wings.png",
-        "hash": "sha256:25057187a67d0f93a56decfc147b6db87a688665c56ebf1ac337e30bc97743ca"
-      },
-      {
-        "path": "shots/shared/opposite-rear-entire-native-envelope-and-hidden-estimated-setbacks.png",
-        "hash": "sha256:0be5f79c8a69bbf4cc68bca9aed8628c81a83100e55a0c3904edb75ee344d78f"
-      },
-      {
-        "path": "shots/shared/long-street-front-full-height-ribbed-bays.png",
-        "hash": "sha256:003c846b62b26aeab3be4b022d732d410fac463b9302d24f09117b2057866639"
-      },
-      {
-        "path": "shots/shared/high-terrace-faceted-shaft-and-zigzag-parapet-crown.png",
-        "hash": "sha256:887e0fe0536ab1231ab3bb6594e2bc2d2ac33cdd672e1009444703c773fe93f3"
-      },
-      {
-        "path": "shots/shared/recessed-sash-reveals-vertical-piers-and-small-service-units.png",
-        "hash": "sha256:3f003c3e4febeaf1cffe63af117025beeba40c7d721865018ff6a6aafa6f7525"
-      },
-      {
-        "path": "shots/shared/stepped-roof-terraces-low-wing-and-whole-native-back-line.png",
-        "hash": "sha256:756cb6d31a3f73b073394c139e828cf0b0abbbfdfd7a1378260152265e5c3132"
-      },
-      {
-        "path": "shots/shared/street-entrances-plinth-and-lower-window-bays.png",
-        "hash": "sha256:fa4f3e838e0c59f765447817a9dbf116ba82beced53db816547607880ffc3936"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:9d99fa81a7f7f9e060188f9e3430efe60bdda576728f8dd5a7e92fb850b5efbe"
+        "hash": "sha256:15eabfb48cf67a6cd9027bd29234e494707b285a14954dd58803c9a029d6a7ea"
       }
     ],
     "colorReview": {
@@ -172,131 +62,16 @@
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:e745fd944f05ab808eacc613c5353bade5bdb9093f0ee5408eaa51cfee447fba",
-    "captureReportHash": "sha256:b3b95be62f1457d7a78b54a31ce959f9461b6e2c91abc1c4c397664dd048bdeb",
-    "notes": "The skyline, district, street and closeup levels preserve the tower setbacks, straight vertical ribs and stepped crown at the three distances. Street and closeup add reveals, mullions, frame depth and small service details. The retained source field cuts into lower walls. Forced distant closeup produces some fine shadow stippling.",
+    "inputHash": "sha256:46322882428c24c96150323234156ae8d5f8fc4bbb5af4988392e27373dbadba",
+    "captureReportHash": "sha256:461fbae20c37411801397b5d873181d3aaf436d5752e3139fd84d71c9f40635e",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The skyline, district, street and closeup levels preserve the tower setbacks, straight vertical ribs and stepped crown at the three distances. Street and closeup add reveals, mullions, frame depth and small service details. The retained source field cuts into lower walls. Forced distant closeup produces some fine shadow stippling.",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/whole-plaza-side-faceted-tower-and-stepped-low-wings.png",
-      "medium-fi/opposite-rear-entire-native-envelope-and-hidden-estimated-setbacks.png",
-      "medium-fi/long-street-front-full-height-ribbed-bays.png",
-      "medium-fi/high-terrace-faceted-shaft-and-zigzag-parapet-crown.png",
-      "medium-fi/recessed-sash-reveals-vertical-piers-and-small-service-units.png",
-      "medium-fi/stepped-roof-terraces-low-wing-and-whole-native-back-line.png",
-      "medium-fi/street-entrances-plinth-and-lower-window-bays.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
     "inspectedFrameHashes": [
       {
         "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:f92bcf67fd6dfcc9997c487f934df7a439ce458a233c0e030c032176aaadb159"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:e1d8ad8e3a854f0e627725d42bdfb290be42e21cb2ce77878bae9599d647adc3"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:0e2a7236b253369cbfb0edd6512893c9e5e702114b5fbb4f95eac7658b9f4ed7"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:26d88dfa821af37c81cdf90b46c749ad6d74ead890c25c7d307d1d2fa4a054a6"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:59ef808520196347dc8c62f6d28f4cb9a7d23cc1b32eef522f3c72d0bde7cb9e"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:015a7dd5c1c0f45e29a9eea17e4f2b72f4d3ceca571782d60d56617999bfa782"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:a4122689971f17319886f555119e225560c91dd7bb454e0d8ff7a5b71506eb56"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:f41db3d408151936c4308aad864fd76fc208d2ebdc60c000ffec24579897225d"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:1c7e353f79a2c219405dd0bd291419ccc6124d76aa76a4192fb06d81e1dec64d"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:6b88902196ddbf78ec3e0e388ec2dadfcf84d3690c3b75712f2f54b4a9b27607"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:4ede0539f793dd8462632719d8c437256267561d5ff6f769d5f971e2d03813a8"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:f87763143b764c96961fc8c2b898dce0e7120ec07f294ad7e38fe1b905f44bab"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:1068ad9c7cb52a915e2b33b3e8f8f64fbd12e60a82b6bf1535af5d10dc80d690"
-      },
-      {
-        "path": "medium-fi/whole-plaza-side-faceted-tower-and-stepped-low-wings.png",
-        "hash": "sha256:46cde0ce4f530ab03f4ee5b0b2bdf161ed1bd732f1b04a50af225ae7c39b1373"
-      },
-      {
-        "path": "medium-fi/opposite-rear-entire-native-envelope-and-hidden-estimated-setbacks.png",
-        "hash": "sha256:4cdaf3b85ec80610ab2848c53fad49438bc58243cb99a2fcd45ae99ab72e4e61"
-      },
-      {
-        "path": "medium-fi/long-street-front-full-height-ribbed-bays.png",
-        "hash": "sha256:252367582fe8343ceb730f72d92002e69f826b41298ffda51cc3c38df0bd8a5e"
-      },
-      {
-        "path": "medium-fi/high-terrace-faceted-shaft-and-zigzag-parapet-crown.png",
-        "hash": "sha256:fef4470fde41ff7e93ceb2dfb2ca2510fb0aaf88c8779717335f8218d341c159"
-      },
-      {
-        "path": "medium-fi/recessed-sash-reveals-vertical-piers-and-small-service-units.png",
-        "hash": "sha256:b2bba5e165a0605c73c0684e08cf8278fe9336df6d3a9c96c5165eb738e1863e"
-      },
-      {
-        "path": "medium-fi/stepped-roof-terraces-low-wing-and-whole-native-back-line.png",
-        "hash": "sha256:a726d5cd597bdc8ede16ead91b986f0fadc7637148dc81c8fddb6f2c7263dde0"
-      },
-      {
-        "path": "medium-fi/street-entrances-plinth-and-lower-window-bays.png",
-        "hash": "sha256:abd15881e4719adf3482a35d902ca439d9128117997fb8afabbcbf101c87999d"
-      },
-      {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:44c3622d15b145d12e71a41731cac0f7b43f524354ca77d627ea7c9b02a2f9af"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:015a7dd5c1c0f45e29a9eea17e4f2b72f4d3ceca571782d60d56617999bfa782"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:5fded6d5e82601f125798e43b9295b5692ed38eb4c2e08ef847af4c5be7783c2"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:4515b78cf8f196e8e6e4d7605f57d98da7f52899ee402be3f95279912ed6e63b"
+        "hash": "sha256:0724219415eda3edb49e0c9cf02eccd0155845e6d00f8cd85952a5856cd2f58c"
       }
     ]
   },
@@ -392,53 +167,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:04e2a3ccffcad293daf10eb2b36052f0e6e0bab8befc8e18aafa3ba55ef801e4",
+    "recipeHash": "sha256:04723270fffee29118978164649a46f2d4c1f34d807c166552bb4989bc76519d",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:d080a0ca718164c5d39ba9c983909872d022096e74fc2f1667bcc9fd8dd05579",
-        "bytes": 47984,
-        "gzipBytes": 11769,
-        "triangles": 473,
-        "cpuBytes": 41936,
-        "gpuBytes": 41936,
+        "hash": "sha256:f7dd10dc9fb5015bd9929f417f81e7188813345c3a47ef5dc4596272c45d32ec",
+        "bytes": 49436,
+        "gzipBytes": 12076,
+        "triangles": 487,
+        "cpuBytes": 43388,
+        "gpuBytes": 43388,
         "errorMeters": 2,
         "drawCalls": 5
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:7d7da5f3aa6639a7d47f3f6a1b69fa75d2c0b74798525e5f6fb2958c584a9efa",
-        "bytes": 220852,
-        "gzipBytes": 49350,
-        "triangles": 2289,
-        "cpuBytes": 213608,
-        "gpuBytes": 213608,
+        "hash": "sha256:28c5fd3da25d27d8ea16765917a24bb98449f6786e6e6e764960911f885f7d16",
+        "bytes": 253564,
+        "gzipBytes": 55617,
+        "triangles": 2622,
+        "cpuBytes": 246316,
+        "gpuBytes": 246316,
         "errorMeters": 0.8,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:36336cbff4f4ece4d908366d084aa6881f345dc3c5b4ce95040780dea7d4c5f5",
-        "bytes": 1263492,
-        "gzipBytes": 248079,
-        "triangles": 14497,
-        "cpuBytes": 1256192,
-        "gpuBytes": 1256192,
+        "hash": "sha256:cbc74f4e028d9117b5fffbe206344b8d9913b1d59744e3c8af93b5c65ca1beeb",
+        "bytes": 1405104,
+        "gzipBytes": 284821,
+        "triangles": 16000,
+        "cpuBytes": 1397800,
+        "gpuBytes": 1397800,
         "errorMeters": 0.2,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:09111af21c810e78ce688f145d7b2371f760af7a944a2d174a4b79df336c0fbe",
-        "bytes": 4404832,
-        "gzipBytes": 854135,
-        "triangles": 46707,
-        "cpuBytes": 4397504,
-        "gpuBytes": 4397504,
+        "hash": "sha256:cf7e5807720fc4dff249524378ff4a8b308660de4af04ec2dd816a7ac296a47f",
+        "bytes": 4598364,
+        "gzipBytes": 894487,
+        "triangles": 48630,
+        "cpuBytes": 4591036,
+        "gpuBytes": 4591036,
         "errorMeters": 0,
         "drawCalls": 6
       }
@@ -448,7 +223,7 @@
     "exactSourceRegeneration": true,
     "assetInspectVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 52,
+    "currentFramesInspected": 3,
     "activePlacement": "kavanagh-building",
     "sceneValidation": true,
     "gltf": [

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.shinkyo_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.shinkyo_bridge",
-    "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140"
+    "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e"
   },
-  "sourceHash": "sha256:9e0c4c25be6851c17db82282338fdf2df29112cf2e9058873e280fe07bdc2797",
-  "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a533945254a171c88cba29c87bd6122a2fc6e1d803aecec7d205031dce3c6349",
+  "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:76b8bb36603ab89b2f78127a1ec60ffaaf05910657d89593682ccae678600199",
-      "bytes": 52228,
-      "gzipBytes": 14376,
-      "triangles": 736,
-      "cpuBytes": 48336,
-      "gpuBytes": 48336,
+      "hash": "sha256:962d058748f83961e1fec3470c0352c510f5f1363425ae926ee7575a5a011c3c",
+      "bytes": 60188,
+      "gzipBytes": 15817,
+      "triangles": 838,
+      "cpuBytes": 56292,
+      "gpuBytes": 56292,
       "errorMeters": 0.76,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5540ade79685ab76aa3645117f212987c5137d1bd4431745524b62eca223460d",
-      "bytes": 117164,
-      "gzipBytes": 31843,
-      "triangles": 1668,
-      "cpuBytes": 113256,
-      "gpuBytes": 113256,
+      "hash": "sha256:9852eb14a0bced57ec6921fb824d23c46f6ef9a8e83e61d9b3e45108732837eb",
+      "bytes": 125128,
+      "gzipBytes": 33346,
+      "triangles": 1770,
+      "cpuBytes": 121212,
+      "gpuBytes": 121212,
       "errorMeters": 0.27,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e4a62500788820e523391bd5f0c1419564d5a22710f17db747537efd73ae81e1",
-      "bytes": 314764,
-      "gzipBytes": 83178,
-      "triangles": 4366,
-      "cpuBytes": 309660,
-      "gpuBytes": 309660,
+      "hash": "sha256:72ed34b887fee4fd33068c8f862408d7618087fea5e72169bc8edfe7a43dbf32",
+      "bytes": 323196,
+      "gzipBytes": 84896,
+      "triangles": 4474,
+      "cpuBytes": 318084,
+      "gpuBytes": 318084,
       "errorMeters": 0.09,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
-      "bytes": 429040,
-      "gzipBytes": 111828,
-      "triangles": 6130,
-      "cpuBytes": 423924,
-      "gpuBytes": 423924,
+      "hash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
+      "bytes": 438660,
+      "gzipBytes": 114118,
+      "triangles": 6256,
+      "cpuBytes": 433536,
+      "gpuBytes": 433536,
       "errorMeters": 0.032,
       "drawCalls": 4
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:660987778f634afe356b5ef31c47ba0c306066be3e798f9a809c14a958a4c162",
+      "hash": "sha256:5f892956356054690652bb435455a5c7f6389848d5542f2fd32bab4def0fc867",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -162,7 +169,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -170,17 +177,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:57b7144c9a01486c68befebe94f993456888eefee980e21485b405fa3843865a",
+      "hash": "sha256:9343ceda4bbdc3123cfad62e48bf1f0b293d747ae49fbca51a86b40e4d507f1b",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -232,17 +239,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1481e434121843c17b51bd611a8d3f1a500fcecf0651a77ee93d5a70dcba17bc",
+      "hash": "sha256:a603c6d62a8169ee55bd8d190977045ca0ab1914a2152a83e67937277c9ea730",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -286,7 +293,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -294,17 +301,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ac28f88027d8ba16b8369a80b10e8bc125529e259164efd5e861cfffbf3d905c",
+      "hash": "sha256:20f2c166a8a63d9009da5d69f1d5349abe95e289bb4274480e769365203fb2f5",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -348,7 +355,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -356,17 +363,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:bf0c094dfd29e868fad1391d20f3c3baafc93ccbda9b8055a17fed7ccf8c6eb4",
+      "hash": "sha256:43c373ac87bcaa88de642ea5bcda51d91ed290b2364980de5a42c3c413a3509c",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:5540ade79685ab76aa3645117f212987c5137d1bd4431745524b62eca223460d",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:9852eb14a0bced57ec6921fb824d23c46f6ef9a8e83e61d9b3e45108732837eb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16272,
+        "triangles": 16676,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -410,7 +417,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -418,17 +425,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:27ce7fbdb776b4c5e91351a32231faba74fe471367d30b4a08b1680a2e85b9b2",
+      "hash": "sha256:dec9156860745d90c5f240c9568b2f2684089efa90390efc614d574ef0ddc08f",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:5540ade79685ab76aa3645117f212987c5137d1bd4431745524b62eca223460d",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:9852eb14a0bced57ec6921fb824d23c46f6ef9a8e83e61d9b3e45108732837eb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16272,
+        "triangles": 16676,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -472,7 +479,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -480,17 +487,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:695d996ebcea8048e1f5c2cde453ac307d572fb0e764bfbf7512864ddac1046d",
+      "hash": "sha256:f1ea84841c990395f3f6af1eef88af0bb93ef6d3b4c885caa905c944dd0ffeaa",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:5540ade79685ab76aa3645117f212987c5137d1bd4431745524b62eca223460d",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:9852eb14a0bced57ec6921fb824d23c46f6ef9a8e83e61d9b3e45108732837eb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16272,
+        "triangles": 16676,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -534,7 +541,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -542,17 +549,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9421b1a1998872fa2af678276535bc5420248e91a6e588e854945c97cfa03c2b",
+      "hash": "sha256:4cb276c93cd48d026a9a5fcfffee1ea4bc6e1cf2652bf38e3106bc46594dea09",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:5540ade79685ab76aa3645117f212987c5137d1bd4431745524b62eca223460d",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:9852eb14a0bced57ec6921fb824d23c46f6ef9a8e83e61d9b3e45108732837eb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16272,
+        "triangles": 16676,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -596,7 +603,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -604,17 +611,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ff1549c928dddb8ff1bd4a7b6d8693d55488c754ca1cfe826e18bb3b3b582db7",
+      "hash": "sha256:a0bed2e5557442382ad1dd49e9f623b50414683c490fe015c102d19e146688b0",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:76b8bb36603ab89b2f78127a1ec60ffaaf05910657d89593682ccae678600199",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:962d058748f83961e1fec3470c0352c510f5f1363425ae926ee7575a5a011c3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 15340,
+        "triangles": 15744,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -658,7 +665,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -666,17 +673,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f63cdda3e2b0ff3513a2e3a67095634df1f632436e719ebf96d66e1c8e0ec75d",
+      "hash": "sha256:ffb23b1b8d1114782e3da3fcb422bc23f37fcd59b06511f78a3f2cac6a77e637",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:76b8bb36603ab89b2f78127a1ec60ffaaf05910657d89593682ccae678600199",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:962d058748f83961e1fec3470c0352c510f5f1363425ae926ee7575a5a011c3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15340,
+        "triangles": 15744,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -720,7 +727,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -728,17 +735,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ac7aeca1c5f3111d3b5650b259f358da80401aeee3ad434f1eabea591927b96f",
+      "hash": "sha256:8e8b6130c788298c00c4d52b8313a70a21b6e7d9ac3b569d4ee09941d5f813cc",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:76b8bb36603ab89b2f78127a1ec60ffaaf05910657d89593682ccae678600199",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:962d058748f83961e1fec3470c0352c510f5f1363425ae926ee7575a5a011c3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 15340,
+        "triangles": 15744,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -782,7 +789,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -790,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:310da9f0e74e28dfe4a4486b2b8bcf4397180cd4b4a705820cbadc6663b27ad1",
+      "hash": "sha256:0a83e4d9751a3beb2ebe3bdcba672b4ff253d4891e77232b49f18346337cf608",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:76b8bb36603ab89b2f78127a1ec60ffaaf05910657d89593682ccae678600199",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:962d058748f83961e1fec3470c0352c510f5f1363425ae926ee7575a5a011c3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15340,
+        "triangles": 15744,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -844,7 +851,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -852,17 +859,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:56c3fc3e72b3d6fc08b0a363163d406083e3c952b59292b7fd6b692a7fdbca4b",
+      "hash": "sha256:077946ef1c8b45223e2a63dbf18e636c6f98ffc3fad076815561956443f4ad4c",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:76b8bb36603ab89b2f78127a1ec60ffaaf05910657d89593682ccae678600199",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:962d058748f83961e1fec3470c0352c510f5f1363425ae926ee7575a5a011c3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 9100,
+        "triangles": 9504,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -906,7 +913,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -914,17 +921,17 @@
     },
     {
       "path": "medium-fi/red-rail-and-daiya-river.png",
-      "hash": "sha256:1fbbdc6bb2a9dace80120eb58ce87af5a6b6e63e0abc43e2853f77d3c14c8cbe",
+      "hash": "sha256:06040e2e1c4d0afdb7eee2fb5f4416c0f7126c57030fccf7487f5819dd7702c5",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -968,7 +975,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -976,17 +983,17 @@
     },
     {
       "path": "medium-fi/deck-and-north-abutment.png",
-      "hash": "sha256:48ef7dd6def3f7bbd198fd38a3470a6763a3b11542ad48f265fff1bf237e2337",
+      "hash": "sha256:c676bb53abea43447102decae4093041673d4ea92f9e6a617d44d5ff54078f57",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -1030,7 +1037,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1038,17 +1045,17 @@
     },
     {
       "path": "medium-fi/open-channel-below-the-deck.png",
-      "hash": "sha256:40adb289a43809a3eb4c4ed6248684e4464163041c2c965173b6c51c730c28dd",
+      "hash": "sha256:0eac488b2142b312e9aa81361077f72053f657382b9548ef948cfd88443e1de3",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -1092,7 +1099,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1100,17 +1107,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f69e0110eee0686b587579b560c018b1c5df86194ac6f54b4acb44cb32473bc0",
+      "hash": "sha256:a6a0cbc6c0def8a1971afe8baa66f95626dc528b631b0e390d2237eff0181f43",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:76b8bb36603ab89b2f78127a1ec60ffaaf05910657d89593682ccae678600199",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:962d058748f83961e1fec3470c0352c510f5f1363425ae926ee7575a5a011c3c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15340,
+        "triangles": 15744,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -1154,7 +1161,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1162,17 +1169,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:27ce7fbdb776b4c5e91351a32231faba74fe471367d30b4a08b1680a2e85b9b2",
+      "hash": "sha256:dec9156860745d90c5f240c9568b2f2684089efa90390efc614d574ef0ddc08f",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:5540ade79685ab76aa3645117f212987c5137d1bd4431745524b62eca223460d",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:9852eb14a0bced57ec6921fb824d23c46f6ef9a8e83e61d9b3e45108732837eb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16272,
+        "triangles": 16676,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -1216,7 +1223,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1224,17 +1231,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:18e6af915293320ec10d6b37187947483542f87fed2c2ac43baefdc169c6f39c",
+      "hash": "sha256:c8f644f97c3555da3e04ffa892097f77e0b8769eb638928a19f38242889607ea",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:e4a62500788820e523391bd5f0c1419564d5a22710f17db747537efd73ae81e1",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:72ed34b887fee4fd33068c8f862408d7618087fea5e72169bc8edfe7a43dbf32",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 18970,
+        "triangles": 19380,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -1278,7 +1285,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1286,17 +1293,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:659a8db0fd597db9f00c97ca8e935d596d460d5f6d7504efff47951cecb0c48d",
+      "hash": "sha256:69265530f13045d1cca16a3acde54213b2bc8c924bdd9f627a21d95332ffb172",
       "state": {
         "assetId": "molen.worldgen.structure.shinkyo_bridge",
-        "runtimeHash": "sha256:82341e6d0b360eb374d132ff8cb4cfd01b5a57057eb296af78c5d01939ad7140",
-        "lodHash": "sha256:197965884301cc9f44e1bf203d79fe4ba3501d086ed5681be1b03eb22c6b8c52",
+        "runtimeHash": "sha256:4f331b0209c0419c67cafc97cae69a2dd83da68a327e3774434f7b7f1c33940e",
+        "lodHash": "sha256:58dba1026858a7cc3c401c9217b0345e79966a8ee327018a422a8a28bad707e5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20734,
+        "triangles": 21162,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xne/shinkyo_bridge/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
           "holes": 0,
           "triangles": 20,
           "shorelineCutouts": true,
-          "bankTriangles": 498
+          "bankTriangles": 902
         },
         "cameraYaw": 0,
         "reflections": "none"

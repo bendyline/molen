@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hame_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hame_castle",
-    "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b"
+    "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122"
   },
-  "sourceHash": "sha256:766938af549bb61dc927172046d7265510d4f5a678f8e49027205ac25e799551",
-  "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:0802f3c26d37a7b521bb37e0d06ff4fecde6ed58841dbe2f8895e37c1d1f3557",
+  "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7977ba8635c335fa6e9dd20614c66505c3548e330ddf27b4305f80f5d67dabcb",
-      "bytes": 193592,
-      "gzipBytes": 58092,
-      "triangles": 2577,
-      "cpuBytes": 188516,
-      "gpuBytes": 188516,
+      "hash": "sha256:492ce7f67c399859153b21523d000cf9375efa3bf61e7f63e70b86c8bf433aa5",
+      "bytes": 195880,
+      "gzipBytes": 58342,
+      "triangles": 2604,
+      "cpuBytes": 190804,
+      "gpuBytes": 190804,
       "errorMeters": 0.9,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e2dd8a1e7d942329719f9b1b0d0afb5430171132637fdd1056ab3adbb645d329",
-      "bytes": 692888,
-      "gzipBytes": 259780,
-      "triangles": 9590,
-      "cpuBytes": 687796,
-      "gpuBytes": 687796,
+      "hash": "sha256:123de9d4d673bd20d60f57b66b03bfce4c7e2025ba8ea798ac8ec8f049aa53c5",
+      "bytes": 695176,
+      "gzipBytes": 260249,
+      "triangles": 9617,
+      "cpuBytes": 690084,
+      "gpuBytes": 690084,
       "errorMeters": 0.36,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
-      "bytes": 1058016,
-      "gzipBytes": 385236,
-      "triangles": 14730,
-      "cpuBytes": 1051708,
-      "gpuBytes": 1051708,
+      "hash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
+      "bytes": 1060304,
+      "gzipBytes": 385438,
+      "triangles": 14757,
+      "cpuBytes": 1053996,
+      "gpuBytes": 1053996,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a59fe7feb6eee08d9c51a77bd952778f6c32b101cbbc603cd1639eba1ca5289d",
+      "hash": "sha256:28d9cb136202d071d88f99104aee008ea1a1fe1efc8baf997e042102db1aec6f",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f76ad8f0485dc1c3ebfa1916843949611bd7ab04a087108d609afbeecaa671f7",
+      "hash": "sha256:4409f02150089cddd2deebd09b8f97a3938451493fbcb504286235d63f06a54a",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:93ba9a1a2872a9116c5721650c1b7ef6f7e364800a628bd66ff737d614e5c7dc",
+      "hash": "sha256:93627de5bec4416569701f6424cc3c4322e70363ed9908e22b4f1ea3a1f952d9",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:20dd1af5d4f5606d02c8836f119b29b7ade8db6f933ad30f8ad1eb3548e768d4",
+      "hash": "sha256:80363220a932697b848dc892f8c8cab0e05a438d7002dec0b819bb7e11cea4e5",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cf84539ca1165163455bb04fba168299e4c66f3d6567380de664dfab16afc733",
+      "hash": "sha256:399c1ccc760a8c7eb1ee669aa77ff64a7fcd3c620d8614c67a44c3ad500a07d0",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:7977ba8635c335fa6e9dd20614c66505c3548e330ddf27b4305f80f5d67dabcb",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:492ce7f67c399859153b21523d000cf9375efa3bf61e7f63e70b86c8bf433aa5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 60019,
+        "triangles": 60046,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e9b13c6c3ed26bdedf49c5cc405b1aca5fa851ba611dcb516eec75e08cac600d",
+      "hash": "sha256:8c6cbfedef186f14a8c4d3d026f3bf374d94fe28afbde0e3191de7a773a1cd3d",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:7977ba8635c335fa6e9dd20614c66505c3548e330ddf27b4305f80f5d67dabcb",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:492ce7f67c399859153b21523d000cf9375efa3bf61e7f63e70b86c8bf433aa5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60019,
+        "triangles": 60046,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8f26ba334933abd1d21c295789db3506773bb694ac7e27170df0621f8344790c",
+      "hash": "sha256:974467c1f4180a37dc8fca795e05e492b2920fe825035884e18a2fd050c897c6",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:7977ba8635c335fa6e9dd20614c66505c3548e330ddf27b4305f80f5d67dabcb",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:492ce7f67c399859153b21523d000cf9375efa3bf61e7f63e70b86c8bf433aa5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 60019,
+        "triangles": 60046,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b3e835c81cea12854202872be31d50cbdb91947ff0c325cd45f1140afe7d510d",
+      "hash": "sha256:54ef996ae51cf157f624978e85019e84ae86697c450d4d851e4e3c981f090548",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:7977ba8635c335fa6e9dd20614c66505c3548e330ddf27b4305f80f5d67dabcb",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:492ce7f67c399859153b21523d000cf9375efa3bf61e7f63e70b86c8bf433aa5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60019,
+        "triangles": 60046,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -515,15 +522,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7693d41a0f232323df17f3127ada8aa8e7346b2365e615bdc298c5de2a36d0bc",
+      "hash": "sha256:8cf6958bededde5b3476eba03810e6cc887926e48e4a96f65f623110c41e938b",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
         "lodHash": "sha256:4c305c0d1093b6e029e9ed61e06e353ba827e0fdfd40dd54a3a416255f6ceabc",
         "level": "skyline",
         "distance": "skyline",
@@ -567,15 +574,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d563a43735ff2c19e4b6546879052bf087ea5f49f9c5012a795c52ecfcf4c721",
+      "hash": "sha256:a618c54ac6431dddca14e99132fcd08feb58ea4b9da3504afe945aab7f018731",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
         "lodHash": "sha256:4c305c0d1093b6e029e9ed61e06e353ba827e0fdfd40dd54a3a416255f6ceabc",
         "level": "skyline",
         "distance": "skyline",
@@ -619,15 +626,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cc39a54c679a38c63de692f44350944322bbb1791a34dfe419ba8e50d7500039",
+      "hash": "sha256:2e5910cbd4d33f9340da0b808a357300828b75e64821ee1ef05392a35812fbe3",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
         "lodHash": "sha256:4c305c0d1093b6e029e9ed61e06e353ba827e0fdfd40dd54a3a416255f6ceabc",
         "level": "skyline",
         "distance": "skyline",
@@ -671,15 +678,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e5965ca906f22c7cdd8e9087429900bb5191b02ac3b669e2b1399e6115b360aa",
+      "hash": "sha256:720a1ee33d11e78acaaf1697358c7129c4a9374711ea4e2cd1fab6391ca7f68a",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
         "lodHash": "sha256:4c305c0d1093b6e029e9ed61e06e353ba827e0fdfd40dd54a3a416255f6ceabc",
         "level": "skyline",
         "distance": "skyline",
@@ -723,15 +730,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:27ba2f411833fe973b02ee4c3815dcd77a2c442ce582a8b38a2651402f125513",
+      "hash": "sha256:58f474474af1b21a044db37d4f23cbaef2bf07ee9378e3c2792e177703617284",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
         "lodHash": "sha256:4c305c0d1093b6e029e9ed61e06e353ba827e0fdfd40dd54a3a416255f6ceabc",
         "level": "skyline",
         "distance": "skyline",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lake-facing-castle-and-native-ground.png",
-      "hash": "sha256:8e9dd26d202b9478e2de60e65809648fa96b611b09ba43d8e9c52331d1b88c52",
+      "hash": "sha256:6f0c7b0b4df6daebeb8fc87ae49fa021152b7035f61ece9ce1fbcc249e9682c9",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-bailey-and-square-towers.png",
-      "hash": "sha256:ead9fa552d7e14382dd937c83bf52d798ea5b9e6315570bc6a7586f789bd3195",
+      "hash": "sha256:f04e38053bdae8ec3cba749a1ecc39512d8b426ec7b784821d895cb0b11fe225",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-courtyard-and-twin-hipped-roofs.png",
-      "hash": "sha256:a6572cc9ff9f5b02b362ea1d4efc371d652f3699f3f1b9fced278050e02b7149",
+      "hash": "sha256:476feba8827849b9150a489bac97f42c68ce2eec53cab9a2714478ff510301e9",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cannon-tower-fieldstone.png",
-      "hash": "sha256:2a979ed546d8e814dee216d7e03670fec613c659acca71beb1411bb50dd27709",
+      "hash": "sha256:9fe66e6859bd24895b9a3636bd3c00bd71ddf38cb3e70a81b777abd5a80d9d31",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-gate-and-crown-bakery.png",
-      "hash": "sha256:dab65e2f514cd94e9e7335ace9ae8cf927e7ccfe9f46c556e4824a2a2cb485be",
+      "hash": "sha256:1c9c61d24612052e4207275ccafc73eca2bc8eb7cb18dd686962a3f31a392614",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -1035,15 +1042,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hame-castle-skyline.png",
-      "hash": "sha256:3c271c517e183dc9b36cb0d45f8b10c6c35ca2875128d2bb64c6321910848999",
+      "hash": "sha256:6469ba61e9f80b063f4cca824ef87cb1bc335a1c0f8c339a2471922def4615eb",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
         "lodHash": "sha256:4c305c0d1093b6e029e9ed61e06e353ba827e0fdfd40dd54a3a416255f6ceabc",
         "level": "skyline",
         "distance": "street",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hame-castle-district.png",
-      "hash": "sha256:ed4bb3725783021d42fe0bce5abea09c04dc1a7b187a664b1f13b7752988078d",
+      "hash": "sha256:8d85e9d223f0dfaf1165c5aa059e5585dcd11c51ed057d45727276adf7259b63",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:7977ba8635c335fa6e9dd20614c66505c3548e330ddf27b4305f80f5d67dabcb",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:492ce7f67c399859153b21523d000cf9375efa3bf61e7f63e70b86c8bf433aa5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60019,
+        "triangles": 60046,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hame-castle-street.png",
-      "hash": "sha256:87c52c425e2cb247950666704ad901013ed961f05587092cdbbfe7943893b6a7",
+      "hash": "sha256:63dcf2326f80a95172565259d28dceea686e60713973c099529e924dac275fd9",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:e2dd8a1e7d942329719f9b1b0d0afb5430171132637fdd1056ab3adbb645d329",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:123de9d4d673bd20d60f57b66b03bfce4c7e2025ba8ea798ac8ec8f049aa53c5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 67032,
+        "triangles": 67059,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hame-castle-closeup.png",
-      "hash": "sha256:231024e27b2e8b55fe1c1d6e86fba969b8e1d2cc3185a88f24f0145648076626",
+      "hash": "sha256:94f2dd5ffd902b7478f6fb9edb3bcf432794b8b3c8b27170943312a2c0c43d51",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -1243,15 +1250,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4f4bdd8f69f0339caf79ec65714054ed649383be26d18c8b1b074e60c067fc7e",
+      "hash": "sha256:2cf03d99bf8792dfc599d4a22fd98250f7e802d3c9fcba961a851b9c8524c5a9",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
         "lodHash": "sha256:4c305c0d1093b6e029e9ed61e06e353ba827e0fdfd40dd54a3a416255f6ceabc",
         "level": "skyline",
         "distance": "block",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e9b13c6c3ed26bdedf49c5cc405b1aca5fa851ba611dcb516eec75e08cac600d",
+      "hash": "sha256:8c6cbfedef186f14a8c4d3d026f3bf374d94fe28afbde0e3191de7a773a1cd3d",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:7977ba8635c335fa6e9dd20614c66505c3548e330ddf27b4305f80f5d67dabcb",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:492ce7f67c399859153b21523d000cf9375efa3bf61e7f63e70b86c8bf433aa5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60019,
+        "triangles": 60046,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b364bc08dd263cc80b1fe32b10126de272d656eac445af890ca5dffc2ce26bbd",
+      "hash": "sha256:72145c1cadb38eae00c187c410fca56f6fa6e3a85a7c75910949cde0c63b4cc4",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:e2dd8a1e7d942329719f9b1b0d0afb5430171132637fdd1056ab3adbb645d329",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:123de9d4d673bd20d60f57b66b03bfce4c7e2025ba8ea798ac8ec8f049aa53c5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 67032,
+        "triangles": 67059,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -1399,22 +1406,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f56e5964785bc2ccbcd38d3cd328cdda136b81427007c740ecc2d719d2e76577",
+      "hash": "sha256:13574ce3905a8ebf5c85063372c56503ab37f93dec235c8a1bba9d67ff70a7fa",
       "state": {
         "assetId": "molen.worldgen.structure.hame_castle",
-        "runtimeHash": "sha256:b548430759954e633d76ff31960f8f88efc124917296be63d2d1c2a0c547820b",
-        "lodHash": "sha256:99fee03ac8bca2475b1dfb602294bb071b0c3d7bbf9ae1ade4764ad1e28c9e63",
+        "runtimeHash": "sha256:bb249d253b212b49d8c06b3cae4ce85c525e8cefc2805e669d711f2f43148122",
+        "lodHash": "sha256:5156567c99ccdf984ea002a5f00f88ef8683713e2263aac4fe1240c99c314850",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72172,
+        "triangles": 72199,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udc/hame_castle/terrain-review.terrain.json",
@@ -1451,7 +1458,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

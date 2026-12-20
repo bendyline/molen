@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.falaknuma_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.falaknuma_palace",
-    "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4"
+    "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896"
   },
-  "sourceHash": "sha256:4d153403b0629882f507e19c658e6bfcc6b40c3cc38e44168c64167a337395d4",
-  "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:02ebe63ec823f9d65df441f8c23d69cea787d2fe18f488c3bdd3afe486d8d6d0",
+  "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
-      "bytes": 66712,
-      "gzipBytes": 14661,
-      "triangles": 822,
-      "cpuBytes": 61812,
-      "gpuBytes": 61812,
+      "hash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
+      "bytes": 78704,
+      "gzipBytes": 17843,
+      "triangles": 1000,
+      "cpuBytes": 73788,
+      "gpuBytes": 73788,
       "errorMeters": 1.8,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c5bf3e395002936e99dbc15acd9f676c68fc1d6de2bd27b825b1f220f03cf3e2",
-      "bytes": 291164,
-      "gzipBytes": 64245,
-      "triangles": 3723,
-      "cpuBytes": 286184,
-      "gpuBytes": 286184,
+      "hash": "sha256:54e99e37c6e0ccea85bf63e06a31f1d6be29293a7d843847244c327b94e0b4c2",
+      "bytes": 310572,
+      "gzipBytes": 73260,
+      "triangles": 4000,
+      "cpuBytes": 305592,
+      "gpuBytes": 305592,
       "errorMeters": 0.66,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e06390f46179e95b2e965cdc5845ac39eaa3072ba4ef1590ae30d335899184d3",
-      "bytes": 1182496,
-      "gzipBytes": 261797,
-      "triangles": 15446,
-      "cpuBytes": 1177468,
-      "gpuBytes": 1177468,
+      "hash": "sha256:0a062649e0b0b9fe79ced8b6533223ebce61620329abd31300c3d902ab0713c1",
+      "bytes": 1223552,
+      "gzipBytes": 277646,
+      "triangles": 16000,
+      "cpuBytes": 1218520,
+      "gpuBytes": 1218520,
       "errorMeters": 0.19,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
-      "bytes": 2537528,
-      "gzipBytes": 556914,
-      "triangles": 33078,
-      "cpuBytes": 2532496,
-      "gpuBytes": 2532496,
+      "hash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
+      "bytes": 3446588,
+      "gzipBytes": 723804,
+      "triangles": 41899,
+      "cpuBytes": 3441552,
+      "gpuBytes": 3441552,
       "errorMeters": 0.045,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:63b648b7a36f232a9a5fe08890ed8717885a53021d896c46f83daea3ae4a9d11",
+      "hash": "sha256:a4604fb5ab7a02e7da306bbe046d3da4b66c9324b1a60bb05a687d5bd5b2a51c",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d89c671f792e256b3d19abb64c22ced6e89af334de220d172934491810532bb7",
+      "hash": "sha256:03728e5f7b5dbd6dc3599c545f16afbf867ec8ae0b5b97b2f7fc43c61d92b30d",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:33b54917685139e337a2dfcf1217c4e917de07cadc7a8ee149cddf321d2a51f1",
+      "hash": "sha256:966b84e8f9062a23c1df89e8593812adaa689cfccd32f17c7d5b2976ea68dda1",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ea9fa2efe759a4384595af694e60c573a92e71a9c2c48f4c5bb411d354285c72",
+      "hash": "sha256:363fd85f7b792de9be40e4a21c12e24e1cc8f6e44404d7c9bdc83da1011f190c",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f66aa7a06e1898db8173870314c33ebdf7adc0aa1893b749b04796cb7df3f99b",
+      "hash": "sha256:28da45be827ea857af45d5d3bebfb375025c5b2a358f2ff77e2e4b1106e266f0",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:c5bf3e395002936e99dbc15acd9f676c68fc1d6de2bd27b825b1f220f03cf3e2",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:54e99e37c6e0ccea85bf63e06a31f1d6be29293a7d843847244c327b94e0b4c2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42733,
+        "triangles": 43010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:681758129da97046a2840ec1a9cccc4f1729e2dbf737c3a78908f492eb3eec0d",
+      "hash": "sha256:2b236db7e934fd29c3991310f8082a4e78a56505608bf8df760168dcc1d55687",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:c5bf3e395002936e99dbc15acd9f676c68fc1d6de2bd27b825b1f220f03cf3e2",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:54e99e37c6e0ccea85bf63e06a31f1d6be29293a7d843847244c327b94e0b4c2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42733,
+        "triangles": 43010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:84f622df504feb7e95361d9500d299e56f033843a7da1d6b532a6c734fed0c6f",
+      "hash": "sha256:49b18c21ff95d920948f1b5fd1a5b58620fb753c23d510e7ba28b36286b59cac",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:c5bf3e395002936e99dbc15acd9f676c68fc1d6de2bd27b825b1f220f03cf3e2",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:54e99e37c6e0ccea85bf63e06a31f1d6be29293a7d843847244c327b94e0b4c2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42733,
+        "triangles": 43010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:079dd76d83c59a7b3d5a3542bd1ef7c9c49b63bf1e99068723d257ebb5884a44",
+      "hash": "sha256:dee7ca0bf802c2829183b1d81540019e929f3d1000d81417c3f106098a721cd4",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:c5bf3e395002936e99dbc15acd9f676c68fc1d6de2bd27b825b1f220f03cf3e2",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:54e99e37c6e0ccea85bf63e06a31f1d6be29293a7d843847244c327b94e0b4c2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42733,
+        "triangles": 43010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f6e45991293471ccd4098c6e2e4ada34e56130fd28d31acdb395fa16a09e5776",
+      "hash": "sha256:e6a3b209b7a4fc0c20fe3a05f922aa052616eec30df04774007fe2b3f66b3324",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39832,
+        "triangles": 40010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:78adb56e49dcb00f81d14a80d3c9e2c6a14839af6ca68d803fdb80c69088bad4",
+      "hash": "sha256:993c0c8f684e1e5b314d367807abff574ee477f60303ce8c6af513301cc497ad",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39832,
+        "triangles": 40010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ac9ee24992c5b70362b974f8bbd87e7465109cdf950a48755d203573c77c22e5",
+      "hash": "sha256:2fdb731299b6da6f832b174d0e43405725390846c80f8749f9b3d405c8ba33a2",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39832,
+        "triangles": 40010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b9ca922527beee91ad4b5022e3b6b2818f33b01bff73f79ff4a482e889b7661b",
+      "hash": "sha256:3aeb30dbf08e1302d97dc7498013231c5e3dddc69045b7158f793be8bdacecef",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39832,
+        "triangles": 40010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c1182c9f2618ac6d1ee4c6572d10be4c4503a027ef1ebdf9de4be6be9b67c519",
+      "hash": "sha256:1ddd8e123f5ff00a0aec010946e892cb7d5c377a1b220f4c8eb6cfe1000b5d1d",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33592,
+        "triangles": 33770,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-classical-front.png",
-      "hash": "sha256:f5cda37d278b78cf94954e2b04c6f375690154eafe5d4fc06959200d8b1dd2fb",
+      "hash": "sha256:0d560ab39492bc4bce432c1082430a85a7936187f633decbd6b01b9e7250134e",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-stairs-and-colonnades.png",
-      "hash": "sha256:27b46a2e2a548565e6861c34d0057a5fe71212a66eb8970e791d0fad2cdaba5e",
+      "hash": "sha256:a6ba24e755497026b7984ad82dd62a41c7d8f6cb79f3b63ab0ec1267145f118c",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-court-and-ranges.png",
-      "hash": "sha256:71ff2d8975611fe71fe6b22c761bc2e84ca5b93b491a04f32d1de79726f53088",
+      "hash": "sha256:d1bb926c490a358b09b78a0871cb41c6de6a434a6aa7a2c335f7e2f7c504abb4",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/falaknuma-palace-skyline.png",
-      "hash": "sha256:3a99e715dea04753d3332d25220d9c96b3015183470dfecd5d8edfcec00ec16e",
+      "hash": "sha256:8e5d363fc1fb6718ca7f4a62b4df69bc773516798853337eba9959191e263bca",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39832,
+        "triangles": 40010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/falaknuma-palace-district.png",
-      "hash": "sha256:9d1f2845b9eb2bdb396c3e5cdac6c7387a4fbf1e98d30d40b2d184ab0741d419",
+      "hash": "sha256:946bcc80e8a6f030070a32eb9b0fc35ac96f0b0e79e67e8362601fb477f7eb2c",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:c5bf3e395002936e99dbc15acd9f676c68fc1d6de2bd27b825b1f220f03cf3e2",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:54e99e37c6e0ccea85bf63e06a31f1d6be29293a7d843847244c327b94e0b4c2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42733,
+        "triangles": 43010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/falaknuma-palace-street.png",
-      "hash": "sha256:3498f5519e006b01ad1805dbe099479f4550ded8dc047a9c0b1f5a9b925e0a46",
+      "hash": "sha256:c06ef2a734b32fd21e74a430aea8e24c32884c73516f5db77a4ec88fcb22f05a",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:e06390f46179e95b2e965cdc5845ac39eaa3072ba4ef1590ae30d335899184d3",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:0a062649e0b0b9fe79ced8b6533223ebce61620329abd31300c3d902ab0713c1",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54456,
+        "triangles": 55010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/falaknuma-palace-closeup.png",
-      "hash": "sha256:f5cda37d278b78cf94954e2b04c6f375690154eafe5d4fc06959200d8b1dd2fb",
+      "hash": "sha256:0d560ab39492bc4bce432c1082430a85a7936187f633decbd6b01b9e7250134e",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:14265cbffe84b7990a42d6457024560581b9ef73b7b273dff15e42576aceb67f",
+      "hash": "sha256:c069d8e84e099539c3fce34f3d027a6dbec462bf070cebb117725a33698b0c90",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:2a697537a5b93491b7ca0aa4f263433e985c99b205f9fc108f776009f5e73129",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:e794775c625491f76733aa64026bf25b49c66214d9e502826e63d0b49e8781d8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39832,
+        "triangles": 40010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:681758129da97046a2840ec1a9cccc4f1729e2dbf737c3a78908f492eb3eec0d",
+      "hash": "sha256:2b236db7e934fd29c3991310f8082a4e78a56505608bf8df760168dcc1d55687",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:c5bf3e395002936e99dbc15acd9f676c68fc1d6de2bd27b825b1f220f03cf3e2",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:54e99e37c6e0ccea85bf63e06a31f1d6be29293a7d843847244c327b94e0b4c2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42733,
+        "triangles": 43010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:31a36b079d4c464de342970d8c0f880dc80859c6fd67809bb08d39b9a79f4b76",
+      "hash": "sha256:bdf8dca0f5be0204b43fca41b5280f68924751948b477b5df520956cc29e3544",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:e06390f46179e95b2e965cdc5845ac39eaa3072ba4ef1590ae30d335899184d3",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:0a062649e0b0b9fe79ced8b6533223ebce61620329abd31300c3d902ab0713c1",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54456,
+        "triangles": 55010,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b1f7f20295e9bcfb4158f99cba3150cd875bbd2ecf90fe549504cbaf20e1a7b8",
+      "hash": "sha256:45ecb4c20813b2e0b4eaddb7b4ade1976b6a12eada3f4282e720839eb3942da0",
       "state": {
         "assetId": "molen.worldgen.structure.falaknuma_palace",
-        "runtimeHash": "sha256:de70ed7c98868e319d251a3731d5b9201344320806ce0a6087dadba749782aa4",
-        "lodHash": "sha256:11f8ea599d0b7747346eae9c2b7891cc0a9865cd02bda45cf6bda8fcd568d8f0",
+        "runtimeHash": "sha256:1e7de567b436054f496eb79963cc98deb88ba538e4b1980dc2a0bf9625651896",
+        "lodHash": "sha256:202039c741e35042badc789b41edbe9cfd63b66d0a950250d6111db5b950269b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 72088,
+        "triangles": 80909,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tep/falaknuma_palace/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

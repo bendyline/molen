@@ -9,6 +9,10 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const source = new URL(
   '../../../content/worldgen/source/places/sq/sqc/cefalu_cathedral/',
@@ -998,10 +1002,10 @@ function build(out, d) {
   towers(out, face, d);
   apses(out, face, d);
 }
-export const buildCefaluSkyline = (o) => build(o, 0),
-  buildCefaluDistrict = (o) => build(o, 1),
-  buildCefaluStreet = (o) => build(o, 2),
-  buildCefaluCloseup = (o) => build(o, 3);
+export const buildCefaluSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildCefaluDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildCefaluStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildCefaluCloseup = layered((o) => build(o, 3), { over: LAYERS });
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],
@@ -1017,7 +1021,7 @@ export const cefaluStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

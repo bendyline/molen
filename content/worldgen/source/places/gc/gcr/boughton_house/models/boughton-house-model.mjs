@@ -9,6 +9,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['stone', 'wood'];
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -796,10 +800,10 @@ export function buildBoughtonHouse(target, _frame, lod = 3) {
   });
   part('mansard-dormers-stacks-west-balustrade-and-four-entry-treads', () => details(out, lod));
 }
-export const boughtonHouseSkyline = outward((o) => buildBoughtonHouse(o, null, 0), { maxTriangles: 1000 }),
-  boughtonHouseDistrict = outward((o) => buildBoughtonHouse(o, null, 1), { maxTriangles: 4000 }),
-  boughtonHouseStreet = outward((o) => buildBoughtonHouse(o, null, 2)),
-  boughtonHouseCloseup = outward((o) => buildBoughtonHouse(o, null, 3));
+export const boughtonHouseSkyline = layered(outward((o) => buildBoughtonHouse(o, null, 0), { maxTriangles: 1000 }), { over: LAYERS }),
+  boughtonHouseDistrict = layered(outward((o) => buildBoughtonHouse(o, null, 1), { maxTriangles: 4000 }), { over: LAYERS }),
+  boughtonHouseStreet = layered(outward((o) => buildBoughtonHouse(o, null, 2)), { over: LAYERS }),
+  boughtonHouseCloseup = layered(outward((o) => buildBoughtonHouse(o, null, 3)), { over: LAYERS });
 const cam = (q) => toWorld(q);
 export const boughtonHouseModel = {
   id: 'boughton_house',
@@ -811,7 +815,7 @@ export const boughtonHouseModel = {
   recipe: 'boughton-house-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: outward(buildBoughtonHouse),
+  build: layered(outward(buildBoughtonHouse), { over: LAYERS }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

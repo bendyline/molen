@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:522ac6c61978cd5d48f3869fac90506b352cb34b6d390df4c768cc5c83c4054e",
   "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -59,12 +66,12 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1045114522c2d5955b35e9e256a045ef5474169ae1469d0e12dc8dcd41348fa5",
-      "bytes": 1077344,
-      "gzipBytes": 336553,
-      "triangles": 14300,
-      "cpuBytes": 1073460,
-      "gpuBytes": 1073460,
+      "hash": "sha256:41307f28ce039fc829c96db04f035660187ca740f2f5c4be13b8a49501ac2152",
+      "bytes": 1077500,
+      "gzipBytes": 336580,
+      "triangles": 14302,
+      "cpuBytes": 1073616,
+      "gpuBytes": 1073616,
       "errorMeters": 0.29,
       "drawCalls": 3
     },
@@ -108,7 +115,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:812ae0111657ce4702545e0637f213b0d6a08b8103c7561ebee4428eb4c9e2db",
+      "hash": "sha256:53359168b4496a051043c7576614636fee197736772dae2030d87e767a965da6",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -118,7 +125,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -160,7 +167,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -179,7 +186,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:792aad1afeab995055d443368e2a41973cde3cb885fd2836cd331a58fea07362",
+      "hash": "sha256:daed63ed661c526ca9de3596a9c59908d9a41eb4404ea9466e8181eaaaabcab3",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -189,7 +196,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -231,7 +238,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -250,7 +257,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0cb07806ddbbc45f07e0e88a8c42579f8f60df83eb9d385bed0224eabf55c447",
+      "hash": "sha256:913e04e74a8a0991a819e4c96c9e86fc917c511954d26d09c4fb9226af206389",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -260,7 +267,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -302,7 +309,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -321,7 +328,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a46062767c1f377edb65299f650474b7326f745ed1131112a4cc4764d5494ae4",
+      "hash": "sha256:fa1dc5d1df074f88f985d38304c6c9330e408e9ceda45b423c839970a8f9444b",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -331,7 +338,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -373,7 +380,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -392,7 +399,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8b2a052ad3abdd095830b1f17f328b2f01e28c89c03a8367e955b41613bef180",
+      "hash": "sha256:89b07ad13510841930d186d4f458a71d527bdd8f904063b4b43900332b98c4ad",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -402,7 +409,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 27810,
+        "triangles": 28633,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -444,7 +451,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -463,7 +470,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ef8495404078c0ac9ec5c5e46720a9ba2eec9446eeabcabeb26aca934fba53b9",
+      "hash": "sha256:3954162101288961b7e0c32a3a69223a1fc6ca3f8aef5fdd6a5c9dcf45467741",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -473,7 +480,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 27810,
+        "triangles": 28633,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -515,7 +522,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -534,7 +541,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ff469eea2062e2430d947082e24d2200ea57bb87a6172402cc822513303a5020",
+      "hash": "sha256:274d603ee017b125e56d5cedf836d9864fa188027ca5fd8d3dc928c0e4a674b7",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -544,7 +551,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 27810,
+        "triangles": 28633,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -586,7 +593,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -605,7 +612,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f725bce42c205fb367e173a7d605fdfc4fad63f1acf0f192c86252698abe8875",
+      "hash": "sha256:d486b3924a780eef17034724b949fa8a2a1df929f3449ff6d692222008366a83",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -615,7 +622,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 27810,
+        "triangles": 28633,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -657,7 +664,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -676,7 +683,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3569525779ce40e8f429222dda0f5891be40b8109a1bfcac45df96f3cee50684",
+      "hash": "sha256:9d83d6809ddd58e30448cd38cc5d7a5acb69658d0cb8200288ea89b3ee18f010",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -686,7 +693,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 25038,
+        "triangles": 25861,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -728,7 +735,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -747,7 +754,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b627137a232e9b08d42b543bd04badf75fb49736ebb63a7a1045007d0ee84201",
+      "hash": "sha256:8457712c1ab145aec7232645d3061997eba94e123a4ef4b90fdc1a39359d5531",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -757,7 +764,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 25038,
+        "triangles": 25861,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -799,7 +806,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -818,7 +825,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:76203686d95348486120bd3dbda71f46e81abb93bc84e93290041c0c5fbe7c31",
+      "hash": "sha256:350449b7e86f990c2aeed33a029d7e30ddd8db4aa69cf10c2957fef04ab3e5e3",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -828,7 +835,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 25038,
+        "triangles": 25861,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -870,7 +877,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -889,7 +896,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:29680ebf7d909983f06a7caa0da494106de8d688ba5713c25f3478e4144996c4",
+      "hash": "sha256:4f01c5c50fb40e1bdbe480175a177823972805aff2e470562af4a3e18570a3fb",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -899,7 +906,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 25038,
+        "triangles": 25861,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -941,7 +948,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -960,7 +967,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f36ff858a6cc28422bc154eb820d5eb533c9cea5f7c9ec81d98d5e0871b2bea9",
+      "hash": "sha256:4a6f6b6a3d0be8ebddc0e370c89e4a9ff4d85dabbf629f303f08e772f39516e2",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -970,7 +977,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 18798,
+        "triangles": 19621,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1012,7 +1019,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1031,7 +1038,7 @@
     },
     {
       "path": "medium-fi/western-shore-and-basin.png",
-      "hash": "sha256:c745328241a69dac0b4c38151aff27760681db61050dd9a60de44ecf222396d4",
+      "hash": "sha256:514c9f474597de53e35a835a38faf1ed842cc580d95596b225d1a2e3dba7ab99",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -1041,7 +1048,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1083,7 +1090,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1102,7 +1109,7 @@
     },
     {
       "path": "medium-fi/northeast-cove.png",
-      "hash": "sha256:8e65e967fc90a8bdb5f3bf128bae56a9103e2f62a75227e33739194f59ab72b0",
+      "hash": "sha256:f81083eccc98774ec2293622f376ec585543d4055971eeade5d43a2a39bb585e",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -1112,7 +1119,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1154,7 +1161,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1173,7 +1180,7 @@
     },
     {
       "path": "medium-fi/inshore-waterline.png",
-      "hash": "sha256:8cdc2e1ea291c4a5b1db755af6584325a57085c395984ab4d5a97f420a5337a7",
+      "hash": "sha256:bac4ea97693eea9b85aeedc7b28f23035b76be23710697a17569b73840bfd74b",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -1183,7 +1190,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1225,7 +1232,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/east-folded-beds.png",
-      "hash": "sha256:84175a4a2215af66fe3b483191ad0ea970f1275950101e30cb099c4a206a7a8e",
+      "hash": "sha256:ec5437fe939c85755fa17506b4b70ae3b0e47d11f57b3ef485647813899c2ecc",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1296,7 +1303,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1315,7 +1322,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4c2d01351cc5d7a812c2ae39c248793151e384d62d3959b35d86dd7f90206e69",
+      "hash": "sha256:cf43a0bb40ab7aec5d0f82e1b5e79a73d438aefb8e4fd187d610f572410b89d4",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -1325,7 +1332,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 25038,
+        "triangles": 25861,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1367,7 +1374,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1386,7 +1393,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ef8495404078c0ac9ec5c5e46720a9ba2eec9446eeabcabeb26aca934fba53b9",
+      "hash": "sha256:3954162101288961b7e0c32a3a69223a1fc6ca3f8aef5fdd6a5c9dcf45467741",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -1396,7 +1403,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 27810,
+        "triangles": 28633,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1438,7 +1445,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1457,17 +1464,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ffd7bc3231b4f4c29d9a9d05c9b2000514476237ee69038c3e711f022fdb4da1",
+      "hash": "sha256:e6786ff5ca1bf9655b7b973478c5374916a443aefa75153a224a82a6cec36e56",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
-        "lodHash": "sha256:1045114522c2d5955b35e9e256a045ef5474169ae1469d0e12dc8dcd41348fa5",
+        "lodHash": "sha256:41307f28ce039fc829c96db04f035660187ca740f2f5c4be13b8a49501ac2152",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 38362,
+        "triangles": 39187,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1509,7 +1516,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1528,7 +1535,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2469f54da31b7147ae05b799ea60354dac0620dfd582c6cebd56717a9119450c",
+      "hash": "sha256:5d89f417112e2b94918f84f9912634c16885d880f3af3bc10d2dd0a7214b2e80",
       "state": {
         "assetId": "molen.worldgen.structure.stair_hole_lulworth",
         "runtimeHash": "sha256:0bf378f2b97ed2c255460d1d570fad18a674d43b44f9d6b02fc66cc0a3c60bd4",
@@ -1538,7 +1545,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58414,
+        "triangles": 59237,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gby/stair_hole_lulworth/terrain-review.terrain.json",
@@ -1580,7 +1587,7 @@
           "holes": 4,
           "triangles": 313,
           "shorelineCutouts": true,
-          "bankTriangles": 216
+          "bankTriangles": 2578
         },
         "cameraYaw": 0,
         "reflections": "none",

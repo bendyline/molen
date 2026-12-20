@@ -6,6 +6,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.89, metallic: 0 },
@@ -201,7 +202,7 @@ function build(out, options) {
   pyramid(out, options.seams);
 }
 
-export const buildSkyline = (out) => build(out, levels.skyline);
-export const buildDistrict = (out) => build(out, levels.district);
-export const buildStreet = (out) => build(out, levels.street);
-export const buildCloseup = (out) => build(out, levels.closeup);
+export const buildSkyline = layered((out) => build(out, levels.skyline), { grade: 0 });
+export const buildDistrict = layered((out) => build(out, levels.district), { grade: 0 });
+export const buildStreet = layered((out) => build(out, levels.street), { grade: 0 });
+export const buildCloseup = layered((out) => build(out, levels.closeup), { grade: 0 });

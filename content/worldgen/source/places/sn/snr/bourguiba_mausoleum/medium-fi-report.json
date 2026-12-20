@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-    "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df"
+    "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d"
   },
-  "sourceHash": "sha256:04582156cbd93f1de296005528b46ffe1f5eca0f371cdda75456cc3aa9431006",
-  "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:8572b585fe1c3e5a54a980f3de671569642520fa4b84c007d07ef3bdcaa6a2f8",
+  "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
-      "bytes": 76580,
-      "gzipBytes": 21464,
-      "triangles": 951,
-      "cpuBytes": 70436,
-      "gpuBytes": 70436,
+      "hash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
+      "bytes": 82492,
+      "gzipBytes": 23703,
+      "triangles": 1000,
+      "cpuBytes": 76344,
+      "gpuBytes": 76344,
       "errorMeters": 1.24,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fab25e4a1c10f9962653fab4d55989eaefb1e5a8fdfe158816bf1c07fc748a69",
-      "bytes": 221544,
-      "gzipBytes": 59739,
-      "triangles": 2916,
-      "cpuBytes": 214168,
-      "gpuBytes": 214168,
+      "hash": "sha256:1281aafcdc81fac3c2d539f70f070d873630feaafad7b1c76faf4ca9daa6b2d1",
+      "bytes": 276040,
+      "gzipBytes": 73625,
+      "triangles": 3622,
+      "cpuBytes": 268660,
+      "gpuBytes": 268660,
       "errorMeters": 0.65,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7fe611740aaacb10c1e5549767f880c5325ea9449a83fa95f5c88c9175a27a02",
-      "bytes": 708328,
-      "gzipBytes": 193845,
-      "triangles": 9448,
-      "cpuBytes": 700912,
-      "gpuBytes": 700912,
+      "hash": "sha256:f669a99560803f96ec4c6c877ea02ecb2ae7df994d53e8dbb9d09b99110b19a4",
+      "bytes": 946028,
+      "gzipBytes": 268218,
+      "triangles": 12507,
+      "cpuBytes": 938612,
+      "gpuBytes": 938612,
       "errorMeters": 0.28,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
-      "bytes": 935912,
-      "gzipBytes": 258745,
-      "triangles": 12602,
-      "cpuBytes": 928492,
-      "gpuBytes": 928492,
+      "hash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
+      "bytes": 1261676,
+      "gzipBytes": 380874,
+      "triangles": 16799,
+      "cpuBytes": 1254236,
+      "gpuBytes": 1254236,
       "errorMeters": 0.08,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:66504fa0698e05b1860db744511d25dd860b007dc6aa4da1446ad3ecb74173a1",
+      "hash": "sha256:3a7e0b8a55880b46b987bcd24add07dc805c6f40b7d5f599bed285c086a5a88a",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7f9fa5b0564b81a55dae25c6407c0f03be4c2086d5cf3fceaa908555415315eb",
+      "hash": "sha256:fef03c9452077568cc7516faafbcd669f565bc9041982b169ce22dbe1f26f5ad",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:56fce87171783f41dd8cf73894c6c90804423a310467386f5ffe49eca31d1440",
+      "hash": "sha256:7b1009cf28da53e2cac1ce493171e9cb0ab34f868b7bb39fec9c0a5bec816496",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0f2751e8e389d275c0b7786701b76df2eab2cb0846991e0fef8a028bcd6bfcd9",
+      "hash": "sha256:9a008318fcc6b1f0e1b1d374cf5ba33805a2cf68623c56cbf56044db9b70de5a",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:5498051e94bde2e88b9df4a983bbb2010f6f62dc277c557d2ec102d69a0c2dd5",
+      "hash": "sha256:de4a896cd9b4e9dac37b7527de5d4f7c5c807ceb66c1fc28f61200ec7c0223b8",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:fab25e4a1c10f9962653fab4d55989eaefb1e5a8fdfe158816bf1c07fc748a69",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:1281aafcdc81fac3c2d539f70f070d873630feaafad7b1c76faf4ca9daa6b2d1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41926,
+        "triangles": 42632,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:272b427d0ccebc3644ddbd578f73a3a76402bfe369d8e47f4c50099ba8f04a97",
+      "hash": "sha256:993887248700810d02847e8973ce459e11d7122bfb0d00fa5cd9a6148b08c775",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:fab25e4a1c10f9962653fab4d55989eaefb1e5a8fdfe158816bf1c07fc748a69",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:1281aafcdc81fac3c2d539f70f070d873630feaafad7b1c76faf4ca9daa6b2d1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41926,
+        "triangles": 42632,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9903828b2f02f023b61611a6e851ae00e7628f3e30855bccc15a09abbf28259e",
+      "hash": "sha256:317eada22175699d6a0c8a768f4274e3f69da10fd50fd93c7bcdbf72db5d917b",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:fab25e4a1c10f9962653fab4d55989eaefb1e5a8fdfe158816bf1c07fc748a69",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:1281aafcdc81fac3c2d539f70f070d873630feaafad7b1c76faf4ca9daa6b2d1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41926,
+        "triangles": 42632,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2b2343bf5150973b1871d9d36d0dcf9fd7b3d83b58ebc47635246bfa6c7659e9",
+      "hash": "sha256:abb5e09cd04c83987b34e1dfa99ebb5c097410e2e9713075d755840288341467",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:fab25e4a1c10f9962653fab4d55989eaefb1e5a8fdfe158816bf1c07fc748a69",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:1281aafcdc81fac3c2d539f70f070d873630feaafad7b1c76faf4ca9daa6b2d1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41926,
+        "triangles": 42632,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9866b20da391d2220495cc80081f974746273cedd013bbcfac772f8f32e0a958",
+      "hash": "sha256:ab97045a201b43e59a450fda84541e470f799a362d30f9a877e9b5338d680c3d",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39961,
+        "triangles": 40010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3d072dc7886aeafb74c9b6d5316b3332e154a1dd4f7eb3fff8029eee7173df3c",
+      "hash": "sha256:728fb98be1de927d29b0bcd140ebf198b9683840fbb8da7763d7aa5546eaac8f",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39961,
+        "triangles": 40010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a05b667092b1c87e3d58f3e947c523697bd5fd0d1d77f66c4072208107bb824e",
+      "hash": "sha256:101cdd28ab1f1d4c9f53beac3f01298f1357cadd310350e1bc7b6381b94bcdae",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39961,
+        "triangles": 40010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8380d48a326847bcc29b0850be29368a63d8c26f2a578d023b2b574c370ecc3e",
+      "hash": "sha256:037ddb8b0dad3abd71baf0e018f1869677451cb941a732f94169c5577d519446",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39961,
+        "triangles": 40010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d2fc57f43b3caa0c3fbc1d744f6536fe4813505bab232152c04fa30f72313780",
+      "hash": "sha256:bf5e38c841737fd6e6cebb062dda574725d9a2d442809f4cc01196b99b4c4e53",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33721,
+        "triangles": 33770,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paired-minarets-and-gold-dome.png",
-      "hash": "sha256:28d2d414af2970a6613f081f9e4e76a828ba151028d72d041911ebed8eabf8d4",
+      "hash": "sha256:c6a4a341d75e7d3b630571b1899e2585f2d30ca236a6891fa5fc5348cfa46522",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/court-arcades-and-side-cupolas.png",
-      "hash": "sha256:04fdbfb50d7319a0896ab6006ed095de9058b645a7b2e37d9b2b5cc7b40e251b",
+      "hash": "sha256:9b386f05b0cdfe3384f4abd51b4cf20b88b4b8eb29977f63c0b1628355430e8a",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-filigree-and-stairs.png",
-      "hash": "sha256:99ecbce3f2f8cc96aaa9a8ec170caba63cf64c3ed9dcf340a4c43e37401162a5",
+      "hash": "sha256:408d31549d5a46897fd89d9c9940c4cff281d219a97c1a23df260160450cbc04",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bourguiba-mausoleum-skyline.png",
-      "hash": "sha256:2f69d48b7c510b60c5d1e600750a4c0f60f38e1efa7d764a7a61567a5e82d5e1",
+      "hash": "sha256:022c00787f9b78ec2d02bb4a2e12d59b0978abed0f1ea8c774f6879ea84025b4",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39961,
+        "triangles": 40010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bourguiba-mausoleum-district.png",
-      "hash": "sha256:5dec99c1dcffb8d82b7e4ed48840509a3f0cdaa6d65954bd149a8872433e4aa8",
+      "hash": "sha256:8b0fe4bfeaa38834a12a0200574b613030558a7dcf28462c32e051951ea51f53",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:fab25e4a1c10f9962653fab4d55989eaefb1e5a8fdfe158816bf1c07fc748a69",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:1281aafcdc81fac3c2d539f70f070d873630feaafad7b1c76faf4ca9daa6b2d1",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41926,
+        "triangles": 42632,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bourguiba-mausoleum-street.png",
-      "hash": "sha256:9c1800a7bee403dde63ff5eb9e07902cd209dd9bde483f6028cce590be3460da",
+      "hash": "sha256:41a0e19412504560218efedc07f80e3b09e71fa04710235cb25b57be556297f4",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:7fe611740aaacb10c1e5549767f880c5325ea9449a83fa95f5c88c9175a27a02",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f669a99560803f96ec4c6c877ea02ecb2ae7df994d53e8dbb9d09b99110b19a4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48458,
+        "triangles": 51517,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bourguiba-mausoleum-closeup.png",
-      "hash": "sha256:45bd9c39417419497d369b5ea808ed7d754c1fa083af8dd54282be30426e5537",
+      "hash": "sha256:1a155f658d8aba0b3827e56815407b534ee094d5f05d2527d78b3d927d53628e",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2f37efe5b6e90a09d6a22b43c3064641bed9f290cec650583ff0a550092aead7",
+      "hash": "sha256:3d3ce180631fc710c940c05aae50e3bac09d98c87d93bd9ac65d9c8d19e1a56e",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:992a792ec6a34c397d7e415cbd1801746842a3a0701960363b1bec16e5aed969",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f8ede232edb170b4848071d379c00c0f94713382d798263d8400f989e0be522a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39961,
+        "triangles": 40010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:272b427d0ccebc3644ddbd578f73a3a76402bfe369d8e47f4c50099ba8f04a97",
+      "hash": "sha256:993887248700810d02847e8973ce459e11d7122bfb0d00fa5cd9a6148b08c775",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:fab25e4a1c10f9962653fab4d55989eaefb1e5a8fdfe158816bf1c07fc748a69",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:1281aafcdc81fac3c2d539f70f070d873630feaafad7b1c76faf4ca9daa6b2d1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41926,
+        "triangles": 42632,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6bcf86db5cd7e6d7525684eb990691a7022221d777bc08784de54a6ce9f3c289",
+      "hash": "sha256:e82ef3809144074420e4222f149155c514c0bf99a4a258bd92495ec25457f08a",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:7fe611740aaacb10c1e5549767f880c5325ea9449a83fa95f5c88c9175a27a02",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:f669a99560803f96ec4c6c877ea02ecb2ae7df994d53e8dbb9d09b99110b19a4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48458,
+        "triangles": 51517,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c3cdcc27293e57da61dfbe65862d24a79b37e41ae689b8b0a4b3fc8bb451a90a",
+      "hash": "sha256:115c70a76e3613f273962931dd5c6cd9c2fe705e4337c9799249aaf7c7911090",
       "state": {
         "assetId": "molen.worldgen.structure.bourguiba_mausoleum",
-        "runtimeHash": "sha256:ac0586ac1672e07e5e496db4f3baa8a2bf73c5894d65c00d30b12522e40012df",
-        "lodHash": "sha256:f3e7028efe07c7720f6ba9749bb8a6f761cd34c543b575594a8567190bd36066",
+        "runtimeHash": "sha256:81586ba194bd398c9637289f25535d757e7fc3d2b7cb0256b6800aee4d1bf31d",
+        "lodHash": "sha256:3fb5d42c7a86c3525432d0ecfb22b4d4274e14ea63f8cf2c5ac6489f5a699be9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51612,
+        "triangles": 55809,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/bourguiba_mausoleum/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -12,4 +12,4 @@ Models the standalone control tower. The adjacent long pit garages and the separ
 
 The inset stair framing and facade colors follow the 2008 photograph. Rear openings, small equipment and exact floor heights are approximate.
 
-Build: `node content/worldgen/source/places/xn/xn7/motegi_control_tower/models/generate-motegi-control-tower.mjs`. Add `--check` to verify exact regeneration. 2484 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn7/motegi_control_tower/models/generate-motegi-control-tower.mjs`. Add `--check` to verify exact regeneration. 3036 triangles; 6 materials; no embedded photographs.

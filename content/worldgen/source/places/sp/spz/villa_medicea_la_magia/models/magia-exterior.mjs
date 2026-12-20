@@ -18,6 +18,7 @@ import {
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wall: surface('wall', 'plaster_lime', 0.94),
@@ -688,8 +689,8 @@ function build(out, lod) {
   courtyard(out, lod);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered((out) => build(out, 0));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

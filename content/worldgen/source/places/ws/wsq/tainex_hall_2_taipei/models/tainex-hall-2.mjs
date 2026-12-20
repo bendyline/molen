@@ -10,6 +10,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_stainless_beadblasted', roughness: 0.7, metallic: 0.23 },
@@ -264,7 +265,7 @@ function build(out, options) {
   conference(out, options);
 }
 
-export const buildSkyline = outward((out) => build(out, detail.skyline));
-export const buildDistrict = outward((out) => build(out, detail.district));
-export const buildStreet = outward((out) => build(out, detail.street));
-export const buildCloseup = outward((out) => build(out, detail.closeup));
+export const buildSkyline = layered(outward((out) => build(out, detail.skyline)));
+export const buildDistrict = layered(outward((out) => build(out, detail.district)));
+export const buildStreet = layered(outward((out) => build(out, detail.street)));
+export const buildCloseup = layered(outward((out) => build(out, detail.closeup)));

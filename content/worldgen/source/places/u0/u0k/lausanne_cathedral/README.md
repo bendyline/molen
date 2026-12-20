@@ -18,7 +18,7 @@ Six existing shared 256-square continuous limestone, sandstone, ceramic tile, sl
 
 ## Model and axes
 
-10,236 triangles; 30,708 vertices; 7 material groups; 1,232,540 bytes. Native bounds: -49.374, -5.649, -20.804 to 49.405, 80.100, 20.845. Source hash: `sha256:6d7e73c8cb680ddf6c24c5795a764f5cb6ea688deeedc176f43c20aa22044812`.
+10,246 triangles; 30,738 vertices; 7 material groups; 1,233,740 bytes. Native bounds: -49.374, -5.649, -20.804 to 49.405, 80.100, 20.845. Source hash: `sha256:ae7ff78d6bb99dee9cf3fa3f46615d7400426467ff43fda6f5c97391919137d2`.
 
 {"x":"east toward rounded choir","y":"up","z":"south toward rose and painted porch"}
 

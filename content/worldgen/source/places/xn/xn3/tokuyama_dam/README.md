@@ -18,4 +18,4 @@ OnlyfiveexactpublishedQualla先従隗始Own/selfCC0 originals individuallyinspec
 
 Independent1600m129x129field/16641samples/sixoriginalrawtiles frozen before allfloors/sections/geometry. Primarycrest406m/foundation245m remain independentstructural references relativefixed371.0968m provider datum; no terrainfit. Exactabutment/footing/waterline/thresholdcontact unresolved, originalfield immutable/geographicpreview/replaceFootprintfalse. Diagnosticflatground cannot seat allslopingdamsections, originalsourcefield inspectedseparately.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tokuyama_dam`. Add `--check` to verify exact regeneration. 12755 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tokuyama_dam`. Add `--check` to verify exact regeneration. 12794 triangles; 5 materials; no embedded photographs.

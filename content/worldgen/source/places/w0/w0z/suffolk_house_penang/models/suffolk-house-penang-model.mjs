@@ -11,6 +11,10 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['stone'];
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -375,10 +379,10 @@ function build(out, level) {
   }
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = layered((out) => build(out, 0), { over: LAYERS });
+export const district = layered((out) => build(out, 1), { over: LAYERS });
+export const street = layered((out) => build(out, 2), { over: LAYERS });
+export const closeup = layered((out) => build(out, 3), { over: LAYERS });
 
 const recipe = 'suffolk-house-penang-model.mjs';
 const camera = [-36, 26, 45],

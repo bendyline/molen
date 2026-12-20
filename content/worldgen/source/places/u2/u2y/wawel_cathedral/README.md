@@ -16,7 +16,7 @@ Six existing shared256-square limestone/brick/slate/copper/raw-stone/wood graphs
 
 ## Model and axes
 
-17,476 triangles; 52,428 vertices; 8 material groups; 2,101,792 bytes. Native bounds: -43.000, -3.528, -31.545 to 39.912, 48.200, 19.872. Source hash: `sha256:816765b11c4bb87a2e62048100e205957a72193561ba5464ad035bbb1add5a79`.
+17,491 triangles; 52,473 vertices; 8 material groups; 2,103,592 bytes. Native bounds: -43.000, -3.528, -31.545 to 39.912, 48.200, 19.872. Source hash: `sha256:626a63a9e5f96040aa8659e313db394a75f993e95c3a5d3f3aa7b3435469a43a`.
 
 {"x":"east along cathedral toward choir","y":"up","z":"south toward domed chapels"}
 

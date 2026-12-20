@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.nara_hotel_main_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-    "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7"
+    "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a"
   },
-  "sourceHash": "sha256:ec9dddff4d12f6343ca83bfc6dee97e055411f40415cb5990830881981b207e3",
-  "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:224ed6b28c0b412d7b6f7ddc0f127c4d433f88fb09cee4ae427b06696a66d02f",
+  "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
-      "bytes": 76932,
-      "gzipBytes": 17660,
-      "triangles": 874,
-      "cpuBytes": 70836,
-      "gpuBytes": 70836,
+      "hash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
+      "bytes": 88200,
+      "gzipBytes": 20992,
+      "triangles": 1000,
+      "cpuBytes": 82104,
+      "gpuBytes": 82104,
       "errorMeters": 0.79,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c526b25c48a975dd0cfab2470394f0c4540e5c1855eb8458235171d6c9aadeba",
-      "bytes": 269208,
-      "gzipBytes": 57465,
-      "triangles": 3330,
-      "cpuBytes": 263052,
-      "gpuBytes": 263052,
+      "hash": "sha256:5f6bb662a3d527a83fccc2a5c0fe22f1780682ca38f9e952153176eaff529f18",
+      "bytes": 306132,
+      "gzipBytes": 66646,
+      "triangles": 3765,
+      "cpuBytes": 299972,
+      "gpuBytes": 299972,
       "errorMeters": 0.38,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1480009574e29111d4ea540b57ba39d241bb3d43b134ef64429c9b48cc217d34",
-      "bytes": 1206468,
-      "gzipBytes": 254030,
-      "triangles": 15456,
-      "cpuBytes": 1200276,
-      "gpuBytes": 1200276,
+      "hash": "sha256:f76e3630bb3227276cb27fd5e4a4c1841f1762b09d77714367dc7c4829a387df",
+      "bytes": 1258444,
+      "gzipBytes": 270091,
+      "triangles": 16000,
+      "cpuBytes": 1252248,
+      "gpuBytes": 1252248,
       "errorMeters": 0.17,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
-      "bytes": 1426724,
-      "gzipBytes": 294977,
-      "triangles": 18300,
-      "cpuBytes": 1420524,
-      "gpuBytes": 1420524,
+      "hash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
+      "bytes": 1857260,
+      "gzipBytes": 403566,
+      "triangles": 23647,
+      "cpuBytes": 1851056,
+      "gpuBytes": 1851056,
       "errorMeters": 0.06,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:05b7b70211d06bd35d6003273bcca949fb4c7134e2babd28c6bf702fabb2b44b",
+      "hash": "sha256:f4a032efe07b2a84ef55002c8863b4ee95e8b1c064bd66553839425d3fd1b82a",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:26a0c6f6a2b7df624576a8a6a0a857d943636c81b8f2937e018d760b56b6ec7b",
+      "hash": "sha256:44f390c8e8044d6a7a903a4c2fb98a1cc605691e466ce672af407c0be4f83010",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2850105e09aeb683fbd92c3b22871380b801a42e84713f27bbdaafbe05137d52",
+      "hash": "sha256:a3f19c4721848389286dc37d661d41584fd89483972ef76a25d16de32d66db49",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1185561479b7f1b1b91c6218bbbc48de2ae60edcb21aeae97c535f7658574816",
+      "hash": "sha256:7f8f44dcf4030717b529c6803ff41598d4c4d032a673c0b5e5992d1a804b45ee",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:df3556ca95ece70dab835afad0b4448c93068eb075a268ff18621661abaca96c",
+      "hash": "sha256:f79b37442a04fd5cbf8e30ed28327f0403fc37f6124b0aa98b565dec0cabddec",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:c526b25c48a975dd0cfab2470394f0c4540e5c1855eb8458235171d6c9aadeba",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:5f6bb662a3d527a83fccc2a5c0fe22f1780682ca38f9e952153176eaff529f18",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42340,
+        "triangles": 42775,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:faffec64574f0901778dfee206845612c731dac40fa0ba8eff9fd2d651eda333",
+      "hash": "sha256:1b333bf703f5c5d1815ad6a3af8147983821377932da31236a196d81ee3a8361",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:c526b25c48a975dd0cfab2470394f0c4540e5c1855eb8458235171d6c9aadeba",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:5f6bb662a3d527a83fccc2a5c0fe22f1780682ca38f9e952153176eaff529f18",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42340,
+        "triangles": 42775,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:662bc1c68855981712bfb6e40b50ca297671cd3db6079479945fe8372b1e88ce",
+      "hash": "sha256:74ddcd51fc61de8caf0dbf70c0718618040a1a225c7cf2fae4ac6cb8577b4fa6",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:c526b25c48a975dd0cfab2470394f0c4540e5c1855eb8458235171d6c9aadeba",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:5f6bb662a3d527a83fccc2a5c0fe22f1780682ca38f9e952153176eaff529f18",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42340,
+        "triangles": 42775,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fe1171aeb99ccbe7580be92a48e9029abbdabc0d86c26e17812b9d1a5ba3250b",
+      "hash": "sha256:7bf879758dce1ece37d7e3df9670f72bdbde46cd041796a51781c939b79cae9e",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:c526b25c48a975dd0cfab2470394f0c4540e5c1855eb8458235171d6c9aadeba",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:5f6bb662a3d527a83fccc2a5c0fe22f1780682ca38f9e952153176eaff529f18",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42340,
+        "triangles": 42775,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:97940d96c29365d91bf6da483f8121619a540f70420d3f24bd87bb10940be7ca",
+      "hash": "sha256:4377015c60ea1c3482e604b6f3411d390f2ef319de938a74ab565d285c68ed11",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39884,
+        "triangles": 40010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:47bdd8abb287f969549a4e9555789b8669634c351fc9f6b01f9815537e7fa45d",
+      "hash": "sha256:5cfc148926b59b884b2512301888bcb979088402c4a231c3c2c30fd0be5527d0",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39884,
+        "triangles": 40010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5604e969a6ef28849c0da9309f3b9ae072591738abef904b1e5b62649969f06f",
+      "hash": "sha256:330b7c97a3431d8abbb400b972a5106560204932715af531a51236d609660122",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39884,
+        "triangles": 40010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:85d010ead77edce72be85834d52e61d8a508e243193afb0464dcac11d1626f77",
+      "hash": "sha256:87e4f23597a89b618b2cb7a363e753417aaa2c0eecfaaac17fcdfdf50070ddb4",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39884,
+        "triangles": 40010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:af7d30726c6910884241ac3cc3191b8184cac40ab3f00331eedcda08efccfdeb",
+      "hash": "sha256:a80dcdf3e45d9bf066017e3dda510c7876f783df997904e1a7355c7ba82c8f5c",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33644,
+        "triangles": 33770,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carriage-court-and-irimoya-roofs.png",
-      "hash": "sha256:636f67ff1778070b0a470d20e410cfaeafda4f7d9a4b22e4fa9d3e12ff9e2696",
+      "hash": "sha256:74add636f8f0a9bd54a5e744b173dff98e17d4a7967dfabd99ef2b25b887ec89",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carriage-porch-and-timber-grid.png",
-      "hash": "sha256:8ace79952d8ea741c674866c6923822cd28b8a56831f8b6c73c3d012d2e61585",
+      "hash": "sha256:e2de10861e87bd20e81fc2971964f53a609595da679a5ddf7cfea45c43e112da",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pond-side-wing-profile.png",
-      "hash": "sha256:0424ed12a8a8c8dc86f351fe489b30f31184adb196fa7d9ee1076ade5f3fc93a",
+      "hash": "sha256:be8f90985e2fe6b3346ccf77b77eef600fdb4d31d122c474ac0404a9e434d87f",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nara-hotel-main-building-skyline.png",
-      "hash": "sha256:8cc9ac7d3700736098fb9a51e43fa22c2b0b4d979086ed4e96d957aa5a347034",
+      "hash": "sha256:043da61191e66f0bae732c923895002346ddcdfa2811c777703e46922ef47aec",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39884,
+        "triangles": 40010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nara-hotel-main-building-district.png",
-      "hash": "sha256:85c39e34656e4c930ab48d0c89f089c68a1522013db62a4bab6d27e2705fcf0a",
+      "hash": "sha256:fe23d0221253383adf228bdb6c569ddef80cc7ce014aaba6ed58e63dd6cd3625",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:c526b25c48a975dd0cfab2470394f0c4540e5c1855eb8458235171d6c9aadeba",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:5f6bb662a3d527a83fccc2a5c0fe22f1780682ca38f9e952153176eaff529f18",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42340,
+        "triangles": 42775,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nara-hotel-main-building-street.png",
-      "hash": "sha256:996c5f66910c724fd575aa84c5087c6f6980b29b5d454003dd1528be3b38da7e",
+      "hash": "sha256:517cc2256126f02a4b59c08760b318c43826db5e5f119091cbe90ce492bae24a",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:1480009574e29111d4ea540b57ba39d241bb3d43b134ef64429c9b48cc217d34",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:f76e3630bb3227276cb27fd5e4a4c1841f1762b09d77714367dc7c4829a387df",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54466,
+        "triangles": 55010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nara-hotel-main-building-closeup.png",
-      "hash": "sha256:f9df6c6be1cd817b68967985c0a66d32b32d83f7f004bc89069c30a18de4e0bf",
+      "hash": "sha256:112edf0c4056a7bda52e64672a1a76b489221353dd335619fff344bab715cd01",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f019b8c305839fd522d8818fd48ab50c88fc5e7cf8d50b57f9c22d6ae575495f",
+      "hash": "sha256:ef4084da094b2157db09d8540d34d871132616e87536ca86e85719a4acd9b12d",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:27adc4d128b1c91d0137276d1585d41eaac7bf296bc3a9ce6a2ca8509b14275d",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:2ab44b6510b8b16e7229920b6f97471db8b296fdb5ea498e62e3f659593f55f8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39884,
+        "triangles": 40010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:faffec64574f0901778dfee206845612c731dac40fa0ba8eff9fd2d651eda333",
+      "hash": "sha256:1b333bf703f5c5d1815ad6a3af8147983821377932da31236a196d81ee3a8361",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:c526b25c48a975dd0cfab2470394f0c4540e5c1855eb8458235171d6c9aadeba",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:5f6bb662a3d527a83fccc2a5c0fe22f1780682ca38f9e952153176eaff529f18",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42340,
+        "triangles": 42775,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:dc2540221de3211a8e1a322196c405a22f881bada0c827949ac3ced070a3057a",
+      "hash": "sha256:64127dc7dce8081681f86e42c42c97787ea19d8a93fcbeafe16f914c237b5060",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:1480009574e29111d4ea540b57ba39d241bb3d43b134ef64429c9b48cc217d34",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:f76e3630bb3227276cb27fd5e4a4c1841f1762b09d77714367dc7c4829a387df",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54466,
+        "triangles": 55010,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bf5f8fc5071768c4e983902467e7b79192921a6cbe40d47d1373e033ee3edebe",
+      "hash": "sha256:63b46e5901e19a6053ed8961bd963c3740a7f1e78c79821c7e34b62ec414bf08",
       "state": {
         "assetId": "molen.worldgen.structure.nara_hotel_main_building",
-        "runtimeHash": "sha256:000229d92f12039d5debdaa41285a51a11a8fad480af07091911c59a809474c7",
-        "lodHash": "sha256:4ea0efd40a6fa1247cb4e92806a258553543cc0b1aeb269983b98cda0f38317e",
+        "runtimeHash": "sha256:d9896da747764880d301e465f28d133931b17aefedc15181de0a7b92160d001a",
+        "lodHash": "sha256:00c3cbf5e85a053587e0a3bc681bd67c33d72204171bce394ba9d5190019fbf8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57310,
+        "triangles": 62657,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

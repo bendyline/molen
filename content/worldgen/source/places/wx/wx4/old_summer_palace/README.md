@@ -14,4 +14,4 @@ The standing fragments, carved shapes and collapsed courses follow the surviving
 
 The original terrain preserves the broad site grade. Low ruin platforms reproduce above-ground shapes. Lost fountains, bronze sculpture, original palace interiors and temporary visitor barriers are outside the modeled scope.
 
-Build: `node content/worldgen/source/places/wx/wx4/old_summer_palace/models/generate-old-summer-palace.mjs`. Add `--check` to verify exact regeneration. 6451 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/wx/wx4/old_summer_palace/models/generate-old-summer-palace.mjs`. Add `--check` to verify exact regeneration. 6457 triangles; 5 materials; no embedded photographs.

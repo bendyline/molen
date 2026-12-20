@@ -15,7 +15,7 @@ Five existing cached256-square ashlar,continuous limestone,ceramic tile,standing
 
 ## Model and axes
 
-34,109 triangles; 102,327 vertices; 7 material groups; 4,097,232 bytes. Native bounds: -30.804, -0.634, -20.972 to 30.852, 59.450, 20.592. Source hash: `sha256:8b386a2a34b87de69be43a066f594c23b8ec3fafe75df2f85ad0a082710a842e`.
+34,381 triangles; 103,143 vertices; 7 material groups; 4,129,872 bytes. Native bounds: -30.804, -0.634, -20.972 to 30.852, 59.450, 20.592. Source hash: `sha256:173235195c750bda79b46dbe0cd98224a71dd05f1b0b8efb4196bdf09bf72317`.
 
 {"x":"east toward polygonal choir","y":"up","z":"south toward lower western tower"}
 

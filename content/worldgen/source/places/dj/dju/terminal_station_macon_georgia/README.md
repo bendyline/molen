@@ -14,4 +14,4 @@ The main elevation is represented in restored historic form. The relief carvings
 
 The model ends at the surviving headhouse and attached ranges. Platforms, transit staging and adjoining rail structures are outside its scope.
 
-Build: `node content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/models/generate-terminal-station-macon-georgia.mjs`. Add `--check` to verify exact regeneration. 5586 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/models/generate-terminal-station-macon-georgia.mjs`. Add `--check` to verify exact regeneration. 5682 triangles; 6 materials; no embedded photographs.

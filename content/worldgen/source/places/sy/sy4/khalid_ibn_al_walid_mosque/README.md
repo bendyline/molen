@@ -20,4 +20,4 @@ Upper roof/dome sections, heights, window/merlon census, hidden rear, minaret ba
 
 Independent400m field/16641samples/two rawtiles frozen before all structural sections. Fixed500.642m provider datum and+2.5m structural floor are unsurveyed reference estimates. Source ground/height PNG/rawtiles unchanged; exact footing/threshold/courtyard host contact unresolved, geographicpreview/replacementfalse. Flat render ground is a separate diagnosticfixture.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=khalid_ibn_al_walid_mosque`. Add `--check` to verify exact regeneration. 19978 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=khalid_ibn_al_walid_mosque`. Add `--check` to verify exact regeneration. 20809 triangles; 5 materials; no embedded photographs.

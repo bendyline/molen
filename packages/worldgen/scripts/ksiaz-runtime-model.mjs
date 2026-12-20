@@ -3,6 +3,10 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['wood', 'tile'];
 
 const root = '../../../content/worldgen/source/places/u3/u35/ksiaz_castle_and_park_complex/';
 const read = (n) => JSON.parse(readFileSync(new URL(root + n, import.meta.url)));
@@ -1056,8 +1060,8 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildKsiazReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildKsiazReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildKsiazReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildKsiazReviewedStreet = (o) => reviewed(o, 'street');
-export const buildKsiazReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildKsiazReviewedMaster = layered((o) => reviewed(o, 'closeup'), { over: LAYERS });
+export const buildKsiazReviewedSkyline = layered((o) => reviewed(o, 'skyline'), { over: LAYERS });
+export const buildKsiazReviewedDistrict = layered((o) => reviewed(o, 'district'), { over: LAYERS });
+export const buildKsiazReviewedStreet = layered((o) => reviewed(o, 'street'), { over: LAYERS });
+export const buildKsiazReviewedCloseup = layered((o) => reviewed(o, 'closeup'), { over: LAYERS });

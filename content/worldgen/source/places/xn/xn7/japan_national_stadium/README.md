@@ -14,4 +14,4 @@ Individual seats, small gallery elements and planting species are approximated a
 
 Official GSI surveyed elevation controls the exterior concourse. The level athletics surface uses the documented design elevation. The original Mapzen sample is retained for comparison.
 
-Build: `node content/worldgen/source/places/xn/xn7/japan_national_stadium/models/generate-japan-national-stadium.mjs`. Add `--check` to verify exact regeneration. 46344 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn7/japan_national_stadium/models/generate-japan-national-stadium.mjs`. Add `--check` to verify exact regeneration. 47558 triangles; 7 materials; no embedded photographs.

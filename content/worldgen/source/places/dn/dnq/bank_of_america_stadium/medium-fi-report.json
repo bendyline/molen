@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bank_of_america_stadium",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-    "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608"
+    "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93"
   },
-  "sourceHash": "sha256:1ce4f8bf8626e7f3450eab5cd1b724c4ce610d1335ae791e4bcf0415dd00aa79",
-  "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:c1fa66fc94fdb699a122c3a4ce8ae05acc7c2ab66e7c24c9cab4a12a50bbf7a9",
+  "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a9790faf276a8a89263ab4dc6dfb8f493abe0efcab55502460e0c281dc813ce3",
-      "bytes": 67484,
-      "gzipBytes": 20890,
-      "triangles": 788,
-      "cpuBytes": 62616,
-      "gpuBytes": 62616,
+      "hash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
+      "bytes": 79248,
+      "gzipBytes": 24032,
+      "triangles": 984,
+      "cpuBytes": 74376,
+      "gpuBytes": 74376,
       "errorMeters": 6,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3cbd291fff995a0f56f80c1ccabca152c783906f752988ef3b9f0d80b59993f6",
-      "bytes": 341876,
-      "gzipBytes": 100333,
-      "triangles": 3777,
-      "cpuBytes": 334676,
-      "gpuBytes": 334676,
+      "hash": "sha256:9b14b3eb3dc3199364e615f4a29a1944de1998f608bf24c58d0a80798f15758f",
+      "bytes": 359240,
+      "gzipBytes": 105361,
+      "triangles": 4000,
+      "cpuBytes": 352036,
+      "gpuBytes": 352036,
       "errorMeters": 2.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:02762e50e33523180284a07278d90f7d5aa972997623471741c193437848b0b5",
-      "bytes": 1298488,
-      "gzipBytes": 356615,
-      "triangles": 14786,
-      "cpuBytes": 1291260,
-      "gpuBytes": 1291260,
+      "hash": "sha256:2dfa3841865ae8b175c5b52106fe4023918d39e22cc5557666be28d6b8dafbbe",
+      "bytes": 1396288,
+      "gzipBytes": 393220,
+      "triangles": 16000,
+      "cpuBytes": 1389052,
+      "gpuBytes": 1389052,
       "errorMeters": 0.8,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
-      "bytes": 5294260,
-      "gzipBytes": 1437575,
-      "triangles": 61416,
-      "cpuBytes": 5287008,
-      "gpuBytes": 5287008,
+      "hash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
+      "bytes": 5555088,
+      "gzipBytes": 1532004,
+      "triangles": 64000,
+      "cpuBytes": 5547820,
+      "gpuBytes": 5547820,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c6a80020f07a32905aefe93a81e5011f04201d6ea7f7c5483e65b76444200305",
+      "hash": "sha256:6f7f6e73fb6a00e5ce6aceea1b2617112e2b969a16c6f0fc46f5b44322663ba9",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -120,6 +128,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -137,17 +153,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9e6c7dd835c8e6ff2c99eec89d24fa140d342af868c6bf807775544f081e030c",
+      "hash": "sha256:23c525ae839da5d7d8c951ebb3277a995fdcf6331a8051f3d5f0a3c1e83e8a1e",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -170,6 +186,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -187,17 +211,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c55182ef274199f4030af0db624aa88347dccdabc43aa6c74e829d0829ffe27c",
+      "hash": "sha256:f5ad54279055d2a415cf002845517520385da5277f764b2d4e213266fde96b66",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -220,6 +244,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -237,17 +269,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c2cf7db7d64a08515aeba792fa9303b0102cfb5270eadb3ad1c8d97c8f58a41a",
+      "hash": "sha256:66eb71ed995885fbfe9146a0d9f93ea4b8cbd5823b54b78ce00fb6404ecf419c",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -270,6 +302,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -287,17 +327,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b8b6cae510e73a14ae8dfe19fce144b065860d3f219de58e305e33613fde627c",
+      "hash": "sha256:0d4bb2b1f294bf94b1a32f50b3adf07d9041d5330f9595b96caa3794e35d6be2",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:3cbd291fff995a0f56f80c1ccabca152c783906f752988ef3b9f0d80b59993f6",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:9b14b3eb3dc3199364e615f4a29a1944de1998f608bf24c58d0a80798f15758f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 10510,
+        "triangles": 10676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -320,6 +360,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -337,17 +385,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e38fabcd264dff7b1d24c176048d5e6d1433bc5e2def9502613a57b82af3aa58",
+      "hash": "sha256:71314f9ade583fb469b51791d62a142b04ffc5f176a6cefc817d55d7bccbe177",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:3cbd291fff995a0f56f80c1ccabca152c783906f752988ef3b9f0d80b59993f6",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:9b14b3eb3dc3199364e615f4a29a1944de1998f608bf24c58d0a80798f15758f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 10510,
+        "triangles": 10676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -370,6 +418,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -387,17 +443,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:29a9036cee6f0a0dd6179f559428705a87da1582525d95d93be81b5229eafabc",
+      "hash": "sha256:950030f6953206971997fcbfd62243cde9fbdc995b4d0539fc2a89a866c92d68",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:3cbd291fff995a0f56f80c1ccabca152c783906f752988ef3b9f0d80b59993f6",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:9b14b3eb3dc3199364e615f4a29a1944de1998f608bf24c58d0a80798f15758f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 10510,
+        "triangles": 10676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -420,6 +476,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -437,17 +501,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7742a1d7e9fc90063a51e5ab07b57ba4a2e7126014e696be58f1f8639f5a85c8",
+      "hash": "sha256:b3acb99393761638a1f67afa254ce9e540df96d38891b4351a39f656b9c6508f",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:3cbd291fff995a0f56f80c1ccabca152c783906f752988ef3b9f0d80b59993f6",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:9b14b3eb3dc3199364e615f4a29a1944de1998f608bf24c58d0a80798f15758f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 10510,
+        "triangles": 10676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -470,6 +534,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -487,17 +559,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d3e72dbc7eb2b4116114a3b8b1fedb5fa52aa43b2741c016d51b4d5f5db975f1",
+      "hash": "sha256:2647c976eeb6b207e5f6eb4866e6013dc59289b72447635d8152607642c472f7",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:a9790faf276a8a89263ab4dc6dfb8f493abe0efcab55502460e0c281dc813ce3",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7521,
+        "triangles": 7660,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -520,6 +592,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -537,17 +617,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:83647321b8cd252f4b0b19a422a1085f4702336e7c98dc473b8cb180acab5d69",
+      "hash": "sha256:55f927feac13bc7fb5faa004cebdcadc7df30f9e66207a7370587b5a847f8649",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:a9790faf276a8a89263ab4dc6dfb8f493abe0efcab55502460e0c281dc813ce3",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7521,
+        "triangles": 7660,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -570,6 +650,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -587,17 +675,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d5bce79613a99171b0eb51f686400dea6bec9b777c13d5c30a81705e9cfeca22",
+      "hash": "sha256:2643fda5697a948ba2b7ac4deccfba888aa35b95d1b60ae69d3b07e9614fc53d",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:a9790faf276a8a89263ab4dc6dfb8f493abe0efcab55502460e0c281dc813ce3",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7521,
+        "triangles": 7660,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -620,6 +708,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -637,17 +733,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:383dc4de7c567d8a6cf5fe272e65c536492aeac49034b6f41707fc3a5cef7b5f",
+      "hash": "sha256:19d0f8e2823e7d73909a4d635dbf500c15a2e24e99df5bcde4d5e060ceddcab9",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:a9790faf276a8a89263ab4dc6dfb8f493abe0efcab55502460e0c281dc813ce3",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7521,
+        "triangles": 7660,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -670,6 +766,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -687,17 +791,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7339ed87cd058b6f63a759495240b149625e7afd14e1e9fbb435663078e91311",
+      "hash": "sha256:9faf8b07752108ab3bea655143548fc5b45d592a513017ccaf6965a9b944b31f",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:a9790faf276a8a89263ab4dc6dfb8f493abe0efcab55502460e0c281dc813ce3",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 1281,
+        "triangles": 1420,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -720,6 +824,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -737,17 +849,17 @@
     },
     {
       "path": "medium-fi/whole-stadium-open-bowl-six-towers.png",
-      "hash": "sha256:9616b571da9ff86846577401975f1bd790da01d1104d45b14571b7488d40172a",
+      "hash": "sha256:ebea88e252742f8e22413f08cf5a2f322f472e071e45648f2186d0a09b51c009",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -770,6 +882,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -787,17 +907,17 @@
     },
     {
       "path": "medium-fi/whole-native-plan-open-field-and-complete-tiers.png",
-      "hash": "sha256:e61b1dd772e17e012ae2731fedfd694300e711c38e777d35bbee2b8ce1fe87fc",
+      "hash": "sha256:07e87b8caccfecb6bcc0857e5f8d98516a4719f7ddae9e08b0b995161f4a9940",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -820,6 +940,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -837,17 +965,17 @@
     },
     {
       "path": "medium-fi/southwest-twin-domed-towers-and-true-open-arch.png",
-      "hash": "sha256:2a4a2c61d30ff2bfa4aa9bc8e2c8ff41de214f311b50628f05e6f83b1972a062",
+      "hash": "sha256:20128428202e89b2ee513dcae142cd618ab965ef384bdddb91df0075b8f1ed90",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -870,6 +998,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -887,17 +1023,17 @@
     },
     {
       "path": "medium-fi/bowl-blue-tiered-seating-suitebands-and-end-board.png",
-      "hash": "sha256:2bbad0fa281bbbfa94e8497d99b1810264b15e87721765dc80a72cfa3ae49293",
+      "hash": "sha256:3c6f8456b899223779661d80954f59a1768cb5bf649cb8ac9cf314c88f53d2a2",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -920,6 +1056,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -937,17 +1081,17 @@
     },
     {
       "path": "medium-fi/upper-open-arched-gallery-and-floodlight-trusses.png",
-      "hash": "sha256:bf9ac907ab9fa5b614d5a4922d4407fab17a7f95b3edf1cf4139af8a27053a75",
+      "hash": "sha256:2472cb30b6518dcb646d9bca3ba34f92f6b3258d117e049e9d84781aba828924",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -970,6 +1114,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -987,17 +1139,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3cd610117b1bae33681b65afa4ce72bded7ed8494909c45ab9713e25486c5214",
+      "hash": "sha256:bd451272f60697cc330fda2bdbcc6a7f4e2a4f241a4c47cf222913cc05a1d8c3",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:a9790faf276a8a89263ab4dc6dfb8f493abe0efcab55502460e0c281dc813ce3",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7521,
+        "triangles": 7660,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -1020,6 +1172,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -1037,17 +1197,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e38fabcd264dff7b1d24c176048d5e6d1433bc5e2def9502613a57b82af3aa58",
+      "hash": "sha256:71314f9ade583fb469b51791d62a142b04ffc5f176a6cefc817d55d7bccbe177",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:3cbd291fff995a0f56f80c1ccabca152c783906f752988ef3b9f0d80b59993f6",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:9b14b3eb3dc3199364e615f4a29a1944de1998f608bf24c58d0a80798f15758f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 10510,
+        "triangles": 10676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -1070,6 +1230,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -1087,17 +1255,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1397c9675ce8d6e000ec4613c6b4556134166c5772945c3bde78fc96c77598e5",
+      "hash": "sha256:4d17ebf00b0e179aa50c4ca337b159af02445cf74de7b04ca12ebfbb95ab5a2d",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:02762e50e33523180284a07278d90f7d5aa972997623471741c193437848b0b5",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:2dfa3841865ae8b175c5b52106fe4023918d39e22cc5557666be28d6b8dafbbe",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 21519,
+        "triangles": 22676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -1120,6 +1288,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {
@@ -1137,17 +1313,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ed37792299cc1a454f01f1c6884e4ca6544d5e7567a8661becef57b1fe29be8f",
+      "hash": "sha256:6bfc053c87de405adf96f4f30d4c2dba76879427a95ef16edb881e9eb757ba01",
       "state": {
         "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-        "runtimeHash": "sha256:2135f32864e268538e1f4951ce0349c738af28e52f5f56594e84190bc66a8608",
-        "lodHash": "sha256:8d31bf85e417e3f91feb78e1e67607de0791211f41ad7a71580026ed7bebb025",
+        "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+        "lodHash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68149,
+        "triangles": 70676,
         "groundY": -7.1536,
         "terrainFixture": null,
         "position": [
@@ -1170,6 +1346,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.7853981633974483,
         "reflections": "none",
         "groundOpening": {

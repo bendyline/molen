@@ -1,5 +1,6 @@
 /** Reviewed Yokohama exterior and browser levels; original detailed recipe is unchanged. */
 import { beam } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { face, grid, mappedCap, mappedSolid, tri } from './signature-tower-expansion-models.mjs';
 import { box, tube } from './structure-mesh.mjs';
@@ -600,10 +601,16 @@ function build(out, name) {
   if (cfg.far) buildFar(target, cfg);
   else buildNative(target, cfg);
 }
-export const buildYokohamaReviewedMaster = outward((out) => build(out, 'closeup'));
-export const buildYokohamaSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });
-export const buildYokohamaDistrict = outward((out) => build(out, 'district'));
-export const buildYokohamaStreet = outward((out) => build(out, 'street'), { maxTriangles: 16000 });
-export const buildYokohamaCloseup = outward((out) => build(out, 'closeup'), {
-  maxTriangles: 64000,
-});
+export const buildYokohamaReviewedMaster = layered(outward((out) => build(out, 'closeup')));
+export const buildYokohamaSkyline = layered(
+  outward((out) => build(out, 'skyline'), { maxTriangles: 1000 }),
+);
+export const buildYokohamaDistrict = layered(outward((out) => build(out, 'district')));
+export const buildYokohamaStreet = layered(
+  outward((out) => build(out, 'street'), { maxTriangles: 16000 }),
+);
+export const buildYokohamaCloseup = layered(
+  outward((out) => build(out, 'closeup'), {
+    maxTriangles: 64000,
+  }),
+);

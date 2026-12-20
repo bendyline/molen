@@ -11,6 +11,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   siding: { slot: 'wall', graph: 'wood_painted_lap', roughness: 0.94 },
@@ -559,16 +560,16 @@ function build(sink, level) {
   centralFront(out, level);
   for (const p of towers) frontTower(out, p, level);
 }
-export function buildSkyline(out) {
+export const buildSkyline = layered(function buildSkyline(out) {
   build(out, 0);
-}
-export function buildDistrict(out) {
+});
+export const buildDistrict = layered(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+});
+export const buildStreet = layered(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+});
+export const buildCloseup = layered(function buildCloseup(out) {
   build(out, 3);
-}
+});
 export const buildMaster = buildCloseup;

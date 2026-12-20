@@ -18,4 +18,4 @@ Exact1961JackBoucher/HABS PD-USGov published Qualla original personally inspecte
 
 Originalindependent256m129x12916641sample/two rawtiles/SW2.5735m datum/fixednativebbox/heading0 beforefloor.2126m andallarchitecturalchoices. No latefit/flatten/reacquire/reframe/floorretune/modelraise. Ground/basement/thresholdcontact unverified; geographicpreview/replacementfalse. Portableflatground/contexthouses are fixtures.
 
-Build: `node content/worldgen/source/places/dq/dqf/emlen_physick_house/models/generate-emlen-physick-house.mjs`. Add `--check` to verify exact regeneration. 12390 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dq/dqf/emlen_physick_house/models/generate-emlen-physick-house.mjs`. Add `--check` to verify exact regeneration. 12392 triangles; 6 materials; no embedded photographs.

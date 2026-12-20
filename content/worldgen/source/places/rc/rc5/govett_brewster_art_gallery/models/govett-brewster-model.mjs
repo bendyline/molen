@@ -275,7 +275,21 @@ function oldGallery(out, lod) {
       c.stucco,
     );
   }
-  roof(out, ring, s.oldEave - 0.04, c.roof);
+  roof(out, ring, s.oldEave, c.roof);
+  // The old gallery's side wall over the lower roof of the steel-clad wing it adjoins.
+  const [rear, street] = [outline[s.steelEnd], outline[s.steelStart]];
+  face(
+    out,
+    'plaster',
+    [
+      point(rear, s.steelRoof - 0.3),
+      point(street, s.steelRoof - 0.3),
+      point(street, s.oldEave),
+      point(rear, s.oldEave),
+    ],
+    outward(street, rear),
+    c.stucco,
+  );
   const z = s.frontZ,
     [left, right] = [outline[16][0], outline[12][0]];
   const [entryLeft, entryRight] = [10.24, 18.98],

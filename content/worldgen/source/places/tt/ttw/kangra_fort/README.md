@@ -14,4 +14,4 @@ Exact rampart height, parapet gaps, gate locations and temple foundations are es
 
 Small reliefs and carvings are modeled in simplified original geometry. Former buildings destroyed in 1905, current vegetation and the separate ticket office and museum are outside scope.
 
-Build: `node content/worldgen/source/places/tt/ttw/kangra_fort/models/generate-kangra-fort.mjs`. Add `--check` to verify exact regeneration. 8566 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttw/kangra_fort/models/generate-kangra-fort.mjs`. Add `--check` to verify exact regeneration. 8568 triangles; 4 materials; no embedded photographs.

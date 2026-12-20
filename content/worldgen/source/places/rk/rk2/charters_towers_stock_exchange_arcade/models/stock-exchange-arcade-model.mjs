@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -521,10 +522,10 @@ function build(out, lod) {
   mainVault(out, lod);
   timberBridge(out, lod);
 }
-export const stockExchangeArcadeSkyline = (out) => build(out, 0);
-export const stockExchangeArcadeDistrict = (out) => build(out, 1);
-export const stockExchangeArcadeStreet = (out) => build(out, 2);
-export const stockExchangeArcadeCloseup = (out) => build(out, 3);
+export const stockExchangeArcadeSkyline = layered((out) => build(out, 0));
+export const stockExchangeArcadeDistrict = layered((out) => build(out, 1));
+export const stockExchangeArcadeStreet = layered((out) => build(out, 2));
+export const stockExchangeArcadeCloseup = layered((out) => build(out, 3));
 const recipe = 'stock-exchange-arcade-model.mjs';
 const camera = [31, 19, 51],
   lookAt = [0, 4, 1];

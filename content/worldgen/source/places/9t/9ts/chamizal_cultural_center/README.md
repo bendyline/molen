@@ -18,4 +18,4 @@ No55acrememorial grounds, esplanade/landscape/courtyardpavement/roads, detached 
 
 Original160mTerrariumgrid/rawtiles/heightPNGretained unchanged at fixed innercourt[-14,0]. Exact plaza threshold/stonegrade and hostterraincontact remain unverified. Mapped roof-edge/wall correspondence and proposed source sections remain approximate; replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chamizal_cultural_center`. Add `--check` to verify exact regeneration. 1923 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chamizal_cultural_center`. Add `--check` to verify exact regeneration. 1945 triangles; 5 materials; no embedded photographs.

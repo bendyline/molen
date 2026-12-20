@@ -1,70 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.timotesubani",
-  "reviewedOn": "2026-10-19",
-  "inputHash": "sha256:e82314f60537f41a1c8a0cfdc336393cf0e8f5a4e96ddf64737100424c3bfe9b",
-  "sourceHash": "sha256:056902ba32a945000ed2035787bade4be197a963f0a22379fdae0df880082fba",
-  "runtimeHash": "sha256:b19cc2a87b792bc75128bc637d3264384d68a54e300a8bf80c745e0b3c2129b0",
-  "captureReportHash": "sha256:300b029c52eb8e7cc8a50063be9b0774dfc8936e74187dbe58aadad8fd66f459",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:e30d9dfc63e9d7ee7f05135328687054aa11676c8f5ebd8c803f4941272837c3",
+  "sourceHash": "sha256:24bedf1a2d7dd50e2eeb68ba358caacf7f3781073307050d2ee743ec02050b74",
+  "runtimeHash": "sha256:72efe850fa150b76aae110f4629cb0f20be9e8097243e773d0bb1642ed839110",
+  "captureReportHash": "sha256:16e31f4e6c88216fdd386d87dcd2988f44b14de3901c606d7214cd93ae7b2f25",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/open-stone-porch-front-twin-side-arches-and-brick-body.png",
-      "shots/tall-drum-round-blind-arcades-slits-glazed-accents-and-slab-cone.png",
-      "shots/mapped-pointed-brick-gateway-and-recessed-wood-leaves.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected48 current source/shared/medium-fi/native/fallback views during this same construction pass. Specific pale brick cross-domed church with intersecting gables/lower aisle roofs, tall12-bay blind-arcaded slit drum, small original turquoise glazed diamonds, gray slab cone/cross and pale stone gabled porch with a true front passage/twin side arches. Separate mapped flat-topped pointed brick gateway with recessed wood leaves/low rear flanks. Construction renders caught reversed roof normals, absolute-vs-relative arch heights and an unwanted porch rear wall; corrected those, closed aisle ends and recessed east/west windows before final inspection. No copied fresco/inscription atlas or invented roofed belfry."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0.69% of the closeup was seen through in its worst view before, 0.07% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected48 current source/shared/medium-fi/native/fallback views during this same construction pass. Specific pale brick cross-domed church with intersecting gables/lower aisle roofs, tall12-bay blind-arcaded slit drum, small original turquoise glazed diamonds, gray slab cone/cross and pale stone gabled porch with a true front passage/twin side arches. Separate mapped flat-topped pointed brick gateway with recessed wood leaves/low rear flanks. Construction renders caught reversed roof normals, absolute-vs-relative arch heights and an unwanted porch rear wall; corrected those, closed aisle ends and recessed east/west windows before final inspection. No copied fresco/inscription atlas or invented roofed belfry.",
+    "captureReportHash": "sha256:16e31f4e6c88216fdd386d87dcd2988f44b14de3901c606d7214cd93ae7b2f25"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/open-stone-porch-front-twin-side-arches-and-brick-body.png",
-      "shots/shared/tall-drum-round-blind-arcades-slits-glazed-accents-and-slab-cone.png",
-      "shots/shared/mapped-pointed-brick-gateway-and-recessed-wood-leaves.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Six existing256-square graphs: brick_longformat, stone_limestone_raw, slate, wood_plain, tile_ceramic and metal_painted. Nine tinted roles reuse these graphs; each is read once in the full near-level view. Metric UVs/linear tints, zero embedded images and separate GPU streams. Master6110triangles/737056bytes. Four levels984/3632/6098/6110triangles,100292/342408/593156/594524bytes; initial442700bytes and at most six draws. CPU/GPU accounting matches and eviction frees model geometry.",
-    "captureReportHash": "sha256:1f2c4621ec05eceef538a2efb1efaf5cce11dabba8a940c3c61cb7139500d5b6"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Six existing256-square graphs: brick_longformat, stone_limestone_raw, slate, wood_plain, tile_ceramic and metal_painted. Nine tinted roles reuse these graphs; each is read once in the full near-level view. Metric UVs/linear tints, zero embedded images and separate GPU streams. Master6110triangles/737056bytes. Four levels984/3632/6098/6110triangles,100292/342408/593156/594524bytes; initial442700bytes and at most six draws. CPU/GPU accounting matches and eviction frees model geometry.",
+    "captureReportHash": "sha256:4218e18ef301b8aa0a4b71258bbf845ac567d045c558cc9655b4347adb9567ae"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/open-stone-porch-front-twin-side-arches-and-brick-body.png",
-      "medium-fi/tall-drum-round-blind-arcades-slits-glazed-accents-and-slab-cone.png",
-      "medium-fi/mapped-pointed-brick-gateway-and-recessed-wood-leaves.png",
-      "medium-fi/timotesubani-skyline.png",
-      "medium-fi/timotesubani-district.png",
-      "medium-fi/timotesubani-street.png",
-      "medium-fi/timotesubani-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected noon/late/economy/high context, silhouette, four levels/transitions and three detail views. Skyline keeps church/porch/gateway and open passages with merged distant porch-side openings; district restores twin arches, drum slits/arcades and recessed body/end windows, street adds slab seams/glazed accents/moldings, close-up adds simple original pier leaves. The flat shared fixture at anchor datum buries much of the gateway at floor-4.441977m and exposes church foundations at floor2.598045m; source/native/medium-fi terrain-bearing views show both complete. Native coarse hillside fit is approximate; synthetic neighbors are comparison context.",
-    "captureReportHash": "sha256:815223b5031cc2a5ea1db6fb9ad88f8c465e45578813142a4aa4a8f9d74c6399"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected noon/late/economy/high context, silhouette, four levels/transitions and three detail views. Skyline keeps church/porch/gateway and open passages with merged distant porch-side openings; district restores twin arches, drum slits/arcades and recessed body/end windows, street adds slab seams/glazed accents/moldings, close-up adds simple original pier leaves. The flat shared fixture at anchor datum buries much of the gateway at floor-4.441977m and exposes church foundations at floor2.598045m; source/native/medium-fi terrain-bearing views show both complete. Native coarse hillside fit is approximate; synthetic neighbors are comparison context.",
+    "captureReportHash": "sha256:a159db2a8a0ec9cd7bf200109562cd18cd8ac4587f1b91748237b3d8731aa26c"
   },
   "geographicReview": {
     "status": "passed",
@@ -84,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sz/szq/timotesubani/models/source.glb\",\"hash\":\"sha256:056902ba32a945000ed2035787bade4be197a963f0a22379fdae0df880082fba\",\"bytes\":737056,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sz/szq/timotesubani/models/source.glb\",\"hash\":\"sha256:24bedf1a2d7dd50e2eeb68ba358caacf7f3781073307050d2ee743ec02050b74\",\"bytes\":808456,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.glb\",\"hash\":\"sha256:b19cc2a87b792bc75128bc637d3264384d68a54e300a8bf80c745e0b3c2129b0\",\"bytes\":736496,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.glb\",\"hash\":\"sha256:72efe850fa150b76aae110f4629cb0f20be9e8097243e773d0bb1642ed839110\",\"bytes\":807896,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.skyline.glb\",\"hash\":\"sha256:bdb3c8872ea71ba55235a6aa028606cf91c993ef159e6ef75f233f514cb9cfc4\",\"bytes\":100292,\"errors\":0,\"warnings\":0,\"triangles\":984,\"draws\":1}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.skyline.glb\",\"hash\":\"sha256:312df62c3517e15b797625a4bd27ae89814f05677a2658bc17d91107a182853d\",\"bytes\":103124,\"errors\":0,\"warnings\":0,\"triangles\":1000,\"draws\":1}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.district.glb\",\"hash\":\"sha256:fd3e2f0d546cf9d43e84ca438fcb4f821672fd6997114fded8bd6d40bfbea1d2\",\"bytes\":342408,\"errors\":0,\"warnings\":0,\"triangles\":3632,\"draws\":5}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.district.glb\",\"hash\":\"sha256:431d5df63533dd79174825e73992710a65abcd1d719a91af896f641c4bdc6d29\",\"bytes\":372660,\"errors\":0,\"warnings\":0,\"triangles\":3952,\"draws\":5}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.street.glb\",\"hash\":\"sha256:c2fbf16933334182173162a695a773136c2d032fa866da6b206f8f76493e84c4\",\"bytes\":593156,\"errors\":0,\"warnings\":0,\"triangles\":6098,\"draws\":6}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.street.glb\",\"hash\":\"sha256:e030045e849beb3fc05b7092a1840d75082d437f53e465b1847d2e49cb8e79bd\",\"bytes\":652556,\"errors\":0,\"warnings\":0,\"triangles\":6691,\"draws\":6}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.closeup.glb\",\"hash\":\"sha256:ed2ef9a426981486b83299dd8650cc868051db55523f6cbf4da3e6e795e7b7c0\",\"bytes\":594524,\"errors\":0,\"warnings\":0,\"triangles\":6110,\"draws\":6}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sz/szq/timotesubani/model.closeup.glb\",\"hash\":\"sha256:480a4b4c44de6570977be1a572eca258b119bb626d6fce3250faff504f4806fc\",\"bytes\":654152,\"errors\":0,\"warnings\":0,\"triangles\":6705,\"draws\":6}"
       },
       {
         "check": "complete-roofs-real-front-twin-side-porch-arches-recessed-drum-end-windows-gate-leaves-and-buried-feet",

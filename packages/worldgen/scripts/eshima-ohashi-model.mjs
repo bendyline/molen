@@ -1,5 +1,6 @@
 /** Eshima Ohashi: measured rigid-frame spans on its mapped, curved road alignment. */
 import { beam, chamferedRectangle, loft, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { quad, tube } from './structure-mesh.mjs';
 
 const L = 1446.2;
@@ -566,7 +567,7 @@ export const eshimaStudy = {
   key: 'eshima_ohashi_bridge',
   title: 'Eshima Ohashi Bridge',
   wikidataId: 'Q11550847',
-  build: buildEshima,
+  build: layered(buildEshima),
   brief:
     'Measured five-span prestressed-concrete rigid frame with deep tapered box girders, unequal road grades, curved Tottori approach, repeated viaduct piers, pedestrian rails, maintenance bays and road fittings.',
   refs: [

@@ -14,4 +14,4 @@ Wall heights, roof profile, number of columns, window shapes, lettering, ornamen
 
 Original Hong Kong Lands Department terrain provides modern bare-earth geometry and a street-level datum. Historic paving, landscaping, steps and adjacent buildings are approximated or outside scope.
 
-Build: `node content/worldgen/source/places/we/wec/lee_theatre/models/generate-lee-theatre.mjs`. Add `--check` to verify exact regeneration. 15435 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/lee_theatre/models/generate-lee-theatre.mjs`. Add `--check` to verify exact regeneration. 15572 triangles; 6 materials; no embedded photographs.

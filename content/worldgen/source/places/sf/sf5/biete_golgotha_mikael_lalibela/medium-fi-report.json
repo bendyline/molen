@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-    "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389"
+    "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f"
   },
-  "sourceHash": "sha256:73a4bc0ff0da6d1b62e66aa96a0227e11fd529ea84f69b94aef0eefb5de502f7",
-  "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:ff7764126e083863315674f118810091cef5677a8d1ad7401449f29a7e94c2ea",
+  "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7309ace5f51e504dce9c30abd292416ffb6f6ecde458ddf2184a7f592be9095f",
+      "hash": "sha256:42b2223dea3294afab87c7e4cc2f9c6ce598d9c4474e5887d5a396edb822bb24",
       "bytes": 28296,
-      "gzipBytes": 7853,
+      "gzipBytes": 8065,
       "triangles": 339,
       "cpuBytes": 23240,
       "gpuBytes": 23240,
@@ -59,24 +66,24 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:fa85aa83628de06e6a10637a0104134bf44a7e8e3a6d448603c275a3d493e27b",
-      "bytes": 88044,
-      "gzipBytes": 23371,
-      "triangles": 1127,
-      "cpuBytes": 82976,
-      "gpuBytes": 82976,
+      "hash": "sha256:fc15fc4a5ccf455c85d98ebf4d3fa046a81ed22eac62f5944cb3febc50ff754f",
+      "bytes": 104580,
+      "gzipBytes": 26534,
+      "triangles": 1339,
+      "cpuBytes": 99512,
+      "gpuBytes": 99512,
       "errorMeters": 0.23,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
-      "bytes": 116132,
-      "gzipBytes": 30210,
-      "triangles": 1487,
-      "cpuBytes": 111056,
-      "gpuBytes": 111056,
+      "hash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
+      "bytes": 135484,
+      "gzipBytes": 34365,
+      "triangles": 1735,
+      "cpuBytes": 130400,
+      "gpuBytes": 130400,
       "errorMeters": 0.062,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0ba55edb0cd27e7693a74b9e73f8bd9aec92384d4218c53a2051f9154147a4f7",
+      "hash": "sha256:126c829e1625e909d3a1b3d68d5d5c2c25c92a1ccabaf95645cf17ba44068aa3",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -166,17 +173,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ab3e3e28c71ebb7d2eeebdb346312869d483f36c647240cc648a5e518bec17ea",
+      "hash": "sha256:03b2c5e097cada3f11ef57f3b7ed17a10b5d859cba9eaf59bfdb357e32dd5077",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -228,17 +235,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:306020246b4842e8c89536c2734dac73581be9f1f2ffc1e5cb7dddb56e641757",
+      "hash": "sha256:66f94197af5b2ab96180f54e3db0f1a15fbb483be159e87214edb929d1a12102",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -290,17 +297,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d9471b287adab502478bfd0fa5a559c93e0b092ef6e09a82032332398bebaa57",
+      "hash": "sha256:fe3fa3dc962a060c59b00deea20aec32c761231a813502846b49f521eb75a97d",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -352,11 +359,11 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:df565188bbffdf6eb6280008d33b5ff1fc992c64d8d947d51aee8fe00a69682e",
+      "hash": "sha256:fcdfcce2e49e93a2c7a465ce39aa786f929b87ac074f7314e5a16dd782694132",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:7309ace5f51e504dce9c30abd292416ffb6f6ecde458ddf2184a7f592be9095f",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:42b2223dea3294afab87c7e4cc2f9c6ce598d9c4474e5887d5a396edb822bb24",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -414,11 +421,11 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cabd926a73c5a9e8ef760fa92c85b7f0eaf2cd5fae6da675f1cccd2b9363228f",
+      "hash": "sha256:a5f4112f131d1d10ee60a0de2b8bbc9383a582cf65f3578caf7b8b3982350743",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:7309ace5f51e504dce9c30abd292416ffb6f6ecde458ddf2184a7f592be9095f",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:42b2223dea3294afab87c7e4cc2f9c6ce598d9c4474e5887d5a396edb822bb24",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -476,11 +483,11 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:47884cbe112376f03dbd15cbbb09ffa7ca1db0f2aa24ab11715a8fbb865bae05",
+      "hash": "sha256:8d70f1ab233e9d40a05dedb6c67473658071c0444a1d9edb7482e0599e4a342f",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:7309ace5f51e504dce9c30abd292416ffb6f6ecde458ddf2184a7f592be9095f",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:42b2223dea3294afab87c7e4cc2f9c6ce598d9c4474e5887d5a396edb822bb24",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -538,11 +545,11 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2b831cb988d5fb7590d3d46823a006174fb1510a287f18ef7afca8e4a7e7fd8a",
+      "hash": "sha256:50bf0495ee5038391aa9e17a021dbbb6a5a8b3a9219da5595d4bdd2db34b78fc",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:7309ace5f51e504dce9c30abd292416ffb6f6ecde458ddf2184a7f592be9095f",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:42b2223dea3294afab87c7e4cc2f9c6ce598d9c4474e5887d5a396edb822bb24",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -600,10 +607,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:36a99dcea8efd4f16dc5e7ce1810d577ea2006e8a32744b078d2ff2f1330a31c",
+      "hash": "sha256:c1daceec370fefa3ee0cbddabe8c1141bb40b92c611e6483f87da72d2f3d04c3",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
         "lodHash": "sha256:15a555329d348eece1ca5958f3fdfbb6158b5e0e65ea5616865143f197d73f9d",
         "level": "skyline",
         "distance": "skyline",
@@ -662,10 +669,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bc9d3fb0d4c4d82c1dd98c6cb3fcb3e2bd6072c51084682d9254acb16eba37d0",
+      "hash": "sha256:cdeecfe044b8e7d23dc593e2c403234ab160b9134bc83d96eb0c6a69f6bb9a95",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
         "lodHash": "sha256:15a555329d348eece1ca5958f3fdfbb6158b5e0e65ea5616865143f197d73f9d",
         "level": "skyline",
         "distance": "skyline",
@@ -724,10 +731,10 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:33343aba0ffb723607f0876a1747ea62266ea9845d7e8b2b48a321b12e1e2f5b",
+      "hash": "sha256:756fc19956118882521b3e4c1864e8914671454b12d065c010034adf698a9ca8",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
         "lodHash": "sha256:15a555329d348eece1ca5958f3fdfbb6158b5e0e65ea5616865143f197d73f9d",
         "level": "skyline",
         "distance": "skyline",
@@ -786,10 +793,10 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c8c8a427a6c44b6b98b7f1105f7fd80b1f2605e4d013262540b3498a3b83e4b3",
+      "hash": "sha256:19c59f47f3bba515637b2e27a49319ae4be059175cfd5ed480a95f5372fa10ef",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
         "lodHash": "sha256:15a555329d348eece1ca5958f3fdfbb6158b5e0e65ea5616865143f197d73f9d",
         "level": "skyline",
         "distance": "skyline",
@@ -848,10 +855,10 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5d5ad340f78462495cfb4bfc3d2819becea65518f3c0326674d88ac59c3a68a3",
+      "hash": "sha256:e08b40087d816ac87d0359f3b8c7426cd9143b1b722e01b9553c79d06c2cb746",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
         "lodHash": "sha256:15a555329d348eece1ca5958f3fdfbb6158b5e0e65ea5616865143f197d73f9d",
         "level": "skyline",
         "distance": "skyline",
@@ -910,17 +917,17 @@
     },
     {
       "path": "medium-fi/rock-cut-court-and-shelter.png",
-      "hash": "sha256:6b1d01f2173bca4a6cb681cdfceb15eb4c073d57fdaaa19f6c5b0ac0f56b48db",
+      "hash": "sha256:25dfa6b6ffc420aa65a7063610110910f93b92f909fe507ee28c237f1b3913ea",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -972,17 +979,17 @@
     },
     {
       "path": "medium-fi/court-level-cut-facade.png",
-      "hash": "sha256:94aea333d3613292f5624c0e79e3db4aa5dcdf1f27dd0549fe3f09a6a12c740b",
+      "hash": "sha256:d68a637cc5c3ec60aaeef6b185c4ab9ab07cebe24d0da5ea9319f1c6543bc35e",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -1034,17 +1041,17 @@
     },
     {
       "path": "medium-fi/monolithic-roof-from-opposite-side.png",
-      "hash": "sha256:0a0a9bc635a67c0dac5b0f4bd40f1c867b966a82113d747b029c15a687ba488e",
+      "hash": "sha256:decc2340c15e2e42cf4474327789c8423c4292c97a252a61f2f9c0ff643b2b4c",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -1096,10 +1103,10 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c7aa4754cf92bbd345d724c078f4d9130149494f7db648e9c80074079080f1a1",
+      "hash": "sha256:9f36826a28c6e97e9c6fb4793102634850de3591b011126df30aa1804bddefee",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
         "lodHash": "sha256:15a555329d348eece1ca5958f3fdfbb6158b5e0e65ea5616865143f197d73f9d",
         "level": "skyline",
         "distance": "block",
@@ -1158,11 +1165,11 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:cabd926a73c5a9e8ef760fa92c85b7f0eaf2cd5fae6da675f1cccd2b9363228f",
+      "hash": "sha256:a5f4112f131d1d10ee60a0de2b8bbc9383a582cf65f3578caf7b8b3982350743",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:7309ace5f51e504dce9c30abd292416ffb6f6ecde458ddf2184a7f592be9095f",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:42b2223dea3294afab87c7e4cc2f9c6ce598d9c4474e5887d5a396edb822bb24",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1220,17 +1227,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:15c179db0c19983e7486c3af55c7835f83e982567197552cce7f7ffc0a19f695",
+      "hash": "sha256:413a15cb7dab02d800cb8833489a1c3218ff91f6506a3c8663d906d84a3b6b26",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:fa85aa83628de06e6a10637a0104134bf44a7e8e3a6d448603c275a3d493e27b",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:fc15fc4a5ccf455c85d98ebf4d3fa046a81ed22eac62f5944cb3febc50ff754f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15086,
+        "triangles": 15298,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",
@@ -1282,17 +1289,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8871eb135318a628df5ddc9b22b8d483362178f4d62fb2c1719d87aa4f27094d",
+      "hash": "sha256:1295fd007d31b5a2a558626b085f26c9a3b6362d91a0944c82189111f64e560b",
       "state": {
         "assetId": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
-        "runtimeHash": "sha256:718ef22670cb456eb893d7de69e24220c5a7046cdf93ea85716e195a24d6f389",
-        "lodHash": "sha256:ca0d1955bef4b8bdc39636439153abf258cb344f075de9074259bf67db231d36",
+        "runtimeHash": "sha256:70420791b150561e939be752f9c24f49f5ba64e483c0ac1b406ab8d43a890b0f",
+        "lodHash": "sha256:98b313c31255b8089b880e79aaad77afb7c89818ddc3bf477379fedd54d917da",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15446,
+        "triangles": 15694,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_golgotha_mikael_lalibela/terrain-review.terrain.json",

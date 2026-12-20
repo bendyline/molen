@@ -4,6 +4,10 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['tile'];
 
 const root = new URL(
   '../../../content/worldgen/source/places/ey/eyc/castle_of_saint_george/',
@@ -771,8 +775,14 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildSaoJorgeReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildSaoJorgeReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildSaoJorgeReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildSaoJorgeReviewedStreet = (o) => reviewed(o, 'street');
-export const buildSaoJorgeReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildSaoJorgeReviewedMaster = layered((o) => reviewed(o, 'closeup'), { over: LAYERS });
+export const buildSaoJorgeReviewedSkyline = layered((o) => reviewed(o, 'skyline'), {
+  over: LAYERS,
+});
+export const buildSaoJorgeReviewedDistrict = layered((o) => reviewed(o, 'district'), {
+  over: LAYERS,
+});
+export const buildSaoJorgeReviewedStreet = layered((o) => reviewed(o, 'street'), { over: LAYERS });
+export const buildSaoJorgeReviewedCloseup = layered((o) => reviewed(o, 'closeup'), {
+  over: LAYERS,
+});

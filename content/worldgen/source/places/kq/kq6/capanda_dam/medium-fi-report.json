@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:751783eee011958683aa7f98f7f8e13589f65f74dea487c43793fa34a3b46a07",
   "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
-      "bytes": 63560,
-      "gzipBytes": 20471,
-      "triangles": 727,
-      "cpuBytes": 62144,
-      "gpuBytes": 62144,
+      "hash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
+      "bytes": 76824,
+      "gzipBytes": 23937,
+      "triangles": 892,
+      "cpuBytes": 75408,
+      "gpuBytes": 75408,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5a80a134834caeae7d70a1a70a097f732b10a588e50b8bbade5923e43a9e5dbe",
-      "bytes": 222704,
-      "gzipBytes": 55280,
-      "triangles": 2451,
-      "cpuBytes": 215408,
-      "gpuBytes": 215408,
+      "hash": "sha256:b082d43a72bfefc6e89e97f6e9db6f5c2ae854fd1d3950a5b655e713c335da28",
+      "bytes": 238872,
+      "gzipBytes": 59629,
+      "triangles": 2637,
+      "cpuBytes": 231576,
+      "gpuBytes": 231576,
       "errorMeters": 1.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f34653a2c3eb486cb9668049a679b6bc676b127c956287d0a97f93c9c3578b33",
-      "bytes": 282100,
-      "gzipBytes": 65031,
-      "triangles": 3155,
-      "cpuBytes": 274784,
-      "gpuBytes": 274784,
+      "hash": "sha256:89998db87d6fa15c04af440a30f2af50891b6facceb5c45b631b90132250095e",
+      "bytes": 295200,
+      "gzipBytes": 68618,
+      "triangles": 3304,
+      "cpuBytes": 287884,
+      "gpuBytes": 287884,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
-      "bytes": 398524,
-      "gzipBytes": 87273,
-      "triangles": 4523,
-      "cpuBytes": 391208,
-      "gpuBytes": 391208,
+      "hash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
+      "bytes": 416176,
+      "gzipBytes": 92130,
+      "triangles": 4715,
+      "cpuBytes": 408852,
+      "gpuBytes": 408852,
       "errorMeters": 0.2,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3cefe3c50f91294bde87ab7c87be313ac736ff4ef1f6fd043be88b4825219339",
+      "hash": "sha256:ed3518ed397a62990e7f330bf2b972812502145f98295b87dcaecb14e1941ed3",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -164,10 +171,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -183,17 +190,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:70bc513124fd127b9f463998f88bf5bc72609a50b2cf03f8fcb9c46f61daa013",
+      "hash": "sha256:b5d991e95c38259e5f7a8b9d2340dbb092c669efb612df691ab417296f5ba448",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -239,10 +246,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -258,17 +265,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:de455030ca555b5d635c7e90a1fe2e9c517d83e9be0b408117a24b804eb87502",
+      "hash": "sha256:c6db40330bf36d4e487067632a71e191bae9e72d9e826928e6cdf21021b1914a",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -314,10 +321,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -333,17 +340,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b8d5d83b82c4475a0b7b6eddfbecf4afd111250122bc41ff3153aff0ec5a3b5f",
+      "hash": "sha256:0a8e5d0e415f7e69e47eedb52f1a10e10ac7c10193bb0f7ca069f965d9124090",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -389,10 +396,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -408,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:90bc26f9ffc786cdc143c018814fe0cad6f6920f259743311fe9539bd3887636",
+      "hash": "sha256:bc36d746d2394fc80e315cb0b7dfb3083fafc20ca71779a484a12c902c714114",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:5a80a134834caeae7d70a1a70a097f732b10a588e50b8bbade5923e43a9e5dbe",
+        "lodHash": "sha256:b082d43a72bfefc6e89e97f6e9db6f5c2ae854fd1d3950a5b655e713c335da28",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 98243,
+        "triangles": 101755,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -464,10 +471,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -483,17 +490,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8c23bd19577620ee7d26677cdb14bb20b1f994faf355c5da096353446438a665",
+      "hash": "sha256:3fed96f6e7b60b3bb6d1e92279db00ca070058bdfcfb7ce3dc295496f4bb8677",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:5a80a134834caeae7d70a1a70a097f732b10a588e50b8bbade5923e43a9e5dbe",
+        "lodHash": "sha256:b082d43a72bfefc6e89e97f6e9db6f5c2ae854fd1d3950a5b655e713c335da28",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 98243,
+        "triangles": 101755,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -539,10 +546,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -558,17 +565,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:113419f2aa3699d1e2763bd51ee45d6377ac573e0afdf6397f71d180613c2cce",
+      "hash": "sha256:a07bd8e4dac697b2db4322e487cf8050e68440fc340c0e4f4a71b9ee2edd5036",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:5a80a134834caeae7d70a1a70a097f732b10a588e50b8bbade5923e43a9e5dbe",
+        "lodHash": "sha256:b082d43a72bfefc6e89e97f6e9db6f5c2ae854fd1d3950a5b655e713c335da28",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 98243,
+        "triangles": 101755,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -614,10 +621,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -633,17 +640,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9901da3de5fbb36a7449d6cd884f68c4d0c8312ea9851f6d7603f425ec5259b4",
+      "hash": "sha256:8f79fbf8515b583c23361e66c10f11f6a27e5cae87e49737af650dbb98fd1850",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:5a80a134834caeae7d70a1a70a097f732b10a588e50b8bbade5923e43a9e5dbe",
+        "lodHash": "sha256:b082d43a72bfefc6e89e97f6e9db6f5c2ae854fd1d3950a5b655e713c335da28",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 98243,
+        "triangles": 101755,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -689,10 +696,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -708,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7244310049df4433b3936ab3436b9fd176880bd1fc0f1cc68f14f743365d9b6b",
+      "hash": "sha256:35be8ad37d369c14f7cca008bf1e3b07ca69b715e3936e49789931f07e4d7996",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
+        "lodHash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 96519,
+        "triangles": 100010,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -764,10 +771,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -783,17 +790,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:43e183233f08f3cc26803ae822889f7246addc98f1f7e9f1f9981d7f97834519",
+      "hash": "sha256:76072923c810c22bd5f17d65bf4b1f5fca5a6d36a9b5689aab1a92a94191c667",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
+        "lodHash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 96519,
+        "triangles": 100010,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -839,10 +846,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -858,17 +865,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:111e4bb7ac5408ba91d89d256dff1c3731bd815a4e20d45bf6bea9a0ec22d7c0",
+      "hash": "sha256:4ef47eac7115dd0f9cb485ca48a4e75cd6b8305fab457dfcf867d6e33ff26a78",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
+        "lodHash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 96519,
+        "triangles": 100010,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -914,10 +921,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -933,17 +940,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5aeace14068a14feba6d48c2070afc82d1b573c0a0c765e42653f91da9c16bbf",
+      "hash": "sha256:6474e85fcffd6de32aecd9d64987af049b2ca10089f6c7bd5ddd8800185981d0",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
+        "lodHash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 96519,
+        "triangles": 100010,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -989,10 +996,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1008,17 +1015,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:32af6eb19977440f42f307b9c1e7bc9e7de9fbef963e07d3fe9eac3adb64461b",
+      "hash": "sha256:377761dfad92a8d8d99bbe7156e786370c63d28576d176cb0a7c1b49010706db",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
+        "lodHash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 90823,
+        "triangles": 94314,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1064,10 +1071,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1083,17 +1090,17 @@
     },
     {
       "path": "medium-fi/reservoir-and-crest.png",
-      "hash": "sha256:122e02f8f24cf31e4c0e4d533ba63cbf324ac7c689bed0f3d33dcc8d020731c0",
+      "hash": "sha256:5839d1062b67a0136b3c9c4ec6cec7fcc85b8eb06d5a2cd462626230fc3955ad",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1139,10 +1146,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1158,17 +1165,17 @@
     },
     {
       "path": "medium-fi/four-spillway-lanes.png",
-      "hash": "sha256:0857ea70994c03d804277194fccc2d2a1210bb58137a39363d2467fd537f459f",
+      "hash": "sha256:a091071a5142e3abf966c63ad25e529c38dcedbc459655a4982cfd26a53f300f",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 100255,
+        "triangles": 103773,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1214,10 +1221,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1233,17 +1240,17 @@
     },
     {
       "path": "medium-fi/splitter-walls-and-powerhouse.png",
-      "hash": "sha256:899c0a1d3d53e27c12a39889d01ac6e83f8bd5580c1406e4319bc8de93cdc9f3",
+      "hash": "sha256:eca01fa0f91cb523e4b4863a43a870a9806dc6c3cffbe080e1ffa6aa77458d79",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1289,10 +1296,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1308,17 +1315,17 @@
     },
     {
       "path": "medium-fi/switchyard-and-yellow-gantry.png",
-      "hash": "sha256:f819e5d63097884862e868f721c839a969ff3e092416b0c479c2240466855929",
+      "hash": "sha256:00fc0acde109a6f77b00b60b087e5ebe2c9378fe80b745c0e52f026af382c9f3",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1364,10 +1371,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1383,17 +1390,17 @@
     },
     {
       "path": "medium-fi/powerhouse-and-tailrace.png",
-      "hash": "sha256:fe4b7ef81545c1d57fa6f8d5bd68b99c2cffdeb1ff12f4c45985eb6a74dce683",
+      "hash": "sha256:152e92ae61f901fc535c535c5a3deedab9b97c620ddd25f5cc616db455b5c537",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1439,10 +1446,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1458,17 +1465,17 @@
     },
     {
       "path": "medium-fi/capanda-skyline.png",
-      "hash": "sha256:e9be11545ed45c19b5f32b62b706cc32e3880231278ec7e11382a5ce337890fa",
+      "hash": "sha256:72536606c7ca91ba74c4cd4af0d62cb896e2c13bb3fb58919afa84ff59a51014",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
+        "lodHash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 96519,
+        "triangles": 100010,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1514,10 +1521,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1533,17 +1540,17 @@
     },
     {
       "path": "medium-fi/capanda-district.png",
-      "hash": "sha256:56a819dbdc8ed0eefd9af69285b98d07a05aedbf2b5395dd2e64d57e898f453f",
+      "hash": "sha256:7a39df26230ee0a2f32a66907d3fc4c8563175712384f73b5616a63dc5420730",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:5a80a134834caeae7d70a1a70a097f732b10a588e50b8bbade5923e43a9e5dbe",
+        "lodHash": "sha256:b082d43a72bfefc6e89e97f6e9db6f5c2ae854fd1d3950a5b655e713c335da28",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 98243,
+        "triangles": 101755,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1589,10 +1596,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1608,17 +1615,17 @@
     },
     {
       "path": "medium-fi/capanda-street.png",
-      "hash": "sha256:4bf5e5e711c7e7b8b4d3d515aad7e3c1c5d9681babdb05d74ef58796d0ac7703",
+      "hash": "sha256:ac233f80f519ce1ba77f198e53e13f677d578e9f2ef214015b6f44952ab389a1",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:f34653a2c3eb486cb9668049a679b6bc676b127c956287d0a97f93c9c3578b33",
+        "lodHash": "sha256:89998db87d6fa15c04af440a30f2af50891b6facceb5c45b631b90132250095e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 98947,
+        "triangles": 102422,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1664,10 +1671,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1683,17 +1690,17 @@
     },
     {
       "path": "medium-fi/capanda-closeup.png",
-      "hash": "sha256:e8b12619c2299b2f31b7d16c7292c3c8cedc45c148f71d3b8d599c344ed7e1e8",
+      "hash": "sha256:20b60db867dbb51b286c3e3484de8911b92ef74e6aebc8b26796dcd87e710e2f",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1739,10 +1746,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1758,17 +1765,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b8636436959e74864d67b5ba661aeaac2b57f451016246f67ac971798ac0b9c2",
+      "hash": "sha256:2b37d705981276980ea9fe7431222318782f2d266896a847b5a634a449f93a6c",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:23dc4c3b004931af5db5ee935ecb0ed4809167123b1d282f07c3173f50639166",
+        "lodHash": "sha256:d624ec5363ad535eff294a36932ac3fedbd95c5a20bda33ee933d7b9fb90b98f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 96519,
+        "triangles": 100010,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1814,10 +1821,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1833,17 +1840,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8c23bd19577620ee7d26677cdb14bb20b1f994faf355c5da096353446438a665",
+      "hash": "sha256:3fed96f6e7b60b3bb6d1e92279db00ca070058bdfcfb7ce3dc295496f4bb8677",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:5a80a134834caeae7d70a1a70a097f732b10a588e50b8bbade5923e43a9e5dbe",
+        "lodHash": "sha256:b082d43a72bfefc6e89e97f6e9db6f5c2ae854fd1d3950a5b655e713c335da28",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 98243,
+        "triangles": 101755,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1889,10 +1896,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1908,17 +1915,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:048de2e00c4442c693efc4a2f5d064b5df8e7370ab220a08b61a0910de6cb5a6",
+      "hash": "sha256:673070f2a92b82337f79b239d6250ccebc40a4e436c5969cb7969f16fd62b29c",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:f34653a2c3eb486cb9668049a679b6bc676b127c956287d0a97f93c9c3578b33",
+        "lodHash": "sha256:89998db87d6fa15c04af440a30f2af50891b6facceb5c45b631b90132250095e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 98947,
+        "triangles": 102422,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -1964,10 +1971,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,
@@ -1983,17 +1990,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ea9a7f056233e175eb75122ed09e6658433b96713bcc1fd306e3ecb52e4777ca",
+      "hash": "sha256:9468109270357c29212399f234cbc87a2f0bd09d596c4293ffec76bcab839032",
       "state": {
         "assetId": "molen.worldgen.structure.capanda_dam",
         "runtimeHash": "sha256:a7b5bec75f55a14a6e318dd4900f3c5bdd8f2952f09eca8fb1daff24cf5af133",
-        "lodHash": "sha256:ead05819f4fac227dd77c6971272ea3a3a4388ff08d48dd2672230d6a7a7b2c1",
+        "lodHash": "sha256:6d4d2ddbf33cf45332c7a113f7e9db97b9c6bba455601c62c3658cecd5592c2a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 100315,
+        "triangles": 103833,
         "groundY": -1368,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kq/kq6/capanda_dam/terrain-site.terrain.json",
@@ -2039,10 +2046,10 @@
           "holes": 2,
           "triangles": 737,
           "shorelineCutouts": true,
-          "bankTriangles": 1826
+          "bankTriangles": 6266
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 4,

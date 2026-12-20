@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-8,721 triangles; 20,415 vertices; 4 material groups; 842,400 bytes. Native bounds: -65.127, -33.414, -159.162 to 65.702, 30.056, 139.152. Source hash: `sha256:b381e8d6efbc1cbdbe3f1b36e59f8ed258b2c335610a60e3f63ac71b7f3176b7`.
+8,749 triangles; 20,499 vertices; 4 material groups; 845,760 bytes. Native bounds: -65.127, -33.414, -159.162 to 65.702, 30.056, 139.152. Source hash: `sha256:1a7a7eb20d25557824931b6792574d717615ca9414f0849798f215c169f023e0`.
 
 {"up":"+Y","longitudinal":"+Z southeast toward the entrance","front":"+Z southeast","origin":"Signed mapped compound; Y0 decoded LiDAR102.05 m working datum."}
 

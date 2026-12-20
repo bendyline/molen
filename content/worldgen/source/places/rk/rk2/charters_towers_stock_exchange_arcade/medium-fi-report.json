@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-    "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c"
+    "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a"
   },
-  "sourceHash": "sha256:bd6d10644165fb1509fce174351e76d97ea092623b867659959776d2b2c5504e",
-  "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:1a5f44890793c142e7563f8d2201edca07a98eb60c212fc360d9fc4ec972f98e",
+  "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
-      "bytes": 47348,
-      "gzipBytes": 8359,
-      "triangles": 516,
-      "cpuBytes": 39996,
-      "gpuBytes": 39996,
+      "hash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
+      "bytes": 50768,
+      "gzipBytes": 8892,
+      "triangles": 560,
+      "cpuBytes": 43428,
+      "gpuBytes": 43428,
       "errorMeters": 1.25,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:efc586388193dc2546d7955d3b967560e835f901c14c293ef65386c69534c4fa",
-      "bytes": 191216,
-      "gzipBytes": 29262,
-      "triangles": 2360,
-      "cpuBytes": 183828,
-      "gpuBytes": 183828,
+      "hash": "sha256:31e356b6fbe4204ac4749489252b822f56167e1395e0e4d26a4336ff49031550",
+      "bytes": 196512,
+      "gzipBytes": 30135,
+      "triangles": 2428,
+      "cpuBytes": 189132,
+      "gpuBytes": 189132,
       "errorMeters": 0.58,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:435a5213e7a8eeb440f853f3b49ee4c71149e60da64012ac0ed00a62e17f81da",
-      "bytes": 644212,
-      "gzipBytes": 102808,
-      "triangles": 8190,
-      "cpuBytes": 636804,
-      "gpuBytes": 636804,
+      "hash": "sha256:12da9fdf7f9a250dec170a5513fe0c188a13f705c3dc313871a502f1e955c6bc",
+      "bytes": 674464,
+      "gzipBytes": 108305,
+      "triangles": 8578,
+      "cpuBytes": 667068,
+      "gpuBytes": 667068,
       "errorMeters": 0.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
-      "bytes": 853876,
-      "gzipBytes": 139973,
-      "triangles": 10878,
-      "cpuBytes": 846468,
-      "gpuBytes": 846468,
+      "hash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
+      "bytes": 884128,
+      "gzipBytes": 144481,
+      "triangles": 11266,
+      "cpuBytes": 876732,
+      "gpuBytes": 876732,
       "errorMeters": 0.065,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fc35c20ff80ef5119d499fc637f945ac1773b90500732c5be64ced8f18b0b08f",
+      "hash": "sha256:3ea66ce7f461b1667e104ea6b1f8737ed3a23a0bc5c9722adb01aad62b0b784d",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:49d1f84ecb60049970cc16b44089d5f41964a5200c8e42178d7517aabb3bd6a3",
+      "hash": "sha256:010f8e4fa167c72ae85740f45d0d796248940fa28200d9405fb9710c13ee123e",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b44f7412546d1b5bbbb1a761d3cdaf1af9f8a525fafbe3df5babe9e7a6d20d83",
+      "hash": "sha256:423cb364b20eeaa5a919fdfcfe9eb08ebaf6e5e8c155c7a14a7120d5f6b64008",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f00e22ac1ad4771e37c6cf6b19eff4f6f251c7eefc6acb3cbb955eb42ee2a4b9",
+      "hash": "sha256:34cacdc00b8934d707ab9825d443dc4212c990052c5c7b4564c1e2b48943d7dc",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:90bcd774c1dc73fcdb1170e429c80c3f60fa865f3a911c63db154b2301443d2b",
+      "hash": "sha256:47b75f1474272822964aadafb1eadee443b9f5f97f9eaeb3db4c6161fa8ceffc",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:efc586388193dc2546d7955d3b967560e835f901c14c293ef65386c69534c4fa",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:31e356b6fbe4204ac4749489252b822f56167e1395e0e4d26a4336ff49031550",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41386,
+        "triangles": 41454,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:869e74dbccc538e55d8542fdc227adfe54243b0e6339e33a4a9df79a349bc893",
+      "hash": "sha256:7643ff6a4c2122f67a63ad2e1947d40974de4f08621ab6b57221c04b34390962",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:efc586388193dc2546d7955d3b967560e835f901c14c293ef65386c69534c4fa",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:31e356b6fbe4204ac4749489252b822f56167e1395e0e4d26a4336ff49031550",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41386,
+        "triangles": 41454,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:252a143bd537d7afc39b167a06d44cfc2d27408948e38a1e6af635245fbfe5bc",
+      "hash": "sha256:3b05f31d71c5fa3ce337a94830de4af8bb7defc7a2016c5d173e3cb82066341d",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:efc586388193dc2546d7955d3b967560e835f901c14c293ef65386c69534c4fa",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:31e356b6fbe4204ac4749489252b822f56167e1395e0e4d26a4336ff49031550",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41386,
+        "triangles": 41454,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7c7abf519c82491cd49348024d6a8a0f68535d90e0d77318342e3f6306dc66c9",
+      "hash": "sha256:3e701dff7989b68d3119ec10090a4954ebcdddc2e61c467c3729f3923fef8404",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:efc586388193dc2546d7955d3b967560e835f901c14c293ef65386c69534c4fa",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:31e356b6fbe4204ac4749489252b822f56167e1395e0e4d26a4336ff49031550",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41386,
+        "triangles": 41454,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c008194eaa0aed34263b320c72b94703705ff70aa3a85c68af77eb61b144f862",
+      "hash": "sha256:4070a7f04a5bb9ae48aed2fa023d573d9efa0d6d0f8ad078c871b5e1153382ff",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39542,
+        "triangles": 39586,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1cf6ad546034808780c5cc767b4204a1ca94e3de249819054eaf74f866e9f220",
+      "hash": "sha256:0fe30d3b454d7e7ac9651c36c8255c130dd835844c4d00388cdede65bbdac45c",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39542,
+        "triangles": 39586,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5665a39ffd22f06f9036fd8a46d0bbe3636ed2bc83615d71d4ee96c12cebadfd",
+      "hash": "sha256:d204f8b804ad384e90814aa531b4b2a9fb206d3fc960a661f97512e0916b786f",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39542,
+        "triangles": 39586,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7d89e333bdeb25bc10a98dcb5bd591f6b39f79d6cf3ee2eeba55108831bad614",
+      "hash": "sha256:aa38bf1f19a7b6fec132385ccaf05842ab81c4603b03e384ea7ab6f4c0d86b9e",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39542,
+        "triangles": 39586,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ee0662c22d6b06405c8f923abf56a9fdc6f32ff1e0946ebbcf194383b4a85e35",
+      "hash": "sha256:4e4a38bf86945afbe41fa64b7d87ab442a46e7d9f153bf8d4b432919b652812f",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33286,
+        "triangles": 33330,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mosman-street-canopy-and-vault.png",
-      "hash": "sha256:0d0636d1ea302a8d32a90009c6158c9d4aa9c26db36612e2909383e887a7d918",
+      "hash": "sha256:d77e5eef0d8c728494c240b5e77ff548e51f5bbe3e1ef30c530ce78e48708dae",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-fanlight-and-parapet.png",
-      "hash": "sha256:506b57b73415d1d32621cf0136679bbe6f605afbd4d975ffa39e7764c6c442e7",
+      "hash": "sha256:ba49ad15cc68cf16b572cdfce5050e0366c3b300c3445383c76c28caa8cedb7a",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-tiled-arcade-and-iron-trusses.png",
-      "hash": "sha256:f2c4cee4c5b4b2176137f84099238c8f6705bea612bc5274564bc578a24c3d7d",
+      "hash": "sha256:28e06158bb984d83f605c7679a66ea9111a183fa7330da44efc7dfb0237b31ed",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/glass-vault-and-rear-opening.png",
-      "hash": "sha256:3b2f8a06fcfac0d2474c46578e3017ecc51eae615d16021f352e6e9b14c01550",
+      "hash": "sha256:a75ae6f25aa615d8482e45e0bc1e543cfab444252f88e40f8b472979837285b3",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arcade-skyline.png",
-      "hash": "sha256:2b8df5f9622c9ab132bf3a9d949ede4147e8e6e86940d0c7896ab6f14e6e8136",
+      "hash": "sha256:5d3d5046994de8a3fdc78aedbe45e6f99f51364a4604f7ae3047c09d2e75619d",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39542,
+        "triangles": 39586,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arcade-district.png",
-      "hash": "sha256:e533fc5d63a11faefb0b9d76bd41a1f379636f97e1fdc251dbd79e88ddd48c99",
+      "hash": "sha256:095c623e8ffc0692f6a99d03f1c131bc24fcdf2dbf3f96a9a51c64d33670e4c4",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:efc586388193dc2546d7955d3b967560e835f901c14c293ef65386c69534c4fa",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:31e356b6fbe4204ac4749489252b822f56167e1395e0e4d26a4336ff49031550",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41386,
+        "triangles": 41454,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arcade-street.png",
-      "hash": "sha256:7361f21d0b552bfbe65e7801813a5e34c9c003b4608ba2562c71c95c6a07c450",
+      "hash": "sha256:7d0e1e3d4ce317477a8006b3d0eaa69332a9bfebb1f21983c905856f28b9d905",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:435a5213e7a8eeb440f853f3b49ee4c71149e60da64012ac0ed00a62e17f81da",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:12da9fdf7f9a250dec170a5513fe0c188a13f705c3dc313871a502f1e955c6bc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47232,
+        "triangles": 47620,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arcade-closeup.png",
-      "hash": "sha256:0d0636d1ea302a8d32a90009c6158c9d4aa9c26db36612e2909383e887a7d918",
+      "hash": "sha256:d77e5eef0d8c728494c240b5e77ff548e51f5bbe3e1ef30c530ce78e48708dae",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b540f7effd59a751700822485621f7f9fbeede9eea9aae2befc9082cc7b8634b",
+      "hash": "sha256:147968590dc76f14bcb7642995870fd772c26945cdf419afb497109a2a7ef88b",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:95a7c2cc68f13318e772604f3c2ea3ae9660c5a188e3c9bfc32dbc17c29672a9",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:6ebe5eef3207007dedd0f44fe84e10f3a54737871610876d99aa4daf3fd0d3c5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39542,
+        "triangles": 39586,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:869e74dbccc538e55d8542fdc227adfe54243b0e6339e33a4a9df79a349bc893",
+      "hash": "sha256:7643ff6a4c2122f67a63ad2e1947d40974de4f08621ab6b57221c04b34390962",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:efc586388193dc2546d7955d3b967560e835f901c14c293ef65386c69534c4fa",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:31e356b6fbe4204ac4749489252b822f56167e1395e0e4d26a4336ff49031550",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41386,
+        "triangles": 41454,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7dab2ad721e763853f41a2fa79660022a6a1034cadc19d5c177b41df2240dcd0",
+      "hash": "sha256:aec33ed1e9050c4acb8937c1cecd5d141833f2f3dfc449e9671561a86d43ce73",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:435a5213e7a8eeb440f853f3b49ee4c71149e60da64012ac0ed00a62e17f81da",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:12da9fdf7f9a250dec170a5513fe0c188a13f705c3dc313871a502f1e955c6bc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47232,
+        "triangles": 47620,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cfdbb77eca54ad82b324dd6c364d0123263e700cb303061b828be41953e07aaf",
+      "hash": "sha256:29fc09e84bf0305af2cd41ccbf3967d8dedfb43ea8204a1c33bcbbb4537a7e20",
       "state": {
         "assetId": "molen.worldgen.structure.charters_towers_stock_exchange_arcade",
-        "runtimeHash": "sha256:14d0ce3546e20014c0d32504ec4bd5e4f49c8529902129d5014e34f77f694a6c",
-        "lodHash": "sha256:0ae8b1540c1a73bac2cb5824fda407e795c007b2164a4daa21cfa63e701a78fd",
+        "runtimeHash": "sha256:1e1371858acfd56da702bc7fc00b36b505ab029a2a769348104fba476a1d6d7a",
+        "lodHash": "sha256:a8be995213784031d3392d1effada801d4b899b04221679c06e0b10894d0d77e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49920,
+        "triangles": 50308,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.dover_castle",
-  "sourceHash": "sha256:828ca564441df5aaf6c59fd6d7ac3e811a648881de370a243a8e505745b7b49b",
-  "runtimeHash": "sha256:bce9d2d0df976e19d0c0eeae644b979f91fe55ede2c12656a2bee31693d09708",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.dover_castle",
+    "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed"
+  },
+  "sourceHash": "sha256:4c7bc15c91de8cd5a12c730aa8b848ed639c5dcec27ff5628fb37f15c340e8f3",
+  "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5e572ed82099c4bb587f1cd2032f8deca871359eca266ed2025672c0e3e4d869",
-      "bytes": 83480,
-      "gzipBytes": 14127,
-      "triangles": 846,
-      "cpuBytes": 82044,
-      "gpuBytes": 82044,
+      "hash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
+      "bytes": 84392,
+      "gzipBytes": 14421,
+      "triangles": 854,
+      "cpuBytes": 82956,
+      "gpuBytes": 82956,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e851c6605bc263cd2fc1c9a6a28ddce954b7289f4f1dee80a48a8c1c8ea61328",
-      "bytes": 226508,
-      "gzipBytes": 58099,
-      "triangles": 2836,
-      "cpuBytes": 219156,
-      "gpuBytes": 219156,
+      "hash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
+      "bytes": 231380,
+      "gzipBytes": 59121,
+      "triangles": 2892,
+      "cpuBytes": 224028,
+      "gpuBytes": 224028,
       "errorMeters": 0.7,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ec845a24a6bf5f78c47014003b0019d5e29cc0a09a01b15d9fa07198150fdaf3",
-      "bytes": 367936,
-      "gzipBytes": 87543,
-      "triangles": 4492,
-      "cpuBytes": 360564,
-      "gpuBytes": 360564,
+      "hash": "sha256:83c76cf278d4e04c3443646117607f536b8fc416afe8775369816934e6ed6e4d",
+      "bytes": 389224,
+      "gzipBytes": 92436,
+      "triangles": 4740,
+      "cpuBytes": 381852,
+      "gpuBytes": 381852,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8913c5e688105ca4029ab0139978068b61d748b81f146c76ca69d1a750d348b0",
-      "bytes": 386656,
-      "gzipBytes": 91583,
-      "triangles": 4732,
-      "cpuBytes": 379284,
-      "gpuBytes": 379284,
+      "hash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
+      "bytes": 407944,
+      "gzipBytes": 96531,
+      "triangles": 4980,
+      "cpuBytes": 400572,
+      "gpuBytes": 400572,
       "errorMeters": 0.1,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2c15cb431d286461a205f6bb3feabdb1ebd9c399b7e8db8dd36e60c4372ce3a4",
+      "hash": "sha256:787ff08de3d294e4fd9332fd7e874ff51edebd7ce9c7c1bd6dcda831565f5d9e",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -124,19 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f2e522ce88d1a3822f368ba8ed2f0943433d4121ff13a5e8fc343a08370ba5d9",
+      "hash": "sha256:c20c4c8de9a74b02d5cc063555bbc61d52893294bc661ab7d6ecdce6b33b111c",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -163,19 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ac85f61c624c980979ae7b4e4e0cd0d2d276e4c2520304a5bc8445b67e9d514b",
+      "hash": "sha256:e6c007c33f71c87b9b59f61a27dfa7f39a3650127cbf839add6cb673ed922db3",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -202,19 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f56b365a38234f6e8dba5f12736c06d8a0da197d5d37284bc59fa0a217b956d8",
+      "hash": "sha256:2375fabb8045148f048dd2d32b7c8a49f1e4b0db64c4a72cb6f607fe73566861",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -241,19 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fd7b40482084e4130978a2c6c45b8e0f145cf3682ba607ed45e41ec9e7a1a083",
+      "hash": "sha256:ff12972322f453001c3f1feaa5804f62737413becc21e0f29968dde1c2e8cf08",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 166434,
+        "triangles": 166490,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -280,19 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d0fa1326d18e29c5382aeec4e20b1351285b71e634e8478fe11312297456d0ef",
+      "hash": "sha256:beae71777e96535a813e187b358fd99c742cc73370ec5385d1840bb300da2c24",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 166434,
+        "triangles": 166490,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -319,19 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:00391200a273a9f9b062b9836636a74c431ee09ec0e2b5882bdd6bd7b8e1fe07",
+      "hash": "sha256:dccf403f076c30fdef616e6560a9fcc3d4af69ca3ce13c9b956d494f328276e0",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 166434,
+        "triangles": 166490,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -358,19 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8641b5cfde268ceb7acde3a8c2bebca013c82783e80e66fb3a0a37a03a121eed",
+      "hash": "sha256:e1835ce6f7c2cd5668aae363ebb990ea5c74b23fc45c9c1fe8b2664a419cf9ce",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 166434,
+        "triangles": 166490,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -397,19 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:77bec8d1a8cac1ec67b78f627ddb70f73285557cc6faaf9d11c248aaa278a437",
+      "hash": "sha256:72ff1a118c27da5e2d9c63996686bd9c6e3065038519234e39383d5813fa1c4e",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 164444,
+        "triangles": 164452,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -436,19 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:02313e8b5110b04a04ff4da152fea0f2f5af8c4ff1813ff2d0309202df7e2cd0",
+      "hash": "sha256:135b7142c540e698dc380f316144b8f94a06b5f3cf82580f46bf6511cbb4bd70",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 164444,
+        "triangles": 164452,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -475,19 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d299be1cfcf117544c99bf2842e4589f30466442c3ec29f620e8259cb8984922",
+      "hash": "sha256:055b9bd8c920f43e5825a4a4b8043c8c63037d6f209b0e876a7c9304b36ca07e",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 164444,
+        "triangles": 164452,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -514,19 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ff3931e0700251d0fed3ceb781f2bd8f13aa5757f4d8efc2d0fb868500496ab9",
+      "hash": "sha256:cd3497046a710e913af3b73e004fb92f5094994fd5744ddde1862df1b836e138",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 164444,
+        "triangles": 164452,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -553,19 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:eaf04676d2d36164b2630de7ed2289bc1dacbc4362e37148efd104a80fd2a407",
+      "hash": "sha256:55809906959f38f82769bd81f8807452b8223e7de77098aca2e9f76f1676412e",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 159888,
+        "triangles": 159896,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -592,19 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/great-tower-and-concentric-ward.png",
-      "hash": "sha256:e7dcaf4f39a73f23f62b76391f9adf58b24085a356c86d5658219775d68a6c7c",
+      "hash": "sha256:fdb4e44d13be5107709347728a5d89a72a8024484723e9eb3ca7605716fd9fd0",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -631,19 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/flint-keep-and-forebuilding.png",
-      "hash": "sha256:670918e696bc83e57da6d5cb55c66a832f76752781c21db04f107986719696d0",
+      "hash": "sha256:b9d12201bc406899329b4296ba795037ee3e49fd8b656e6d4bf2344dbb1ceec4",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -670,19 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roman-pharos-and-saxon-church.png",
-      "hash": "sha256:869bbd749506a4b2a6a3120ab649cdb6db2d4504b46e395c6c1a8156c039a4e5",
+      "hash": "sha256:cb3761752edea150737283c0579c638b4e41543cff31630c2bc07aac609a92f5",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168328,
+        "triangles": 168576,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -709,19 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-curtain-and-constable-gate.png",
-      "hash": "sha256:a22150015fc2cec3c6ac028df18ea7643c26e66b59f1069cfe4eb1a497b6cf45",
+      "hash": "sha256:b591f6d4e2dbdd009bfc2e039f1e0c0b68ddd7530b47bb0d515ec5607f10c4e8",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -748,19 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-spur-and-reduced-defenses.png",
-      "hash": "sha256:bd47e8a9f7ae54289def3fe51cbf16fd6579af23ad1707441ddbc7f3ddbd585a",
+      "hash": "sha256:d563e006fe7c9552f9d36a7835000e1eedea78b87c534583d48bc61873bd1364",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -787,19 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/later-barracks-and-chalk-hill.png",
-      "hash": "sha256:a1f3a54c3a2f72f9b1b230ea884f76959cee6569ab3fa3d8e942a25bb2fe4d1f",
+      "hash": "sha256:405fa05098feaa92ae84fe7820aa7ce871ace2415d9e512dd7604adf29adb50c",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -826,19 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-dover-skyline.png",
-      "hash": "sha256:ec39106479bfe006e2d12504de993c274cba353aa0c8d57bb3343ac0adc37dd6",
+      "hash": "sha256:8578092a244e45dc9d524747f0a8003ed17c08b71fbc0e69a8a3131d5c7a91e6",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 164444,
+        "triangles": 164452,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -865,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-dover-district.png",
-      "hash": "sha256:42ad473f886b49f1f09aa8abfba2cd69b8074103aafeb243d73f3b3a89473a1c",
+      "hash": "sha256:8a52dde3d69c27f3525f2b9bf2edf22578b05baf7e3f689667fb8fdf51450d2a",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 166434,
+        "triangles": 166490,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -904,19 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-dover-street.png",
-      "hash": "sha256:73563f12d735b42564dfd8862ac01d8b4e3d72d71cf86099193a718805adf152",
+      "hash": "sha256:fa042956d2bc4652b1196f781cbd49a2863fe8d1cb1c9e83907a7de624895d7a",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:83c76cf278d4e04c3443646117607f536b8fc416afe8775369816934e6ed6e4d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168090,
+        "triangles": 168338,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -943,19 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-dover-closeup.png",
-      "hash": "sha256:308da8654cb2371848c4cb746e992edbada75388ba5e75fef09669890b5aafec",
+      "hash": "sha256:191574c0240f5110205c7960f04684c997a041ae069db4e7ef368be6621489ba",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -982,19 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8602c93a403313793d4612e8c510952fa67cf1442d22abf238505886087f21fa",
+      "hash": "sha256:edaade001d4990a595ae61f8ace5018aa493f8082bfa284ea2260b03120b1b51",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 164444,
+        "triangles": 164452,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -1021,19 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d0fa1326d18e29c5382aeec4e20b1351285b71e634e8478fe11312297456d0ef",
+      "hash": "sha256:beae71777e96535a813e187b358fd99c742cc73370ec5385d1840bb300da2c24",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 166434,
+        "triangles": 166490,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -1060,19 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5b1202a0ea305852f35c28cbc63f80028e5a3e5355cb73a03bfff0174c054422",
+      "hash": "sha256:4b9b3e0675b4d2a5efdc537386bdd19af7c9df38a9239a25d620e472e52a7a38",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:83c76cf278d4e04c3443646117607f536b8fc416afe8775369816934e6ed6e4d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168090,
+        "triangles": 168338,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -1099,19 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8cec6108df81ce0db3048efab1598a1f2528b7430086ac28e4419a5de9c79a55",
+      "hash": "sha256:2fb9dfa199e70f32c73753b284bb6a7ce2b2add6362def0904d7d613ceae9b6f",
       "state": {
+        "assetId": "molen.worldgen.structure.dover_castle",
+        "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "lodHash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 168330,
+        "triangles": 168578,
         "groundY": -112,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u10/dover_castle/terrain-review.terrain.json",
@@ -1138,7 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.0888,
+          -25.2106,
+          30.7171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

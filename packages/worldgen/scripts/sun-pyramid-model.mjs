@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { buildSunPyramid, sunPyramidCandidateId } from './sun-pyramid-geometry.mjs';
 
@@ -63,13 +64,17 @@ function build(out, detail) {
     r,
   );
 }
-export const buildSunPyramidSkyline = outward((o) => build(o, 0), {
-    ground: ['ground'],
-    grade: -10,
-  }),
-  buildSunPyramidDistrict = outward((o) => build(o, 1), { ground: ['ground'], grade: -10 }),
-  buildSunPyramidStreet = outward((o) => build(o, 2), { ground: ['ground'], grade: -10 }),
-  buildSunPyramidCloseup = outward((o) => build(o, 3), { ground: ['ground'], grade: -10 });
+export const buildSunPyramidSkyline = layered(
+    outward((o) => build(o, 0), {
+      ground: ['ground'],
+      grade: -10,
+    }),
+  ),
+  buildSunPyramidDistrict = layered(
+    outward((o) => build(o, 1), { ground: ['ground'], grade: -10 }),
+  ),
+  buildSunPyramidStreet = layered(outward((o) => build(o, 2), { ground: ['ground'], grade: -10 })),
+  buildSunPyramidCloseup = layered(outward((o) => build(o, 3), { ground: ['ground'], grade: -10 }));
 export const sunPyramidStudy = {
   id: 'pyramid_of_the_sun',
   key: 'pyramid_of_the_sun',
@@ -79,7 +84,7 @@ export const sunPyramidStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: outward((o) => build(o, 4), { ground: ['ground'], grade: -10 }),
+  build: layered(outward((o) => build(o, 4), { ground: ['ground'], grade: -10 })),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

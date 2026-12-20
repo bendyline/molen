@@ -7,6 +7,7 @@ import {
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { footing, outline, stair } from './plan.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   limestone: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.95 },
@@ -526,7 +527,7 @@ function draw(out, tier) {
   sillPiers(out, tier);
   steps(out, tier);
 }
-export const buildSkyline = (out) => draw(out, 0);
-export const buildDistrict = (out) => draw(out, 1);
-export const buildStreet = (out) => draw(out, 2);
-export const buildCloseup = (out) => draw(out, 3);
+export const buildSkyline = layered((out) => draw(out, 0));
+export const buildDistrict = layered((out) => draw(out, 1));
+export const buildStreet = layered((out) => draw(out, 2));
+export const buildCloseup = layered((out) => draw(out, 3));

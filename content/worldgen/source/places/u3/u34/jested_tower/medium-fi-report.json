@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.jested_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.jested_tower",
-    "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846"
+    "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee"
   },
-  "sourceHash": "sha256:c4f12bc09944a4c1e02cd15f223d20348bca1177c1e1c7e69f50feb9eba7f371",
-  "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:3e8120ef5aa1736f261fe3cd388c84c4643d84ff7e783285f047ab25b360c508",
+  "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
-      "bytes": 74940,
-      "gzipBytes": 19224,
-      "triangles": 890,
-      "cpuBytes": 67480,
-      "gpuBytes": 67480,
+      "hash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
+      "bytes": 82940,
+      "gzipBytes": 21064,
+      "triangles": 1000,
+      "cpuBytes": 75484,
+      "gpuBytes": 75484,
       "errorMeters": 1.05,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:258b7de15e2629565529eee90d2a085a8d962abe49838fec01d5ac4e21f59aee",
-      "bytes": 190144,
-      "gzipBytes": 50521,
-      "triangles": 2378,
-      "cpuBytes": 182608,
-      "gpuBytes": 182608,
+      "hash": "sha256:433c4515fe8222dd595dcd270478ac8215f8a8d35f747b58202d9512b7b1281f",
+      "bytes": 306348,
+      "gzipBytes": 74206,
+      "triangles": 3879,
+      "cpuBytes": 298784,
+      "gpuBytes": 298784,
       "errorMeters": 0.52,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4483a4fbdb20da1257b5a3ce6b1d393560c1ca73699fce909a1bc1a5722d758c",
-      "bytes": 382596,
-      "gzipBytes": 99355,
-      "triangles": 4856,
-      "cpuBytes": 375028,
-      "gpuBytes": 375028,
+      "hash": "sha256:c003dde5d2b265671461e7cb009483e5174fde9380eb8cff4456d33a42ed4f65",
+      "bytes": 567868,
+      "gzipBytes": 136088,
+      "triangles": 7251,
+      "cpuBytes": 560288,
+      "gpuBytes": 560288,
       "errorMeters": 0.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
-      "bytes": 549736,
-      "gzipBytes": 143518,
-      "triangles": 7068,
-      "cpuBytes": 542164,
-      "gpuBytes": 542164,
+      "hash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
+      "bytes": 777240,
+      "gzipBytes": 197092,
+      "triangles": 10009,
+      "cpuBytes": 769652,
+      "gpuBytes": 769652,
       "errorMeters": 0.07,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:72940038d4a242cdf8e1597f91229ae53589e8dfe726c5b2e9f65cac765cc391",
+      "hash": "sha256:cdcde17a7e519b17f72b3ed039c5507346d332eb5f510cef84150efefb6eebaa",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4fd8b206356ac1f8acb2d1d266b4da41c2cfb263e16f7f32e9c7e401b3adbfd4",
+      "hash": "sha256:cdc6daa6a9149ee411ec69993ca92d4bb7ba66de930673dfe2b70d70d293b8cd",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c53153ae4c3a214122781ac2a7dd02c76e97c95668b83ea34b399f91e74b9d27",
+      "hash": "sha256:9bb8ae8c67aec8525965fe5b5f4349cd5799f6ad4bdc581b9885d7edf920054b",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:88a6501d0e39410b5b7591e11f7737f16f70210375dac7b799cde01364224d2f",
+      "hash": "sha256:abf1541d7666c9ffab9dbe521c6ab4d386c6f56c294bfdd8c59f4fc09fd44531",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f83d0be3eabc256b76bd0aaa06f54a0ae6418004ef47382144fdd9b7f8ecce0b",
+      "hash": "sha256:5cb53aa7f30530c098d4eeb6cde0fd7db1c35b6693c25a8b2e907847c95ce3ff",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:258b7de15e2629565529eee90d2a085a8d962abe49838fec01d5ac4e21f59aee",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:433c4515fe8222dd595dcd270478ac8215f8a8d35f747b58202d9512b7b1281f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 139692,
+        "triangles": 141193,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1707726310ab6850e278dd42cf07ec456e33c8670e75ec78c37067dd6eaab612",
+      "hash": "sha256:47943d84f61632b9c8b213a692a406602b1b83ed95882c9f9381d8a8719bf1f5",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:258b7de15e2629565529eee90d2a085a8d962abe49838fec01d5ac4e21f59aee",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:433c4515fe8222dd595dcd270478ac8215f8a8d35f747b58202d9512b7b1281f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139692,
+        "triangles": 141193,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7aa7bc6504c8ee7dea9318f1ff60e2f1c8183a9dc9a92ab5bb0e9de2623a81aa",
+      "hash": "sha256:c675d4ebf29ebe37f741a299bda87b36d083a7929a82b0702a6e3bd73d61ae21",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:258b7de15e2629565529eee90d2a085a8d962abe49838fec01d5ac4e21f59aee",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:433c4515fe8222dd595dcd270478ac8215f8a8d35f747b58202d9512b7b1281f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 139692,
+        "triangles": 141193,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:73b08f0afb0f4ca656d28ee316ea43b506d5dff5264616429e578c5bf81ad49b",
+      "hash": "sha256:58b01e86ebf05cdb6b871f5cdd22f355864757c6ec1cd7872fb813f584b70470",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:258b7de15e2629565529eee90d2a085a8d962abe49838fec01d5ac4e21f59aee",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:433c4515fe8222dd595dcd270478ac8215f8a8d35f747b58202d9512b7b1281f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139692,
+        "triangles": 141193,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1ab09ce0686117b612fb8a204008dfda759d23f26c0dd87fb3b2a3acc86310a9",
+      "hash": "sha256:04cc3b779ea99338abd4d97e46aa0ecd55d9102089c5906085f5026dae1be7db",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 138204,
+        "triangles": 138314,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0d03f81bc79c7046170cd699bd43906e9ef8b97a17228812815c740a232e0d15",
+      "hash": "sha256:c85ca26c7e8e89c7183a648395f882d94d0ddd84a1944646a1c4204b29284ed5",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138204,
+        "triangles": 138314,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ee532caa59c78d4df7b7ba94c93532e02ac0e94be3b244ac361d930f81e473d6",
+      "hash": "sha256:45087b8d6da977438e6576ce24c48d86dbf7b2d02692bb86e8485668f420078c",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 138204,
+        "triangles": 138314,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:70c761dd3237443aba1c691675f72580ec0b06a236f0bffe074e4e281ae0bbf2",
+      "hash": "sha256:5cee40bbdb737222bcba89c0b317f84930f68aaa5374d92dcd6c887efe18472a",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138204,
+        "triangles": 138314,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5381ede58198b06ce10ccb5ab0e549bdd33b318292f4505a405bf848bf6a7621",
+      "hash": "sha256:e2a6159a30c4101bf5890ba21e42448907c0383960792fec81b4cdde32c05ce1",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 131964,
+        "triangles": 132074,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-from-summit-approach.png",
-      "hash": "sha256:a3be1a2b8cdd7e601d7633d3ed4d9747cdb9724388e96cb4682b4dd5871f612d",
+      "hash": "sha256:b1e83fa199298fb81d4790816c3cb983ed43a11d702177a889b443021e1168ef",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hotel-windows-and-stone-deck.png",
-      "hash": "sha256:9d9ecc46561a14e023577d17b112b3757128ae13b7c66063eac9c1229c837a4b",
+      "hash": "sha256:8b8db11b65d381c38f3659e749b699ca3a074ffc9814b85016fff5cacd33f5e2",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silvery-shell-and-antenna.png",
-      "hash": "sha256:0e0957fab3bd8a72b001cf2d0e34c3a2e39f491fa2f7a11107b2b20a5b63910f",
+      "hash": "sha256:647557a32e69a74488ebfea5c35024ae061a9c3e3ee9d4f0a7d111f58f156e19",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jested-skyline.png",
-      "hash": "sha256:60377d16cfd292b34d9227d05c35bef75584bfdbfe50fc5741e51e2811eff0c3",
+      "hash": "sha256:d1845a72bb2d7ca427795fcae37d254aced34725bd1828d64b507dd94d958915",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138204,
+        "triangles": 138314,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jested-district.png",
-      "hash": "sha256:bef2e1abfd43cea5d8aca95ba90fb81f7b4e4c00247cf02219ba19a6c9eded8c",
+      "hash": "sha256:5b14ad814d8c8f1eaf2946eb98cb96ab7b4a17eb4f21d9566caa394cbaa570dd",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:258b7de15e2629565529eee90d2a085a8d962abe49838fec01d5ac4e21f59aee",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:433c4515fe8222dd595dcd270478ac8215f8a8d35f747b58202d9512b7b1281f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139692,
+        "triangles": 141193,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jested-street.png",
-      "hash": "sha256:8ca93e679a45b3a5c1678dc6ea24d3cf7d37e05b0684c0bc22cbf0388cf8572f",
+      "hash": "sha256:c036455e1ed76a5285e9f9b90a6719a9bca027b550e7718479b3103a7ffc2cc1",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:4483a4fbdb20da1257b5a3ce6b1d393560c1ca73699fce909a1bc1a5722d758c",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:c003dde5d2b265671461e7cb009483e5174fde9380eb8cff4456d33a42ed4f65",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142170,
+        "triangles": 144565,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jested-closeup.png",
-      "hash": "sha256:d0706563733679924df57f42db3a9b316c2f6d68abc4c4a6be7c759e4771f7e9",
+      "hash": "sha256:55fc9476ccb22d7e81c83cb5919f73ae1c2aee4bdc636a14ea4deeb59705c7a1",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d3a3741c7895d00bb9546efc749f1bbaa3e929e1aac352fc995c7339c8572380",
+      "hash": "sha256:5e2e48b164ab0d644c235dccba42fbb7db1f23d92e9f9e79ef2200c6d0742125",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:9e94fb047563a4d2e0bde589d32e0a90e461d311c665b6272c6a12c2163ac516",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:a9b0fe5a683a5410fcb92cf1080104af972d941a80170350e52af81af06eaa17",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138204,
+        "triangles": 138314,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1707726310ab6850e278dd42cf07ec456e33c8670e75ec78c37067dd6eaab612",
+      "hash": "sha256:47943d84f61632b9c8b213a692a406602b1b83ed95882c9f9381d8a8719bf1f5",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:258b7de15e2629565529eee90d2a085a8d962abe49838fec01d5ac4e21f59aee",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:433c4515fe8222dd595dcd270478ac8215f8a8d35f747b58202d9512b7b1281f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 139692,
+        "triangles": 141193,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f7ae30fe356b4d5b6aca99bcf7f30a2d8388fd5861bf204871e268eb3fafc05d",
+      "hash": "sha256:c2385508dc5043083a7c459eb1db7f26c97589458de6c003dc4c4b0086c68067",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:4483a4fbdb20da1257b5a3ce6b1d393560c1ca73699fce909a1bc1a5722d758c",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:c003dde5d2b265671461e7cb009483e5174fde9380eb8cff4456d33a42ed4f65",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142170,
+        "triangles": 144565,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f5106b935ded5b4a32944b34b2a5ada5553231c21803e54545f4281fa712a77f",
+      "hash": "sha256:0af1038184a1cb6eae30c8cd1048e1d64f1a5a985d314a7420def64cdc641175",
       "state": {
         "assetId": "molen.worldgen.structure.jested_tower",
-        "runtimeHash": "sha256:604fd853fca311c5e38c6d8cb4139f18b8a66d5709c29a0f105999e27cc6e846",
-        "lodHash": "sha256:97903f784f77fb59153897dc012ce6a72942ea44204c6e25df03eb1c0a4ab8a5",
+        "runtimeHash": "sha256:78652534f67d51ced6237fe534f497a9e60e04c623e89a9ee572286f870e08ee",
+        "lodHash": "sha256:7a2d7ec76f93b2445d86a3efe75dde8cff62ac6809b9f1b44c489c8352a9520b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144382,
+        "triangles": 147323,
         "groundY": -194,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u34/jested_tower/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

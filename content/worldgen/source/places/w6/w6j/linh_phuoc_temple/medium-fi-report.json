@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.linh_phuoc_temple",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-    "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480"
+    "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71"
   },
-  "sourceHash": "sha256:d5cea800c89fcb70fba06d1305dcebe26fa7c1cf8b34dd67c261d41f29534490",
-  "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:95000cbc17f965fd921152645ba0075b5215c730903476ce65a3f6a1e4a38335",
+  "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
-      "bytes": 80820,
-      "gzipBytes": 20368,
-      "triangles": 993,
-      "cpuBytes": 74576,
-      "gpuBytes": 74576,
+      "hash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
+      "bytes": 81836,
+      "gzipBytes": 20625,
+      "triangles": 1000,
+      "cpuBytes": 75592,
+      "gpuBytes": 75592,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:aff0155001b58cb4ef8e41dfb44bb945f5a1208bdce3b3dabba2de56e765e775",
-      "bytes": 233280,
-      "gzipBytes": 61703,
-      "triangles": 2971,
-      "cpuBytes": 225800,
-      "gpuBytes": 225800,
+      "hash": "sha256:b71b8020be56266108da4302defea182c4f99f7999ffabaaddcbf3f9add05a6f",
+      "bytes": 282340,
+      "gzipBytes": 72429,
+      "triangles": 3617,
+      "cpuBytes": 274856,
+      "gpuBytes": 274856,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:790b58c58a06df1e44244dfaf6912b9ddb95c8e90f040050de249df4729cf16a",
-      "bytes": 1046896,
-      "gzipBytes": 319270,
-      "triangles": 13930,
-      "cpuBytes": 1039384,
-      "gpuBytes": 1039384,
+      "hash": "sha256:c5ab342544530e7c283abda2486fc937c6b36141ff96f53c27ea8a874c317817",
+      "bytes": 1205160,
+      "gzipBytes": 370361,
+      "triangles": 16000,
+      "cpuBytes": 1197644,
+      "gpuBytes": 1197644,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
-      "bytes": 1321704,
-      "gzipBytes": 412699,
-      "triangles": 17706,
-      "cpuBytes": 1314184,
-      "gpuBytes": 1314184,
+      "hash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
+      "bytes": 1758044,
+      "gzipBytes": 554291,
+      "triangles": 23354,
+      "cpuBytes": 1750520,
+      "gpuBytes": 1750520,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ee1232f52f6eea7f6ee9f3b6c3588cae9b4fe011085c7989f910117cf94076cb",
+      "hash": "sha256:d2b7d4c05cfd00ced155abeb93d4eae89d4127503b5bb0f04375ee0f89c8dd09",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:068a1dd6265acf9c76cc0b57625a917c0f0cb416f2c9fdb67af5455aa91a7ba6",
+      "hash": "sha256:8a8984b8c18267a7651c725a34a971f3cec0fa742824b24a295a6279dc7e3f0e",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:429f08486f30f594b5dfc50084610e63a8ff7e26c01b8a5868e676d644002851",
+      "hash": "sha256:72c8428f2243199c69146f1cbae508b69bbbc7a71611052ec4b74ab917d9812c",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b67d8764134491de5afcc349e5a12fa98c27ccb9bb51dc5ddc2bb36dc4dd8a3e",
+      "hash": "sha256:9daa4db877b9d10621bc5edd358baf71b750a7db1c725f8aca8a1c7811c12e37",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ea26016c32203be64e791950d51da49f717044331e7dc4af3fca66c95e2fd56f",
+      "hash": "sha256:c239cfe45f1dfbb1879a3a118f8f9ad336ab271d07084973eaf49a8e168e9dfa",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:aff0155001b58cb4ef8e41dfb44bb945f5a1208bdce3b3dabba2de56e765e775",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:b71b8020be56266108da4302defea182c4f99f7999ffabaaddcbf3f9add05a6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45663,
+        "triangles": 46309,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9b242c35a81902982f0861845cc20d78cca1ab7826f2af5d55e979f33d874648",
+      "hash": "sha256:ace74ca0cb0d311cc5527c13b1872cccc28936a2730898fbaac876a73aef9a7c",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:aff0155001b58cb4ef8e41dfb44bb945f5a1208bdce3b3dabba2de56e765e775",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:b71b8020be56266108da4302defea182c4f99f7999ffabaaddcbf3f9add05a6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45663,
+        "triangles": 46309,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4a9c6c37ab78a80c689a1fecd523080f0856113e88d7b2ff953e7cf436b04cee",
+      "hash": "sha256:b8338f4ed12ce63fc70ac2544cd03bd98c39b679d39d35774a11a564c451082d",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:aff0155001b58cb4ef8e41dfb44bb945f5a1208bdce3b3dabba2de56e765e775",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:b71b8020be56266108da4302defea182c4f99f7999ffabaaddcbf3f9add05a6f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45663,
+        "triangles": 46309,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:85008bfbd6867f9ce60198f93e5fcca998358781840728bf7345454fd7a04258",
+      "hash": "sha256:30593eae9cb7dd5519dc9297a5ad26b080137540209e671d5e33f0d7488725d4",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:aff0155001b58cb4ef8e41dfb44bb945f5a1208bdce3b3dabba2de56e765e775",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:b71b8020be56266108da4302defea182c4f99f7999ffabaaddcbf3f9add05a6f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45663,
+        "triangles": 46309,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:225af8ddb654a12cd8b534c08f8701ea2b39fbd4b4d0fba11825ea898cd5f36b",
+      "hash": "sha256:b2a09cab03e6702f7f959b47e299b00d05993aacca7607a33a8a9b1fbdc82c5f",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43685,
+        "triangles": 43692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b9b5d74aba7c97bc4805dd328cf182a0322836cd2f88e6ee599437b3ff1c97fc",
+      "hash": "sha256:7652fff2d17920f058b3a7d9c6d72faeb3922debe7745168413f2736618f8e7e",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43685,
+        "triangles": 43692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cac51c0b2f9b2754ceebe082f9cbfd870fd51f57ea35e81468c551fb5ca4886c",
+      "hash": "sha256:a96aaf76a5fd1746af3a04cb7f3c2fd8de523f7c58cde63fce11c5eefcda6983",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43685,
+        "triangles": 43692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6a1fd7793dee7a2a57f7e2546168b6d993a198246a5c641620b5ce2e2e71b72a",
+      "hash": "sha256:6bcdd02a7e87b70359433235be8653468911b0a649dd4efa830421f7417b9efd",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43685,
+        "triangles": 43692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:25bc20ec9acc20889adaa971dcb2e47c89b84320d0002f524163a7e3137a8527",
+      "hash": "sha256:0044bd930b27d3ca1aa386be8ac6bedc3a0e0b657cbe007d7dd527cc6b64faa5",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 37445,
+        "triangles": 37452,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-portal-front-and-tower.png",
-      "hash": "sha256:50a2c2066f7502f43f0f80cb1e74430ba524c40d7aec5879a82590e724e37009",
+      "hash": "sha256:014beac5f8ced462dcc4cdf640e214268308dcdd42fc402669c2c3bc5b0a2bf3",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bell-storey-and-mosaic-eaves.png",
-      "hash": "sha256:bb8f4d09fbadc919ac94fd0b2181848f4f48d4b665b3d51270be9e00b5610c13",
+      "hash": "sha256:bf957a2240823d80abafddb9625fd16e81999d556c559eae9c4e39a1c0ee669f",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-and-south-ranges.png",
-      "hash": "sha256:1004ab1bf5fe0367b850283dadbd781ab4a7c802588f8b24eef79eab351869bf",
+      "hash": "sha256:43154880b000d72a7cc4ca62acef5bf07702a5ee37c168935bba22d7331cfe0b",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/linh-phuoc-temple-skyline.png",
-      "hash": "sha256:f065ca5cd2d419346168eab9f167f2f51e09b2a4aa2fa7550ece5cb8d42c21c1",
+      "hash": "sha256:cc841f5cb0a3f6e533b6acd7b7807338c6728d21ac543c7efc7a7f97a361a06b",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43685,
+        "triangles": 43692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/linh-phuoc-temple-district.png",
-      "hash": "sha256:298d3fd5c6f79a6cb7769df257cd10451b32ce8af84ee7020572ea9d488ea172",
+      "hash": "sha256:8a4bae638cb601f6f594c2e6a12be5f8de325f0238f1981928b2a391a94f3c3f",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:aff0155001b58cb4ef8e41dfb44bb945f5a1208bdce3b3dabba2de56e765e775",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:b71b8020be56266108da4302defea182c4f99f7999ffabaaddcbf3f9add05a6f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45663,
+        "triangles": 46309,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/linh-phuoc-temple-street.png",
-      "hash": "sha256:3e9b95fd564ea3b4c4d236a4f1398ee3c47f52cebb110bb31a42a69461a002e8",
+      "hash": "sha256:dacc2aab8b135750c3ae7b2edb63ee744ed50b50f5b89aa2fe73e5041045315d",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:790b58c58a06df1e44244dfaf6912b9ddb95c8e90f040050de249df4729cf16a",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:c5ab342544530e7c283abda2486fc937c6b36141ff96f53c27ea8a874c317817",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 56622,
+        "triangles": 58692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/linh-phuoc-temple-closeup.png",
-      "hash": "sha256:5928d1fc8db3ae1efe1552d9c2b95a86b3ec4101986104f99785788ce79eef29",
+      "hash": "sha256:3b6cd47d47c97bb09cdd23676e4c914ad0e2dc7953d838147b1d0d4c02adde8c",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cf63d10b45415ac438c490a5186c6821a5bc1308a30fbf73f16f9f188f46dfcb",
+      "hash": "sha256:9e14c9f3a8335569b94be345fabf61deee414a03f12986dd1f8e2ac65fe7b4ce",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:64f35bcf026394fe8b2aab521c1cc1d495c6d06b4ba1387292f2652fcd745e4e",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:439cd12ad9a763aa83eadc250d138dac00f89d558c23f696d2bc0a243b248c30",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43685,
+        "triangles": 43692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9b242c35a81902982f0861845cc20d78cca1ab7826f2af5d55e979f33d874648",
+      "hash": "sha256:ace74ca0cb0d311cc5527c13b1872cccc28936a2730898fbaac876a73aef9a7c",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:aff0155001b58cb4ef8e41dfb44bb945f5a1208bdce3b3dabba2de56e765e775",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:b71b8020be56266108da4302defea182c4f99f7999ffabaaddcbf3f9add05a6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45663,
+        "triangles": 46309,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:950a08253de4188b5165441b2784273a2851a8e30c3f04e7cbf7218ddcf0f8cc",
+      "hash": "sha256:ab4fb921d193bfb2e9440cce4eda0a74345c78b1433f2bc351ed0a4caeeb226a",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:790b58c58a06df1e44244dfaf6912b9ddb95c8e90f040050de249df4729cf16a",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:c5ab342544530e7c283abda2486fc937c6b36141ff96f53c27ea8a874c317817",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 56622,
+        "triangles": 58692,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1d9770080b5542d001805db77773f665349420ace8cdb848f439c08b03215ab0",
+      "hash": "sha256:94c031df0308a0bb58ad430b6c2c72399acf90beacd33ebe260f419d2a5ad48b",
       "state": {
         "assetId": "molen.worldgen.structure.linh_phuoc_temple",
-        "runtimeHash": "sha256:8d527869ab08f68b601672b57e4fd6506e3a14c48b381b1435079c438d705480",
-        "lodHash": "sha256:a920dd863c431e047723b780e3d98fa209fd8401124910b2ae35c22b631e32fe",
+        "runtimeHash": "sha256:f679edb6d6c706a32f4d7a0ffde495b19eb6ab2833d225e8eb6b9349e9584a71",
+        "lodHash": "sha256:a990fdd4fa20eb02db81ba932c78f187b8c4bba1be9ba3f39eff26ef039c490e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60398,
+        "triangles": 66046,
         "groundY": -27,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/linh_phuoc_temple/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.64,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

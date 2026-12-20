@@ -12,4 +12,4 @@ The standing main schoolhouse is shown. The church and the detached campus build
 
 West and rear elevations, exact section heights and small window divisions are representative.
 
-Build: `node content/worldgen/source/places/u6/u6d/lundsberg_school_main_building/models/generate-lundsberg-school-main-building.mjs`. Add `--check` to verify exact regeneration. 11648 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u6/u6d/lundsberg_school_main_building/models/generate-lundsberg-school-main-building.mjs`. Add `--check` to verify exact regeneration. 11656 triangles; 6 materials; no embedded photographs.

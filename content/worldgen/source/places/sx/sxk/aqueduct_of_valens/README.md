@@ -16,4 +16,4 @@ Qualla-first40families/zero conflicts; published missing/assumed creator or unbo
 
 Independent1600m513x513263169sample original terrain/nine rawtiles frozen before all floors/sections/geometry; no fitting/flattening/reacquisition or subsequent raising. Fixed SW21.5521m provider datum and original estimated absolute34/63m section are not a surveyed grade. All geographic placement remains preview/replaceFootprint=false; exact grade/contact unresolved. Flat stage and neighborhood are synthetic review fixtures.
 
-Build: `node content/worldgen/source/places/sx/sxk/aqueduct_of_valens/models/generate-aqueduct-of-valens.mjs`. Add `--check` to verify exact regeneration. 56842 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/aqueduct_of_valens/models/generate-aqueduct-of-valens.mjs`. Add `--check` to verify exact regeneration. 56846 triangles; 3 materials; no embedded photographs.

@@ -16,4 +16,4 @@ Three cleared published2023MaryONeill/NPS corpus images individually inspected, 
 
 Original256m129x12916641sample field/one rawtile/fixedapproximate-storysite80.9407m provider-relative datum frozen before every floor/radius/section/geometry choice. Storyanchor/nativeidentitypoint differ12.7m; approximate visualization position and facing only. No terrainfit/flatten/reacquire/modelraising. Exact base/hill contact unresolved; preview/replaceFootprint=false. Flatground and syntheticneighbors are review fixtures only.
 
-Build: `node content/worldgen/source/places/dq/dqb/catharine_furnace/models/generate-catharine-furnace.mjs`. Add `--check` to verify exact regeneration. 34671 triangles; 2 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dq/dqb/catharine_furnace/models/generate-catharine-furnace.mjs`. Add `--check` to verify exact regeneration. 35127 triangles; 2 materials; no embedded photographs.

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.nan_hua_temple",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.nan_hua_temple",
-    "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab"
+    "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e"
   },
-  "sourceHash": "sha256:f268c22c8780ce6237843a6c8a80a7198cab6de761e3d9217db59b75c0f69b8f",
-  "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:515baf1cef1a1e034d6df659e7aa8f762a0b55503a4a0c3f50b4214734d48d1b",
+  "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
-      "bytes": 77932,
-      "gzipBytes": 15609,
-      "triangles": 940,
-      "cpuBytes": 71808,
-      "gpuBytes": 71808,
+      "hash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
+      "bytes": 78712,
+      "gzipBytes": 15688,
+      "triangles": 950,
+      "cpuBytes": 72588,
+      "gpuBytes": 72588,
       "errorMeters": 0.66,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0afbbf4235efaaa66a4e178b87a492375e6e04a2d7284dfe47ba4a3236d8caa5",
-      "bytes": 293120,
-      "gzipBytes": 53460,
-      "triangles": 3736,
-      "cpuBytes": 286944,
-      "gpuBytes": 286944,
+      "hash": "sha256:2df2d8302a6f692724d8ea10686c436a29f0d9c622a0a8b3889af371e761ba05",
+      "bytes": 297644,
+      "gzipBytes": 54131,
+      "triangles": 3794,
+      "cpuBytes": 291468,
+      "gpuBytes": 291468,
       "errorMeters": 0.38,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0e579618a4952c143b64971ee14c77a790059f9ef6f199d91fb080c13be851da",
-      "bytes": 817436,
-      "gzipBytes": 155013,
-      "triangles": 10564,
-      "cpuBytes": 811248,
-      "gpuBytes": 811248,
+      "hash": "sha256:ce2fa67114af089d01025ba59ea56f3c5f66ec0c663e5c833896dbe910c22d7f",
+      "bytes": 824456,
+      "gzipBytes": 156170,
+      "triangles": 10654,
+      "cpuBytes": 818268,
+      "gpuBytes": 818268,
       "errorMeters": 0.125,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
-      "bytes": 835436,
-      "gzipBytes": 156660,
-      "triangles": 10840,
-      "cpuBytes": 829248,
-      "gpuBytes": 829248,
+      "hash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
+      "bytes": 842456,
+      "gzipBytes": 157924,
+      "triangles": 10930,
+      "cpuBytes": 836268,
+      "gpuBytes": 836268,
       "errorMeters": 0.052,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:afd43b3297fd5f16353c93f1a00acd5990c0fb25b85d94a6cd10b7774ebf8d91",
+      "hash": "sha256:c99cad5573673c0fa5e7037178a5b45e2486be4a8656fbe972bee56f1e953720",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:03c6010609da42f2339cbfb7e0967e3373cb9052f77e482df5094dabc2438a7e",
+      "hash": "sha256:387a95da8b5950ba2bcea8221b395b83c446c9bce534a54f54ff65e29f2f8d8e",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:24cc5999f59f03c1108b56e7c4b35b75764027cf7fc73b89fb02804ce851ea84",
+      "hash": "sha256:f244119d70b96a17c2299e1988c398155739a2f7728dcd657a62523ada9dfaa9",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ca57f8396ef5a5761549583dc3ffda0b27674db5095d8948fee72aebad51d3ec",
+      "hash": "sha256:6633e38e6bbdd2da9ff856aa85c5545c33d4b59ce168060de55b13b435ed8703",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6600d769e10bedbe62e3ade322e352e1b54aa0f3792e9bf71bd25a77120ef965",
+      "hash": "sha256:03932f161def26d4166c54bba7352aa1dcd16f1c8ab91645932a2197d16ebb8c",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0afbbf4235efaaa66a4e178b87a492375e6e04a2d7284dfe47ba4a3236d8caa5",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:2df2d8302a6f692724d8ea10686c436a29f0d9c622a0a8b3889af371e761ba05",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42746,
+        "triangles": 42804,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:576cdc1b4fb51c51712ded2e0c1a8e44778629f78f9ea2458ee0f07acc3c0ddb",
+      "hash": "sha256:d3538aed8105c2dcc1d3177facdda274b435c887910e29259246400e76e5023f",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0afbbf4235efaaa66a4e178b87a492375e6e04a2d7284dfe47ba4a3236d8caa5",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:2df2d8302a6f692724d8ea10686c436a29f0d9c622a0a8b3889af371e761ba05",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42746,
+        "triangles": 42804,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:74778878e7dd3423850fe506a2abb92b782f321fdd54b9067d9e95978f536e44",
+      "hash": "sha256:a8f604f7b529d333e2b5662ef4431f9f2ee389352c0b56042ca0184a2facd4d2",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0afbbf4235efaaa66a4e178b87a492375e6e04a2d7284dfe47ba4a3236d8caa5",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:2df2d8302a6f692724d8ea10686c436a29f0d9c622a0a8b3889af371e761ba05",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42746,
+        "triangles": 42804,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3034d3d6e97be683347dca282423784415f4def404416820e57f64df89fb7ae0",
+      "hash": "sha256:adb53f25db2a3766b95e9903aca2db9c57ad56bafbca4bca840f9e06ce43de1e",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0afbbf4235efaaa66a4e178b87a492375e6e04a2d7284dfe47ba4a3236d8caa5",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:2df2d8302a6f692724d8ea10686c436a29f0d9c622a0a8b3889af371e761ba05",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42746,
+        "triangles": 42804,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:bd8bdd35d91401e604d37e882629ff63455796a8c4027717239fdb8f56202926",
+      "hash": "sha256:1360221180db879090cc46bd452a510ddce441fc73974f07c52dff1048839715",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39950,
+        "triangles": 39960,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:dc6a643485bd63ec9b3505aea8792187969e2c293b7db88313229a5c8e24eeaa",
+      "hash": "sha256:df310ae201f090fd143680e6e0566367cdb475600ad54d5780aa7aa28fa29fe9",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39950,
+        "triangles": 39960,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b42b482cc6c21ef89e13d9148ae49ea43dc7850e397caa7ddc48afd768ce89ae",
+      "hash": "sha256:f86d0841668cf8b449bcadd545b87d826ee5c3822076c16405bf8c66e5cfc693",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39950,
+        "triangles": 39960,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dc7a3be8c1d5e25377dcfbdc96c4a37bd71942b931c13ec96fd3151ab2147683",
+      "hash": "sha256:adf6aab19625af63cd01ae73665c97a49fa00eae6b4eb7c4dbf41ab860f67728",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39950,
+        "triangles": 39960,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e50a7de3d80e4fc3c1e3d74a90d281858d089a04fed297dc08e46db52e98414e",
+      "hash": "sha256:5a92f952e37f07b406cab13944f380287619633ac6897a4d94a45b58062a513f",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33710,
+        "triangles": 33720,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-court-and-raised-shrine.png",
-      "hash": "sha256:66b3ac3f2bccd00c15c71ee345dad36d5abb86d6a37deeb4485aa91ecf0c9a8f",
+      "hash": "sha256:e42a87b4e51e0662704e0c686db775f40190490a38746decf6fc2eaa73f7058e",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curved-double-eaves-and-short-wings.png",
-      "hash": "sha256:80e7f9b43937f6a628eff7506bec82988b9dfe1591b2aef01045443b8c7f6773",
+      "hash": "sha256:21b3f2b6cd6b7041c68e6a9346f069ad18cde901c70bcae0d678e36c8879209d",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-stairs-columns-and-bracket-band.png",
-      "hash": "sha256:68ccfe780f8fb96b5dd6556a44d48a34d9abeb02dcd15845f46963573d8e385f",
+      "hash": "sha256:8f201422e597fd6d129c0b7f8f58432e97cef5eed994c26caa4a7cc7787f2ccb",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nan-hua-shrine-skyline.png",
-      "hash": "sha256:cc6d5eb282cb8aaa37e3e8e11739d3382aa0ac2f5ef45a0c70b26752556941a1",
+      "hash": "sha256:96ec7ccb9b379169eba33390cf35e3166f3d8387af2645be639e2f88f7c82fee",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39950,
+        "triangles": 39960,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nan-hua-shrine-district.png",
-      "hash": "sha256:64618de95c4cfc1b904c7cb10651bde212f154537293a852af685980dec179a4",
+      "hash": "sha256:7d090ff391693955e815a0a69c4ab0368ee0700de12a51b9937e6b0660489242",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0afbbf4235efaaa66a4e178b87a492375e6e04a2d7284dfe47ba4a3236d8caa5",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:2df2d8302a6f692724d8ea10686c436a29f0d9c622a0a8b3889af371e761ba05",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42746,
+        "triangles": 42804,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nan-hua-shrine-street.png",
-      "hash": "sha256:57a3f15dd224133d36160eae00ab54454341555444b766790e157e17f2570782",
+      "hash": "sha256:d99aa2383a6304b28992c940ac769aa31051be87a39b593095bc5db5494e523f",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0e579618a4952c143b64971ee14c77a790059f9ef6f199d91fb080c13be851da",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:ce2fa67114af089d01025ba59ea56f3c5f66ec0c663e5c833896dbe910c22d7f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49574,
+        "triangles": 49664,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nan-hua-shrine-closeup.png",
-      "hash": "sha256:b19e6c3ea61569932443bdd5e4cca44240aadeca2500d0b50141d0a9682cb01d",
+      "hash": "sha256:2b74c41bbde4bd093ec8aa136a6df8f8c5279e5ec4c781fbcf3f582a57690e73",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:dc6e60b1e8cfff1cee4de16b049b2775eb5a0f710a400cc5bde6e4c9afd7b23f",
+      "hash": "sha256:0b7628f0f5b3eaf28d5a74d3196fda97fffbfeec6f91d876a485affb59925753",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:ae94c22cf6d3a364bb3318341891c522f977f97f5dd496d03414ac3f3b896bee",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:465b6a77078b15cb40d342f3c365f049082787e2c18bc5710e45f0ef0a700ec3",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39950,
+        "triangles": 39960,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:576cdc1b4fb51c51712ded2e0c1a8e44778629f78f9ea2458ee0f07acc3c0ddb",
+      "hash": "sha256:d3538aed8105c2dcc1d3177facdda274b435c887910e29259246400e76e5023f",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0afbbf4235efaaa66a4e178b87a492375e6e04a2d7284dfe47ba4a3236d8caa5",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:2df2d8302a6f692724d8ea10686c436a29f0d9c622a0a8b3889af371e761ba05",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42746,
+        "triangles": 42804,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:63086947b412170bff6e8a634e4fb32ecb268023baf4c338db493c9f5abd8114",
+      "hash": "sha256:6c21b5225951c88ba578a0fb3790048b929dab995872ea343c2c486856490971",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:0e579618a4952c143b64971ee14c77a790059f9ef6f199d91fb080c13be851da",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:ce2fa67114af089d01025ba59ea56f3c5f66ec0c663e5c833896dbe910c22d7f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49574,
+        "triangles": 49664,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:27076900bfb452e36c0e7e989f594ff02096cebfeec25ecd9517b8c5f046fca3",
+      "hash": "sha256:8d42a544d7a66c20c4f24ace0c1ea49c17574e1b1f37bc73dec787a6ccf4373a",
       "state": {
         "assetId": "molen.worldgen.structure.nan_hua_temple",
-        "runtimeHash": "sha256:1b289a6c9ae72194abbf3d1f19ce90513e9b7e3382ae95d5e59cac26d74148ab",
-        "lodHash": "sha256:82a62c1051bc034b95471a047c72e54d9c0d0c57d48e4b74ef3433c77333007b",
+        "runtimeHash": "sha256:4efe5f426cfaecc52b3bc6cf477cb2b7ae0772f656f9c1959567041c18c6026e",
+        "lodHash": "sha256:f79496f047eb986d45907776eca15487a48dd2b76a0076a20e5a4c3c7b6092bc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49850,
+        "triangles": 49940,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ke/kek/nan_hua_temple/terrain-review.terrain.json",
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -4.24,
+          9.1469,
+          3.605
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

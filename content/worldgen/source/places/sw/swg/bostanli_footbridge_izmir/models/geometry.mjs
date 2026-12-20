@@ -2,6 +2,7 @@ import site from './exterior-fit.json' with { type: 'json' };
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wood: { graph: 'wood_plain', slot: 'roof', roughness: 0.87 },
@@ -125,7 +126,7 @@ function bridge(out,detail){
   seats(out,detail);
   rail(out,detail);
 }
-export const buildSkyline = outward(function buildSkyline(out){bridge(out,0);});
-export const buildDistrict = outward(function buildDistrict(out){bridge(out,1);});
-export const buildStreet = outward(function buildStreet(out){bridge(out,2);});
-export const buildCloseup = outward(function buildCloseup(out){bridge(out,3);});
+export const buildSkyline = layered(outward(function buildSkyline(out){bridge(out,0);}));
+export const buildDistrict = layered(outward(function buildDistrict(out){bridge(out,1);}));
+export const buildStreet = layered(outward(function buildStreet(out){bridge(out,2);}));
+export const buildCloseup = layered(outward(function buildCloseup(out){bridge(out,3);}));

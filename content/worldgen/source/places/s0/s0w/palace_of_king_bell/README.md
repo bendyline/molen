@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/s0/s0w/palace_of_king_bell/models/generate-palace-of-king-bell.mjs`. Add `--check` to verify exact regeneration. 16883 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/s0/s0w/palace_of_king_bell/models/generate-palace-of-king-bell.mjs`. Add `--check` to verify exact regeneration. 17293 triangles; 6 materials; no embedded photographs.

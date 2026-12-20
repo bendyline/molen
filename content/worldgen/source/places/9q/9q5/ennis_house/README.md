@@ -18,4 +18,4 @@ Original USGS raster, review grid and source heights remain exact. A bounded ren
 
 16-inch block course spacing is retained; ornate block relief and leaded-glass geometry are simplified at medium-fi and progressively omitted at distant detail levels.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=ennis_house`. Add `--check` to verify exact regeneration. 58598 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=ennis_house`. Add `--check` to verify exact regeneration. 58900 triangles; 5 materials; no embedded photographs.

@@ -182,9 +182,9 @@ function build(out, detail) {
 }
 
 export const buildSkyline = outward((out) =>
-  build(out, { oval: 20, rows: 3, track: 7, roof: 5, lines: false }));
+  build(out, { oval: 20, rows: 3, track: 7, roof: 5, lines: false }), { maxTriangles: 1000 });
 export const buildDistrict = outward((out) =>
-  build(out, { oval: 32, rows: 6, track: 12, roof: 9, lines: false }));
+  build(out, { oval: 32, rows: 6, track: 12, roof: 9, lines: false }), { maxTriangles: 4000 });
 export const buildStreet = outward((out) =>
   build(out, { oval: 60, rows: 11, track: 20, roof: 17, lines: true }));
 export const buildCloseup = outward((out) =>

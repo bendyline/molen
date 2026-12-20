@@ -11,7 +11,7 @@ const white = [0.86, 0.86, 0.8],
 const polar = (r, y, a) => [Math.sin(a) * r, y, Math.cos(a) * r];
 
 /** Fill the upper corners of a real rectangular opening, leaving a curved intrados. */
-function archHead(out, { y, w, h, z, depth, slot, color, rise = w / 2 }) {
+export function archHead(out, { y, w, h, z, depth, slot, color, rise = w / 2 }) {
   const spring = y + h - rise,
     n = 32;
   for (let i = 0; i < n; i++) {
@@ -73,14 +73,14 @@ function shallowCap(out, y, r, h, color, n = 16) {
     );
   }
 }
-function windowCross(out, angle, y, w, h, r, color = white) {
+export function windowCross(out, angle, y, w, h, r, color = white) {
   const o = transformed(out, angle),
     z = Math.sqrt(r * r - (w / 2) ** 2) - 0.23;
   for (const yy of [y + h * 0.5])
     box(o, 'wood', [-w / 2, yy - 0.023, z], [w / 2, yy + 0.023, z + 0.05], color);
   box(o, 'wood', [-0.023, y, z], [0.023, y + h, z + 0.05], color);
 }
-function oculus(out, angle, y, radius, towerRadius) {
+export function oculus(out, angle, y, radius, towerRadius) {
   const o = transformed(out, angle),
     z = towerRadius + 0.065,
     n = 48;

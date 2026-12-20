@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.artscience_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.artscience_museum",
-    "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79"
+    "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd"
   },
-  "sourceHash": "sha256:de02bd09df4ce52b4406220f2b4d01762cad48d50ad5e768628344d994db3873",
-  "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:e958402eff50d4a6807ed133337a8b35e52212b91544a961d0fd08a14a0f7340",
+  "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
-      "bytes": 95744,
-      "gzipBytes": 34988,
-      "triangles": 954,
-      "cpuBytes": 88524,
-      "gpuBytes": 88524,
+      "hash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
+      "bytes": 98324,
+      "gzipBytes": 34729,
+      "triangles": 1000,
+      "cpuBytes": 91108,
+      "gpuBytes": 91108,
       "errorMeters": 0.94,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e0d8528002b8f98a1d7047187d52d10880907b838fbb55f1352ebb9469e6430b",
-      "bytes": 278892,
-      "gzipBytes": 93035,
-      "triangles": 2922,
-      "cpuBytes": 271620,
-      "gpuBytes": 271620,
+      "hash": "sha256:ab2387bed88484bbb1620df5bbbd514304e50a3558883f38bce2e1573cbc439f",
+      "bytes": 318488,
+      "gzipBytes": 104465,
+      "triangles": 3341,
+      "cpuBytes": 311216,
+      "gpuBytes": 311216,
       "errorMeters": 0.49,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:59e4cbf84aad58ee8e5de890f0b9f0dfa320acbd65ec0f93a940b92f54f60489",
-      "bytes": 483544,
-      "gzipBytes": 172089,
-      "triangles": 4838,
-      "cpuBytes": 476256,
-      "gpuBytes": 476256,
+      "hash": "sha256:e6f10fa9c2ec64c8d47ca1050243b64ba3ac7fa1f3f8bac217ab3fdc6f8466ba",
+      "bytes": 554560,
+      "gzipBytes": 195099,
+      "triangles": 5555,
+      "cpuBytes": 547272,
+      "gpuBytes": 547272,
       "errorMeters": 0.18,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
-      "bytes": 836880,
-      "gzipBytes": 312849,
-      "triangles": 8096,
-      "cpuBytes": 829596,
-      "gpuBytes": 829596,
+      "hash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
+      "bytes": 947320,
+      "gzipBytes": 353335,
+      "triangles": 9179,
+      "cpuBytes": 940032,
+      "gpuBytes": 940032,
       "errorMeters": 0.079,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8ab555a4d1c4a643311d1e140b8aa5c6fe175d95077985a3531c2a7157dc639f",
+      "hash": "sha256:f5534cf600a0d92b56a911304dbaf9c2a5272e940647c7892899361e9d47123d",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -141,22 +148,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9d113214a1693cf66017679990142ea2873d87a4a74259d50c059e124283daa0",
+      "hash": "sha256:76d814e2d4d2f029a7c5ea07bfb37874015d256ccf4f69f40ceffb6f93bb7ca3",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -190,22 +197,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:66b6aa6b21a5d6ab2d3d64d62d6421c95055794304d5771fdee1af1609aaf1be",
+      "hash": "sha256:653c50e197687de55e1fff77aeb106180ebb65a1765341e39fd756620dbcb3e8",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -239,22 +246,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:db77c53dfec1b4dec44d78e9e99a07ac62673638f0a09a82dd784f51fe4dc187",
+      "hash": "sha256:81ec643991be737b2f924db739aeee490695cd063935ff09004da10ebfd2a8e6",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -288,22 +295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c8e94babafb90004ce561b2c7289ae4d19a40a73061466a275efb1803c3b692b",
+      "hash": "sha256:17575d8b447674a6de05dab9671f46620617a351383f56a48b914633bbb14a5b",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:e0d8528002b8f98a1d7047187d52d10880907b838fbb55f1352ebb9469e6430b",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:ab2387bed88484bbb1620df5bbbd514304e50a3558883f38bce2e1573cbc439f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41932,
+        "triangles": 42351,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -337,22 +344,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:02c18ebc538df3898d9f0e42ad322f8b0fe0c8856d8b1946d192c7ec57f56818",
+      "hash": "sha256:2057cc4c5d6cdb4a4ab67e05345b7d5ead97201473551234714158ae81d71ba4",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:e0d8528002b8f98a1d7047187d52d10880907b838fbb55f1352ebb9469e6430b",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:ab2387bed88484bbb1620df5bbbd514304e50a3558883f38bce2e1573cbc439f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41932,
+        "triangles": 42351,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -386,22 +393,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c8b454cc3e1290a09227e7f171c0bed15caaa30c8ad48e16f05118f11d0f7560",
+      "hash": "sha256:52bb443b8e70964099517b39217608a41e07659dfc497449fe4127242d318eff",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:e0d8528002b8f98a1d7047187d52d10880907b838fbb55f1352ebb9469e6430b",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:ab2387bed88484bbb1620df5bbbd514304e50a3558883f38bce2e1573cbc439f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41932,
+        "triangles": 42351,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -435,22 +442,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3b989f1981a3d94831cf0d47b5f0e670572411554a3509bb7c2a89189f8780ff",
+      "hash": "sha256:72351fd75bf1f94cdefd992d4681e67beec2292d8b06464a22b9cee200989a9c",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:e0d8528002b8f98a1d7047187d52d10880907b838fbb55f1352ebb9469e6430b",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:ab2387bed88484bbb1620df5bbbd514304e50a3558883f38bce2e1573cbc439f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41932,
+        "triangles": 42351,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -484,22 +491,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5836203bb41a512b15aee5d6a420c21aeb9d652a68c7d82cada47d577acb28da",
+      "hash": "sha256:c736e16a60507798e37e413f5dda44085b02fbbddef4a080577e6b65bec1789f",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -533,22 +540,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f344493350b21cd3b72f0af70015158331370948a50072ff93295d7a8ffedd37",
+      "hash": "sha256:6696d46688fb5e8530a4ed7cb9d1fad409d57d29f4c600294dfc745962a1e0a7",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -582,22 +589,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:af7a34dca54df1cf5889211a3d356dd7dcb75c7728e7e32b16324f7b21cb68e6",
+      "hash": "sha256:d3cb6c50ccd83541f2f2a4067b2d39befa42663c3dc4ab00d9c6a536dee36fc3",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -631,22 +638,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fc045b3285d22079efb2a67b1b007c4efdc5933ea9e2f0f60d20ed166a04d1c4",
+      "hash": "sha256:284840efeee1cdb7cfe270b86c89b111aa5ec1b408bb75e1958c6fa3a7728fd4",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -680,22 +687,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bfaebb13a7e5ddd2188ec339751e270eb0b3d816283d7e7e661aea6fcbb1f388",
+      "hash": "sha256:55d1386d684661054108d8aa65f06968b252a6c2fcc2cefdeb66e0cacc3d646c",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33724,
+        "triangles": 33770,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -729,22 +736,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-bay-ten-white-petals.png",
-      "hash": "sha256:407c037e9cedff6a72facaaf07382e79a8636447762ae9ef7a4c08b9e50407c6",
+      "hash": "sha256:313813c3af1c64fa7b28682ba0fc9afd9d4f1782ea7e26d7f122ea13bdf86fb3",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -778,22 +785,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/splayed-columns-and-glazed-finger-ends.png",
-      "hash": "sha256:4a2aa3cad148aebfc1642acd8da12d13140ea50781e71962792827e82a22a115",
+      "hash": "sha256:a983f24e78f46b4c5747aa90bbd97f79aa945a2338533c0affe1ab2b86d18889",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/oculus-and-asymmetrical-roof.png",
-      "hash": "sha256:86b3c5363fa4256343572654037ee2dea26c88bc6f739690627e499a244681a7",
+      "hash": "sha256:5a702a6920e477d681a68c5c283847a5e1e55edc588de24d302fb702b0dfc3a2",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -876,22 +883,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lotus-skyline.png",
-      "hash": "sha256:763a53f2168bec82a0c9e00c2619b0ab436b94e1f3bb0e65876b156ffbb029a8",
+      "hash": "sha256:5bd0fc1098b8d14dec6013eb47958bca05cf229fa95dad64f23f1bc85213ae10",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -925,22 +932,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lotus-district.png",
-      "hash": "sha256:a70d94546aa6e163984b212d880414bec613782e567e357431de8458107b31f4",
+      "hash": "sha256:875a09d4ca1a1bedaa7a4e83672185d31db440422535a72f0aad59cf9596a416",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:e0d8528002b8f98a1d7047187d52d10880907b838fbb55f1352ebb9469e6430b",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:ab2387bed88484bbb1620df5bbbd514304e50a3558883f38bce2e1573cbc439f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41932,
+        "triangles": 42351,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -974,22 +981,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lotus-street.png",
-      "hash": "sha256:f355f9962d1c02f43755738b324dc441769e36f3fa19f40ef7c416170d961002",
+      "hash": "sha256:e8170b8f6177fb2a063a1f84201dda0e4a71e1daaacf2d07e06fb69eec53d027",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:59e4cbf84aad58ee8e5de890f0b9f0dfa320acbd65ec0f93a940b92f54f60489",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:e6f10fa9c2ec64c8d47ca1050243b64ba3ac7fa1f3f8bac217ab3fdc6f8466ba",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43848,
+        "triangles": 44565,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -1023,22 +1030,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lotus-closeup.png",
-      "hash": "sha256:6078a7f0bb86f0792a2a783ab9b66a7dd14fb8a880cfdd6254411cc562963047",
+      "hash": "sha256:aadac7deba340c2c6e4c0b2e023b090c450f977f7157d97d12ddaecf404e39a4",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -1072,22 +1079,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:268dcae7e1edd4a11ab66b3c4e2f86d69b4a9efe20f4b8bce20a97f6baf5adb2",
+      "hash": "sha256:ffdbcdeefe8363203ed66a8daaa3b258b48a2b1cfe30eb12420f8b58cac226df",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:98d4813afc3e77426e31078ca7ed4e5ed670de3a70ab1dfbb1e3c4f36dcd1543",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:b59e1fb8e07a5cac03d373a3aab910ee03b91997f0f265f7109a100955fe97f9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -1121,22 +1128,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:02c18ebc538df3898d9f0e42ad322f8b0fe0c8856d8b1946d192c7ec57f56818",
+      "hash": "sha256:2057cc4c5d6cdb4a4ab67e05345b7d5ead97201473551234714158ae81d71ba4",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:e0d8528002b8f98a1d7047187d52d10880907b838fbb55f1352ebb9469e6430b",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:ab2387bed88484bbb1620df5bbbd514304e50a3558883f38bce2e1573cbc439f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41932,
+        "triangles": 42351,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ad8658e444273e6968640ae9ee8247c4b890e2928e898b3299063c71ccc5c8b3",
+      "hash": "sha256:f9ebcee2fcf781042c1738e064e78975a4d129cd141e7e31c6f01115143b4a97",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:59e4cbf84aad58ee8e5de890f0b9f0dfa320acbd65ec0f93a940b92f54f60489",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:e6f10fa9c2ec64c8d47ca1050243b64ba3ac7fa1f3f8bac217ab3fdc6f8466ba",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43848,
+        "triangles": 44565,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -1219,22 +1226,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:36019feebc7279af152afdc0841d15be423c21dbe8b0e9d2d98b10117493cf01",
+      "hash": "sha256:2c0061e2e5613e16e58b0a4ca05c1521927f17eee2c41b3c07df6752910e94c5",
       "state": {
         "assetId": "molen.worldgen.structure.artscience_museum",
-        "runtimeHash": "sha256:25b4997c37d8fcb38e35933a6c104d072f9b513789c61116aa207285d3da7f79",
-        "lodHash": "sha256:f20bc5a9a221c2dee6cb87d8337610ad8bfe4e362da95f841b6da0ad4caad605",
+        "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+        "lodHash": "sha256:c1efbe41df3421dfc4189fad031d40a0cf4c939c71ff9964978b763b1d3882a1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47106,
+        "triangles": 48189,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/artscience_museum/terrain-review.terrain.json",
@@ -1268,7 +1275,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

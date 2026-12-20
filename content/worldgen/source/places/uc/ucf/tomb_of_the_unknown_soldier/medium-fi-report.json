@@ -1,904 +1,1514 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-  "inputHash": "sha256:f0a8904d11f3a711cdfc14e37743374ad94da145455d26b8a856f20f1f0b2207",
-  "sourceHash": "sha256:30550597fdf8a4611d12ec2945c357a636eca53b634c69bf07c4ba545dfd1440",
-  "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
     "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123"
   },
+  "sourceHash": "sha256:30550597fdf8a4611d12ec2945c357a636eca53b634c69bf07c4ba545dfd1440",
+  "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:01d80dfaddd5e4b5524bd7443fc9d96312082287109d27f1cf29f1cb2886cde6",
-      "bytes": 71944,
-      "gzipBytes": 19899,
-      "triangles": 779,
-      "cpuBytes": 65804,
-      "gpuBytes": 65804,
+      "hash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+      "bytes": 74532,
+      "gzipBytes": 20643,
+      "triangles": 808,
+      "cpuBytes": 68392,
+      "gpuBytes": 68392,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3cd6fd08ae7af025f5941b0228aecdb25d804027a0c73887b8ac56ff0f8c5573",
-      "bytes": 135576,
-      "gzipBytes": 43482,
-      "triangles": 1445,
-      "cpuBytes": 129416,
-      "gpuBytes": 129416,
+      "hash": "sha256:7d10d469136198cb783ddaf83e5ba8cd2d5ab2c13ec6e97ba795ac9cc032d739",
+      "bytes": 144552,
+      "gzipBytes": 46308,
+      "triangles": 1530,
+      "cpuBytes": 138388,
+      "gpuBytes": 138388,
       "errorMeters": 0.18,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3b9f5394c3bd2698bdcf4ebfceec8960678c3b23627781f429020ef3cc7bdb8f",
-      "bytes": 407600,
-      "gzipBytes": 131124,
-      "triangles": 4419,
-      "cpuBytes": 401420,
-      "gpuBytes": 401420,
+      "hash": "sha256:cf0155133cb1cc9ff3cb779cedd1038bcb22ed8d6cd3660f107a691afa0081c0",
+      "bytes": 431932,
+      "gzipBytes": 140796,
+      "triangles": 4640,
+      "cpuBytes": 425748,
+      "gpuBytes": 425748,
       "errorMeters": 0.07,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:65fa23fb8e076ac80d8d7b67f098bc9eb0418bfc44b2c3ac25f27323d792ff8f",
-      "bytes": 979960,
-      "gzipBytes": 329869,
-      "triangles": 9907,
-      "cpuBytes": 973772,
-      "gpuBytes": 973772,
+      "hash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+      "bytes": 1004264,
+      "gzipBytes": 341219,
+      "triangles": 10129,
+      "cpuBytes": 998072,
+      "gpuBytes": 998072,
       "errorMeters": 0.022,
       "drawCalls": 5
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:53d1abe0104e24d36514a44325af328d12b8500e8ecc99beaca1e9fbaef45d90"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:8b39a5d2ba4ffb0d34536c8766189ea11a127506f608d2f988bc32ef598ceeb2"
+    }
   },
-  "fixtureHash": "sha256:4e16dbce8b03458d0a051266684c62fbc6b079ce459efe24d0726ed04a0395a1",
+  "focus": {
+    "center": [
+      0,
+      0.5,
+      -2
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2f50195dc3066a8f0965ade7010b2eeac8f2cd76e6e938c34c0b82f264a014a0",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          13,
-          8,
-          -26
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -1.7
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:01d80dfaddd5e4b5524bd7443fc9d96312082287109d27f1cf29f1cb2886cde6",
-        "level": "skyline",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 514723,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:18d1212a17fa27ac7a48bc52bdd94453eabc11a9d9435a82dedc3bbefb1f6b56",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          47,
-          42,
-          -73
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:01d80dfaddd5e4b5524bd7443fc9d96312082287109d27f1cf29f1cb2886cde6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 515463,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3de839d47bd5ee349ab2bebec47d39ac21e2f9d8d581feaeda07393616babca5",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          47,
-          42,
-          -73
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:01d80dfaddd5e4b5524bd7443fc9d96312082287109d27f1cf29f1cb2886cde6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 515463,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:283c6ae66922cebf80afb328884eb201c7569cd99c2f2ab71b539880e7956f47",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          47,
-          42,
-          -73
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.76,
-          0.43,
-          0.62
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:01d80dfaddd5e4b5524bd7443fc9d96312082287109d27f1cf29f1cb2886cde6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 515463,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ac26fbad8f3118b65dc2616c34b615b09fdffeca465625c8854699d2d8c3c34d",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          47,
-          42,
-          -73
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.76,
-          0.43,
-          0.62
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:01d80dfaddd5e4b5524bd7443fc9d96312082287109d27f1cf29f1cb2886cde6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 515463,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9cbfba070217f4c9a2749090f016be772a7e720ee062a984edc2a313cf709ffd",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          13,
-          8,
-          -26
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -1.7
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3cd6fd08ae7af025f5941b0228aecdb25d804027a0c73887b8ac56ff0f8c5573",
-        "level": "district",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 515389,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e79e1bfc54117bee42bb12b2114a4e22a765a2e28b60c980f5868ff9082a264f",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          28,
-          21,
-          -39
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3cd6fd08ae7af025f5941b0228aecdb25d804027a0c73887b8ac56ff0f8c5573",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 515389,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e3318481eca217780c033e6d02657730efac411e81e9a6712ddfc6fb6bbeda23",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          28,
-          21,
-          -39
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3cd6fd08ae7af025f5941b0228aecdb25d804027a0c73887b8ac56ff0f8c5573",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 515389,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2f0fcfe4fa97b49183e0b29f13c9390b9cb9097a8626b5dddbd2542e7d9cd124",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          28,
-          21,
-          -39
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.76,
-          0.43,
-          0.62
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3cd6fd08ae7af025f5941b0228aecdb25d804027a0c73887b8ac56ff0f8c5573",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 515389,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ec6b85457dbe3564bf5d67fbdc3c8d04a53049a02bc288f195a931f589d337cd",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          28,
-          21,
-          -39
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.76,
-          0.43,
-          0.62
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3cd6fd08ae7af025f5941b0228aecdb25d804027a0c73887b8ac56ff0f8c5573",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 515389,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:13e2190b4fd52d028bf5c6b3d406f13d1b6681fd7d52d136039640543315dd78",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          13,
-          8,
-          -26
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -1.7
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
-        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3b9f5394c3bd2698bdcf4ebfceec8960678c3b23627781f429020ef3cc7bdb8f",
-        "level": "street",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 518363,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e888720cfdc2ac67be05ca2cdc462ab351ba8a5a19e9b7d4ff2ac5d96c30e220",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          8,
-          3,
-          -19
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:83ffa63063b38864b7103b937ad526fb1a67cd9a13c218dda884391f13ba446e",
       "state": {
         "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
         "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3b9f5394c3bd2698bdcf4ebfceec8960678c3b23627781f429020ef3cc7bdb8f",
-        "level": "street",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 518363,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          26.5,
+          81
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e802a152a01f148d8d44dc0afd20a84e650ab8c8a8c7b776c23caf6cbb6c5f92",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          8,
-          3,
-          -19
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:37de6c5e2a2ed95b665ed1ea2da07b7c5805cca0552d5414932cf43677212e34",
       "state": {
         "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
         "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3b9f5394c3bd2698bdcf4ebfceec8960678c3b23627781f429020ef3cc7bdb8f",
-        "level": "street",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 518363,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          26.5,
+          81
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:035e63526b560b2322d4d98b81afc8cdb600d065e2526f5720862ad3ad5febfa",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          8,
-          3,
-          -19
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.76,
-          0.43,
-          0.62
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:78e8652d871a85f33a609bfc5640ce18bfc841e006c8d01983b1d6a03453a563",
       "state": {
         "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
         "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3b9f5394c3bd2698bdcf4ebfceec8960678c3b23627781f429020ef3cc7bdb8f",
-        "level": "street",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 518363,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          26.5,
+          81
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6a379ecfe3336aa960f556c360508990839cc1873345297925df2b4a3b1f8982",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          8,
-          3,
-          -19
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -2.7
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.76,
-          0.43,
-          0.62
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:b67d736a15d95c579028e86da319731176fe682e47c951f4601ef0659f7cc467",
       "state": {
         "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
         "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:3b9f5394c3bd2698bdcf4ebfceec8960678c3b23627781f429020ef3cc7bdb8f",
-        "level": "street",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 518363,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          26.5,
+          81
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fa50fc5516521f2018b35b756e033efe4bd87f73e694c0778eb0ec01a088aede",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          13,
-          8,
-          -26
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -1.7
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:2a780a50e84bebc234c9b6ef76b6b215f2d2095bbfda34436b9b68339ce683df",
       "state": {
         "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
         "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:65fa23fb8e076ac80d8d7b67f098bc9eb0418bfc44b2c3ac25f27323d792ff8f",
-        "level": "closeup",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 523851,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
+        "lodHash": "sha256:7d10d469136198cb783ddaf83e5ba8cd2d5ab2c13ec6e97ba795ac9cc032d739",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 138844,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:6601d06b0ff110c91b59ab3ed015c1bf291e8e3cb60357367da90204e0a44cfa",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:7d10d469136198cb783ddaf83e5ba8cd2d5ab2c13ec6e97ba795ac9cc032d739",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138844,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:6e23f9833d105dd0ad4bb7efda7a8fa78147cbf985eee9213da484f88916748b",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:7d10d469136198cb783ddaf83e5ba8cd2d5ab2c13ec6e97ba795ac9cc032d739",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 138844,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:a7837cb8ca3799ebbcca26fec49392f1db8f028a497daef9fb3c3fb14b3e32fe",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:7d10d469136198cb783ddaf83e5ba8cd2d5ab2c13ec6e97ba795ac9cc032d739",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138844,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:977abe26c1da565cd403e28112a626d9894eec9b04963e1365c34900ceffe5c5",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 138122,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100.5,
+          334
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:522b806b1c827afa07fb6a9c3d86e2021fc5cfab3ea3ee8e1d52f71a915fb4e6",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138122,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100.5,
+          334
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:ffe03a4ff8ad36438a21fbd8b4b4747fbb908fc33c8905ad399b15a583eb347a",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 138122,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100.5,
+          334
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:84760b9e61cc306c716e10acef32d45850fde13f5ac95448f629ddea66a37b0c",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138122,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100.5,
+          334
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b5d296172be098ac1146d43b70ab359c9adfc8cc72b986a99d1b1fe34f69cc79",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          13,
-          8,
-          -26
-        ],
-        "lookAt": [
-          0,
-          0.85,
-          -1.7
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.83,
-          1,
-          -0.41
-        ],
-        "silhouette": true
-      },
+      "hash": "sha256:9d0b3c8f306fb856b21869c5c25c5a6cdd7a49825776d379f427c7fc617160ca",
       "state": {
         "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
         "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
-        "lodHash": "sha256:65fa23fb8e076ac80d8d7b67f098bc9eb0418bfc44b2c3ac25f27323d792ff8f",
-        "level": "closeup",
-        "placementId": "tomb.of.the.unknown.soldier",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 523851,
-        "visibleMemberDraws": {
-          "tomb.of.the.unknown.soldier": 5
+        "lodHash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 131882,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          194,
+          100.5,
+          334
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/garden-front.png",
+      "hash": "sha256:7a868dbf37eeabd707fb47de90bffbda587c8003e456f3164bfcdb2dfe9ce50e",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          1,
+          4.3,
+          -16
+        ],
+        "lookAt": [
+          0,
+          0.87,
+          -0.3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/star-and-bronze-banner.png",
+      "hash": "sha256:b1b741d42a2c19a2885a20286fde22fdc518a6123d47abc75419e4aa92a1065f",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          -2.9,
+          2.8,
+          -5.8
+        ],
+        "lookAt": [
+          0,
+          0.54,
+          0.8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/helmet-laurel-and-folds.png",
+      "hash": "sha256:f9c9585b8e85ad9d367437f030356444477718c37778ea93551c1be6c94b3c9b",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 146949,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          -2.55,
+          2.85,
+          -0.69
+        ],
+        "lookAt": [
+          -0.13,
+          1.03,
+          2.18
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/star-burner-and-inscription.png",
+      "hash": "sha256:aa48f7eb239a2d5507bb1d5e3ddb980c1c9d296310393632e7cc39e44b761797",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          0.78,
+          4.65,
+          -4.9
+        ],
+        "lookAt": [
+          0,
+          0.28,
+          -1.65
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/guard-hood-and-paving.png",
+      "hash": "sha256:30494b03772fab84d4d729401e9815a6684d366a01f578d9ac180a2f0af78b7e",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 146949,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          11.1,
+          2.65,
+          -4.5
+        ],
+        "lookAt": [
+          6.25,
+          1.07,
+          2.13
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/crossfall-and-steps.png",
+      "hash": "sha256:2ac6d881f53e20be13feb3f7927a0cc1b421cb2393c550e2a7681add6e10d35c",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          -13.4,
+          2.7,
+          -14.7
+        ],
+        "lookAt": [
+          -5.3,
+          0.19,
+          -5.8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/overhead-footprint.png",
+      "hash": "sha256:06098371cfb7b6b503a02c156aab9307df3af8271424a7a607a26c19ab33e199",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          4.2,
+          24,
+          3.2
+        ],
+        "lookAt": [
+          0,
+          0.2,
+          -3.2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/tomb_of_the_unknown_soldier-skyline.png",
+      "hash": "sha256:411246f3079a0c0067f27be3e0bd7abced2ba50610ba71b1db614b5949618991",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138122,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          15,
+          9,
+          -23
+        ],
+        "lookAt": [
+          0,
+          0.9,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/tomb_of_the_unknown_soldier-district.png",
+      "hash": "sha256:7d5756b269bd43c40b68b1169de6f67c21cc3abb3f12b921920567be84a88bcd",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:7d10d469136198cb783ddaf83e5ba8cd2d5ab2c13ec6e97ba795ac9cc032d739",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138844,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          15,
+          9,
+          -23
+        ],
+        "lookAt": [
+          0,
+          0.9,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/tomb_of_the_unknown_soldier-street.png",
+      "hash": "sha256:f2390018e8f974d4a8b3132b0bba31f9a98f7dace5f08b652be3e75e89b38532",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:cf0155133cb1cc9ff3cb779cedd1038bcb22ed8d6cd3660f107a691afa0081c0",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 141954,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          15,
+          9,
+          -23
+        ],
+        "lookAt": [
+          0,
+          0.9,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/tomb_of_the_unknown_soldier-closeup.png",
+      "hash": "sha256:a89dcb6acffcdca9be4c74db578c22ea13cb2ea5baab8dc80d9b63c768e5e4ee",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          15,
+          9,
+          -23
+        ],
+        "lookAt": [
+          0,
+          0.9,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:6517cad6b9007860d020d07f1b14c7625cee29d625d0fe8c50023e8a9a413901",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:a5c6cf35dfc0944860c66bc5edc4cd7204cc48672a6d6502f71e01947644631a",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138122,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:6601d06b0ff110c91b59ab3ed015c1bf291e8e3cb60357367da90204e0a44cfa",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:7d10d469136198cb783ddaf83e5ba8cd2d5ab2c13ec6e97ba795ac9cc032d739",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 138844,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:f9523f7027cd9c722f5bdb069218ef969c8b78a544f9c044fcb49fcab0e7254d",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:cf0155133cb1cc9ff3cb779cedd1038bcb22ed8d6cd3660f107a691afa0081c0",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 141954,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:507e3e73e4273e9d559b65dfc2989d843bcae7618d39a67ed67fe4398c0f2456",
+      "state": {
+        "assetId": "molen.worldgen.structure.tomb_of_the_unknown_soldier",
+        "runtimeHash": "sha256:9dde40de23870fadf48723eb3b08a0e88ebce5be43598062757579d0dd76b123",
+        "lodHash": "sha256:b3a2f33b274efd4f46de9a804136332244137f439f82f6059c69667a9382e701",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147443,
+        "groundY": -20.5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/uc/ucf/tomb_of_the_unknown_soldier/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62.5,
+          166
+        ],
+        "lookAt": [
+          0,
+          11.5,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0.5,
+          -2
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Four tiers on standard terrain and PMTiles keep the stepped approach, sarcophagus, flag and helmet, guard hoods and the five-point flame burner. The nearer tiers add bronze folds, laurel leaves, paving joints and the inlaid lettering."
+  "errors": []
 }

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-    "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6"
+    "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5"
   },
-  "sourceHash": "sha256:dbbf647bbcc76343c25c9c4f75e4cd1a4689ea6d20b1a6a5b6cf5d11c30902dc",
-  "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:c986cb3d484c2d8af0cecca8ffedbe96185377392db13aa88b3a504e26032860",
+  "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+      "hash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
       "bytes": 64004,
-      "gzipBytes": 15516,
+      "gzipBytes": 15517,
       "triangles": 746,
       "cpuBytes": 56604,
       "gpuBytes": 56604,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:80bb2b21e5898e4801cb5a55ee6a536ac5fdb03d0701ebe6fdc900a55945d84c",
+      "hash": "sha256:dbabee160491ab31b82d51721cb5c5c0d66751c876b94555dc23a39e6eece49c",
       "bytes": 191956,
-      "gzipBytes": 44803,
+      "gzipBytes": 44792,
       "triangles": 2386,
       "cpuBytes": 184528,
       "gpuBytes": 184528,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2af3df180985d5715f085c520108364312121f25f3bb520a7d69e3fe362f747d",
+      "hash": "sha256:ba380f9befcfdf8f30306467b80e606c0c45611a69d8b0b55cd72b8400c9a6fa",
       "bytes": 298372,
-      "gzipBytes": 70139,
+      "gzipBytes": 70131,
       "triangles": 3752,
       "cpuBytes": 290932,
       "gpuBytes": 290932,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+      "hash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
       "bytes": 299960,
-      "gzipBytes": 70796,
+      "gzipBytes": 70791,
       "triangles": 3776,
       "cpuBytes": 292516,
       "gpuBytes": 292516,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dfc7b5286ccc02ff604429ed1553a6f4d2f8c5333611961abe63f4fedef05e5c",
+      "hash": "sha256:f320aafa702f846181a9bc8d4991f165fd21336293dba673aae0e5923a152ef4",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -145,16 +152,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e29b85708eb3a46453734209c8e3942767dc351287994061d4dd6eb9fab5bdbe",
+      "hash": "sha256:fc10d4c5dd8adab1ad1bd8a7de8863f69e6de06de85c4014db222754b5762ec3",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -198,16 +205,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:31b6cae756f0100fd72860fdaa3a416df90060c891693ece771342e48dcec4b3",
+      "hash": "sha256:3f807a3009b43763a4723149f5e23d273aec1e30500ab22b7a1ea41002e16956",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -251,16 +258,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ec6bb8dae74220281aa99cb3e344d64ba880ca85c907e970444ba0a5f036caf6",
+      "hash": "sha256:90da3681c15b589ac6ef3f02f7551243be353fed9d066a25b2706bb1bea75db6",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -304,16 +311,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f7d8ae3fcefc43029cb35ee4eb50d4336841e7b9b398b2cbca23076790c10c60",
+      "hash": "sha256:baa3182e2d164c63669c787ad25b77c09a7f21fe915ebeb520ab14ede04fc8db",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:80bb2b21e5898e4801cb5a55ee6a536ac5fdb03d0701ebe6fdc900a55945d84c",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:dbabee160491ab31b82d51721cb5c5c0d66751c876b94555dc23a39e6eece49c",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -357,16 +364,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5fe5929aed8ddc7d3a4d0724f0a0b7684078910f52a72963126a93b9f792afe7",
+      "hash": "sha256:33218d44d120fe9aec1fc986692926e31d280f500c8afbeae021848b1da1ef84",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:80bb2b21e5898e4801cb5a55ee6a536ac5fdb03d0701ebe6fdc900a55945d84c",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:dbabee160491ab31b82d51721cb5c5c0d66751c876b94555dc23a39e6eece49c",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -410,16 +417,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e82ab5e59bf1c5b680aa398f3d6f02c9c6f3e100146c9f2b283a61531341f2c9",
+      "hash": "sha256:db32f3150ae17f831eba3e32729175628364c22aaf9d9c04949bc02ec6b7aadc",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:80bb2b21e5898e4801cb5a55ee6a536ac5fdb03d0701ebe6fdc900a55945d84c",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:dbabee160491ab31b82d51721cb5c5c0d66751c876b94555dc23a39e6eece49c",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -463,16 +470,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7e5f2309af66080e7b7c10d7f5d0cf4e9fe0c0ac55c6698145edbf3acbca1240",
+      "hash": "sha256:dc66e374f2e2c4da7c0241c169205f2958616b578b35930f120dcf115f9b2cba",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:80bb2b21e5898e4801cb5a55ee6a536ac5fdb03d0701ebe6fdc900a55945d84c",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:dbabee160491ab31b82d51721cb5c5c0d66751c876b94555dc23a39e6eece49c",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -516,16 +523,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:abd7680c6b17565c6b79f2fe5a7a849f8273cde8c8d36e723e733c78e08464a4",
+      "hash": "sha256:541f68ba55536cf5c616ab610b49f238640debba8d22a124d671da828b3a179d",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -569,16 +576,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2cb7d87b56b42b9ed9a7d9175944bd17ac140a631241ab02c6ba9d201d1578bb",
+      "hash": "sha256:129db885b99851897d89ba94e261301ef534f27b2794bf6668d721225e09e865",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -622,16 +629,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9268e7d14afa43f2910864dd6dfef0595af397ac37162ccc8cc70669897b1e90",
+      "hash": "sha256:c90742646013d0b9c42ecb55ce2ab880b1520c6008e3b3b6a8cfa2ef7d6e231c",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -675,16 +682,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c819ce976eb024eb74cf9d83b104ff5ac99f5e0fc617a67c3ac21e27b5f3e958",
+      "hash": "sha256:6b9364f1e8f76e05e00c2170e402d3c45fe7240f1dd5c846cbe5f01909f9ee5c",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -728,16 +735,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:60f331ee42eab38821e99b1f8458d668417748674c8f356534940149faf219db",
+      "hash": "sha256:8796e6fa360840e8610470ed4d8ec966d2fd171445f49c249481ce002d1e1cbd",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -781,16 +788,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/abbey-gable-and-monastery-front.png",
-      "hash": "sha256:08f10b3d59641d376424b1b0936116dd5a8150ea7243ab39dcbe7c52fba76b8a",
+      "hash": "sha256:3a359a1cd0519f2eb4b99583e4e3cdea3963348787ec56c95155240501eb7383",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -834,16 +841,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/concrete-window-and-entry-details.png",
-      "hash": "sha256:8ae40049c712d0db4ea38514ed18e80eb3bf32801798ef322f9e72c8cc3f4152",
+      "hash": "sha256:edac7bcc9568fb16df91bf41665badc3d1bfef636a2b9d78907c8f520d368c57",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -887,16 +894,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/abbey-nave-and-open-cloister.png",
-      "hash": "sha256:59008524830258a579f16aa385c48ff1a26fb2a213f5b5de2dfa6629a14b7e45",
+      "hash": "sha256:5039f89b75ad92916daaf5a5f4668b4706deb17adb492067c19f59d2e02429d3",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -940,16 +947,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/conyers-skyline.png",
-      "hash": "sha256:220c53d37b1a21e41a1a77c68f3cb104be7848b9abf814b19765c041cecfd109",
+      "hash": "sha256:f276693b8aed61cc3ad6b2adb55393044d9cfe57a49ef97c83c781a13a54ccdf",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -993,16 +1000,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/conyers-district.png",
-      "hash": "sha256:a6d167fd48fcd271b2662cde7a6523d10926f88e80abe901c6041dec1871736a",
+      "hash": "sha256:785fce1066091a726767595af6081bac6101637084907275306f5740a23101f0",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:80bb2b21e5898e4801cb5a55ee6a536ac5fdb03d0701ebe6fdc900a55945d84c",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:dbabee160491ab31b82d51721cb5c5c0d66751c876b94555dc23a39e6eece49c",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1046,16 +1053,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/conyers-street.png",
-      "hash": "sha256:9dd816bbf68ff676f548fffd865423108fb78f3bb69baf3f6d6c6d4ce95b432e",
+      "hash": "sha256:a5eb0c6761ba8d2c101bf7109bc5c0125001964929fd144e297836d24db73fb2",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:2af3df180985d5715f085c520108364312121f25f3bb520a7d69e3fe362f747d",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:ba380f9befcfdf8f30306467b80e606c0c45611a69d8b0b55cd72b8400c9a6fa",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1099,16 +1106,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/conyers-closeup.png",
-      "hash": "sha256:02a21a627ad0751d98249fb623c0e789865cf0a1589a6e41fd6d0b4d68db3f64",
+      "hash": "sha256:94e8a14b82cc2cea7440541face6529454b1af466259a7720f914efefd4f0ff0",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1152,16 +1159,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:faaffdfa4d9e6e59715349cf319d934e62eee8b66fb456834b7414a0a27f9e9b",
+      "hash": "sha256:0deae9950fbc3511e81d135929ec6e678951830432eb0804ef2963e882b48caa",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:ceab177065e59ac07c0b6836acd8a782a558457ef984c071d36ea17be8bd863b",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:f36df4067a621e66244bb612ffef9f208529cbc65fdba8416e31ae4f60b95b6f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1205,16 +1212,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5fe5929aed8ddc7d3a4d0724f0a0b7684078910f52a72963126a93b9f792afe7",
+      "hash": "sha256:33218d44d120fe9aec1fc986692926e31d280f500c8afbeae021848b1da1ef84",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:80bb2b21e5898e4801cb5a55ee6a536ac5fdb03d0701ebe6fdc900a55945d84c",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:dbabee160491ab31b82d51721cb5c5c0d66751c876b94555dc23a39e6eece49c",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1258,16 +1265,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c7bdd7a5460aaf880bef617e85ae66f7b21513f284c08f40935486077542d8bf",
+      "hash": "sha256:a05a761c612bdea841377247531ef24c8b0589091fa298a21e2e66ef5e78908f",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:2af3df180985d5715f085c520108364312121f25f3bb520a7d69e3fe362f747d",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:ba380f9befcfdf8f30306467b80e606c0c45611a69d8b0b55cd72b8400c9a6fa",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1311,16 +1318,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cc820016e16f257fec9e2a85eca8f04bfdf87e90b86cdfd23e34359ffe2995ca",
+      "hash": "sha256:1a34b543d63d6667d8ee9f5a1f3ade1767cbe1ce8115bee7a95f16f771f13a5d",
       "state": {
         "assetId": "molen.worldgen.structure.monastery_of_the_holy_spirit",
-        "runtimeHash": "sha256:098b57b25c53de4fd407564b71c927eabfef94f5b25979222766e721111423b6",
-        "lodHash": "sha256:22138b76bdb768f4a8ed0340d72aaf1d41f2d1c6ee1a6c5a38a28c760b5d2521",
+        "runtimeHash": "sha256:a078ce1b7f48eb9d87c108be57dbbd14da9adf8fa2ff58e7c95191d0f02599e5",
+        "lodHash": "sha256:325b1c05958cd808581bfad5092dabb0096411b3c770190b2886178e593465e2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:9e149861616c05ae9bac2d79a429e164dab3a803d11aa86abe22cf3da5199bcb",
   "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e7c9e6adc5c65d73845227890fad74c67b22d492929d733ffbf58f6b37e5fe91",
+      "hash": "sha256:972d91b11372ba58e91acf94c04c6f8483a771056fc8b477898a770fe47fe82e",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -165,7 +172,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:88ccf32aa11651577111ad1982265213cafc9d48ee7f5617226fbe828303ca1e",
+      "hash": "sha256:dc542c31f5a8736df29f0b46fff42c83c46b5f37a655736c16a34504aefdc192",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -226,7 +233,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0b0ab5e7d4ebf383602a7690d8681b33bbe183beb2714004444397415a3d44ca",
+      "hash": "sha256:f5fdfec50967b21185a83dc73dab29adf218d83a2e4d5f16e5a59c9b061fa673",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -287,7 +294,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bc429179f98b616cb9f49b4927a8199b0cccd201ed1b1944b5a2b5ad36d5373d",
+      "hash": "sha256:3a302e750198a25056b76c9e6ebd5541872cb4703e597013d802deee90d054db",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -348,7 +355,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:29e350612dace2c75b61c9f8a30a311e4c5c10e9c343bb969d49fefeef69fa97",
+      "hash": "sha256:39cf444b11946ac0616c3e0c662d29aa53e8dfb2f1daeece4205124fadb8966e",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -409,7 +416,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d1b73d62f21b6133ba1d8bed556f5371192f1f30b367aaac44391dc7a3cc85b0",
+      "hash": "sha256:5e12de735d2e757460f13a4c440057c59ad6172480649a21e5095fe6bbd74acb",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -470,7 +477,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:260f4ac9a3ec973eed511d6e59feade6ddd07389ceaac518eb5010cbc2b6d882",
+      "hash": "sha256:e78a84a5157b4fcd42cbc858d5d60a67696591a03ac24b04bf56d79c118ad058",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -531,7 +538,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:028b2604c0ed59b2d5e5c64c92ce3ae9b91d383a6b0ff4753341135a4ad20781",
+      "hash": "sha256:58e634801139f6ebc94c487e863a9221f6473838e38245b087b1c4db8bf4ebbe",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -592,7 +599,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f48383560b01abe0bc62427aa698b251fb3ff01a16b8e35004117b2b001eb9c1",
+      "hash": "sha256:7f4688d09f5f9fa8dd3c4ad0b28c4d3b7606239c8d4d773ac75af14cd5d01e62",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -653,7 +660,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a11f75aaebc7c0caf63bc6b76b50379283cf70a7004a03c890ec621bd2bd4b25",
+      "hash": "sha256:e88303da65f1df24771fdf3b5f46ea0793142cf3f4e6980012ef5f38fc98e18d",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -714,7 +721,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:87995a178ba7e4de3df76edf184fc15ccb25cfb0280433349b606c0aecea3067",
+      "hash": "sha256:b4484671d1d1a93a4e6e76be2dcd8f621b9abd2517cb6ba54c7e9256d1d04024",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -775,7 +782,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8e82f6451e5bf0bc8b8e14d1605b04346fd2867f4dae5525f11aecacee9d14ff",
+      "hash": "sha256:8933956b1f50c64c0ed79c179b053d42c4a0c514646f82ca195b83cd9650a8dc",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -836,7 +843,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:32a58ef13c13f46b66102848a5407d704cc206a8709a4785424e6870cbbbc40b",
+      "hash": "sha256:fab59d0bef7b0edfb1d3c98797935c5bd197b0806f322eb068ab30e9bc0e07e4",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -897,7 +904,7 @@
     },
     {
       "path": "medium-fi/dry-pool-from-the-ravine.png",
-      "hash": "sha256:696968c0c1e4f4ee5ffeb9f4854d73c27b22a93e57a83136f6d39a4156d5b610",
+      "hash": "sha256:fffbe1358a825e25b16a9a04b51e1c4d7e295c777e08db74bd33f8a8c7556b87",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -958,7 +965,7 @@
     },
     {
       "path": "medium-fi/ashlar-lining-and-stair-bases.png",
-      "hash": "sha256:9da0f77077a47f06bb61cf27893df057b3461e207f587de4dfb75b45de088235",
+      "hash": "sha256:4d2fe1244782aa05494fd2d20ea8b6fc53e55744e97421ff38b2274bb22fafd1",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -1019,7 +1026,7 @@
     },
     {
       "path": "medium-fi/weathered-pavement-and-broken-east-return.png",
-      "hash": "sha256:599c6d5f828af8cebb524faeb4f0c4f48dbb97a355794e4c8a275bf23f951d3c",
+      "hash": "sha256:ac90a39e785920faebbbceb744f2bb472caa6dcbccf5112b871fa5d8e25795b5",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -1080,7 +1087,7 @@
     },
     {
       "path": "medium-fi/exposed-bed-and-edge-join.png",
-      "hash": "sha256:e17e3737fb166451e7e23974b931526210fed7774898fc85822e8e4c30f33500",
+      "hash": "sha256:7a5e2717b2f1cd2a9778828a4d8195cc270f97b7d1877e242d08ccec205728d2",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -1141,7 +1148,7 @@
     },
     {
       "path": "medium-fi/separate-pool-and-auditorium.png",
-      "hash": "sha256:2f55473530900e020c6054a4554b1eccf12c71c0e2796ded860eb0c6b26ffa5b",
+      "hash": "sha256:147cadc6d0c5d174c91fd59dc897b3b553e60fffe0cecd3003847e4b6268a36c",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -1202,7 +1209,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c27eeecfdff60f9e77da391aba46e7eb6e3d52cfd2feade83b052a9ba5dde198",
+      "hash": "sha256:767e3812393ac530cdeb059463172cdb2eaf0237898d9dacdeaf8fcfc3c565be",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -1263,7 +1270,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d1b73d62f21b6133ba1d8bed556f5371192f1f30b367aaac44391dc7a3cc85b0",
+      "hash": "sha256:5e12de735d2e757460f13a4c440057c59ad6172480649a21e5095fe6bbd74acb",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -1324,7 +1331,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b902c85716615b468c7d6efaf32890b1ebf37d46feb5cdd7cac269895364a16d",
+      "hash": "sha256:87c5327579bf26c21d2b09515c410c55a5f162e2f20ddda69a1412dd99104b9e",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",
@@ -1385,7 +1392,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c7b0877fb95c8e78df216aa6b57d6213fb44cd431c3954b8e8d82b8372147f9b",
+      "hash": "sha256:36472f458d8b326596c58a4f20e465277bad5164136d19aa7efa424a9e489e78",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_pool",
         "runtimeHash": "sha256:aad3cf4f1904c6d1b65856ebdff4dd04c3fb2726b8228939e371270ceb7ff85c",

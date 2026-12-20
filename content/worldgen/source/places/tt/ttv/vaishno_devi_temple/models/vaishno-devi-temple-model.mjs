@@ -19,6 +19,10 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['painted', 'concrete', 'roof'];
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -355,10 +359,10 @@ function build(out, lod) {
   coveredApproach(out, lod);
   hillsideTerraces(out, lod);
 }
-export const skyline = outward((out) => build(out, 0), { grade: -68, maxTriangles: 1000 });
-export const district = outward((out) => build(out, 1), { grade: -68, maxTriangles: 4000 });
-export const street = outward((out) => build(out, 2), { grade: -68 });
-export const closeup = outward((out) => build(out, 3), { grade: -68 });
+export const skyline = layered(outward((out) => build(out, 0), { grade: -68, maxTriangles: 1000 }), { over: LAYERS });
+export const district = layered(outward((out) => build(out, 1), { grade: -68, maxTriangles: 4000 }), { over: LAYERS });
+export const street = layered(outward((out) => build(out, 2), { grade: -68 }), { over: LAYERS });
+export const closeup = layered(outward((out) => build(out, 3), { grade: -68 }), { over: LAYERS });
 
 const recipe = 'vaishno-devi-temple-model.mjs';
 const camera = [-163, 41, 190],

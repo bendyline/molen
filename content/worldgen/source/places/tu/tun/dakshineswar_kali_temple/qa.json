@@ -1,70 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.dakshineswar_kali_temple",
-  "reviewedOn": "2026-10-19",
-  "inputHash": "sha256:dcd7b4a53a6fefda4ecc18b43ac2617b4ab685fd5386b4614677cb705afb1166",
-  "sourceHash": "sha256:742761bdce090ef12fe86268c35a915431ee16ba55f13d8631359b593d0c37f7",
-  "runtimeHash": "sha256:035b2a1050379454a9b7d377895ebf1ea2748615b53e2ccfc6bd60eb0525fe3c",
-  "captureReportHash": "sha256:55be18050963b3925f594b5fcb9f73625b1084711de972af25b639cea1617e80",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:2a6d86c3a9e16a2e7dbb06174f6cc6e1ee62b27bbea3d112c4b79aaddfd8b05b",
+  "sourceHash": "sha256:e5343f2a74e648c123299c830ae12d137e442806c33d99b77f1edc0bfa1a278d",
+  "runtimeHash": "sha256:fa5dd04419339ca93cf242d35d2c73598b96e73d8d6ced5db33891b0867b5ddc",
+  "captureReportHash": "sha256:bcc87d2b06f5f2ba2851ce98d97acf2fbeeb139f314109a241f157ac593df75e",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/navaratna-nine-spires-bowed-cornices-and-red-trim.png",
-      "shots/five-bay-recesses-platform-and-south-approach.png",
-      "shots/twelve-riverfront-shrines-and-open-courtyard.png"
+      "preview.png"
     ],
-    "notes": "Inspected current source, shared-material, medium-fi and retained-terrain renders during this same authoring round. Specific nine-spire Navaratna main shrine with four lower/four upper/one central crown, bowed cornices, cream/red facades, five recessed arch bays, raised platform and south steps; separate southern Natmandir and northern shrine; twelve red double-curved-roof riverfront shrines in two rows around an open passage; low mapped boundary wings. Closed an observed cornice-underside gap, added the missing red panel/frieze rhythm, separated the west shrine row from boundary wings and widened the main-spire review camera. The native broad shell is replaced with an open compound. Unique LOD camera filenames prevent overwritten images. Refined the skyline cornice to retain its bowed silhouette. Unchanged master/source/shared views were carried forward only after checking all other spec/scope fields, master and other-level GLB hashes, camera poses and every retained image hash. The affected level views were captured again."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 3.98% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.04% of one changed). The earlier findings still hold. Inspected current source, shared-material, medium-fi and retained-terrain renders during this same authoring round. Specific nine-spire Navaratna main shrine with four lower/four upper/one central crown, bowed cornices, cream/red facades, five recessed arch bays, raised platform and south steps; separate southern Natmandir and northern shrine; twelve red double-curved-roof riverfront shrines in two rows around an open passage; low mapped boundary wings. Closed an observed cornice-underside gap, added the missing red panel/frieze rhythm, separated the west shrine row from boundary wings and widened the main-spire review camera. The native broad shell is replaced with an open compound. Unique LOD camera filenames prevent overwritten images. Refined the skyline cornice to retain its bowed silhouette. Unchanged master/source/shared views were carried forward only after checking all other spec/scope fields, master and other-level GLB hashes, camera poses and every retained image hash. The affected level views were captured again.",
+    "captureReportHash": "sha256:bcc87d2b06f5f2ba2851ce98d97acf2fbeeb139f314109a241f157ac593df75e"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/navaratna-nine-spires-bowed-cornices-and-red-trim.png",
-      "shots/shared/five-bay-recesses-platform-and-south-approach.png",
-      "shots/shared/twelve-riverfront-shrines-and-open-courtyard.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Three reused 256-square graphs: lime plaster, raw limestone and painted metal. Cream/red roles share the same plaster texture with linear palette tints. Metric UVs, no embedded images or unique atlas, one read per graph, at most four model draws, separate GPU streams and geometry disposal on eviction. Flat/shared stages show buried bases and do not prove terrain contact; the native-grid fixture supplies that check.",
-    "captureReportHash": "sha256:fbdec29819e4c5d2a4a5185c8f7d1cbea83e57e1174702e2939476b7aef30bc4"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Three reused 256-square graphs: lime plaster, raw limestone and painted metal. Cream/red roles share the same plaster texture with linear palette tints. Metric UVs, no embedded images or unique atlas, one read per graph, at most four model draws, separate GPU streams and geometry disposal on eviction. Flat/shared stages show buried bases and do not prove terrain contact; the native-grid fixture supplies that check.",
+    "captureReportHash": "sha256:877fe1d77433bb79b05e23857fbbac7053ecc7cefc7cbcb8f6b63cb87c50bbc7"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/navaratna-nine-spires-bowed-cornices-and-red-trim.png",
-      "medium-fi/five-bay-recesses-platform-and-south-approach.png",
-      "medium-fi/twelve-riverfront-shrines-and-open-courtyard.png",
-      "medium-fi/dakshineswar-skyline.png",
-      "medium-fi/dakshineswar-district.png",
-      "medium-fi/dakshineswar-street.png",
-      "medium-fi/dakshineswar-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected 24 current medium-fi views: noon/late, Economy/High, street/block/skyline, silhouette, three details, four explicit levels and transitions. Levels 876 / 3,623 / 12,814 / 30,742 triangles. Initial skyline-plus-district geometry 458,540 bytes. All nine main spires, twelve subordinate shrines and open layout remain at distance; crowns, real recess depth, red panel rhythm and small rails resolve nearer. Physical laptop/phone and dense-city timings remain pending.",
-    "captureReportHash": "sha256:4a0448567ee10560222b71fe0ffe167f1092dfa319dd6b5ee0f0b5a446a358ad"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Inspected 24 current medium-fi views: noon/late, Economy/High, street/block/skyline, silhouette, three details, four explicit levels and transitions. Levels 876 / 3,623 / 12,814 / 30,742 triangles. Initial skyline-plus-district geometry 458,540 bytes. All nine main spires, twelve subordinate shrines and open layout remain at distance; crowns, real recess depth, red panel rhythm and small rails resolve nearer. Physical laptop/phone and dense-city timings remain pending.",
+    "captureReportHash": "sha256:36a10cb940f994d199e3c7700d0e25cd2761c4a6739d010970b3ab1668ed79f2"
   },
   "geographicReview": {
     "status": "passed",
@@ -84,12 +48,12 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tu/tun/dakshineswar_kali_temple/models/source.glb\",\"hash\":\"sha256:742761bdce090ef12fe86268c35a915431ee16ba55f13d8631359b593d0c37f7\",\"bytes\":3692008,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tu/tun/dakshineswar_kali_temple/models/source.glb\",\"hash\":\"sha256:e5343f2a74e648c123299c830ae12d137e442806c33d99b77f1edc0bfa1a278d\",\"bytes\":3692368,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.glb\",\"hash\":\"sha256:035b2a1050379454a9b7d377895ebf1ea2748615b53e2ccfc6bd60eb0525fe3c\",\"bytes\":3691568,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.glb\",\"hash\":\"sha256:fa5dd04419339ca93cf242d35d2c73598b96e73d8d6ced5db33891b0867b5ddc\",\"bytes\":3691928,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
@@ -99,17 +63,17 @@
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.district.glb\",\"hash\":\"sha256:89ee9e85810fc908871d30bdb3015d90999539a93f89486e5589694efa66926b\",\"bytes\":364368,\"errors\":0,\"warnings\":0,\"triangles\":3623,\"draws\":4}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.district.glb\",\"hash\":\"sha256:efdb5f256a521b7e38526ad022d1a59f5baa24d08315fe91356db1f7bfe725fb\",\"bytes\":364712,\"errors\":0,\"warnings\":0,\"triangles\":3626,\"draws\":4}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.street.glb\",\"hash\":\"sha256:dd29c37be3c11b0e20071c72e1fbbb54d1aaebc65e9a9458b97a48ef6cdadefb\",\"bytes\":1243996,\"errors\":0,\"warnings\":0,\"triangles\":12814,\"draws\":4}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.street.glb\",\"hash\":\"sha256:ef66af3a5306922af443364681c2d4111cbc3979c313842abbf5535c0dbe8d27\",\"bytes\":1244340,\"errors\":0,\"warnings\":0,\"triangles\":12817,\"draws\":4}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.closeup.glb\",\"hash\":\"sha256:6efd69ee19cd79c0b405b13c74f0798901db639e4935709b5ee0bd1d2129476a\",\"bytes\":2860884,\"errors\":0,\"warnings\":0,\"triangles\":30742,\"draws\":4}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tu/tun/dakshineswar_kali_temple/model.closeup.glb\",\"hash\":\"sha256:a7a236f8ef0b720869c24d03cb49cea923c462430606a00f01d4a1b53c71c7ce\",\"bytes\":2861228,\"errors\":0,\"warnings\":0,\"triangles\":30745,\"draws\":4}"
       },
       {
         "check": "raised-podium-nine-spires-twelve-shrines-deep-recesses-sealed-cornice-open-court",

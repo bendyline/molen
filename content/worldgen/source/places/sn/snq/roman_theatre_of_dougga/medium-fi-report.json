@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-    "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e"
+    "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835"
   },
-  "sourceHash": "sha256:f5f474c3177c9f11028e420b4f2332be3ea651d4147912a898dcb4eefed9f49b",
-  "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:255fab8982b84794a55f8454877d226e8a6ef4aa0165e9d624ed54304fe83cb6",
+  "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
-      "bytes": 79480,
-      "gzipBytes": 17594,
-      "triangles": 958,
-      "cpuBytes": 74400,
-      "gpuBytes": 74400,
+      "hash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
+      "bytes": 82900,
+      "gzipBytes": 18447,
+      "triangles": 1000,
+      "cpuBytes": 77820,
+      "gpuBytes": 77820,
       "errorMeters": 0.94,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:aeea480eb989439d064c122b909264cc1bf5d0f6ba398d84438cbccdbdf61ee2",
-      "bytes": 304536,
-      "gzipBytes": 73330,
-      "triangles": 3852,
-      "cpuBytes": 299412,
-      "gpuBytes": 299412,
+      "hash": "sha256:81d8aa1b3fd89bde7dea5809117a6b6577d1bf802da73b4eb7be1c74d840726d",
+      "bytes": 316228,
+      "gzipBytes": 76254,
+      "triangles": 4000,
+      "cpuBytes": 311100,
+      "gpuBytes": 311100,
       "errorMeters": 0.4,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5071baab9cd32b20abc4ab24889c03407a216da7b66debc6c0a01c1a9f610b9d",
-      "bytes": 658616,
-      "gzipBytes": 173965,
-      "triangles": 8394,
-      "cpuBytes": 653472,
-      "gpuBytes": 653472,
+      "hash": "sha256:bd656e6c8a77ccae6fed2b078a47ed67716583f7a1fae387b9831b4a55c8fcd7",
+      "bytes": 1172128,
+      "gzipBytes": 314470,
+      "triangles": 14988,
+      "cpuBytes": 1166976,
+      "gpuBytes": 1166976,
       "errorMeters": 0.18,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
-      "bytes": 944820,
-      "gzipBytes": 247617,
-      "triangles": 12066,
-      "cpuBytes": 939672,
-      "gpuBytes": 939672,
+      "hash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
+      "bytes": 1699916,
+      "gzipBytes": 451038,
+      "triangles": 21760,
+      "cpuBytes": 1694760,
+      "gpuBytes": 1694760,
       "errorMeters": 0.071,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:566e40ca2539c1eef250cbb426dac378f91ee04fc37432db3787d29a82074ae7",
+      "hash": "sha256:2dcbcce235d876fa330af40d9436af37a7506e58d0716c584a5d63d82bb10bb0",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ba702d1de3b17a8b7d54cdd8a92db2a30ece818a6926b4d94eb7294b465606f1",
+      "hash": "sha256:784f0383e71fd0cc7185dcdcc897151e470644d626b28193cdbe447fccce3b16",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:dd3a91dc469b544bd79fc96bc927f20dc905c150286552b48bd51f8a94b330db",
+      "hash": "sha256:163ea90263002aea689ce72ca2b673d5fd2fe6e72b83f3a7787f4a9bfc11c47d",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:72d479e93a4d090efd99a79f4f9ff2d3f1ce181cd3c5a0f7b750ee2cf5d7fe80",
+      "hash": "sha256:01b54d7991dc050db79b0a73189334eb4d2a9c7853c8ae611d6e338276e3bd8d",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:266204e85bd61d853a85c222e1ad81aba08d1ae11acbdb3bbe34021412590e50",
+      "hash": "sha256:cd96f22b3d5f59756e4859cba08264a4c44e3719c5035c01fc7402ef0a10dd0a",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:aeea480eb989439d064c122b909264cc1bf5d0f6ba398d84438cbccdbdf61ee2",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:81d8aa1b3fd89bde7dea5809117a6b6577d1bf802da73b4eb7be1c74d840726d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42862,
+        "triangles": 43010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:73e0d4bad6f031456451b6d8a0795d60f283db81c62760a1e05d96b9e6df3285",
+      "hash": "sha256:398d760807161a292ce3c97e6f792f10f5bcbdd6da6e09f37f12ab183ae45e3f",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:aeea480eb989439d064c122b909264cc1bf5d0f6ba398d84438cbccdbdf61ee2",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:81d8aa1b3fd89bde7dea5809117a6b6577d1bf802da73b4eb7be1c74d840726d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42862,
+        "triangles": 43010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bb8b1ef63147529a67ee956a26dfe76699f6ac708cf6051ed2a9c5e92a722d59",
+      "hash": "sha256:3c62d707616124c91c0d71ed52f00a3f547dbecdf437200927a5a6aad9d057cc",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:aeea480eb989439d064c122b909264cc1bf5d0f6ba398d84438cbccdbdf61ee2",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:81d8aa1b3fd89bde7dea5809117a6b6577d1bf802da73b4eb7be1c74d840726d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42862,
+        "triangles": 43010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2f58605215217135c00b5feea2d554f2c0940f1c15c8c9369ac5097c71e62f93",
+      "hash": "sha256:862cf47fd0d63ac73623471e41fb5b79e52b8afe7b53bc8e9dddd90355de0fad",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:aeea480eb989439d064c122b909264cc1bf5d0f6ba398d84438cbccdbdf61ee2",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:81d8aa1b3fd89bde7dea5809117a6b6577d1bf802da73b4eb7be1c74d840726d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42862,
+        "triangles": 43010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:282e1596b310d2a4f5cbb729d2c3f10cdc940185255a04c6e0c054021179d3e6",
+      "hash": "sha256:e7586b46dd3f8665fc5cadbba585ca1a34fb5880bd8d5c5157fb2b920ffae3b9",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39968,
+        "triangles": 40010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:32e1b711081100f1514d840ffa70aca3eadf7ed2fc6530ea12fdc7c8968dcd1b",
+      "hash": "sha256:e9b3cff70eaa2f07d96af2db6da6d32b1904e8ffaaba3be0a56079b1971bcda0",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39968,
+        "triangles": 40010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:30abc892a9a7c2736cba9801edd8251f0d1399a169944dd22960adf5d1467b78",
+      "hash": "sha256:7b419200ddc8ef11d8dd76b6529c7f5b72f9536d8f9fa0154a85e8a10b0dbe9d",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39968,
+        "triangles": 40010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3411764200f6376ac2d8cabf24d38d30551b96723f393b833136918af756be4c",
+      "hash": "sha256:a5ae6fae1e39162699cee82e2bde5ea92eaa41dc183ed17144e4c63e1f42043b",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39968,
+        "triangles": 40010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3d3e3c7107e6c2bbe712007264ef4a30764b47688952c01e2cf5c63084189654",
+      "hash": "sha256:9d226ab25a07877428282c53d3984b4ba832fd33df174bbdc1fb98c960124ac2",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33728,
+        "triangles": 33770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cavea-and-standing-stage-colonnade.png",
-      "hash": "sha256:15cafe601eb9b73762f6c51ee7b70576f02b9e51f27fff2bb47bcd6c0326cb30",
+      "hash": "sha256:c1790085e1b6c927aca4a2199d12b8cb5b21d7789de98a74e8e273afa30a34dd",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stage-ruins-and-radial-stairways.png",
-      "hash": "sha256:72e187fb97170fc9c0b119f056023647438d1cdd3979b7039c971b2bf6df9992",
+      "hash": "sha256:7560e45c831c2f7b9f485633abe6c325c68893cf0d09f351a168b48d996c4aa3",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/orchestra-and-three-cavea-tiers.png",
-      "hash": "sha256:d40fff8039ef6f834ccf8741a67def00dd1b82bc19c756870ec9c7e5658e87b3",
+      "hash": "sha256:a4256fd418ec7e21e09ddf074ec7484fa9027e1be6cd33cf291abf509b06103c",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roman-theatre-of-dougga-skyline.png",
-      "hash": "sha256:9edca6b1d284211d61c27f3b17ed7977c4b7f2c6182915cf001b14088c89ae8a",
+      "hash": "sha256:a30011a69b36edd481432d4cbcec8f5312a06e732be31ab2b412db6e280a1a86",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39968,
+        "triangles": 40010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roman-theatre-of-dougga-district.png",
-      "hash": "sha256:233f6156d28c96e29eef6672059d497dc387279194a549af74357bdae2e918c7",
+      "hash": "sha256:f827212234c68068bcbd633959b75a05f80b1afab8ea441b82b4a8963d6d2f6e",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:aeea480eb989439d064c122b909264cc1bf5d0f6ba398d84438cbccdbdf61ee2",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:81d8aa1b3fd89bde7dea5809117a6b6577d1bf802da73b4eb7be1c74d840726d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42862,
+        "triangles": 43010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roman-theatre-of-dougga-street.png",
-      "hash": "sha256:b83fc28e33d394a1cc6b11dada5373d50702b3d3bea69f7c1f3423128bcbd808",
+      "hash": "sha256:d70a850e8fad2a56972a2f5181d58e5c64d3e0880454a839482f7f5be6cb7537",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:5071baab9cd32b20abc4ab24889c03407a216da7b66debc6c0a01c1a9f610b9d",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:bd656e6c8a77ccae6fed2b078a47ed67716583f7a1fae387b9831b4a55c8fcd7",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 47404,
+        "triangles": 53998,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roman-theatre-of-dougga-closeup.png",
-      "hash": "sha256:297bee2857c46e07eef11ddc73451fd4e17d0c8e47da95faeb4ee2d4951c29a9",
+      "hash": "sha256:325f3ae283982294af8ef9580836b15aa26efebe30a03ab7c35c1aa7b89c0728",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9f09c39652dd52f7a10e99a08f8fb85bf861558e9e5c5f3c3731f3609af5fa60",
+      "hash": "sha256:91106d9ff0ce40bf9c2df1de6bee71460c6109a6e96d73a3ff23a51493b761b5",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:58efd1fdb591302cbebbd4a3fcedbde3aebd14502d3b2c529c36b4dc323e0a23",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:ee67a6e6fc016b694e1a273a42b4a2c0981be546005eb86603fd136e4c7b5f7b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39968,
+        "triangles": 40010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:73e0d4bad6f031456451b6d8a0795d60f283db81c62760a1e05d96b9e6df3285",
+      "hash": "sha256:398d760807161a292ce3c97e6f792f10f5bcbdd6da6e09f37f12ab183ae45e3f",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:aeea480eb989439d064c122b909264cc1bf5d0f6ba398d84438cbccdbdf61ee2",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:81d8aa1b3fd89bde7dea5809117a6b6577d1bf802da73b4eb7be1c74d840726d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42862,
+        "triangles": 43010,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:2bdefd446861ef7570cec0067cce32f9bb0908303886ddb367c9b07610a1548d",
+      "hash": "sha256:d11b5efd2e1052fb816ce1189961b346932aa3c50fd005e35e807b1adbdd609a",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:5071baab9cd32b20abc4ab24889c03407a216da7b66debc6c0a01c1a9f610b9d",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:bd656e6c8a77ccae6fed2b078a47ed67716583f7a1fae387b9831b4a55c8fcd7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 47404,
+        "triangles": 53998,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f36e9cb7944d314e91afb91d69f7accce33abb6f9c63db8f330161d583a9030f",
+      "hash": "sha256:ff9e88114ba101f8174d89380650ec3c5fba17a62458f945053042e1a7337caf",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_of_dougga",
-        "runtimeHash": "sha256:0c9a7f73fdc467c5410936dba5277c49465287ca3ac8948908b241008b95d88e",
-        "lodHash": "sha256:405a215e908ddd6b419969815265cf76a3907713c995c1e8cd296e0938f53e74",
+        "runtimeHash": "sha256:c177d33819d4879f310b35d386fc50f4604961adca5fcf5ef39b72e2de275835",
+        "lodHash": "sha256:3a79b95d326c6d42cb509eaab2cf9681b2913248fd4b2350ab32c4b0a7fb3148",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51076,
+        "triangles": 60770,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

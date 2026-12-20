@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-    "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105"
+    "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a"
   },
-  "sourceHash": "sha256:4f6baf92f533d75c81635ca747ca753210c9bf400ed7aec057befd2413dd0198",
-  "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:56a2f17324e1c1d5b8f91345cb9e2b99f3521882eb7d514d13d2e3abfbce1934",
+  "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:97815ea6f8d138f7431d1e090e5e2e8a1fd0f43b51fdd3b06327ad3d60da058d",
-      "bytes": 148728,
-      "gzipBytes": 33436,
-      "triangles": 1874,
-      "cpuBytes": 142428,
-      "gpuBytes": 142428,
+      "hash": "sha256:ebd81889a3b0bc96d3db05c87f82362d84c59411139b670939445a9e0e98d8a0",
+      "bytes": 196344,
+      "gzipBytes": 42827,
+      "triangles": 2506,
+      "cpuBytes": 190032,
+      "gpuBytes": 190032,
       "errorMeters": 0.29,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0c9eb477b8120491669925fa49f95248263d5ee2d6bf6d58cc0a280cc230c9d6",
-      "bytes": 200376,
-      "gzipBytes": 44521,
-      "triangles": 2536,
-      "cpuBytes": 194064,
-      "gpuBytes": 194064,
+      "hash": "sha256:ca81c4c163436e05e4b98c5ccd9ee39769f763b9e2a7f56e9d47cb096d2c6d62",
+      "bytes": 253752,
+      "gzipBytes": 55001,
+      "triangles": 3240,
+      "cpuBytes": 247428,
+      "gpuBytes": 247428,
       "errorMeters": 0.09,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
-      "bytes": 219876,
-      "gzipBytes": 49093,
-      "triangles": 2786,
-      "cpuBytes": 213564,
-      "gpuBytes": 213564,
+      "hash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
+      "bytes": 273876,
+      "gzipBytes": 59288,
+      "triangles": 3498,
+      "cpuBytes": 267552,
+      "gpuBytes": 267552,
       "errorMeters": 0.03,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b5161a5d928dea6ede98d307450a42cc0e79d546537bfdce0f858e2d884a8419",
+      "hash": "sha256:6f0197f852998bf5b5490b7ba6cd77c6addb647caba43c8d275067dc3c2bae39",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -156,17 +163,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:78bfa59ca5284ee05795191f99efe4129b91b00aaf5c60d8714cc6cb9d444872",
+      "hash": "sha256:9d32e269d4edabc88c0292d420de8588742527d143374513684ba937f11ce69b",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -208,17 +215,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0663fec3896e7b68960159bd73e22ffe37d46630c4fa87a0467479846eddf5d7",
+      "hash": "sha256:0c737e7c7747ab51911e2d517cc0add9e105bfd44a75e5fea90850dd19611828",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -260,17 +267,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:48788133aa0a4f76c476789eb4a1208a769e8ccfd200d23239d2d8d7ef441dc1",
+      "hash": "sha256:d5001cb95549f376269e1e45a17d9f127f07021550d4887329b2db78da1e795c",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -312,17 +319,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a6e4a58dfa6ede765328589337e8765323e8c8530499ccf7754cc3576d0891e0",
+      "hash": "sha256:afd8f67d7eb38c103b2b3fa419ec7d2c1781dbd696c8cbfed4f11deda32e14ee",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:97815ea6f8d138f7431d1e090e5e2e8a1fd0f43b51fdd3b06327ad3d60da058d",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:ebd81889a3b0bc96d3db05c87f82362d84c59411139b670939445a9e0e98d8a0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 26548,
+        "triangles": 27180,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -364,17 +371,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:27cb347365473b05e5e8b7bee60552f00fe8ad8f1d7986087c7b6be392c4518c",
+      "hash": "sha256:a8237e9d5b913279229fb6b64bfdd047ddae5df5f08d7cd862520b673b4b2a52",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:97815ea6f8d138f7431d1e090e5e2e8a1fd0f43b51fdd3b06327ad3d60da058d",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:ebd81889a3b0bc96d3db05c87f82362d84c59411139b670939445a9e0e98d8a0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 26548,
+        "triangles": 27180,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -416,17 +423,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:eedb9e0220484290db613530971af61182adf6c16feaebdc0a1b26ef0449fd75",
+      "hash": "sha256:d6d12b27413376967e3b16961db3c5d5cc9744ace87352fcdf39de02d4944a8e",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:97815ea6f8d138f7431d1e090e5e2e8a1fd0f43b51fdd3b06327ad3d60da058d",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:ebd81889a3b0bc96d3db05c87f82362d84c59411139b670939445a9e0e98d8a0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 26548,
+        "triangles": 27180,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -468,17 +475,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e9e69ab9b1331c8ef9962ff6809ae8449f719c78fcca08235e9f84984db451b0",
+      "hash": "sha256:e23072dddedc26e2f378b4f53e8d3e356f26db24804194f8c8b8552a67146376",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:97815ea6f8d138f7431d1e090e5e2e8a1fd0f43b51fdd3b06327ad3d60da058d",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:ebd81889a3b0bc96d3db05c87f82362d84c59411139b670939445a9e0e98d8a0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 26548,
+        "triangles": 27180,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -520,10 +527,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f2e468c5d153dbdb9b5f57071f0ac965b2e254c14fdc63dee3ccdea6626506e5",
+      "hash": "sha256:8497162be27d2ddc9e7f7343a2d6bbc02af43a712caae7ab38704f2972aef25e",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
         "lodHash": "sha256:95edf8a851d8798db493afca569fa6141646b4b49e2e7a7c0c83ba826287dcee",
         "level": "skyline",
         "distance": "skyline",
@@ -572,10 +579,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ab468fcee0808e2f1f8180eedacb00aa6dd0ea2d60efbd7a5ad3037710d7ba7c",
+      "hash": "sha256:9e9f5e3a5c543f563a81f172bba6bf6c53943552add53bae8d71ee91ffc9abe8",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
         "lodHash": "sha256:95edf8a851d8798db493afca569fa6141646b4b49e2e7a7c0c83ba826287dcee",
         "level": "skyline",
         "distance": "skyline",
@@ -624,10 +631,10 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:986b0155a02c5d33a15a2959a9f4b68e5a94d3b6186ba4ba1ad5e7dfd90a28b8",
+      "hash": "sha256:740d7de64175fa0b19ca33bc3a916b5c13b170da7cd47786cd479fc64ed918c2",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
         "lodHash": "sha256:95edf8a851d8798db493afca569fa6141646b4b49e2e7a7c0c83ba826287dcee",
         "level": "skyline",
         "distance": "skyline",
@@ -676,10 +683,10 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0936a2d42671c11dc8500c25d7bf096d5cf39cbd0db6325e6cafe8d06e34c9d4",
+      "hash": "sha256:651d80cae062aa36c69fe583ce370f9d3668c1ed4c459a07eab2606238a2fb9d",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
         "lodHash": "sha256:95edf8a851d8798db493afca569fa6141646b4b49e2e7a7c0c83ba826287dcee",
         "level": "skyline",
         "distance": "skyline",
@@ -728,10 +735,10 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cea3da35b039f97aabe81707c0b2dc4aecb9c83d10635b5766fbdf4aad34f27c",
+      "hash": "sha256:89ffd5fa91fa1b87dccd6e6cb4bb337050afe309bf3e8b7a4abdfa7fc57dcf31",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
         "lodHash": "sha256:95edf8a851d8798db493afca569fa6141646b4b49e2e7a7c0c83ba826287dcee",
         "level": "skyline",
         "distance": "skyline",
@@ -780,17 +787,17 @@
     },
     {
       "path": "medium-fi/rathenaustrasse-ribbon-windows-and-pilotis.png",
-      "hash": "sha256:589a49e487a114795e56b434c21abf48661faa1b6c6bdebc18c736be2d62b8dd",
+      "hash": "sha256:a421e8fb5a5e97379cd7a50424635d3e3dee8416b28974444f597fac2a8effae",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -832,17 +839,17 @@
     },
     {
       "path": "medium-fi/mint-south-end-and-painted-porch.png",
-      "hash": "sha256:1d287335f40565fde3be4d247702149db05d0193606ed47f3f371dded77304f2",
+      "hash": "sha256:4a9d2256e85ea2f6e41c0269e623c3c905630896c9d0a8fcc777406d9ab182e0",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -884,17 +891,17 @@
     },
     {
       "path": "medium-fi/west-stair-wings-and-museum-entries.png",
-      "hash": "sha256:82507b4170fee1657b1f1bb9e0cfb42d650e532d8362291c1479698c38724861",
+      "hash": "sha256:dad42e2d0c58155e73841e0e99ee76331aa64749dcd6f4c35d9b5aa666a96d23",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -936,17 +943,17 @@
     },
     {
       "path": "medium-fi/blue-roof-terrace-and-shelter.png",
-      "hash": "sha256:9a56c5c4ca5915917a91cc60cb4fcee7d7227f6017de920f23893ad2e8fcb869",
+      "hash": "sha256:ef0430f0b120ec2d2208ab6132499dd3fa6470ab3a5d62087b0c792dc5753745",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -988,10 +995,10 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7152da816a50bf5d3a80194968de7cde99dfa195d669708d5710b3384cec3be4",
+      "hash": "sha256:22cebd2f5a857ec4ceee67da5287ca461979a1a49923b8bd15a1a1a67494e745",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
         "lodHash": "sha256:95edf8a851d8798db493afca569fa6141646b4b49e2e7a7c0c83ba826287dcee",
         "level": "skyline",
         "distance": "block",
@@ -1040,17 +1047,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:27cb347365473b05e5e8b7bee60552f00fe8ad8f1d7986087c7b6be392c4518c",
+      "hash": "sha256:a8237e9d5b913279229fb6b64bfdd047ddae5df5f08d7cd862520b673b4b2a52",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:97815ea6f8d138f7431d1e090e5e2e8a1fd0f43b51fdd3b06327ad3d60da058d",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:ebd81889a3b0bc96d3db05c87f82362d84c59411139b670939445a9e0e98d8a0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 26548,
+        "triangles": 27180,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -1092,17 +1099,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9001a1c69b341533e5b1cc1df3c17d72f7294df985cec30f60e440ea575056a6",
+      "hash": "sha256:b4f3659fa6c5cab533c34b0b44deb1270661be771bfc538722702704d79ebedb",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:0c9eb477b8120491669925fa49f95248263d5ee2d6bf6d58cc0a280cc230c9d6",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:ca81c4c163436e05e4b98c5ccd9ee39769f763b9e2a7f56e9d47cb096d2c6d62",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27210,
+        "triangles": 27914,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",
@@ -1144,17 +1151,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a08950f65b09712ae65a2707b6bf2d9ee1fcc05d1cf3a70cd333dbd74dd2f321",
+      "hash": "sha256:60ce679b4bbcfb619352957733712f2c862e658e91e521022eb785dbb9971e34",
       "state": {
         "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
-        "runtimeHash": "sha256:2f35d75197458041a14d0e1ebe09a4c20fe5c54ae70e49735933233b384e6105",
-        "lodHash": "sha256:10fbadb44de103572db3d0e48698b77e97eac63425f899c685b1b536645ae225",
+        "runtimeHash": "sha256:55fb2a3ca9d076fecb542b713c119026ff3ab45bb798393bcdd93e9a6445c96a",
+        "lodHash": "sha256:d9ab3eab40a190e9feb3438b5a2d0ac8edabfe6cf6151233deadf3b039fd0c10",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 27460,
+        "triangles": 28172,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0w/weissenhof_le_corbusier_double_house/terrain-review.terrain.json",

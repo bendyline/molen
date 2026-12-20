@@ -18,6 +18,7 @@ import {
 import { standFrame, straightTier } from '../../../../../structure-catalog/grandstand-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.96 },
@@ -326,8 +327,8 @@ function build(out, level) {
   tallStand(out, level);
 }
 
-export const buildSkyline = outward((out) => build(out, 0));
-export const buildDistrict = outward((out) => build(out, 1));
-export const buildStreet = outward((out) => build(out, 2));
-export const buildCloseup = outward((out) => build(out, 3));
+export const buildSkyline = layered(outward((out) => build(out, 0), { maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => build(out, 1), { maxTriangles: 4000 }));
+export const buildStreet = layered(outward((out) => build(out, 2), { maxTriangles: 16000 }));
+export const buildCloseup = layered(outward((out) => build(out, 3)));
 export const buildMaster = buildCloseup;

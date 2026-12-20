@@ -7,6 +7,7 @@ import {
   radialRing,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const earcut = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -996,8 +997,8 @@ export function buildPalaceLevel(out, level) {
     }
   }
 }
-export const buildSkyline = (out) => buildPalaceLevel(out, 'skyline');
-export const buildDistrict = (out) => buildPalaceLevel(out, 'district');
-export const buildStreet = (out) => buildPalaceLevel(out, 'street');
-export const buildCloseup = (out) => buildPalaceLevel(out, 'closeup');
-export const buildMaster = (out) => buildPalaceLevel(out, 'master');
+export const buildSkyline = layered((out) => buildPalaceLevel(out, 'skyline'));
+export const buildDistrict = layered((out) => buildPalaceLevel(out, 'district'));
+export const buildStreet = layered((out) => buildPalaceLevel(out, 'street'));
+export const buildCloseup = layered((out) => buildPalaceLevel(out, 'closeup'));
+export const buildMaster = layered((out) => buildPalaceLevel(out, 'master'));

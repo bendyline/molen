@@ -424,8 +424,8 @@ function build(out, level) {
 }
 
 export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
-export const district = outward((out) => build(out, 1));
-export const street = outward((out) => build(out, 2));
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { maxTriangles: 16000 });
 export const closeup = outward((out) => build(out, 3));
 const recipe = 'starlight-theatre-kansas-city-missouri-model.mjs';
 const camera = [-78, 44, -96];

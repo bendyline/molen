@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   bank: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.98 },
@@ -262,8 +263,16 @@ export function buildLevel(out, level) {
   banks(out, level);
   disks(out, level);
 }
-export const buildSkyline = outward((o) => buildLevel(o, 0), { ground: ['bank'], grade: -2 });
-export const buildDistrict = outward((o) => buildLevel(o, 1), { ground: ['bank'], grade: -2 });
-export const buildStreet = outward((o) => buildLevel(o, 2), { ground: ['bank'], grade: -2 });
-export const buildCloseup = outward((o) => buildLevel(o, 3), { ground: ['bank'], grade: -2 });
+export const buildSkyline = layered(
+  outward((o) => buildLevel(o, 0), { ground: ['bank'], grade: -2 }),
+);
+export const buildDistrict = layered(
+  outward((o) => buildLevel(o, 1), { ground: ['bank'], grade: -2 }),
+);
+export const buildStreet = layered(
+  outward((o) => buildLevel(o, 2), { ground: ['bank'], grade: -2 }),
+);
+export const buildCloseup = layered(
+  outward((o) => buildLevel(o, 3), { ground: ['bank'], grade: -2 }),
+);
 export const buildMaster = buildCloseup;

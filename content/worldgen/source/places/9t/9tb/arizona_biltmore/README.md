@@ -20,4 +20,4 @@ Veranda rafters are trimmed where they meet existing solid tower walls, removing
 
 Independent terrain rises across the footprint and is not flattened; the foundation extends below the south approach datum. Another host DEM can change exact ground contact.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arizona_biltmore`. Add `--check` to verify exact regeneration. 63920 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arizona_biltmore`. Add `--check` to verify exact regeneration. 64000 triangles; 5 materials; no embedded photographs.

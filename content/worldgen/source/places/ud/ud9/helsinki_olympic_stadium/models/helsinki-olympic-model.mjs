@@ -134,8 +134,8 @@ function build(out, level) {
   tower(out, mesh, level);
 }
 
-export const buildSkyline = outward((out) => build(out, 0), { ground: ['turf'], grade: -21 });
-export const buildDistrict = outward((out) => build(out, 1), { ground: ['turf'], grade: -21 });
-export const buildStreet = outward((out) => build(out, 2), { ground: ['turf'], grade: -21 });
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['turf'], grade: -21, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['turf'], grade: -21, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['turf'], grade: -21, maxTriangles: 16000 });
 export const buildCloseup = outward((out) => build(out, 3), { ground: ['turf'], grade: -21 });
 export const buildMaster = buildCloseup;

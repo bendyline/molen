@@ -18,4 +18,4 @@ Both national polygons/all original side paths/endpoint-border axis retained in 
 
 Independent1536m129x129at12mfield/16641samples from6original Terrarium tiles; fixed Brazil dry approach before geometry. Provider149.1233m/whole relative[-1717.1609,34.8767]m; original grid/PNG unchanged without fitting/clipping/flattening. Implausible absolute minimum-1568.0376minthis inland river field is suspected composite/nodata error, not physical riverbed; never used for bridge or foundation geometry. True river/approach/footing/host contact unverified. Geographic preview only, replaceFootprint=false; compatible host terrain needed.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=friendship_bridge_brazil_paraguay`. Add `--check` to verify exact regeneration. 53852 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=friendship_bridge_brazil_paraguay`. Add `--check` to verify exact regeneration. 54240 triangles; 5 materials; no embedded photographs.

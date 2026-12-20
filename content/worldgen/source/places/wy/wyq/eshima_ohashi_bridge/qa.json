@@ -1,89 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.eshima_ohashi_bridge",
-  "reviewedOn": "2026-10-25",
-  "inputHash": "sha256:9ebd0f3f32ed184c453d34354a6b48a09168b30b3cfd6c359db7b9bffe8d72b6",
-  "sourceHash": "sha256:156cac9257f96ab37ea7fcf7e731b0e886f04604bcde80dd814f869a6c24dffa",
-  "runtimeHash": "sha256:1cf77cf55724afd8c0862e3ff33bacec193556b20bdbb4dfdc752970c6bfa030",
-  "captureReportHash": "sha256:ac37f76e5ab4eee54f66b81d1e36a2c6cc30347cca6f64fbc185b61df6a017c1",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:d320c2de77e4fc7c0cbf37d3ac48795d60c06c5863fd0f0cbab85bf026c0b054",
+  "sourceHash": "sha256:e07b0af79706435c68a5108b62a4f7b51b43fd745fe15afd97951d3f22849292",
+  "runtimeHash": "sha256:060a21e0f1b968ba6997a5b48cdf89d01b7f80d99bd604813c57628b33141dc9",
+  "captureReportHash": "sha256:bd9a71b764d185ecaab691006d2d65d6d3b3670e7bf117685784c2dd644e6339",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/main-rigid-frame.png",
-      "shots/shimane-road-grade.png",
-      "shots/main-pier-box-web.png",
-      "shots/pedestrian-rail.png",
-      "shots/maintenance-bay.png",
-      "shots/bay-supports.png",
-      "shots/center-expansion-joint.png",
-      "shots/curved-tottori-approach.png",
-      "shots/whole-elevation.png"
+      "preview.png"
     ],
-    "captureReportHash": "sha256:ac37f76e5ab4eee54f66b81d1e36a2c6cc30347cca6f64fbc185b61df6a017c1",
-    "notes": "Inspected 74 current frames in one author/inspect/fix pass: 14 portable, 14 shared, 30 medium-fi and 16 native. Full curved Tottori approach, unequal road grades and crest, five-span rigid-frame silhouette, deep tapered girders, full-height oval main piers, every approach pier, opposite maintenance bays, footways and open rails remain. The previous automatic skyline had 348.35m reported error; all four current browser models are authored from the original alignment/profile. Added skyline stations where actual mesh rays caught excessive central intrados interpolation. Detailed source (814362 triangles, 60454680 bytes) and canonical runtime remain byte-exact."
+    "captureReportHash": "sha256:bd9a71b764d185ecaab691006d2d65d6d3b3670e7bf117685784c2dd644e6339",
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.15% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. Inspected 74 current frames in one author/inspect/fix pass: 14 portable, 14 shared, 30 medium-fi and 16 native. Full curved Tottori approach, unequal road grades and crest, five-span rigid-frame silhouette, deep tapered girders, full-height oval main piers, every approach pier, opposite maintenance bays, footways and open rails remain. The previous automatic skyline had 348.35m reported error; all four current browser models are authored from the original alignment/profile. Added skyline stations where actual mesh rays caught excessive central intrados interpolation. Detailed source (814362 triangles, 60454680 bytes) and canonical runtime remain byte-exact."
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/main-rigid-frame.png",
-      "shots/shared/shimane-road-grade.png",
-      "shots/shared/main-pier-box-web.png",
-      "shots/shared/pedestrian-rail.png",
-      "shots/shared/maintenance-bay.png",
-      "shots/shared/bay-supports.png",
-      "shots/shared/center-expansion-joint.png",
-      "shots/shared/curved-tottori-approach.png",
-      "shots/shared/whole-elevation.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "captureReportHash": "sha256:d3114d1e666544b9622cc746d09d3822adfdb25d94dbfdeac41ddb1bb0379b53",
-    "notes": "Two existing 256px shared graphs, concrete_plain and metal_painted, supply reusable concrete grain and painted fittings with metric UVs. Runtime roadway and markings also bind these graphs using restrained component tints. Near transparent blue bay screens use a small local PBR glazing material with no texture image; source master preserves its existing palette roadway/marking materials. No private texture atlas, embedded images or copied photographic pixels. Textured LODs use two/three draws and read each shared graph once; skyline bakes shared means into one vertex-color draw. Separate GPU streams and full geometry disposal pass."
+    "captureReportHash": "sha256:b8fd24d19a8211d30f38728421bf3ddf8413bbc3704851a9c0e41040ebd26607",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Two existing 256px shared graphs, concrete_plain and metal_painted, supply reusable concrete grain and painted fittings with metric UVs. Runtime roadway and markings also bind these graphs using restrained component tints. Near transparent blue bay screens use a small local PBR glazing material with no texture image; source master preserves its existing palette roadway/marking materials. No private texture atlas, embedded images or copied photographic pixels. Textured LODs use two/three draws and read each shared graph once; skyline bakes shared means into one vertex-color draw. Separate GPU streams and full geometry disposal pass."
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/main-rigid-frame.png",
-      "medium-fi/shimane-road-grade.png",
-      "medium-fi/main-pier-box-web.png",
-      "medium-fi/pedestrian-rail.png",
-      "medium-fi/maintenance-bay.png",
-      "medium-fi/bay-supports.png",
-      "medium-fi/center-expansion-joint.png",
-      "medium-fi/curved-tottori-approach.png",
-      "medium-fi/whole-elevation.png",
-      "medium-fi/whole-eshima-skyline.png",
-      "medium-fi/whole-eshima-district.png",
-      "medium-fi/whole-eshima-street.png",
-      "medium-fi/whole-eshima-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "captureReportHash": "sha256:dee5f2664b6df43c50f212d97f0f55b23ed2e54547736ad7184f21e5389b7fdb",
-    "notes": "Four authored LODs: 980/3470/15764/58116 triangles. Initial skyline + district 441352 bytes; closeup 5717412 bytes. Skyline omits narrow lamps and uses coarse pier sections; district uses representative lamps. Street/closeup retain source lamp rhythm, raised footways and transparent supported bay screens; posts use12m/2m spacing. Fine infill, form ties, grate bars, comb teeth and navigation lettering remain in the master. Japanese procedural neighbors, economy/high, noon/late, silhouette and all four transitions were inspected. Physical laptop/phone timings remain pending."
+    "captureReportHash": "sha256:5c6c33b16897b1c10583015d0eb6f3beaeb55e42eae4fb6b0af702e486efd255",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Four authored LODs: 980/3470/15764/58116 triangles. Initial skyline + district 441352 bytes; closeup 5717412 bytes. Skyline omits narrow lamps and uses coarse pier sections; district uses representative lamps. Street/closeup retain source lamp rhythm, raised footways and transparent supported bay screens; posts use12m/2m spacing. Fine infill, form ties, grate bars, comb teeth and navigation lettering remain in the master. Japanese procedural neighbors, economy/high, noon/late, silhouette and all four transitions were inspected. Physical laptop/phone timings remain pending."
   },
   "geographicReview": {
     "status": "passed",
@@ -103,12 +48,12 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/wy/wyq/eshima_ohashi_bridge/models/source.glb\",\"hash\":\"sha256:156cac9257f96ab37ea7fcf7e731b0e886f04604bcde80dd814f869a6c24dffa\",\"bytes\":60454680,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/wy/wyq/eshima_ohashi_bridge/models/source.glb\",\"hash\":\"sha256:e07b0af79706435c68a5108b62a4f7b51b43fd745fe15afd97951d3f22849292\",\"bytes\":60479544,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.glb\",\"hash\":\"sha256:1cf77cf55724afd8c0862e3ff33bacec193556b20bdbb4dfdc752970c6bfa030\",\"bytes\":60454240,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.glb\",\"hash\":\"sha256:060a21e0f1b968ba6997a5b48cdf89d01b7f80d99bd604813c57628b33141dc9\",\"bytes\":60479104,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
@@ -118,17 +63,17 @@
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.district.glb\",\"hash\":\"sha256:441b0b4b47ee7049564751d8b0622ec6f87e3d001feda4fec2627356ce6fcb58\",\"bytes\":337428,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.district.glb\",\"hash\":\"sha256:2ac1d4b4790aa2c36614802ae792f01368597e27b0a4dee70542d856af41eaec\",\"bytes\":337544,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.street.glb\",\"hash\":\"sha256:fbb5cd20402117f9269af02c7cf99f53cc90dfdd0d182576112553145dcb0b3e\",\"bytes\":1525236,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.street.glb\",\"hash\":\"sha256:38a12faca5a979e64850f51fbfec35d48cbccda31f5c7314ceb407984bd1f15a\",\"bytes\":1551664,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.closeup.glb\",\"hash\":\"sha256:3967e2d5c1bf03447bd05287df0e63a80999406cb07abc8328193b0b617e3c54\",\"bytes\":5717412,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/wy/wyq/eshima_ohashi_bridge/model.closeup.glb\",\"hash\":\"sha256:5a28df3b1749fd6512312a45c1b21ab9c03681621ab211af9548b2ad296913ff\",\"bytes\":5770724,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "complete-curved-deck-tapered-girders-piers-bays-and-rails",

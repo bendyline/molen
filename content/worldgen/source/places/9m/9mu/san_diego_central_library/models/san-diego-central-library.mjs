@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outline, landing } from './plan.mjs';
 
 export const surfaces = {
@@ -198,4 +199,4 @@ function make(out, detail) {
     tri(out, 'trim', center, Q, P, silver);
   }
 }
-export const { buildSkyline, buildDistrict, buildMaster } = exportLevels(make);
+export const { buildSkyline, buildDistrict, buildMaster } = exportLevels(layered(make));

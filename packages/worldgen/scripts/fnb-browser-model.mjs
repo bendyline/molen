@@ -386,4 +386,5 @@ export const buildFnbStreet = outward((o) => build(o, 2), { maxTriangles: 16000 
 export const buildFnbCloseup = outward((o) => build(o, 3), {
   maxTriangles: 64000,
   dropUnseen: true,
+  bowl: true,
 });

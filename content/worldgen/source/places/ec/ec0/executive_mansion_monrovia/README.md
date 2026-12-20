@@ -20,4 +20,4 @@ Native projectedcanopy controlpoints locate its upperroof envelope, not surveyed
 
 Independent400m129x129field/16641samples and originalrawsource tilebytes frozen beforegeometry; no fitting/flattening/reacquisition. CompositeDEMmay containstructure/vegetation/outliers, not surveyed thresholddatum. Portable/shared/context use separateflatinspectionground. Nativeplacement preview/replaceFootprint=false; exactestategrade/threshold/footing/compatiblehostattachment unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=executive_mansion_monrovia`. Add `--check` to verify exact regeneration. 45296 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=executive_mansion_monrovia`. Add `--check` to verify exact regeneration. 53704 triangles; 6 materials; no embedded photographs.

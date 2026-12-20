@@ -313,6 +313,8 @@ function floors(out, tier) {
   for (const v of layout.volumes) {
     const { sides, roof } = tier < 2 && !(tier === 1 && v.eave >= 26) ? v.far : v.near;
     for (const [a, b, y, h] of sides) {
+      // In the skyline the crossing's roofs hide the end walls that meet under them.
+      if (tier === 0 && [a, b].every(([x, z]) => x > -9.45 && x < 7 && z > -19.9 && z < -5.1)) continue;
       const f = frame(a, b);
       face(
         out,
@@ -763,6 +765,96 @@ function lantern(out, tier) {
   if (tier >= 2)
     for (const p of l.buttresses) prism(out, 'stone', 'shadow', p, 0.96, 0.89, 31.0, 49.7, 0.16);
 }
+/**
+ * The roofs of nave, choir and transepts carried on to one another round the foot of the lantern, a
+ * hair below their own ends. Each row is a cross-section: both eaves and the ridge between them.
+ */
+function crossing(out, tier) {
+  const along = [
+    [[-9.3, 27.5, -18.95], [-9.3, 31.9, -12.51], [-9.3, 27.64, -6.28]],
+    [[5.75, 27.74, -19.08], [5.75, 31.2, -12.96], [5.75, 27.4, -6.24]],
+    [[6.95, 27.74, -19.08], [6.95, 31.2, -12.96], [6.95, 27.4, -6.24]],
+  ].slice(0, tier === 0 ? 2 : 3);
+  const across = [
+    [[-8.23, 27.14, -19.95], [-1.34, 30.9, -19.95], [5.51, 27.16, -19.95]],
+    [[-8.21, 27.3, -5.2], [-1.26, 31.2, -5.2], [5.56, 27.38, -5.2]],
+  ];
+  const low = ([x, y, z]) => [x, y - 0.03, z];
+  for (const rows of [along, across])
+    for (let i = 1; i < rows.length; i++)
+      for (const k of [0, 1])
+        face(
+          out,
+          'tile',
+          'tile',
+          [rows[i - 1][k], rows[i][k], rows[i][k + 1], rows[i - 1][k + 1]].map(low),
+          up,
+        );
+  // The walls in the four corners between the arms, from the aisle roofs to the eaves.
+  for (const [a, b] of [
+    [
+      [-8.21, -5.13],
+      [-9.24, -6.28],
+    ],
+    [
+      [6.85, -6.24],
+      [5.56, -5.36],
+    ],
+    [
+      [5.51, -19.59],
+      [6.26, -19.08],
+    ],
+    [
+      [-9.37, -18.95],
+      [-8.23, -19.98],
+    ],
+  ]) {
+    const f = frame(a, b);
+    panel(out, f, 'stone', 'wall', 0, f.l, 16.5, 27.45);
+  }
+  if (tier === 0) return;
+  // And the sills outside them, just above the aisle roofs.
+  const corners = [
+    [-9.4, -18.9],
+    [-9.2, -19.7],
+    [-8.2, -20],
+    [5.5, -19.6],
+    [6.3, -19.1],
+    [6.9, -6.2],
+    [6.3, -5.5],
+    [5.6, -5.4],
+    [-8.2, -5.1],
+    [-8.8, -5.5],
+    [-9.2, -6.3],
+  ];
+  cap(out, 'stone', 'shadow', corners, 20.2);
+}
+/**
+ * The rounded end of the choir, on the ring of mapped piers: its wall, the end of the choir roof coming
+ * down to it, and the ambulatory's slate carried in to its foot.
+ */
+function choirEnd(out, tier) {
+  const chancel = layout.volumes.find((v) => v.name === 'chancel');
+  const [north, south] = chancel.ring;
+  const piers = layout.buttresses
+    .filter(({ site: [x, z] }) => x > 22 && x < 26 && z > -17 && z < -9)
+    .filter((_, i) => (tier === 0 ? i % 4 === 2 : tier >= 2 || i % 2 === 0))
+    .map((b) => b.site);
+  const wall = [[north[0], piers[0][1]], ...piers, [south[0], piers.at(-1)[1]]];
+  const ridge = [north[0], 31.2, -12.96];
+  for (let i = 1; i < wall.length; i++) {
+    const f = frame(wall[i - 1], wall[i]);
+    panel(out, f, 'stone', 'wall', 0, f.l, 19.5, 27.15);
+    face(out, 'tile', 'tile', [at(wall[i - 1], 27.15), at(wall[i], 27.15), ridge], up);
+  }
+  const apse = layout.volumes.find((v) => v.name === 'apse');
+  const inner = (tier < 2 ? apse.far : apse.near).roof
+    .flat()
+    .filter(([x, , z]) => x < 29.5 && z > -20 && z < -6)
+    .sort((a, b) => Math.atan2(a[2] + 13, a[0] - 21.8) - Math.atan2(b[2] + 13, b[0] - 21.8));
+  for (let i = 1; i < inner.length; i++)
+    face(out, 'slate', 'slate', [inner[i - 1], inner[i], [22.2, 22.3, -13]], up);
+}
 function condestable(out, tier) {
   if (tier === 0) return;
   const chapel = layout.condestable,
@@ -789,6 +881,9 @@ function buttresses(out, tier) {
   if (tier < 2) return;
   for (const [i, b] of layout.buttresses.entries()) {
     if (tier === 2 && (i % 3 !== 0 || b.top < 27)) continue;
+    // The low piers round the lantern's foot stand under the crossing's roofs.
+    const [x, z] = b.site;
+    if (b.top < 32 && x > -8.6 && x < 6.6 && z > -19.2 && z < -5.6) continue;
     const h = b.top,
       w = b.w,
       d = b.d;
@@ -866,7 +961,7 @@ function approaches(out, tier) {
       }
   }
 }
-export function buildCathedralLevel(out, level) {
+export const buildCathedralLevel = outward((out, level) => {
   const tier = levels[level];
   if (tier === undefined) throw new Error(`Unknown Burgos Cathedral detail level ${level}`);
   floors(out, tier);
@@ -875,10 +970,12 @@ export function buildCathedralLevel(out, level) {
   west(out, tier);
   sarmental(out, tier);
   lantern(out, tier);
+  crossing(out, tier);
+  choirEnd(out, tier);
   condestable(out, tier);
   buttresses(out, tier);
   court(out, tier);
-}
+}, { grade: -5 });
 export const buildCathedralSkyline = outward((out) => buildCathedralLevel(out, 'skyline'), { grade: -5, maxTriangles: 1000 });
 export const buildCathedralDistrict = outward((out) => buildCathedralLevel(out, 'district'), { grade: -5, maxTriangles: 4000 });
 export const buildCathedralStreet = outward((out) => buildCathedralLevel(out, 'street'), { grade: -5, maxTriangles: 16000 });

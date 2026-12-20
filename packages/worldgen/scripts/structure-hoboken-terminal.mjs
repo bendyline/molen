@@ -1281,6 +1281,12 @@ function smallCupola(o, d, x, y, z, h = 4.9) {
   );
   round(q, 'metal', 0, 0, y + h, 7.1, 0.035, dark, 6);
 }
+/**
+ * The concourse roof in the frame of the river front, carried out to the straight north end wall at
+ * x 69.9: the mapped edge leaves it towards the plaza corner and let one look in over the wall.
+ */
+const overNorthWall = (ring) =>
+  ring.map(([x, z]) => (z < -55 && x > 60 ? [70, -60.3] : z < -20 && x > 60 ? [70, z] : [x, z]));
 function ferry(o, d, frame) {
   const q = facing(o, facade.angle, ...facade.center),
     c = Math.cos(facade.angle),
@@ -1293,7 +1299,7 @@ function ferry(o, d, frame) {
     ring = frame.authoredComponents.ferryRootEnvelope.map(inverse),
     bay = facade.length / 6;
   // One thin roof spans the open slips; it must never become a solid down-to-ground block.
-  poly(q, 'roof', ring, 17.0, 17.5, roof);
+  poly(q, 'roof', overNorthWall(ring), 17.0, 17.5, roof);
   for (let i = 0; i < 6; i++) {
     const x = (i - 2.5) * bay,
       z = 3.7 * (1 - (x / (facade.length / 2)) ** 2),
@@ -1677,7 +1683,7 @@ function coarseFerry(o, d) {
         z = p[1] - facade.center[1];
       return [c * x - s * z, s * x + c * z];
     });
-  poly(q, 'roof', r, 17.0, 17.5, roof);
+  poly(q, 'roof', overNorthWall(r), 17.0, 17.5, roof);
   const bay = facade.length / 6;
   for (let i = 0; i < 6; i++) {
     const x = (i - 2.5) * bay,

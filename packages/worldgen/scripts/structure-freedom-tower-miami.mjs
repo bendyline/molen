@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
@@ -1224,9 +1225,15 @@ function build(o, d) {
   dome(o, d);
 }
 export const freedomTowerMiami = (o) => build(o, 3),
-  freedomTowerMiamiStreet = outward((o) => build(o, 2), { open: ['metal'], maxTriangles: 16000 }),
-  freedomTowerMiamiDistrict = outward((o) => coarse(o, 1), { open: ['metal'], maxTriangles: 4000 }),
-  freedomTowerMiamiSkyline = outward((o) => coarse(o, 0), { open: ['metal'], maxTriangles: 1000 });
+  freedomTowerMiamiStreet = layered(
+    outward((o) => build(o, 2), { open: ['metal'], maxTriangles: 16000 }),
+  ),
+  freedomTowerMiamiDistrict = layered(
+    outward((o) => coarse(o, 1), { open: ['metal'], maxTriangles: 4000 }),
+  ),
+  freedomTowerMiamiSkyline = layered(
+    outward((o) => coarse(o, 0), { open: ['metal'], maxTriangles: 1000 }),
+  );
 const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.97, metallic: 0 },
   trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.91, metallic: 0 },
@@ -1263,7 +1270,7 @@ export const freedomTowerMiamiModel = {
     { name: 'back', position: [-51, 31, -85], lookAt: [0, 18, -24] },
   ],
   mediumFiContext: { scale: 2, cameraYaw: 0, groundY: -4 },
-  build: outward(freedomTowerMiami, { open: ['metal'] }),
+  build: layered(outward(freedomTowerMiami, { open: ['metal'] })),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

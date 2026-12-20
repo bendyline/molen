@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-    "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa"
+    "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd"
   },
-  "sourceHash": "sha256:ad427ad8e0440460315805e7b38b8b15aeb97a5340dc7a7f274d4e459993ee4c",
-  "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:337a734740ffffce9f71987e41c7ae2639c591fbb48417eea6f1404722242cbe",
+  "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
-      "bytes": 66128,
-      "gzipBytes": 12240,
-      "triangles": 814,
-      "cpuBytes": 60000,
-      "gpuBytes": 60000,
+      "hash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
+      "bytes": 66596,
+      "gzipBytes": 12314,
+      "triangles": 820,
+      "cpuBytes": 60468,
+      "gpuBytes": 60468,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a9660104604beedfb0aa1ab3fc9d6b585e7e9d7f4bde28ec75093039af322da4",
-      "bytes": 224400,
-      "gzipBytes": 43469,
-      "triangles": 2942,
-      "cpuBytes": 218244,
-      "gpuBytes": 218244,
+      "hash": "sha256:a89cf5663b0fa95db78bb3f1b71765d96c706701e8d007c9ded74012742a8382",
+      "bytes": 224868,
+      "gzipBytes": 43535,
+      "triangles": 2948,
+      "cpuBytes": 218712,
+      "gpuBytes": 218712,
       "errorMeters": 0.15,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:fb756e5f777a75b38c89608535998e6686450ea8c6cbcde0086de323e1cc7f70",
-      "bytes": 486328,
-      "gzipBytes": 90739,
-      "triangles": 6338,
-      "cpuBytes": 478992,
-      "gpuBytes": 478992,
+      "hash": "sha256:6461731af7fbb5a375d8c958ea7a904608c6a4c73dc2b543550f3bbae2c22883",
+      "bytes": 486796,
+      "gzipBytes": 90803,
+      "triangles": 6344,
+      "cpuBytes": 479460,
+      "gpuBytes": 479460,
       "errorMeters": 0.05,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
-      "bytes": 617388,
-      "gzipBytes": 117055,
-      "triangles": 8074,
-      "cpuBytes": 610044,
-      "gpuBytes": 610044,
+      "hash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
+      "bytes": 617856,
+      "gzipBytes": 117141,
+      "triangles": 8080,
+      "cpuBytes": 610512,
+      "gpuBytes": 610512,
       "errorMeters": 0.02,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:36a45f649fb8f6277d7b6a559888133bd093e1e80d66ec25b87f23c719a568ff",
+      "hash": "sha256:2862bed0038b09b6e064387973c2af0bf3a3e6f669df4db16a3fb11e7ec66749",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:886e9d92cc9028d47064ac5452e89ea68457cc38851f7cf8f1abfdb211915e30",
+      "hash": "sha256:554115fb2bd7175b6880fe09483ea9dd025513191874131006d6acc7854668a3",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:81adad3236a07971df3fe178c2d25d6fb526a48183b5a1f44b4bececa160ea4c",
+      "hash": "sha256:05b6783ed2c4ccee708b198b210e365379f2ae007de239b10df6591eb20fd343",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3c71e3e2e15b3b7e6649e5d91ff454f130a5de2fbeae4bda09a3e0bdeb816883",
+      "hash": "sha256:67b3b29e6787b0cc66063cfb9db485dd8c27c603ce00d379789c18e585c53f50",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ded8940a2e55df933edb054a12d74060ef9b75bd624781f9d5d72659b8631f53",
+      "hash": "sha256:c4be407d0b45d367d8ae742f23ce11f813ed2729346d72375c36ad5f9595b9fd",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:a9660104604beedfb0aa1ab3fc9d6b585e7e9d7f4bde28ec75093039af322da4",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:a89cf5663b0fa95db78bb3f1b71765d96c706701e8d007c9ded74012742a8382",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41952,
+        "triangles": 41958,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:566eb1081cb66a52bbc00028585f5f5b17125b335c4aa11db8f7cfc9c971a383",
+      "hash": "sha256:97fac9709f49d979fe548532a061e7992e0385559a8a717076aabe2581fe2cf4",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:a9660104604beedfb0aa1ab3fc9d6b585e7e9d7f4bde28ec75093039af322da4",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:a89cf5663b0fa95db78bb3f1b71765d96c706701e8d007c9ded74012742a8382",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41952,
+        "triangles": 41958,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:75b2795ebd0b1db17074ee640ca2b568ce12d11909f4aa86411ea1f94be5e10a",
+      "hash": "sha256:3ba7eb5e3a5b1811e955b7aeb46f53d7f1a0b412e82d8033d577ca5d5c196582",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:a9660104604beedfb0aa1ab3fc9d6b585e7e9d7f4bde28ec75093039af322da4",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:a89cf5663b0fa95db78bb3f1b71765d96c706701e8d007c9ded74012742a8382",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41952,
+        "triangles": 41958,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:069028b15a5a05ae3e7d16445d90ea6b14fec3f7b716a8348be5afedfcbf00a5",
+      "hash": "sha256:ce671c01961be0845ac6232df7a54e0e262edc84931e9a6bd113ccb330e785ef",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:a9660104604beedfb0aa1ab3fc9d6b585e7e9d7f4bde28ec75093039af322da4",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:a89cf5663b0fa95db78bb3f1b71765d96c706701e8d007c9ded74012742a8382",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41952,
+        "triangles": 41958,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6e98d04387f1bffab8ae8f944ef2db1c45e3b47cd7a5eea2a840f92025c187f5",
+      "hash": "sha256:aee22647948b62f264fa30699e280d539094beb92ce95d0c306c58e7f0922b85",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39824,
+        "triangles": 39830,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:32f0e155037bbf37ae5f8a1ad1f69cefabfea72da64e33501ecb7979cf44de9b",
+      "hash": "sha256:9f51bf797e397bb0f837422ce4b99150671c9561417175178bf7d561d935f750",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39824,
+        "triangles": 39830,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:187f4a45d6fcab826b89035bdd78d93bfd1829226193b276beb7f189d087e5c0",
+      "hash": "sha256:f1863df20857a4410544fc44cd3a0841d10ef7e546beead6fbb38aa443cb4a7d",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39824,
+        "triangles": 39830,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c1715d2ff3c73a79151efd5fdfccef3ef74ec9445b14ca89b7cb435f1f972630",
+      "hash": "sha256:1e1463c57500ed56699936703a76552a9c2e49ad09bc5821f9534ed4dd500cc2",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39824,
+        "triangles": 39830,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:83635b5f083a1f93f1a8d803bf63fc8c96fd264e6b8beb64bff244fb649c2344",
+      "hash": "sha256:2d3f80a3f160b57a2102907eb5fea22ff5737a0cf1315b8929f36455e68b1746",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33584,
+        "triangles": 33590,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-connected-southern-shaft-surface-assembly.png",
-      "hash": "sha256:36d9f86189c2337fd2a81a162bb0cbb636ec7aa9ca8f17c5d37f56255b4d3a8d",
+      "hash": "sha256:1f0237b0bbd9e9477e262299d45b3b90f963e1126f646f23c499707a7cd2aea0",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposite-central-body-open-framework-housings-and-vessels.png",
-      "hash": "sha256:d737434e6f99dc73b87d79a427b4290e626786e49bd2e83e6ff407762b79cc43",
+      "hash": "sha256:b8ccdaabea7d77b15585f6d074e3588067d605481875430aebf7798b6f290e48",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-southern-shaft-surface-body-skyline.png",
-      "hash": "sha256:3a21832e15ae24ddc723f457c176379a3f72929cd7fa85f9ba6618e9e99d07be",
+      "hash": "sha256:967ae3e02d68ac8a79358229a741caa9638e93947bdabe5544dcbc210b07ec3a",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39824,
+        "triangles": 39830,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-southern-shaft-surface-body-district.png",
-      "hash": "sha256:c85d9d4822b2948b02834f95e99edab728c780d46fb9421db0bd3fdf94a6fecd",
+      "hash": "sha256:5b8436877ea0cd99af6f000be94d82ad38d5d5468d74509b6cd3bc681b721437",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:a9660104604beedfb0aa1ab3fc9d6b585e7e9d7f4bde28ec75093039af322da4",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:a89cf5663b0fa95db78bb3f1b71765d96c706701e8d007c9ded74012742a8382",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41952,
+        "triangles": 41958,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-southern-shaft-surface-body-street.png",
-      "hash": "sha256:029569bef3f0ab0fd61107580da5ad62663fc71bef9cca22325ccbb445eaf0a2",
+      "hash": "sha256:656443db5d84fe715c192a519b263a0c5246d7651a91817429177edd3a712d2c",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:fb756e5f777a75b38c89608535998e6686450ea8c6cbcde0086de323e1cc7f70",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:6461731af7fbb5a375d8c958ea7a904608c6a4c73dc2b543550f3bbae2c22883",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45348,
+        "triangles": 45354,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-southern-shaft-surface-body-closeup.png",
-      "hash": "sha256:36d9f86189c2337fd2a81a162bb0cbb636ec7aa9ca8f17c5d37f56255b4d3a8d",
+      "hash": "sha256:1f0237b0bbd9e9477e262299d45b3b90f963e1126f646f23c499707a7cd2aea0",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:29dfa4f995d381bb80d65de8acb928c82c62776a914d7516be624d86fc7b026c",
+      "hash": "sha256:0cb534c48ec6346a329ef66d1efa3885dc0a3a1a4619f0ad232af73d0331f70e",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:20e26a8d433d54a23ff5f11bdbb56c25ce0e908a8fbff187fe733c8bd33a3cc2",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:e0f08f27e6cf31def89a2c72ba3cefc099f12c53ca546b01ea7305a00d26b9c8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39824,
+        "triangles": 39830,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:566eb1081cb66a52bbc00028585f5f5b17125b335c4aa11db8f7cfc9c971a383",
+      "hash": "sha256:97fac9709f49d979fe548532a061e7992e0385559a8a717076aabe2581fe2cf4",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:a9660104604beedfb0aa1ab3fc9d6b585e7e9d7f4bde28ec75093039af322da4",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:a89cf5663b0fa95db78bb3f1b71765d96c706701e8d007c9ded74012742a8382",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41952,
+        "triangles": 41958,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f992534a545c829244fa75a57a1bd04a31a1017dccacf56d23a534f7fae7138c",
+      "hash": "sha256:892a2337e4545e3d7fa59934809e7e140d125fc3d9e774c11e462d2230087c41",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:fb756e5f777a75b38c89608535998e6686450ea8c6cbcde0086de323e1cc7f70",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:6461731af7fbb5a375d8c958ea7a904608c6a4c73dc2b543550f3bbae2c22883",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45348,
+        "triangles": 45354,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c4d2978efd217a1c9bb155ab6f6769acd49b3c0eaba75158085a46699c9be696",
+      "hash": "sha256:df59786cdfda1b20dd53166be12933dab703ef10989e4a8dbdb382f8538478e4",
       "state": {
         "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-        "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
-        "lodHash": "sha256:7779a142836e6a82ed109c5d855e329fbb954aca963ec36fcf6a97a969206b17",
+        "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
+        "lodHash": "sha256:cd800e48a6c8122efbb744711161bbdcf55cad17f0bd174a525abf6a848d8ab0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47084,
+        "triangles": 47090,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r4/r49/olympic_dam_southern_shaft_surface_structure/terrain-review.terrain.json",
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8.0375,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

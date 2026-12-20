@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.white_house_executive_residence",
-  "inputHash": "sha256:10f689ed15270f80ba7ea8b0c68037d66ed035a86146e85a11cca222f06cf26e",
-  "sourceHash": "sha256:59def679db47fc4e96e025dc84f5d36aafb617c8ccd3f5bc13ab8a052be4761d",
-  "runtimeHash": "sha256:cae9941d3d4e947128981436a8ab126262e8fbe795207f3546880978442eb097",
+  "inputHash": "sha256:f0ccbf7768e7df6b0248ce4b938747c929a18c316fe13ad77b60772dbf0ed36d",
+  "sourceHash": "sha256:33cd13255d7766f81bd73b1c546ed52df90a8787c51fbe6beb7a06516e7350ef",
+  "runtimeHash": "sha256:50919ca848f237af28ce1d6482a2e215823552f9a03629fe1f13e034606dfb42",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:0b7e9bf619455ee90988d3cd937060fae8fce2babe9ac0299152445b8568f406",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:02100d46fdcfe750de41e895574bb17eb8f8c7c7b322c10dad1fd857fdaae90e",
   "footprintLabel": "Whole main Executive Residence and both intrinsic open porticos",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:bcb72f87da0b78f619a191468a8ecc2a86afbcd9a80abb1d1dda43ce05af5936",
@@ -30,7 +30,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:d1ddb5bd4ed3d23b7d7c9732b04ccaff035a9a225b014de967bf8b6d838ae49a",
+      "hash": "sha256:1ed9af1c99debac41aa708337e1899621511e7499aea76e3b2ac11578122d136",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -46,7 +46,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -61,9 +61,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -91,17 +91,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:a6335f74573215c20516ffd3f4942ee340415d746d64d52ff8b5cdb2be16eb1c",
+      "hash": "sha256:b82a36a7c60e51cb02764b1b0e64c15eeadf557c2c7d4ef3f31cdd6ddb2a4ffe",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -117,7 +130,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -132,9 +145,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -162,17 +175,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:2c5c2fc359d19fb3defe87c26bb8ca59b75d493500adbb10b6c23995800c21bc",
+      "hash": "sha256:ef65f7f6422a8974336d6a6d6e019542c39a2f972e17cddd234b88b22775be65",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -188,7 +214,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -203,9 +229,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -233,17 +259,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:288135cbd6b544a31bf6f5f67cc1cd4891fb18c2c20b31b22dccbbb1233d7122",
+      "hash": "sha256:3ec9cceb0cb7344a81befd59acf5de93e77d8da743755a571861116decb3fc6b",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -259,7 +298,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -274,9 +313,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -304,17 +343,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/whole-main-residence-south-portico-balcony-and-roof.png",
-      "hash": "sha256:526d3d3a8d51a52af1f20c50bc5273832c925699e0208435d74c6ebee5b149d2",
+      "hash": "sha256:dfabc5219f107e5e3d4b7279ae63d9c8e7871554ab4d6e8304fa64f71035ce5d",
       "camera": {
         "name": "whole-main-residence-south-portico-balcony-and-roof",
         "position": [
@@ -340,7 +392,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -355,9 +407,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -385,17 +437,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/south-six-ionic-columns-truman-balcony-and-real-openings.png",
-      "hash": "sha256:fbf820bf83c7d3315091a0485141eccba121d786fc5b48f4258a00043c00c8c0",
+      "hash": "sha256:063b1848fc16e26720e1afbdba33e9ff13a6223acbfcd54d4b71be8ae1033fd5",
       "camera": {
         "name": "south-six-ionic-columns-truman-balcony-and-real-openings",
         "position": [
@@ -420,7 +485,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -435,9 +500,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -465,17 +530,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/north-open-ionic-portico-gabled-pediment-and-entry.png",
-      "hash": "sha256:f9714a3f2f8b6f7a8eed690f0d659f71da5c74921fdd5e6a383d49274a86de40",
+      "hash": "sha256:b5d3c46e3f06c2606467ad67466eb02e132bb752b382054a1d1264f70d021b0d",
       "camera": {
         "name": "north-open-ionic-portico-gabled-pediment-and-entry",
         "position": [
@@ -500,7 +578,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -515,9 +593,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -545,17 +623,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/eight-native-chimneys-hipped-roof-stone-balusters-and-flagstaff.png",
-      "hash": "sha256:246b748bcc515d531a4000ed8f8586f8b6d72f73a9fd5a3a2907987b57755713",
+      "hash": "sha256:f12b4914507aa059d250df2bc104c86a1e61e3e6d3738d02d01be88ba248edc2",
       "camera": {
         "name": "eight-native-chimneys-hipped-roof-stone-balusters-and-flagstaff",
         "position": [
@@ -580,7 +671,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -595,9 +686,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -625,17 +716,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 6,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:cc50e7505ce14f70a2eb6fdc8dda75bace0d514554ceb7be859fb495e4d14c43",
+      "hash": "sha256:4696d861ff39adf870f330dd4ad3be93b2a0aa2b63b442a5fbb6c4c5f12bcc3c",
       "camera": {
         "name": "placement",
         "placement": true
@@ -651,7 +755,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 54632,
+        "triangles": 54038,
         "bounds": {
           "min": [
             -26.6200008392334,
@@ -666,9 +770,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "5c0acf4b-802e-48ff-8bb6-ed858ba61747",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4cf65a57-09ac-4b61-a688-d2a0818d573c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "4c380d8b-1f96-4f7b-af9c-a9d2b82140a7"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "395fe4c8-a90d-4f46-9eed-59107bb1f614",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76d0d048-9012-438b-a881-8d0dc004b85a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5c2049cc-9b55-4660-80de-21a287fd6d73"
         },
         "loads": [
           "molen.worldgen.structure.white_house_executive_residence"
@@ -696,12 +800,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.stone_limestone": 1
         },
         "draws": 7,
-        "renderedTriangles": 54634
+        "renderedTriangles": 54040
       }
     }
   ],

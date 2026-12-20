@@ -280,8 +280,8 @@ function build(out, level) {
   for (const stand of site.stands) canopy(out, stand, level);
 }
 
-export const buildSkyline = outward((out) => build(out, 0), { grade: -8 });
-export const buildDistrict = outward((out) => build(out, 1), { grade: -8 });
-export const buildStreet = outward((out) => build(out, 2), { grade: -8 });
+export const buildSkyline = outward((out) => build(out, 0), { grade: -8, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -8, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -8, maxTriangles: 16000 });
 export const buildCloseup = outward((out) => build(out, 3), { grade: -8 });
 export const buildMaster = buildCloseup;

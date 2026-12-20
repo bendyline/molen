@@ -5,6 +5,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['dressed'];
 
 export const surfaces = {
   masonry: { slot: 'wall', graph: 'brick', roughness: 0.92 },
@@ -128,6 +132,6 @@ function build(out, tier) {
   box(out, 'base', [-x - 0.3, 0.16, z], [x + 0.3, 0.55, z + 2.3], foot);
 }
 
-export const buildMaster = outward((out) => build(out, 2));
-export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
-export const buildSkyline = outward((out) => build(out, 0));
+export const buildMaster = layered(outward((out) => build(out, 2)), { over: LAYERS });
+export const buildDistrict = layered(outward((out) => build(out, 1), { maxTriangles: 4000 }), { over: LAYERS });
+export const buildSkyline = layered(outward((out) => build(out, 0)), { over: LAYERS });

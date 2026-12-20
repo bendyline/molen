@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-    "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c"
+    "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25"
   },
-  "sourceHash": "sha256:cb5af6fe73358de2de2c6d2f7c3aa6e46b59fcb3c4de6d281b24d7359f233815",
-  "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:4f8ad502d2afe925bb7223b81c8e358ec673f6ae918f3c51deb88cf34c071748",
+  "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
-      "bytes": 24224,
-      "gzipBytes": 7426,
-      "triangles": 246,
-      "cpuBytes": 19224,
-      "gpuBytes": 19224,
+      "hash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
+      "bytes": 30440,
+      "gzipBytes": 8792,
+      "triangles": 328,
+      "cpuBytes": 25440,
+      "gpuBytes": 25440,
       "errorMeters": 0.22,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e54f73b6fe0b34854df646d0584582fefb027023321dc178085615fecb51a40b",
-      "bytes": 51216,
-      "gzipBytes": 15725,
-      "triangles": 592,
-      "cpuBytes": 46212,
-      "gpuBytes": 46212,
+      "hash": "sha256:ed121c50b008302b49acca9bbe014c98582a86fbaf98bdef2b0e30b7f61c5b21",
+      "bytes": 60048,
+      "gzipBytes": 18015,
+      "triangles": 707,
+      "cpuBytes": 55040,
+      "gpuBytes": 55040,
       "errorMeters": 0.13,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:de6afd77ba37d9cc9248d0bf9a6df222595a1473172214cf059ac6430fd1dd12",
-      "bytes": 83304,
-      "gzipBytes": 24518,
-      "triangles": 1006,
-      "cpuBytes": 78288,
-      "gpuBytes": 78288,
+      "hash": "sha256:5df99939cc9244adbebce5b3815e4cf0631aa06524d72c22a255765657a7b9a8",
+      "bytes": 93752,
+      "gzipBytes": 26930,
+      "triangles": 1145,
+      "cpuBytes": 88736,
+      "gpuBytes": 88736,
       "errorMeters": 0.056,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
-      "bytes": 135584,
-      "gzipBytes": 38218,
-      "triangles": 1676,
-      "cpuBytes": 130548,
-      "gpuBytes": 130548,
+      "hash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
+      "bytes": 149308,
+      "gzipBytes": 41658,
+      "triangles": 1857,
+      "cpuBytes": 144272,
+      "gpuBytes": 144272,
       "errorMeters": 0.022,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:960ec1aab5e70cd0bc6780dea4265d13cfce45c43b1774959b49ca0c3ee3317f",
+      "hash": "sha256:ef6214e51e2c5cd59bd8094f70498b65771d05ad5bfca3345ffc345715d1b33b",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -133,8 +140,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -150,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:07e38b2ca09e3cee3e88917813030b477377671b995ae59238d1f6a25ded7768",
+      "hash": "sha256:f6266143f53fa2317e11fa793739925a6feff4f6e0aa07d95a737c0da74bdceb",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -186,8 +201,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -203,17 +226,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:752c4d8cb9853590ea315811d047e39bf358038cd1d5bee2e265d19bbc1d15ff",
+      "hash": "sha256:b3ea4593edf28dc916f33d8165e988873c758b253cde96d88afaee7f10a7e04c",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -239,8 +262,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -256,17 +287,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4b1652488c44ce50ba693954bc815b00db83e412707347581c3070de54420399",
+      "hash": "sha256:d9ddb5c02780c56ddf1d63541c8a2ec197e4dba4df4635d0e1e018e729f72e17",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -292,8 +323,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -309,17 +348,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cee74dd51ad2b2f99ae1dbb3056c462bdcc0d4f05ccd3321ccdc450e3fcf1007",
+      "hash": "sha256:68b03cfba5a1572e5cc8546afb0efb008ef6dd2c34f73ff4795926c821b3e47f",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:e54f73b6fe0b34854df646d0584582fefb027023321dc178085615fecb51a40b",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:ed121c50b008302b49acca9bbe014c98582a86fbaf98bdef2b0e30b7f61c5b21",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39553,
+        "triangles": 39668,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -345,8 +384,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -362,17 +409,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:766db26dd02812484dc1e426678f04ad8b2ea898c8fede2d6ffe2c496282282e",
+      "hash": "sha256:5931b27dd110c54ed53c7661b016b8550e451b5174c7315e7b5c8950899d9621",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:e54f73b6fe0b34854df646d0584582fefb027023321dc178085615fecb51a40b",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:ed121c50b008302b49acca9bbe014c98582a86fbaf98bdef2b0e30b7f61c5b21",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39553,
+        "triangles": 39668,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -398,8 +445,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -415,17 +470,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e2dfb67b3136f3bff2436f8aa825bf1d4f6fb21f5f154a3cf881a0d7b178458b",
+      "hash": "sha256:8059c7228f56824cf8811f9524b73d2f43208e4bbc494ffb29c0cd7675f9a909",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:e54f73b6fe0b34854df646d0584582fefb027023321dc178085615fecb51a40b",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:ed121c50b008302b49acca9bbe014c98582a86fbaf98bdef2b0e30b7f61c5b21",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39553,
+        "triangles": 39668,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -451,8 +506,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -468,17 +531,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:56a9db2e39c2c5a7ee9f260c4a4e8cb750ce0be4394156b8f3a65a6733baa668",
+      "hash": "sha256:1d10e43e00caa8b2eb80a65bc7ec8677cf9d8830026d4e0a5b49380b499d3904",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:e54f73b6fe0b34854df646d0584582fefb027023321dc178085615fecb51a40b",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:ed121c50b008302b49acca9bbe014c98582a86fbaf98bdef2b0e30b7f61c5b21",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39553,
+        "triangles": 39668,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -504,8 +567,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -521,17 +592,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:57ea6f28a1447e3cab5f79b99564147286958449fdfebec99385825382697bb6",
+      "hash": "sha256:91f534dfb115ad767761bac98c3b68456f40c5cd854dd74e907ed8f38c46eb90",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39207,
+        "triangles": 39289,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -557,8 +628,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -574,17 +653,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:15df8e47316e2e02ab326d149add99d385f96a031c38b534ef5bb0a8d1fdb288",
+      "hash": "sha256:005fba11e4b7e27a00dcad798086df6f6c88f8d0f9282e64f995e92894727cc4",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39207,
+        "triangles": 39289,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -610,8 +689,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -627,17 +714,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3f9d073a6259a0dacfb31bffd53b6a8f71e137168ff89d945369f11cff2bb151",
+      "hash": "sha256:14311702aba165b43dcffd7d9498cfaa7450715c063ae05d980f344a358d2be1",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39207,
+        "triangles": 39289,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -663,8 +750,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -680,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2aa719c3805954c2cef0963f9aaf8cf78ff2b07e9d05f542f2cdb4da05c20675",
+      "hash": "sha256:a9d6c023713c38782397a5bdc0495d50924c8776e7a49400b8389dddf00fbb06",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39207,
+        "triangles": 39289,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -716,8 +811,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -733,17 +836,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5678512ac52d34ed50c5739fa56cf51c8e6ceeac7cb8a6c128fbbc532f025735",
+      "hash": "sha256:0fee53ad03d1138ebc346cca6e49f3af4d47ecb1cf3cc45af9dcd19d6d6954c9",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 32967,
+        "triangles": 33049,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -769,8 +872,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -786,17 +897,17 @@
     },
     {
       "path": "medium-fi/excavated-court-and-surrounding-grade.png",
-      "hash": "sha256:7b6071047e1d4396337690644fc3fb33250d416445110eeb37862f0806351b3b",
+      "hash": "sha256:eeae9c6237e8cb4e170fa4dc6dd75d5d27670b3597328f1fcee12a7c1c0d4843",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -822,8 +933,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -839,17 +958,17 @@
     },
     {
       "path": "medium-fi/sunken-court-and-stone-doorways.png",
-      "hash": "sha256:6f5dbccb9a6b45255ad8523b4676b128c5405a52af923eb34f9478657e88bb06",
+      "hash": "sha256:7a68b14cfd1cf3b79c2dd65b07bcc699d064b30f4bde957484c35dc54a393e13",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -875,8 +994,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -892,17 +1019,17 @@
     },
     {
       "path": "medium-fi/whole-bishapur-temple-skyline.png",
-      "hash": "sha256:5027812d6a569c0aa40e56b89f3b443c1d744ff29a239d2e2ca25696bc231c06",
+      "hash": "sha256:04a46e3ffd56334b14acb81154621ab4f1a7c5b28963670688a8c55d54c9d1ae",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39207,
+        "triangles": 39289,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -928,8 +1055,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -945,17 +1080,17 @@
     },
     {
       "path": "medium-fi/whole-bishapur-temple-district.png",
-      "hash": "sha256:594a3fbc0608488a8745224c02ea51343f8619528c264c0e1f478bed5ec3179f",
+      "hash": "sha256:fdfcf74afeb2a9f0606d42749854cae6c3be53fe93aa2d59c446b0bd6e81f7bc",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:e54f73b6fe0b34854df646d0584582fefb027023321dc178085615fecb51a40b",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:ed121c50b008302b49acca9bbe014c98582a86fbaf98bdef2b0e30b7f61c5b21",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39553,
+        "triangles": 39668,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -981,8 +1116,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -998,17 +1141,17 @@
     },
     {
       "path": "medium-fi/whole-bishapur-temple-street.png",
-      "hash": "sha256:53739af48817e32767328249d70a6d870557785e6e52797b5abf6b5bb5114787",
+      "hash": "sha256:727ddd04ff752daf0e617f594e18f1dc2c515b4b231d10ba85c29aeb72e4e967",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:de6afd77ba37d9cc9248d0bf9a6df222595a1473172214cf059ac6430fd1dd12",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:5df99939cc9244adbebce5b3815e4cf0631aa06524d72c22a255765657a7b9a8",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39967,
+        "triangles": 40106,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -1034,8 +1177,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1051,17 +1202,17 @@
     },
     {
       "path": "medium-fi/whole-bishapur-temple-closeup.png",
-      "hash": "sha256:a35f87b4de22509f22f24dceeebeb607c110d8d924241c7ab7bc51b704c7ba89",
+      "hash": "sha256:5228fa5614872355688931a588fc1ddaff6a7f87547e2f0a46c2b9fbebff9668",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -1087,8 +1238,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1104,17 +1263,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4016b7844d203bd1ad950bfae663604f41cab045929462caedbe6fc9b6770c9f",
+      "hash": "sha256:d9682dc66a5f67f30344f5bb794dbab950ed2fb841a32b21d45391c990d0d4da",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:8d7d14ab073c307f39386c033579ee22e7a27c6edd811a520cc5d4f0fd4baab8",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:d67432fd43ce1f9eb7536bdc687b1abcd9d8dece87cdb878406ff0e049e83c7d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39207,
+        "triangles": 39289,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -1140,8 +1299,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1157,17 +1324,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:766db26dd02812484dc1e426678f04ad8b2ea898c8fede2d6ffe2c496282282e",
+      "hash": "sha256:5931b27dd110c54ed53c7661b016b8550e451b5174c7315e7b5c8950899d9621",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:e54f73b6fe0b34854df646d0584582fefb027023321dc178085615fecb51a40b",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:ed121c50b008302b49acca9bbe014c98582a86fbaf98bdef2b0e30b7f61c5b21",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39553,
+        "triangles": 39668,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -1193,8 +1360,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1210,17 +1385,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:69a8bc25bf8c9bc8c471d6dc8de2b61756aef11b0ed578c7470fb4e652a46555",
+      "hash": "sha256:74bcd2035b164f550e8a74d12fc2c59a9ff28627201a1e30b0fd11f6376bcaac",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:de6afd77ba37d9cc9248d0bf9a6df222595a1473172214cf059ac6430fd1dd12",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:5df99939cc9244adbebce5b3815e4cf0631aa06524d72c22a255765657a7b9a8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39967,
+        "triangles": 40106,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -1246,8 +1421,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1263,17 +1446,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:884d586278ac5ecc55bcccd5831a2de52ae2e76c24c51f7edeeda0ae2bc1ae2e",
+      "hash": "sha256:2d4f7c24487d0457e5d46e38e94804c6ab6466318dc486843111c2d90a145f8d",
       "state": {
         "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
-        "runtimeHash": "sha256:26291017f1906572f20207eaf10e495db99a4cce515500f65472bb122c49dc6c",
-        "lodHash": "sha256:11eb32873c1f38a173cf28cad1aa98c22b07ab671237beadeeeda045bec8a957",
+        "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+        "lodHash": "sha256:43599826e24af00ad7076d23a1638fd22eef45bd3fbd6f11c7f66b4a68f12e3d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40637,
+        "triangles": 40818,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjk/temple_of_anahita_bishapur/terrain-review.terrain.json",
@@ -1299,8 +1482,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.63,
+        "reviewCenter": [
+          -0.0319,
+          -2.145,
+          -0.2773
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,

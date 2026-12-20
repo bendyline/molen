@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const directory = new URL(
@@ -567,17 +568,14 @@ export function alcatrazFederalPenitentiary(o, _frame = frame, d = 3) {
     }
   }
 }
-export const alcatrazFederalPenitentiarySkyline = outward(
-  (o) => alcatrazFederalPenitentiary(o, frame, 0),
-  { grade: -9 },
+export const alcatrazFederalPenitentiarySkyline = layered(
+  outward((o) => alcatrazFederalPenitentiary(o, frame, 0), { grade: -9 }),
 );
-export const alcatrazFederalPenitentiaryDistrict = outward(
-  (o) => alcatrazFederalPenitentiary(o, frame, 1),
-  { grade: -9, maxTriangles: 4000 },
+export const alcatrazFederalPenitentiaryDistrict = layered(
+  outward((o) => alcatrazFederalPenitentiary(o, frame, 1), { grade: -9, maxTriangles: 4000 }),
 );
-export const alcatrazFederalPenitentiaryStreet = outward(
-  (o) => alcatrazFederalPenitentiary(o, frame, 2),
-  { grade: -9, maxTriangles: 16000 },
+export const alcatrazFederalPenitentiaryStreet = layered(
+  outward((o) => alcatrazFederalPenitentiary(o, frame, 2), { grade: -9, maxTriangles: 16000 }),
 );
 const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
@@ -618,7 +616,7 @@ export const alcatrazFederalPenitentiaryModel = {
     basis:
       'Native three-part prison envelope, closing only the documented6.4cm digitization sliver at the attached dining junction. Original part polygons retained. Physical building foundations/floors cover the bounded opening; original USGS source values remain unchanged.',
   },
-  build: outward(alcatrazFederalPenitentiary, { grade: -9 }),
+  build: layered(outward(alcatrazFederalPenitentiary, { grade: -9 })),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

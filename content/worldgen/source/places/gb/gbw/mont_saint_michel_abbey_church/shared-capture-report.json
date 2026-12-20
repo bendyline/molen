@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.mont_saint_michel_abbey_church",
-  "inputHash": "sha256:4c13003d547017a10e42c93734de07aa876696e3ead4057e1fae99f7e91d8a2b",
-  "sourceHash": "sha256:2667fe2eb71277cbad1cb54afe21e0ed606db0433e706d4239318aacaa073d69",
-  "runtimeHash": "sha256:b8ff4f55ef051f43f565670a7c506620dd0e26c639357b63e728bc45f5c87f41",
+  "inputHash": "sha256:65c588f604e150b5459da872a9790ad6f26cc55399d96c4bbcc512cf6dff7be7",
+  "sourceHash": "sha256:f61da7c6e93bc06bf93ec8a0634981bc3a2625f0090a683593268a607def426d",
+  "runtimeHash": "sha256:8480d76a480cc35ab14208ff2b438747b61101d124b8d4680bd49b12e3b0955a",
   "reviewGroundY": 0.3,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:ac22faf5f52124937aa19150126f3c4b5bc6fcebe428e2a12c137915be3d9e9e",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:2e15a4b5f75d7327d08e8d7784a877a22e43557cd9e7801abc4ce6608d13138c",
@@ -41,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:99646f582282e972cbd21f00ddb3bfc522fbf6cf3d3308c48ba7375b724185ae",
+      "hash": "sha256:ba44e05339bc678350a912d92c0690d07cba4e04bf2b12632bf9c931e042a247",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,7 +57,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -84,16 +84,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -109,14 +108,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -126,22 +117,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 9,
-        "renderedTriangles": 24182
+        "renderedTriangles": 34145
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:2e1e97fa70edad2615e07f3c6961aebef04cca8467384e779ae870799f7f8e7d",
+      "hash": "sha256:1168d89a1fbad3f7bb8ec64e412659f8523a1191b4d6c27df04d773eb39c9f62",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -157,7 +161,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -184,16 +188,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -209,14 +212,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -226,22 +221,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 9,
-        "renderedTriangles": 24182
+        "renderedTriangles": 34145
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:6e7aa2898f6702244f366a5d8b8b252b737ad4a78499955fff3374fcf623b6e5",
+      "hash": "sha256:d1a081d251632254a9d8cd7ce22013a711a3039f1e349704e15566565f1505d1",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -257,7 +265,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -284,16 +292,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -309,14 +316,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -326,22 +325,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 9,
-        "renderedTriangles": 24182
+        "renderedTriangles": 34145
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6193c8351526e8d4cec38d67de329a5ebb1dfbfe642ef42ebebb4fb5936ff0bb",
+      "hash": "sha256:d00a3e642a4c9e13e3cf7cba356f10a8b495b7653ff2061a49572b0efd7f3dd8",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -357,7 +369,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -384,16 +396,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -409,14 +420,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -426,22 +429,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 9,
-        "renderedTriangles": 24182
+        "renderedTriangles": 34145
       }
     },
     {
       "path": "shots/shared/abbey-from-west-terrace.png",
-      "hash": "sha256:62452f439f1759c00fd954f3dee0258ae24b1f2ce8dfe5e12d3fd66692d71a9b",
+      "hash": "sha256:6953fcf359078fe5efa2a6c1cabf23932ec9a1714642196cebfdca9f8e3342a1",
       "camera": {
         "name": "abbey-from-west-terrace",
         "position": [
@@ -467,7 +483,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -494,16 +510,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -519,14 +534,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -536,22 +543,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 8,
-        "renderedTriangles": 24087
+        "renderedTriangles": 34046
       }
     },
     {
       "path": "shots/shared/gothic-choir-and-flying-buttresses.png",
-      "hash": "sha256:44f5d553a75f736e14140a87ab01924ce6096fa1563ac0077f71bb5edc36e33c",
+      "hash": "sha256:bf0c7bd11bc58653311016dff4ec3ef2b7bad83aad1f925f35f6740f2e00ad23",
       "camera": {
         "name": "gothic-choir-and-flying-buttresses",
         "position": [
@@ -577,7 +597,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -604,16 +624,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -629,14 +648,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -646,22 +657,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 7,
-        "renderedTriangles": 23387
+        "renderedTriangles": 32918
       }
     },
     {
       "path": "shots/shared/south-nave-and-transept.png",
-      "hash": "sha256:5740b3a33bcce73912468f9baf29e86b2742e61238227b730c36cd4c0a216ffc",
+      "hash": "sha256:184d11861b09b495bf060b343ee90cc667f7f766f9bff2141ff341e52920d005",
       "camera": {
         "name": "south-nave-and-transept",
         "position": [
@@ -687,7 +711,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -714,16 +738,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -739,14 +762,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -756,22 +771,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 7,
-        "renderedTriangles": 23387
+        "renderedTriangles": 32918
       }
     },
     {
       "path": "shots/shared/belfry-slate-roof-and-gilt-statue.png",
-      "hash": "sha256:9e27bb16aa38991bc7a7b522653b49f4b034ef9ae39959ce13345006d6567fb7",
+      "hash": "sha256:ad8c2f06f17c4186a15714a704f05a2a78fccfe00b5cff6534d8e4ed3c8f82b2",
       "camera": {
         "name": "belfry-slate-roof-and-gilt-statue",
         "position": [
@@ -797,7 +825,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -824,16 +852,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -849,14 +876,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -866,22 +885,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 7,
-        "renderedTriangles": 24101
+        "renderedTriangles": 33979
       }
     },
     {
       "path": "shots/shared/above-the-north-transept.png",
-      "hash": "sha256:291d7ffd61f6e47021dab2f9401439157588266248222a57b572f337e10452b4",
+      "hash": "sha256:726c05e9266ff5f344aedbcff0eec8eb5f4f9884ad41554a8b4230fab6006114",
       "camera": {
         "name": "above-the-north-transept",
         "position": [
@@ -907,7 +939,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -934,16 +966,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -959,14 +990,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -976,22 +999,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 7,
-        "renderedTriangles": 23387
+        "renderedTriangles": 32918
       }
     },
     {
       "path": "shots/shared/west-front-portals-and-pilasters.png",
-      "hash": "sha256:da861303465e27de7a42fa426ec03db3a7494b89827509dea2401fb94a2ef221",
+      "hash": "sha256:983dd5f5dbda654d813ad22ae5deea64a9c4bc33b54f2617f1f405fce72732e0",
       "camera": {
         "name": "west-front-portals-and-pilasters",
         "position": [
@@ -1017,7 +1053,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -1044,16 +1080,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -1069,14 +1104,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -1086,22 +1113,35 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 7,
-        "renderedTriangles": 23387
+        "renderedTriangles": 32918
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:fe2fa9672475a796faae6c241402c8c12f01f96f7c10c703295a25235fc74650",
+      "hash": "sha256:1c4855292b77c72932e315ce1b527f3493219bebefc2c59a8813920c0e9b0d55",
       "camera": {
         "name": "placement",
         "placement": true
@@ -1117,7 +1157,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 24180,
+        "triangles": 34143,
         "bounds": {
           "min": [
             -35.89534606927191,
@@ -1144,16 +1184,15 @@
         },
         "reviewGroundY": 0.3,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "69e99357-60ed-4e91-a429-cf057bfebbc3",
-          "worldgen:matgraph:molen.worldgen.material.slate": "82a33656-79ba-4535-b911-9a9f10ac7f27",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b6ebe84b-9274-4b9c-89fb-2c2c70430ede",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "83be3060-9342-4988-b806-33d65773b997",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "39222231-88bc-4ea0-9680-37920d48a9ad",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f4810ca4-1a6b-4a40-b424-c8a00be6ba92"
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "a8167439-599a-43b3-89aa-4acd2bcf35e7",
+          "worldgen:matgraph:molen.worldgen.material.slate": "22e6cd8a-fbfb-4a13-a0b3-d297c77b2c77",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6edc19b3-d6c7-465f-a685-84f4d354f380",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "d8da8eb1-24bf-4282-8052-1e600de6754b",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "b8a99a0d-9539-4a0f-8dc4-8c24d8c6e3ff",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "48f2491e-2c26-4b01-9685-03c0cda467a8"
         },
         "loads": [
-          "molen.worldgen.structure.mont_saint_michel_abbey_church",
-          "molen.worldgen.structure.mont_saint_michel_west_terrace"
+          "molen.worldgen.structure.mont_saint_michel_abbey_church"
         ],
         "selectionBounds": [
           -1.5123589566790017,
@@ -1169,14 +1208,6 @@
               48.635948233350746
             ],
             "height": 0.3
-          },
-          {
-            "placementId": "mont-saint-michel-west-terrace",
-            "coordinate": [
-              -1.5118812342381998,
-              48.635948233350746
-            ],
-            "height": 0
           }
         ],
         "visibleStructures": [
@@ -1186,17 +1217,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.wood_log": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.window_punched": 1
         },
         "draws": 10,
-        "renderedTriangles": 24182
+        "renderedTriangles": 34145
       }
     }
   ],

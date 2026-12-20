@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:e024538a7b9b8a5d74ef31b0adb8f7d1df3c7fc31318fd8c019954499420b2f1",
   "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:34270058e5062dfb2eefc5bdb2cb479fad46e67f491c3b8f9f0a01de1b455a30",
+      "hash": "sha256:7d10a90ae468416ed22ef5b31e67646e2e54233fe591052bafd28eaf1790a08c",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:07837845297f76d23a794e624e2ba85cc2e3545583545483bc48a5191ff0037e",
+      "hash": "sha256:64ed9e78e4b019e1159ba80dff2778e246e42cff1ec078a8fe3f9ef6ad31d689",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -174,7 +181,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:56ce7e641d8a97d1fbfb0202fc38e3e6ff7366221932e433ab2470aff9f4b6e0",
+      "hash": "sha256:6d81ef6f7040c8492955e89f40c9367c45196dbcf0349d50ffb861b983feedb0",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -234,7 +241,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -284,7 +291,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9e3d3d9a2a0fa3743bd0f7e5e952360c1902bfac4e885f861b1e8a4cfc2d5aed",
+      "hash": "sha256:7c17b5f59ba3252ff004827009d00cdd3990750b5693ff4bed87c1d9e002f1de",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -294,7 +301,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2ab0d98acd6cdb9ebdaafede753ddfccd3b2e9c67118a321e7505612f1c332a8",
+      "hash": "sha256:d092531a2040729ccfe1f8f541f58f1f4c91d4b482f779ce9bfeb70fa69ed884",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -354,7 +361,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14866,
+        "triangles": 14864,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -404,7 +411,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7efbc8bd5adb16f6d4b59ffe2b5a85b3ed2221ec994ae982ea6be07426325d96",
+      "hash": "sha256:0c91eb7788b2abeb24b7ddb7767ec70ffba56f05b84c64c68b48bbf9e23e639e",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -414,7 +421,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14866,
+        "triangles": 14864,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -464,7 +471,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d75e0757ea0fd2788d7ccc0ae7e940126a6f25c55b20cd497e9e22f038ea924e",
+      "hash": "sha256:0b36da0aebb800a37430a8a191e61356c27e4cee3f775d7a4a2f7387ef2a9fff",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -474,7 +481,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14866,
+        "triangles": 14864,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -524,7 +531,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e384869384e5e6b923c6bbb8adbbfccf410aa5869d1e5dedf5f5815c0792cae5",
+      "hash": "sha256:1b492d62c3bf326d30f1d2565434810f6cd58cb480e89c2a9c40b1b9899bf29d",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -534,7 +541,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14866,
+        "triangles": 14864,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:526ea3cea13a80d66ce603b4b9abd9c99c6f99d369a212abf7faef8ef6ce3b16",
+      "hash": "sha256:89574d0d458316dfe4c173e9a338e20f99c195b227ee061bd5407246348cfdd1",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -594,7 +601,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14338,
+        "triangles": 14336,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -644,7 +651,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e9aeb2f6ab85aed05b824b19ecd225e72252e77363545a0e07e79f81ebf35f44",
+      "hash": "sha256:35e51eda2ec97df7ea40a9f745692b797a5d906c4b79c6a7ec7e5797bb2d8ab5",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -654,7 +661,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14338,
+        "triangles": 14336,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -704,7 +711,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ff7bf2cee3aebd1ee2cf264961a24567163904cbaba5704d216d467d10621106",
+      "hash": "sha256:2faf5e8a4bd10f0d54713f5f61d11d04e3661b5af6a928441f21e99b4de55666",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -714,7 +721,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14338,
+        "triangles": 14336,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -764,7 +771,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ed6281c04128379a5696fe2031ce44b032e8b2e0c00eb3715c94f3b9d6643229",
+      "hash": "sha256:73681122e3331b9b1a2124f042bacb8beef8aa64c7e003cc6e0ab30e5482094e",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -774,7 +781,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14338,
+        "triangles": 14336,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ee5ebc427792f876c6e5649cfa6c7f7ee10db3ef04f06ec833537f6ac80bebdc",
+      "hash": "sha256:40f4b8e84926f4f923ed1aa2d195620a3cd4fdbdfcd6f72bc6178fdc3f545ab4",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -834,7 +841,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8098,
+        "triangles": 8096,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -884,7 +891,7 @@
     },
     {
       "path": "medium-fi/rock-ledge-in-context.png",
-      "hash": "sha256:0df1085dc9a7da2992e28695c535381ccc7758a9a744d6a315f5277e338caab5",
+      "hash": "sha256:55b699ea6d5337d04d10a32d64a2875c2ba8187654513afc3e971cb3173ae856",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -894,7 +901,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -944,7 +951,7 @@
     },
     {
       "path": "medium-fi/accessible-limestone-face.png",
-      "hash": "sha256:dd9600840b83cc04ea04f55ce0fe0688cd6d3628bb965c498048249d47dd64c7",
+      "hash": "sha256:b2dba69f31c2389192118761384e7513f7dac53c8daa67d231470e186d59c7a0",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -954,7 +961,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
     },
     {
       "path": "medium-fi/slope-and-upper-bench.png",
-      "hash": "sha256:290e9ac249ee5685b3c7a249bd31b36b7c6cea631bc7fd0d221043bc95bda987",
+      "hash": "sha256:ec3a7f8a161925630656211b96f4cd5ac8cb17b745c5f0b92b1a6fdd92747fe0",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -1014,7 +1021,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:322f9bd8ce1269d06be0938a043b1b6a064ded8e9185ded4aff3df8bf7c94907",
+      "hash": "sha256:839cbea503705a6dc0358532119fb6ce5c069b56e926d75eb9fb0847b08f8865",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -1074,7 +1081,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14338,
+        "triangles": 14336,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7efbc8bd5adb16f6d4b59ffe2b5a85b3ed2221ec994ae982ea6be07426325d96",
+      "hash": "sha256:0c91eb7788b2abeb24b7ddb7767ec70ffba56f05b84c64c68b48bbf9e23e639e",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -1134,7 +1141,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14866,
+        "triangles": 14864,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:334b220a460bd29b43fd5e155e795bb9631f72e87c2c3e0d5b27891a0943611d",
+      "hash": "sha256:f372e9dfba3049110e4e0a2acf0a3f968b358bbb898ba3402fa96f61f4ab42cc",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -1194,7 +1201,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b2e6ade0addf2e1ffd2d52d3382f99264488310db0b651290d7cd92c92d7e0e3",
+      "hash": "sha256:4d566d54f7301ef896489397160f6562f2b9d686f8aae20c079832bdf8aeedef",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_north_necropolis",
         "runtimeHash": "sha256:bfd3578723258ae52270df1a65567f6c2137a1baf33a047cbbfed177cd03f806",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14948,
+        "triangles": 14946,
         "groundY": -63,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_north_necropolis/terrain-review.terrain.json",

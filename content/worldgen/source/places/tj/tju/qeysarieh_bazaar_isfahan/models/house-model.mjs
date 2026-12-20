@@ -330,9 +330,9 @@ export function buildHouse(o, _f, lod = 3) {
     notWholeGrandBazaarProxy: true,
   });
 }
-export const houseSkyline = outward((o, f) => buildHouse(o, f, 0)),
-  houseDistrict = outward((o, f) => buildHouse(o, f, 1)),
-  houseStreet = outward((o, f) => buildHouse(o, f, 2)),
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0), { maxTriangles: 1000 }),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1), { maxTriangles: 4000 }),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2), { maxTriangles: 16000 }),
   houseCloseup = outward((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/tj/tju/qeysarieh_bazaar_isfahan',
   camera = [155, 145, 180],

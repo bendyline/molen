@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-    "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6"
+    "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760"
   },
-  "sourceHash": "sha256:dbe3b38239dd7512b46e5404e221152a9aadbf7515a7f202297438dc2fd78b3b",
-  "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:ee0e976c4b33ff5ec730772d99260c1950e3bc4a0ce394e802130d520592f1ca",
+  "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,12 +42,12 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
-      "bytes": 75408,
-      "gzipBytes": 19692,
-      "triangles": 984,
-      "cpuBytes": 71496,
-      "gpuBytes": 71496,
+      "hash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
+      "bytes": 76228,
+      "gzipBytes": 19953,
+      "triangles": 1000,
+      "cpuBytes": 72312,
+      "gpuBytes": 72312,
       "errorMeters": 4,
       "drawCalls": 3
     },
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0743958f2b716837b53b80237076234fee72b2b1654fa9f2aed32a5fdca53e55",
+      "hash": "sha256:ffbe0bc64bf2ce2c045a367acea036c86885b638ada1f620f74d0c77e1886b61",
       "bytes": 1105800,
-      "gzipBytes": 241904,
+      "gzipBytes": 247013,
       "triangles": 15984,
       "cpuBytes": 1100736,
       "gpuBytes": 1100736,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+      "hash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
       "bytes": 4938800,
-      "gzipBytes": 963742,
+      "gzipBytes": 965411,
       "triangles": 63800,
       "cpuBytes": 4932624,
       "gpuBytes": 4932624,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fab096646683c94790a2c9ad1f72cab1eaed9b2b24d37f3f1ebd95703f3e7f62",
+      "hash": "sha256:17f25a1512062e3b6f8df6f6a61271d758194dffc27fd8abd683a4bf81835701",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -133,17 +140,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7e3b7dbef83507552d5eecf145e5c36c1b9f1b92c3492b979efc1da933d5b7b9",
+      "hash": "sha256:f3d0ad7ecee3c396c44ee74389ba3d40311bed97a582920bcd793e7939d52289",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -175,17 +190,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:20a03ce7494cc63f8163a5c414a1a023bcd18b53cf28ae62eb17c1e66866feb6",
+      "hash": "sha256:9751eb97ef2b6e308caab56beb624f4199ab31462cc251069104cafe03e2e375",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -217,17 +240,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0e3f41a7d6558d1e325cc67e06a4b3a0d9469373e197d88e5ae7a6ae93529997",
+      "hash": "sha256:24c6c94ce8243a1c1e3d853e58eacef198747896af01d64cee14554caf32cb5b",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -259,16 +290,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:42817216006cc4781e5df47f9b10578d8a8a8824f5f3389cdb892baf7af1401d",
+      "hash": "sha256:69e3c6035cc035abd5e2f0221d78b569871283b549dbdbe4e7266547de49db75",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
         "lodHash": "sha256:6d65a9b2910b3ee25d64bf42a1a1b25c0d72dd1b18434285e6ae7f9ed125625b",
         "level": "district",
         "distance": "block",
@@ -301,16 +340,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:987e50c463457159096948bdf4061efe2f7a3c1a4a86079ce88d020ead917b5a",
+      "hash": "sha256:10b1054cd79cc4f0aefaeb7ac36e0d8abd3b059379afd69b0d0955eb3c600113",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
         "lodHash": "sha256:6d65a9b2910b3ee25d64bf42a1a1b25c0d72dd1b18434285e6ae7f9ed125625b",
         "level": "district",
         "distance": "block",
@@ -343,16 +390,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:263dd57469d331bf43b515092e10ba469385eea6f1dcf6c5d56864a5ec596228",
+      "hash": "sha256:f259981172a15c5c14d3c371cd30987068d23a1083d82f44a853dcc4e664a0cb",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
         "lodHash": "sha256:6d65a9b2910b3ee25d64bf42a1a1b25c0d72dd1b18434285e6ae7f9ed125625b",
         "level": "district",
         "distance": "block",
@@ -385,16 +440,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e3e14cd2495491cc0a64e877d38001fbf9a08d8bd8e524fe3f81821dddbd7c7f",
+      "hash": "sha256:ed45c3b922a8c62ed52273b1b3ae1302b3c9033cf5c0d800df9e537301e6664d",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
         "lodHash": "sha256:6d65a9b2910b3ee25d64bf42a1a1b25c0d72dd1b18434285e6ae7f9ed125625b",
         "level": "district",
         "distance": "block",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:52383f952a308b294a64c3cc0e078b24dbbd5cd05439f05e211cd3901a1337de",
+      "hash": "sha256:000798db05916c66e909dfa5f7544a4c7031390ecf8c6639956f02a432843b91",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b33fbd1f41db2164e9d3df3c6e154f24612da8af2592d0e9a89fd4bd4131dbea",
+      "hash": "sha256:2326bdd5594d7d17c1d20f947a50466f9925a8b30c055a17966c466e4c43c56f",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ddc978a4f260d1bf2c01595d2746dd9809cd50ad8dbea19dc18adb83aee45f24",
+      "hash": "sha256:d9d9e6c1abfcf382b43249cfe563b8282c60b56284363aab1c342c3861469aae",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7505303cede027700884837a8ade84913ef5224c61191fa113870fa2eeef7a0b",
+      "hash": "sha256:3cb276a7519215a113ea4d4d086de5242c748baadd21be0eba64cc1d2c9b832f",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:254a4cfbd82c91bf017cb0b6b3261c54c437e6e73034119be6e5a3870c9a879c",
+      "hash": "sha256:f4195e2dfbba33fb7a3532c4fd9ac0004450e3eef8d9cfd3c6f70f6914a2380f",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33754,
+        "triangles": 33770,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge/terrain-review.terrain.json",
@@ -637,17 +740,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-post2005-main-crossing-ogival-profile-all-piers.png",
-      "hash": "sha256:a307b69c26c2b1ed361e5e55fe2f324ecd6252d55ea495065dfbba18496439a3",
+      "hash": "sha256:8fa1307d6f0f2528904c02082710de2a2e26bd14419ab7ab675acbb909db493d",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -679,17 +790,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-reverse-deck-box-and-t-beam-approaches.png",
-      "hash": "sha256:47b69ef14290b7908bae27c1e35046946e1cec2441160bfe3d3464a0e262580a",
+      "hash": "sha256:7c049bff14c1d4bf8caeedb2565a6bc34e360cebf47ac0fa1d172d44aca597bd",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -721,17 +840,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central70m-navigation-opening-box-girder-and-high-piers.png",
-      "hash": "sha256:43e4a5281d365bd47d8557eaca5c16a9b115cc9a937ddc72e1274bb6f83efeb4",
+      "hash": "sha256:71b088723a53bfc9d91bcf10c962a578241a2d783bfa8f4f5ce1e1a4429c20cb",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -763,17 +890,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roadway-rise-sidewalk-white-pickets-and-curved-lamps.png",
-      "hash": "sha256:f2ff880b754d5a9e4a359c0ea91a228b03b7a2b172458d1dbce2b4daca517538",
+      "hash": "sha256:be6f3d602675f4fdcd8f39069ae5c8fed590752e34f8a6a4a8b57676b73f1b3a",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -805,17 +940,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-t-beam-approach-understructure-and-bearings.png",
-      "hash": "sha256:31ed5b4c3ef280c688838284424d3e8e6d3ec561762fb4fbd769f2fe50d734f2",
+      "hash": "sha256:03eaac86286628a7f3e80d823ccb54f4133f794d939c97e6f1545a58a8278831",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-macau-taipa-skyline.png",
-      "hash": "sha256:a308115057e37c8a0854f5a59b90425dc94bf0512fe9d18970da6815ee034cad",
+      "hash": "sha256:d34185828d2a306ccc88010a8415f119ec508678db8c0c342a2f281c30191e0f",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge/terrain-review.terrain.json",
@@ -889,16 +1040,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-macau-taipa-district.png",
-      "hash": "sha256:254d8bf5dfdca0c848a2c9567debccde6b7d5624153ae50c83d98f75e54c7123",
+      "hash": "sha256:df114a16d16ed0750621a100e7e0a80496bfabd7d4ae8b575ba36fcc8c62582e",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
         "lodHash": "sha256:6d65a9b2910b3ee25d64bf42a1a1b25c0d72dd1b18434285e6ae7f9ed125625b",
         "level": "district",
         "distance": "street",
@@ -931,17 +1090,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-macau-taipa-street.png",
-      "hash": "sha256:38c4fd2c2901bac2800920018310ec0e7271db672e223b6c5a19539daefbb564",
+      "hash": "sha256:77f2e980c2c43841abbdeafe8458bc961dd3868abf3443ed22e95c971fdaa424",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:0743958f2b716837b53b80237076234fee72b2b1654fa9f2aed32a5fdca53e55",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:ffbe0bc64bf2ce2c045a367acea036c86885b638ada1f620f74d0c77e1886b61",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -973,17 +1140,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-macau-taipa-closeup.png",
-      "hash": "sha256:a307b69c26c2b1ed361e5e55fe2f324ecd6252d55ea495065dfbba18496439a3",
+      "hash": "sha256:8fa1307d6f0f2528904c02082710de2a2e26bd14419ab7ab675acbb909db493d",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:05623a68ea1354d23724cf38cab51c220ac0bbcd1ed2567084e398db40c4f4fb",
+      "hash": "sha256:3c96e2a84a5bd248ab5c61116b46c62b493574eb3439eb66edf23087a38b8431",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:d1fb805c7c36423c001ea249479ea2a0bc0c06a57141b0540ac8d0655e783c1e",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:fede2f1d665c5f3a2d098b812328fa1b68aaf08df5b912e66c51364b6eb0bf74",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge/terrain-review.terrain.json",
@@ -1057,16 +1240,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:987e50c463457159096948bdf4061efe2f7a3c1a4a86079ce88d020ead917b5a",
+      "hash": "sha256:10b1054cd79cc4f0aefaeb7ac36e0d8abd3b059379afd69b0d0955eb3c600113",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
         "lodHash": "sha256:6d65a9b2910b3ee25d64bf42a1a1b25c0d72dd1b18434285e6ae7f9ed125625b",
         "level": "district",
         "distance": "block",
@@ -1099,17 +1290,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8e98fe79d05fb5a6d782af5555b7537c7188b1afe5e2ca54bdd6fa00c97bcc4e",
+      "hash": "sha256:04a63990937dec299d0182d46c7b5a0eeaed5c039e5b145a0826aa68ed95e14b",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:0743958f2b716837b53b80237076234fee72b2b1654fa9f2aed32a5fdca53e55",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:ffbe0bc64bf2ce2c045a367acea036c86885b638ada1f620f74d0c77e1886b61",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1141,17 +1340,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:968f65f2e369c0a5ac28df5fdec36dba95a3dc6d2f1afe1169a4b6ad7166f0e2",
+      "hash": "sha256:0232b6dad34e6135926d2ac6f14bfb67551e0525f9fa9404d2bfa26a5a9d3140",
       "state": {
         "assetId": "molen.worldgen.structure.governor_nobre_de_carvalho_bridge",
-        "runtimeHash": "sha256:6a38ae4259bcbec6d5fe5ecbed7fb85ed5117c08012fc51061c7f0fdd573b6e6",
-        "lodHash": "sha256:e179ed23e671c3d58d883ac5cc02a5b619a7b41f67d9c807cb3af42bf3e1c6fe",
+        "runtimeHash": "sha256:d558b850e70382c3ce2e15a32f82462eb1858d7984387760e264417a5c453760",
+        "lodHash": "sha256:8454fabae7df126f2240703848cfb9a4c66d9f7cb68b4879fc587c01b21af183",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1183,8 +1390,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12.4613,
+          0
+        ],
+        "cameraFar": 18000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

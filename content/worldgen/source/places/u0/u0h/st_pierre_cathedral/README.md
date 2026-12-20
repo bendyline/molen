@@ -17,7 +17,7 @@ Five existing cached256-square coursed limestone,continuous limestone,flat tile,
 
 ## Model and axes
 
-21,101 triangles; 63,303 vertices; 7 material groups; 2,536,224 bytes. Native bounds: -37.550, -2.374, -22.147 to 36.803, 68.000, 22.218. Source hash: `sha256:a35659ac3ba42739bfc1467d1748f985bcf47a0d2a3a3da85a299aae197a2a33`.
+21,273 triangles; 63,819 vertices; 7 material groups; 2,556,864 bytes. Native bounds: -37.550, -2.374, -22.147 to 36.803, 68.000, 22.218. Source hash: `sha256:ca749909525054c5bca24748f9113be410d9a6ff42e061afeecde973244e7ada`.
 
 {"x":"eastward from western portico toward rounded apse","y":"up","z":"southward toward Maccabees chapel/south tower"}
 

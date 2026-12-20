@@ -12,4 +12,4 @@ This is the 2 November 2026 construction snapshot. The cleared exterior photogra
 
 The finished tower, neighboring construction and underground works sit outside the model scope. Floor spacing varies in the real building. The host terrain is the original Terrarium surface and local concrete foundation depth is an estimate.
 
-Build: `node content/worldgen/source/places/sg/sgg/jeddah_tower/models/generate-jeddah-tower.mjs`. Add `--check` to verify exact regeneration. 31593 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sg/sgg/jeddah_tower/models/generate-jeddah-tower.mjs`. Add `--check` to verify exact regeneration. 31943 triangles; 4 materials; no embedded photographs.

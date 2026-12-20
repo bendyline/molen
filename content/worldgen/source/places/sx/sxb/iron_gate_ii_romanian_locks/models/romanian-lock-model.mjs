@@ -2,6 +2,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const controls = {
   anchor: [22.566880900480378, 44.3194556427666],
@@ -268,7 +269,7 @@ export function buildRomanianLocks(out, level) {
   chamber(out, detail, main);
 }
 
-export const buildSkyline = (out) => buildRomanianLocks(out, 'skyline');
-export const buildDistrict = (out) => buildRomanianLocks(out, 'district');
-export const buildStreet = (out) => buildRomanianLocks(out, 'street');
-export const buildCloseup = (out) => buildRomanianLocks(out, 'closeup');
+export const buildSkyline = layered((out) => buildRomanianLocks(out, 'skyline'));
+export const buildDistrict = layered((out) => buildRomanianLocks(out, 'district'));
+export const buildStreet = layered((out) => buildRomanianLocks(out, 'street'));
+export const buildCloseup = layered((out) => buildRomanianLocks(out, 'closeup'));

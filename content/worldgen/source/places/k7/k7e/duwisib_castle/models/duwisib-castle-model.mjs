@@ -12,6 +12,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (key) => JSON.parse(readFileSync(new URL(`../${key}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -379,10 +380,10 @@ function build(sink, level) {
   courtyard(out, level);
 }
 
-export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
-export const district = outward((out) => build(out, 1));
-export const street = outward((out) => build(out, 2));
-export const closeup = outward((out) => build(out, 3));
+export const skyline = layered(outward((out) => build(out, 0), { maxTriangles: 1000 }));
+export const district = layered(outward((out) => build(out, 1)));
+export const street = layered(outward((out) => build(out, 2)));
+export const closeup = layered(outward((out) => build(out, 3)));
 
 const recipe = 'duwisib-castle-model.mjs';
 const camera = [-34, 17, 48];

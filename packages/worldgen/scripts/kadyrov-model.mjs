@@ -9,7 +9,11 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof', 'trim'];
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -701,6 +705,12 @@ export function kadyrovArcades(_d = 3) {
 }
 export const kadyrovGate = () =>
   hole('axial-court-gate', [42.2, 0.15], [0, 1], [1, 0], 5.4, 0.12, 7.7, 5.1, 'pointed', 20);
+/** A cornice is only a rim round what it crowns: two sheets at one height would flicker. */
+function cornice(face, r, y, t) {
+  const rim = scaled(r, 1.01);
+  sides(face, rim, y, t, 'trim');
+  cap(face, rim, t, 'trim', [r]);
+}
 function hall(out, face, d) {
   const hs = kadyrovWallFields(d),
     r = plans.body;
@@ -711,7 +721,7 @@ function hall(out, face, d) {
   if (d > 0) {
     band(face, r, 0.2, 0.25, 'trim', 1.005);
     band(face, r, 7.1, 0.28, 'trim', 1.005);
-    band(face, r, 12.55, 0.45, 'trim', 1.01);
+    cornice(face, r, 12.55, 13);
   }
   for (const [r, b, t] of [
     [plans.lowerPodium, 13, 15],
@@ -719,7 +729,7 @@ function hall(out, face, d) {
   ]) {
     const q = d <= 1 ? _coarse(r) : r;
     solid(face, q, b, t, 'wall');
-    if (d > 0) band(face, q, t - 0.25, 0.25, 'trim', 1.01);
+    if (d > 0) cornice(face, q, t - 0.25, t);
   }
   const drum = circle(plans.drum.center, 9.0, [8, 12, 20, 28, 32][d]),
     fields = kadyrovDrumFields(d);
@@ -977,10 +987,22 @@ function build(target, d) {
   towers(face, d);
   court(out, face, d);
 }
-export const buildKadyrovSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
-  buildKadyrovDistrict = outward((o) => build(o, 1), { grade: -2, maxTriangles: 4000 }),
-  buildKadyrovStreet = outward((o) => build(o, 2), { grade: -2, maxTriangles: 16000 }),
-  buildKadyrovCloseup = outward((o) => build(o, 3), { grade: -2 });
+export const buildKadyrovSkyline = layered(
+    outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
+    { over: LAYERS },
+  ),
+  buildKadyrovDistrict = layered(
+    outward((o) => build(o, 1), { grade: -2, maxTriangles: 4000 }),
+    { over: LAYERS },
+  ),
+  buildKadyrovStreet = layered(
+    outward((o) => build(o, 2), { grade: -2, maxTriangles: 16000 }),
+    { over: LAYERS },
+  ),
+  buildKadyrovCloseup = layered(
+    outward((o) => build(o, 3), { grade: -2 }),
+    { over: LAYERS },
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const kadyrovStudy = {
   id: 'akhmad_kadyrov_mosque',
@@ -991,7 +1013,10 @@ export const kadyrovStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: outward((o) => build(o, 4), { grade: -2 }),
+  build: layered(
+    outward((o) => build(o, 4), { grade: -2 }),
+    { over: LAYERS },
+  ),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

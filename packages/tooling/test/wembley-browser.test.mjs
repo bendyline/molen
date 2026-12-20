@@ -131,10 +131,10 @@ it('covers the mapped base with a complete plaza and connects the roof with a pe
 it('pins the corrected detailed masters and budgeted image-free shared-material browser levels with separate GPU streams', async () => {
   const a = JSON.parse(await readFile(`${runtime}/asset.json`));
   expect(digest(await readFile(`${source}/models/source.glb`))).toBe(
-    'sha256:4eb0209f0210255192da7fdaf2c0ed50105a0ce920096275a7e7b4aa1a7766c6',
+    'sha256:e0adb74a47d47139ba55a7228be081ba62e48fcadf2768ded00c4d16d9e04331',
   );
   expect(digest(await readFile(`${runtime}/model.glb`))).toBe(
-    'sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b',
+    'sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2',
   );
   expect(a.stats.triangles).toBeGreaterThan(820000);
   expect(await landmarkLodRecipeHash(a.id)).toBe(a.runtimeLods.recipeHash);

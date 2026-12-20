@@ -12,4 +12,4 @@ The cleared 2008 image establishes the west façade pattern and finish. The exac
 
 Unmodified composite terrain rises toward the rear. The approach datum is approximate, and higher original elevation samples conceal parts of the lower side and rear walls. The courtyard extent is mapped, and its floor elevations are estimated.
 
-Build: `node content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/models/generate-national-museum-of-pakistan.mjs`. Add `--check` to verify exact regeneration. 3922 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/models/generate-national-museum-of-pakistan.mjs`. Add `--check` to verify exact regeneration. 3958 triangles; 4 materials; no embedded photographs.

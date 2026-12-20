@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.treasury_building_brisbane",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-    "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831"
+    "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1"
   },
-  "sourceHash": "sha256:b421e7d6812ba504b6a769634584a49cb4af50b176d0e16be355c1b584a611e0",
-  "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:1a4b3c52e47113e49970b1416d5d76f56b57bd07d0c8720a5ad5680ae82d5478",
+  "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
-      "bytes": 81460,
-      "gzipBytes": 19842,
-      "triangles": 994,
-      "cpuBytes": 77640,
-      "gpuBytes": 77640,
+      "hash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
+      "bytes": 81568,
+      "gzipBytes": 20119,
+      "triangles": 1000,
+      "cpuBytes": 77748,
+      "gpuBytes": 77748,
       "errorMeters": 0.62,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0d008a1e39d4697f35c637b688dafb54774cd6cf9ad9a58cb9a76266775e684b",
-      "bytes": 277184,
-      "gzipBytes": 60580,
-      "triangles": 3488,
-      "cpuBytes": 272244,
-      "gpuBytes": 272244,
+      "hash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085",
+      "bytes": 313192,
+      "gzipBytes": 73195,
+      "triangles": 3999,
+      "cpuBytes": 308252,
+      "gpuBytes": 308252,
       "errorMeters": 0.3,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:56f9cabb18d2055c0d952f47084eef1b7eac47195209da2f100c47e46ba587aa",
-      "bytes": 929424,
-      "gzipBytes": 210541,
-      "triangles": 11548,
-      "cpuBytes": 924468,
-      "gpuBytes": 924468,
+      "hash": "sha256:c795fa6c001a54b88af767278eb622bab52fe96c4479f255add70d84201990eb",
+      "bytes": 1000944,
+      "gzipBytes": 230900,
+      "triangles": 12530,
+      "cpuBytes": 995988,
+      "gpuBytes": 995988,
       "errorMeters": 0.098,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
-      "bytes": 964992,
-      "gzipBytes": 220311,
-      "triangles": 12004,
-      "cpuBytes": 960036,
-      "gpuBytes": 960036,
+      "hash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
+      "bytes": 1036512,
+      "gzipBytes": 241200,
+      "triangles": 12986,
+      "cpuBytes": 1031556,
+      "gpuBytes": 1031556,
       "errorMeters": 0.044,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9f1fcafe6ad525e64fdbca434522255c21625c4657e2904319d37a4912212a9a",
+      "hash": "sha256:45a978f40fcbce529aeeb4cca3af137110eaccdb0e4ff1cd8577755e27d04233",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -132,23 +139,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bd39cbd0221b3d08ba5ec45025cc3b09afe736e88392bceaa4b8170a9ce005f4",
+      "hash": "sha256:ae0f840555bd529a918f9c4d49f5a463d6f14eac0cc9492527c0f365e5d11893",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -173,23 +188,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:bb999cfe36fdddff767da9a554d8fcb154806d08037175e1b6bd932f0bcfdd5e",
+      "hash": "sha256:3b4d6129baf2d32f8e60c842ede6460da3a7fa6d4672c12a4d6baf921301b2ea",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -214,23 +237,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f391bd1ee5250f565dce8871d60ebd3a7451fde97f4137fbb0a8480309a13a82",
+      "hash": "sha256:4d5baa686bbbdfe1114aab72738a81613f937a952b5fdd95c4d440e8029ce4b0",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -255,23 +286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6430b3c5a58962088c6e157ca9b74b74aa40a1fe545aa3069f2d3826bc3e5f64",
+      "hash": "sha256:e56f39906c1a7d8496d53b72ab2297fd0d79caa87a7444231709db0861ede0b8",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:0d008a1e39d4697f35c637b688dafb54774cd6cf9ad9a58cb9a76266775e684b",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42498,
+        "triangles": 43009,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -296,23 +335,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f93a045d5685d39b48f43ade845792b52af6244b8ebebced33c274ba82946bf0",
+      "hash": "sha256:ce6588605a9c9628f13d1c866bd5639bf71285f5853b632885cf0398f905e883",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:0d008a1e39d4697f35c637b688dafb54774cd6cf9ad9a58cb9a76266775e684b",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42498,
+        "triangles": 43009,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -337,23 +384,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d865581284231750efb7b6a1140a20cef7539c88b8075d513a2603b102bf8549",
+      "hash": "sha256:cb64fccf71850012a3808b9431c30ce1043cd578fcccdceba90af2ecc2776798",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:0d008a1e39d4697f35c637b688dafb54774cd6cf9ad9a58cb9a76266775e684b",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42498,
+        "triangles": 43009,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -378,23 +433,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6e52c1c52a07f8c9eb68cdb4b1e11494dce0d2aa9dffa184b7ad4412ec6bc672",
+      "hash": "sha256:c74e49c01341549bdf237ee120d657472a34a7dc197822246fad9711af93c8ae",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:0d008a1e39d4697f35c637b688dafb54774cd6cf9ad9a58cb9a76266775e684b",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42498,
+        "triangles": 43009,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -419,23 +482,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:324f22f8213f852185c5a0e4516fba82fa3dbb9189c855f25f30c88675de6cf6",
+      "hash": "sha256:b2103626c10fbdb8bab2675db0846ce91cf81be4313058c63131958305aabb6f",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -460,23 +531,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:43b66e415bf2a3f95a3dcbf58506691fdc143efa33ffaba5214c03824d25ffc4",
+      "hash": "sha256:cc4e1cf9783e754032e7cfce89ac86e03f45fae0c25fd52e3d1d60ada9d79e02",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -501,23 +580,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:069d2b9803df4a7423cc1f2f8ee5b443bcb2073e7acba5ee8d6b5fcc5e891ddc",
+      "hash": "sha256:2a323654d5af8fd5629a7ffb03fdb640bd6ee646caa9bfdac4a2ab8ea3fddc34",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -542,23 +629,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7988be1d08ab9bc4a65ad91c2c6c5acaf28479d458978e3d64afb4bc6a5d6d2b",
+      "hash": "sha256:c268185e8c10cabf8fbfc4ec22fd3f2f3a3ba97ad57c4e7c807fdb301a2c4dd6",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -583,23 +678,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:325d135d2422a32e3fff69d475296ed9ed25d31386e0e9fe4a35e9a68dab9a39",
+      "hash": "sha256:8089c65017bd8d85c4387674775ad196d2dbcee3df4ceac7b88f376675ddf2ab",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33764,
+        "triangles": 33770,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -624,23 +727,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/elizabeth-street-from-queens-gardens.png",
-      "hash": "sha256:93d93fe9929127abf5cc236db26dbb604e84a5c95947af807ad6d8afcebbdbad",
+      "hash": "sha256:76a8d8304ebf59f057cc677b9c7ba5a76aff0cd95c03700d0e32bf1a75e75e85",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -665,23 +776,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/william-and-queen-street-elevations.png",
-      "hash": "sha256:ce9be0f9bdbbbe81f08a73f2393846a74802ecc63c04f10eee9b1eac7d78f8f1",
+      "hash": "sha256:dd803777b7fdc13ffbf19e8c35a68a00ca6b3a0fa5fa3cab1111b1fdfa2bbbca",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -706,23 +825,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/covered-courtyard-and-four-street-wings.png",
-      "hash": "sha256:e758bdc8d0541f92f739b1271cd5a129f982391a2b60c017fe4702797d306fc9",
+      "hash": "sha256:fae293a02b1e45b4887a8af385a5d89211d21edd496aeef032aff94a44764a7c",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -747,23 +874,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-treasury-skyline.png",
-      "hash": "sha256:f33eda42a147bd00e3c242ba73aa7c5362212e04018a60ff630d5421e430e270",
+      "hash": "sha256:c2bf85d90c52534929cf7d22d7653b57c9f175dbf7903b5bcebc2636beb6bb30",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -788,23 +923,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-treasury-district.png",
-      "hash": "sha256:d569511066b6748250293190e5b31fae1a28ff1847b890b6bad34e6fd1cdc228",
+      "hash": "sha256:11a906554f06f428641a6ff4033403902b93fb2ef8ab868ff8f760400ee39cc4",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:0d008a1e39d4697f35c637b688dafb54774cd6cf9ad9a58cb9a76266775e684b",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42498,
+        "triangles": 43009,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -829,23 +972,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-treasury-street.png",
-      "hash": "sha256:f2d58a03bfe385d8fd040ade85fc42ab5544d4e07f835dc690ff8d741e1027f7",
+      "hash": "sha256:253e48f789616e18af0d76eeca1669bedbee17331577aa634a1ee4ed22093664",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:56f9cabb18d2055c0d952f47084eef1b7eac47195209da2f100c47e46ba587aa",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:c795fa6c001a54b88af767278eb622bab52fe96c4479f255add70d84201990eb",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50558,
+        "triangles": 51540,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -870,23 +1021,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-treasury-closeup.png",
-      "hash": "sha256:0794074b4c895912745f3adcab9e6092d087c4df1f98c81f83c067a3aea0ccd5",
+      "hash": "sha256:c85cf77d5743775d589ec8c9b49fc0c58115dfcbf8b44f0a883c3e2ab56e09c9",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -911,23 +1070,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ecb1d48b263a283328c90b20db313d0aabdbc620e1059f87ac127baa10b246b2",
+      "hash": "sha256:0b23bd25177423850de4e8790f5f0df29380c6d081c6a6e3beef031e022e2fd8",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:97f6cc06bb5e4d4b1c50dd3ce71c987d96d2d38cfee3267554a2fb4d21020f62",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -952,23 +1119,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f93a045d5685d39b48f43ade845792b52af6244b8ebebced33c274ba82946bf0",
+      "hash": "sha256:ce6588605a9c9628f13d1c866bd5639bf71285f5853b632885cf0398f905e883",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:0d008a1e39d4697f35c637b688dafb54774cd6cf9ad9a58cb9a76266775e684b",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42498,
+        "triangles": 43009,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -993,23 +1168,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:dae0308124a7b4e352e9981da6747b9906f180bd3aa9bc21e5dac7b9f8dc30ab",
+      "hash": "sha256:cb812a059c36005f1ede9fc27d485ccb4b57fea9c2412cfc12759c0474ddde98",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:56f9cabb18d2055c0d952f47084eef1b7eac47195209da2f100c47e46ba587aa",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:c795fa6c001a54b88af767278eb622bab52fe96c4479f255add70d84201990eb",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50558,
+        "triangles": 51540,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -1034,23 +1217,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fe59677df750bff997a29fee95a8a4412776444ae97837bf224d964d52ea7119",
+      "hash": "sha256:aff8098125652184bd5dcf65f8871730508d6ef0238c3c80ff502d075cd4c79d",
       "state": {
         "assetId": "molen.worldgen.structure.treasury_building_brisbane",
-        "runtimeHash": "sha256:8f55634d4c9d34f9c9f4a2f600236555c27293224f91f8b5f14054b4dbe78831",
-        "lodHash": "sha256:36cbb3daaee9e7187e00e2507b995f9eb07b452ad097098e48cccd52537a0934",
+        "runtimeHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1",
+        "lodHash": "sha256:7e56ab0b1e4284b88cc65b77eb36052d6b001f950d99ce28982532798e90ce1e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51014,
+        "triangles": 51996,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/treasury_building_brisbane/terrain-review.terrain.json",
@@ -1075,8 +1266,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.79,
+        "reviewCenter": [
+          0.9483,
+          10.58,
+          -0.0351
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

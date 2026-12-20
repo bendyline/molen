@@ -20,4 +20,4 @@ Facade17m/raised center20.6m/shallow roof16.65–17.1m are proportional map/phot
 
 Arcade walkway/door thresholds reflect independently sampled broad terrain slope, not a threshold survey; smooth actual paving/interior floor relationship remains approximate. Five door-pair bottoms follow local grade while upper fanlights form one cornice line. Glazing opaque for library, tube colors do not simulate flashing neon.2022foyer photographs supplement2008–2016exterior; post-renovation2026changes not claimed.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=castro_theatre`. Add `--check` to verify exact regeneration. 34125 triangles; 8 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=castro_theatre`. Add `--check` to verify exact regeneration. 34133 triangles; 8 materials; no embedded photographs.

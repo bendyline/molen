@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.manantali_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.manantali_dam",
-    "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442"
+    "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2"
   },
-  "sourceHash": "sha256:d1f6eb85b99b7565129e4a736dd9184197f0a39d58b98cc5ff08c2552e4e8e0f",
-  "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:5c58a028861f0d533ae9c9c7fafd197bed2837361f6465b28cac47b3af5135d2",
+  "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
-      "bytes": 80112,
-      "gzipBytes": 20790,
-      "triangles": 972,
-      "cpuBytes": 78696,
-      "gpuBytes": 78696,
+      "hash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
+      "bytes": 81516,
+      "gzipBytes": 21037,
+      "triangles": 990,
+      "cpuBytes": 80100,
+      "gpuBytes": 80100,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9d90b6be7b9b69df0ac2e1623a771ab192b17ba23c35f201d2c3544c155154ea",
-      "bytes": 226984,
-      "gzipBytes": 46740,
-      "triangles": 2772,
-      "cpuBytes": 219600,
-      "gpuBytes": 219600,
+      "hash": "sha256:9a11675b64d7903c0cf2bca732b419fdb2d94296b33563b34b7257fa7f60b766",
+      "bytes": 229188,
+      "gzipBytes": 47188,
+      "triangles": 2800,
+      "cpuBytes": 221784,
+      "gpuBytes": 221784,
       "errorMeters": 1.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:83bc33ff224442a4228d9d9c3de6c77ef32b33071729b4896b81093176a9ffd2",
-      "bytes": 291504,
-      "gzipBytes": 58313,
-      "triangles": 3552,
-      "cpuBytes": 284112,
-      "gpuBytes": 284112,
+      "hash": "sha256:3c92775674b7b9de07cb9f3e78fd0719d9914bd71417c78f8a1ba94acf9cedd8",
+      "bytes": 293704,
+      "gzipBytes": 58790,
+      "triangles": 3580,
+      "cpuBytes": 286296,
+      "gpuBytes": 286296,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
-      "bytes": 491892,
-      "gzipBytes": 86451,
-      "triangles": 5906,
-      "cpuBytes": 484500,
-      "gpuBytes": 484500,
+      "hash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
+      "bytes": 494092,
+      "gzipBytes": 86415,
+      "triangles": 5934,
+      "cpuBytes": 486684,
+      "gpuBytes": 486684,
       "errorMeters": 0.2,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:28e8c68cf6826ddf311da0f6cbb9cb3619c56e00e51def470ad6ef93e818d278",
+      "hash": "sha256:ea486711820e5258dfde23de65be15313cc560abefc3b95eb1a0cd37ab863142",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -164,10 +171,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -183,17 +190,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e76de0b587c93fe93e158999471a5a2d66771b99ca52be5bd199422d8cedb5cb",
+      "hash": "sha256:812f7cce28be88d67ea9871f8d761ee18fc1b35bdae652892612a73000e81add",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -239,10 +246,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -258,17 +265,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6f9cb19557ef3c40077c480ec34869f5e82ff4a8760412bd1b20b473b99db104",
+      "hash": "sha256:6cf6551ac68c1fbfd0fefbad53722eee494ba39dc3132593528c42e62e4c9b5a",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -314,10 +321,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -333,17 +340,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:df9a0db484ace474c68ff05dcff326959a78818ff62c1aa51fd89f12b5eaeead",
+      "hash": "sha256:ece6d0aa077b1aa29421fc5ecf21b3a1243267002d721c02f8fe47e6f8574e17",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -389,10 +396,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -408,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:29643c7879b54fbe01b4cb824538ec96e6f972f18cccd587e24e88faf28376d8",
+      "hash": "sha256:09189d78a7a6f6bca86d7fc7af9c660aa16d0e0daee62dd4e18d4bfee51df0da",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:9d90b6be7b9b69df0ac2e1623a771ab192b17ba23c35f201d2c3544c155154ea",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:9a11675b64d7903c0cf2bca732b419fdb2d94296b33563b34b7257fa7f60b766",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 92410,
+        "triangles": 93181,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -464,10 +471,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -483,17 +490,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a050408a2f8c847271684fe3eaf89758d204ae2d0b38d3661fd3ea80ec7b278d",
+      "hash": "sha256:15a800071eb8ecab5c66b8b42e357be08254cd504a570a77d47f190a1f162574",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:9d90b6be7b9b69df0ac2e1623a771ab192b17ba23c35f201d2c3544c155154ea",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:9a11675b64d7903c0cf2bca732b419fdb2d94296b33563b34b7257fa7f60b766",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 92410,
+        "triangles": 93181,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -539,10 +546,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -558,17 +565,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:67defbc809140822a1ea502c75c84f9adad1a757d49e19402a81b7f32a02adf3",
+      "hash": "sha256:075e4711662579ff16f26185eadf4b2c566cf2b5a0d27c947f2b348656f46a3b",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:9d90b6be7b9b69df0ac2e1623a771ab192b17ba23c35f201d2c3544c155154ea",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:9a11675b64d7903c0cf2bca732b419fdb2d94296b33563b34b7257fa7f60b766",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 92410,
+        "triangles": 93181,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -614,10 +621,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -633,17 +640,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:464ab2313137ac3d63aaad11cd8f546bd55b94ca69de0872a8a3ab0c41e4f16f",
+      "hash": "sha256:0256e6477eb66659a65e280b69b311305babfa8f2a30e5fb59348edf3f7eee95",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:9d90b6be7b9b69df0ac2e1623a771ab192b17ba23c35f201d2c3544c155154ea",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:9a11675b64d7903c0cf2bca732b419fdb2d94296b33563b34b7257fa7f60b766",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 92410,
+        "triangles": 93181,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -689,10 +696,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -708,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e4f1afa0db4eb0750c75b9ec4ba6ee586241fece47401c0d29b70d7e38b3747b",
+      "hash": "sha256:e10be3231001536a76e37ee9dd52798a89339c5313894a7f4cbe5ed39c71ab49",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 90610,
+        "triangles": 91371,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -764,10 +771,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -783,17 +790,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5fc47968c4188a197e2e7228db594d11efdc22c3535ea1d47d04ce1d6de53ce8",
+      "hash": "sha256:51046e64a2aa57461f87953ebdae2b4102f26614c9b5f3f80c92e07538f38d3f",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 90610,
+        "triangles": 91371,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -839,10 +846,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -858,17 +865,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:804d1a9600f3c70ffe162ff8378a1d8bd539d80f028853da8284591e5058f8a5",
+      "hash": "sha256:152018a6731e26b0e57d79bbeba22fa8fd9598daad6a59b0ab0b0148fadf87f8",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 90610,
+        "triangles": 91371,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -914,10 +921,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -933,17 +940,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dbbd9096bb84e2f753d0c3ff91d49d3d68c10ceeeeaef238a297236a79fb2bdf",
+      "hash": "sha256:6a4517e5aafec5259bf5ae5813ed234e1079ecfd36e81786080ce998707978dd",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 90610,
+        "triangles": 91371,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -989,10 +996,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1008,17 +1015,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e421f4ba8edcb1585a173815fd0bd8073644e38b55a3bee898d3c8b6f48a4bb8",
+      "hash": "sha256:5f421b4f6fa45327da2b16c76c4ca3b3a8a44a7bf9e3bd11885ecdb1dc2ba469",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 84914,
+        "triangles": 85675,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1064,10 +1071,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1083,17 +1090,17 @@
     },
     {
       "path": "medium-fi/generating-hall.png",
-      "hash": "sha256:616d7cf9a3121bdc8ad3eb08e6b5ec915cd39bbb55125628b5258e167c5ca09f",
+      "hash": "sha256:710e3b50486bf3fc2a72c2492927b96125ae69f4106953231aacb0f7b6a41d8d",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1139,10 +1146,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1158,17 +1165,17 @@
     },
     {
       "path": "medium-fi/eight-gated-spillways.png",
-      "hash": "sha256:9426ee8c529494d95dcf7568175048c869b7de4340430786860f81008117a66f",
+      "hash": "sha256:3edb2138857c6b43ca2044b64ddfa9ac751ce6e67fd0a7a71077f6fb01d55dc2",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1214,10 +1221,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1233,17 +1240,17 @@
     },
     {
       "path": "medium-fi/crest-cranes.png",
-      "hash": "sha256:b33cc6caff85369a645df4563ad3f7b936a495b6f90a735794b3ada6e4522a23",
+      "hash": "sha256:b8464cdcd88ee711774dba2eefad9bc2091b883b2451c8dc2f80563f3ec3955a",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1289,10 +1296,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1308,17 +1315,17 @@
     },
     {
       "path": "medium-fi/south-rockfill-tie.png",
-      "hash": "sha256:ca39a9c0febefbdf74f3086b24953f982ee9033458a2fcb28cb5530b611df0a7",
+      "hash": "sha256:0eb4d269dcdc68b6392535ae3c1aebeda68d2397255d9628e52bfca753bbf88d",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 94977,
+        "triangles": 95748,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1364,10 +1371,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1383,17 +1390,17 @@
     },
     {
       "path": "medium-fi/north-rockfill-tie.png",
-      "hash": "sha256:8711a4bb4efe79c14cfe3207d91cf4e569743d0b649d8a87234b4728770fb6f4",
+      "hash": "sha256:1a9b2205e09fdfd93fb8c9f6dbd5866c5fe47e6dcbfde1d8ccdc50d3dbe47e38",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1439,10 +1446,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1458,17 +1465,17 @@
     },
     {
       "path": "medium-fi/manantali-skyline.png",
-      "hash": "sha256:548b81d979ed316da18944ba2e1b7ec9cbfe9cb4cac9279993db342caf7d35cb",
+      "hash": "sha256:3c626dbe934b141ac0a488c70dc98f604e98d173700577dc17a4b2cb53f6ae9f",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 90610,
+        "triangles": 91371,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1514,10 +1521,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1533,17 +1540,17 @@
     },
     {
       "path": "medium-fi/manantali-district.png",
-      "hash": "sha256:85fe5f8dd700d43c302d211a2424c3daf6577ea10cb84a3a83b00aa99abcee04",
+      "hash": "sha256:b4522281f0a57ca221a90c65c8826ef006ce5fde4cc2ff5e8c17072d897cb509",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:9d90b6be7b9b69df0ac2e1623a771ab192b17ba23c35f201d2c3544c155154ea",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:9a11675b64d7903c0cf2bca732b419fdb2d94296b33563b34b7257fa7f60b766",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 92410,
+        "triangles": 93181,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1589,10 +1596,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1608,17 +1615,17 @@
     },
     {
       "path": "medium-fi/manantali-street.png",
-      "hash": "sha256:5e0d8b787bebcfdd80e38152d44db90b49be1c25aceb8ca59f3f7e0b6bc18032",
+      "hash": "sha256:9935033bc40d5aa5ab438994e69774f62aedb81d495be743df0fd5561b69a614",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:83bc33ff224442a4228d9d9c3de6c77ef32b33071729b4896b81093176a9ffd2",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:3c92775674b7b9de07cb9f3e78fd0719d9914bd71417c78f8a1ba94acf9cedd8",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 93190,
+        "triangles": 93961,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1664,10 +1671,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1683,17 +1690,17 @@
     },
     {
       "path": "medium-fi/manantali-closeup.png",
-      "hash": "sha256:cd4d79d5a1303019d4288179588af88c60fb6fb40ac6935048e713b986fb38b1",
+      "hash": "sha256:04f0488bbfcb2138919c89631f0eb0934cbd5220b6c3e98bab4e03a968e77d61",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1739,10 +1746,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1758,17 +1765,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a6b1730c4c5b60ddf454a4791a0a3850712b9bba827f523fa178a1db2a3d2dbe",
+      "hash": "sha256:01ef4fbcc545a7cca77ab6571dd82a9b00df8b15fda3084c975094a313486ccd",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:45bec68919f249f32fc62fc3202c5d5d4b7dea61f58f93716c3b5720bfddce1b",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:dc706551d2fe384f08df5adee7d0adc51eba3feea55a8f3baf2603095757f9d0",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 90610,
+        "triangles": 91371,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1814,10 +1821,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1833,17 +1840,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a050408a2f8c847271684fe3eaf89758d204ae2d0b38d3661fd3ea80ec7b278d",
+      "hash": "sha256:15a800071eb8ecab5c66b8b42e357be08254cd504a570a77d47f190a1f162574",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:9d90b6be7b9b69df0ac2e1623a771ab192b17ba23c35f201d2c3544c155154ea",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:9a11675b64d7903c0cf2bca732b419fdb2d94296b33563b34b7257fa7f60b766",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 92410,
+        "triangles": 93181,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1889,10 +1896,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1908,17 +1915,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7c3aa9c13e894781fa7535a732d5aef96a1014a56318f0802d5169731c44f96f",
+      "hash": "sha256:6af3783ec7f949a4ff116834a1909fa24a830561c61396f066224fc99bf5d306",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:83bc33ff224442a4228d9d9c3de6c77ef32b33071729b4896b81093176a9ffd2",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:3c92775674b7b9de07cb9f3e78fd0719d9914bd71417c78f8a1ba94acf9cedd8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 93190,
+        "triangles": 93961,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -1964,10 +1971,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,
@@ -1983,17 +1990,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bbea16f853cdf848736dfd4f4375ae642a02a4bff8e000bc77a12ee28137274a",
+      "hash": "sha256:a090940e7463c1bfae58953416fb0f681b50c13b610c230598ec868dc8616fb5",
       "state": {
         "assetId": "molen.worldgen.structure.manantali_dam",
-        "runtimeHash": "sha256:d5a47d13e92033723503d8dabf2ee4c4454626e08e69c83a1e8e56d613941442",
-        "lodHash": "sha256:76a47873e866611fe24f44c15af27a8b8be8245a826ec9886bc0e9877004aa56",
+        "runtimeHash": "sha256:9c0d6cc54310af9dd72a05de13a2f87aef22e2c8d1b0f5a55f8009365a9825c2",
+        "lodHash": "sha256:7154a580a50a12264103fbb74d26cbb7d2f007dbe87486cc9014f152a2932c01",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 95544,
+        "triangles": 96315,
         "groundY": -1630.4266596666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/ef2/manantali_dam/terrain-review.terrain.json",
@@ -2039,10 +2046,10 @@
           "holes": 3,
           "triangles": 406,
           "shorelineCutouts": true,
-          "bankTriangles": 3540
+          "bankTriangles": 5582
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 37,
           "outlines": 1,

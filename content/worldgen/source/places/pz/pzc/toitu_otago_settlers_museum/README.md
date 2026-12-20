@@ -14,4 +14,4 @@ The three main faces, corner curvature, depot saw-toothed roof and glazing captu
 
 The separately mapped railway station stays independent. Grading is approximate based on the public composite terrain field.
 
-Build: `node content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/models/generate-toitu-otago-settlers-museum.mjs`. Add `--check` to verify exact regeneration. 7532 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/models/generate-toitu-otago-settlers-museum.mjs`. Add `--check` to verify exact regeneration. 7910 triangles; 6 materials; no embedded photographs.

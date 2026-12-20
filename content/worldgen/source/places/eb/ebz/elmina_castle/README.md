@@ -20,7 +20,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-18,613 triangles; 55,839 vertices; 7 material groups; 2,237,776 bytes. Native bounds: -59.400, -7.165, -42.300 to 61.200, 31.800, 59.400. Source hash: `sha256:a371f52cec2b09f7ff8324450a211a76929946f55e142ef0c316ca31baf8db23`.
+19,039 triangles; 57,117 vertices; 7 material groups; 2,288,896 bytes. Native bounds: -59.400, -7.165, -42.300 to 61.200, 31.800, 59.400. Source hash: `sha256:dc8126dba70741bab8e2c7ad6b4df0412b9d44f9fb3c8412f12a05bccd40fe37`.
 
 {"up":"+Y","lateral":"+X toward sea-end battery in the reconstructed plan","longitudinal":"+Z toward reconstructed entrance side","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

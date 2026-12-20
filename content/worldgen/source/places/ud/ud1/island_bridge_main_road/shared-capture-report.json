@@ -1,70 +1,532 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.island_bridge_main_road",
-  "inputHash": "sha256:56ad2b07f060073065684c2c76c2e64258e6e199c4ebadf30b8711f533d817cb",
+  "inputHash": "sha256:d1a720f58cfb3c989b86df52f5f4eea710b5bd52b9330bad474b6406e486e07d",
   "sourceHash": "sha256:cda652d4ddf1032c9970f76ceeecb1fa23c894b06d35ffb7c76bd3cbda6550fb",
   "runtimeHash": "sha256:9e02dcfe10b0f9ff6c1597a6ad835d412762be59c0d6ffecc091c8c76525bafd",
-  "fixtureHash": "sha256:e49b58b6661f61c00bc6093bfa23073ffd411bdbc318cf64764556e0af304224",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:a5f4917b0d24cbd9145393ca1435db5a0728a3c70d3a7bffc99525f2ad796cf3",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:ffa5bef991bdc25206e84f0531a0bfa49c0c5c7f1617c3971cf3b576e066453f",
   "materialGraphs": {
-    "molen.worldgen.material.concrete_plain": {
+    "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
-    "molen.worldgen.material.stone_granite": {
+    "matgraph:molen.worldgen.material.stone_granite": {
       "path": "materials/stone_granite.matgraph.json",
       "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
     },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     }
   },
   "frames": [
     {
-      "path": "shots/shared/native-group.png",
-      "hash": "sha256:423477a3c1c8736e961ac226a60c5f0bd7bc2f651877465b702fb6205ca51bf5",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:63eae5f43bc718dae3e6d4b7152007a079986f24cc23bcfdabda0cbbc40f0c4d",
       "camera": {
-        "name": "main-street-noon-high",
-        "mediumName": "street-noon-high",
-        "group": "main",
-        "position": [
-          150,
-          18,
-          50
-        ],
-        "lookAt": [
-          145,
-          6,
-          0
-        ],
-        "fov": 55,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "lightDirection": [
-          -0.6,
-          1,
-          0.6
-        ],
-        "shadows": true,
-        "resolutionScale": 1
+        "name": "angle-0",
+        "angle": 0.6
       },
       "state": {
-        "mode": "native-geographic-standard-terrain",
+        "asset": "molen.worldgen.structure.island_bridge_main_road",
+        "mode": "geographic-flat-terrain",
         "placementId": "island.bridge.main.road",
-        "group": "main",
-        "visibleMemberDraws": 4
+        "position": [
+          -469.07137415837497,
+          0,
+          -469.0902528287843
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 15320,
+        "bounds": {
+          "min": [
+            -193.35295985173434,
+            0,
+            -218.0919160367921
+          ],
+          "max": [
+            193.35294224787503,
+            23.86974334716797,
+            218.09193711262196
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -193.3529510195839,
+            0,
+            -218.09191620580242
+          ],
+          "max": [
+            193.3529510195839,
+            23.86974334716797,
+            218.09191620580242
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "36883973-dfa5-4332-aeda-90c89643f4c5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "28dc5b86-d41a-48be-829f-571cdc9375ec",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "64012cbf-d2bf-4afc-a9ed-8c92ded00aa8"
+        },
+        "loads": [
+          "molen.worldgen.structure.island_bridge_main_road"
+        ],
+        "selectionBounds": [
+          24.116153060611772,
+          56.93095714174922,
+          24.131599671388233,
+          56.93938462141622
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "island.bridge.main.road"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 15322
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:cf0f2fad65cbc0c29adeded94ed6660c7f8ab5053b277ec4b4b51a409b36fa81",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.island_bridge_main_road",
+        "mode": "geographic-flat-terrain",
+        "placementId": "island.bridge.main.road",
+        "position": [
+          -469.07137415837497,
+          0,
+          -469.0902528287843
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 15320,
+        "bounds": {
+          "min": [
+            -193.35295985173434,
+            0,
+            -218.0919160367921
+          ],
+          "max": [
+            193.35294224787503,
+            23.86974334716797,
+            218.09193711262196
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -193.3529510195839,
+            0,
+            -218.09191620580242
+          ],
+          "max": [
+            193.3529510195839,
+            23.86974334716797,
+            218.09191620580242
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "36883973-dfa5-4332-aeda-90c89643f4c5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "28dc5b86-d41a-48be-829f-571cdc9375ec",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "64012cbf-d2bf-4afc-a9ed-8c92ded00aa8"
+        },
+        "loads": [
+          "molen.worldgen.structure.island_bridge_main_road"
+        ],
+        "selectionBounds": [
+          24.116153060611772,
+          56.93095714174922,
+          24.131599671388233,
+          56.93938462141622
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "island.bridge.main.road"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 15322
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:c706199e30c53d3f70081e497dffbb81efc74bd4408eb240c154d2aa32e6af7d",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.island_bridge_main_road",
+        "mode": "geographic-flat-terrain",
+        "placementId": "island.bridge.main.road",
+        "position": [
+          -469.07137415837497,
+          0,
+          -469.0902528287843
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 15320,
+        "bounds": {
+          "min": [
+            -193.35295985173434,
+            0,
+            -218.0919160367921
+          ],
+          "max": [
+            193.35294224787503,
+            23.86974334716797,
+            218.09193711262196
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -193.3529510195839,
+            0,
+            -218.09191620580242
+          ],
+          "max": [
+            193.3529510195839,
+            23.86974334716797,
+            218.09191620580242
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "36883973-dfa5-4332-aeda-90c89643f4c5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "28dc5b86-d41a-48be-829f-571cdc9375ec",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "64012cbf-d2bf-4afc-a9ed-8c92ded00aa8"
+        },
+        "loads": [
+          "molen.worldgen.structure.island_bridge_main_road"
+        ],
+        "selectionBounds": [
+          24.116153060611772,
+          56.93095714174922,
+          24.131599671388233,
+          56.93938462141622
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "island.bridge.main.road"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 15322
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:591fde8f3549e5fdc35ca8b6e47971bd4c001642b25ac158e380e6a8cb2cfcac",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.island_bridge_main_road",
+        "mode": "geographic-flat-terrain",
+        "placementId": "island.bridge.main.road",
+        "position": [
+          -469.07137415837497,
+          0,
+          -469.0902528287843
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 15320,
+        "bounds": {
+          "min": [
+            -193.35295985173434,
+            0,
+            -218.0919160367921
+          ],
+          "max": [
+            193.35294224787503,
+            23.86974334716797,
+            218.09193711262196
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -193.3529510195839,
+            0,
+            -218.09191620580242
+          ],
+          "max": [
+            193.3529510195839,
+            23.86974334716797,
+            218.09191620580242
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "36883973-dfa5-4332-aeda-90c89643f4c5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "28dc5b86-d41a-48be-829f-571cdc9375ec",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "64012cbf-d2bf-4afc-a9ed-8c92ded00aa8"
+        },
+        "loads": [
+          "molen.worldgen.structure.island_bridge_main_road"
+        ],
+        "selectionBounds": [
+          24.116153060611772,
+          56.93095714174922,
+          24.131599671388233,
+          56.93938462141622
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "island.bridge.main.road"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 15322
+      }
+    },
+    {
+      "path": "shots/shared/support-and-parapet.png",
+      "hash": "sha256:5427506a806d0a03af1fbd5eb0d910de5c6fb55a0d5ca87ab1d43586c630ac6a",
+      "camera": {
+        "name": "support-and-parapet",
+        "position": [
+          10,
+          9,
+          25.709500312805176
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ],
+        "fov": 50
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.island_bridge_main_road",
+        "mode": "geographic-flat-terrain",
+        "placementId": "island.bridge.main.road",
+        "position": [
+          -469.07137415837497,
+          0,
+          -469.0902528287843
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 15320,
+        "bounds": {
+          "min": [
+            -193.35295985173434,
+            0,
+            -218.0919160367921
+          ],
+          "max": [
+            193.35294224787503,
+            23.86974334716797,
+            218.09193711262196
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -193.3529510195839,
+            0,
+            -218.09191620580242
+          ],
+          "max": [
+            193.3529510195839,
+            23.86974334716797,
+            218.09191620580242
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "36883973-dfa5-4332-aeda-90c89643f4c5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "28dc5b86-d41a-48be-829f-571cdc9375ec",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "64012cbf-d2bf-4afc-a9ed-8c92ded00aa8"
+        },
+        "loads": [
+          "molen.worldgen.structure.island_bridge_main_road"
+        ],
+        "selectionBounds": [
+          24.116153060611772,
+          56.93095714174922,
+          24.131599671388233,
+          56.93938462141622
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "island.bridge.main.road"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 15322
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:a0ccd5b1db35ab74e2c47cbc5f1064726afea638903cabd79df20aff03e30ed6",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.island_bridge_main_road",
+        "mode": "geographic-flat-terrain",
+        "placementId": "island.bridge.main.road",
+        "position": [
+          -469.07137415837497,
+          0,
+          -469.0902528287843
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 15320,
+        "bounds": {
+          "min": [
+            -193.35295985173434,
+            0,
+            -218.0919160367921
+          ],
+          "max": [
+            193.35294224787503,
+            23.86974334716797,
+            218.09193711262196
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -193.3529510195839,
+            0,
+            -218.09191620580242
+          ],
+          "max": [
+            193.3529510195839,
+            23.86974334716797,
+            218.09191620580242
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "36883973-dfa5-4332-aeda-90c89643f4c5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "28dc5b86-d41a-48be-829f-571cdc9375ec",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "64012cbf-d2bf-4afc-a9ed-8c92ded00aa8"
+        },
+        "loads": [
+          "molen.worldgen.structure.island_bridge_main_road"
+        ],
+        "selectionBounds": [
+          24.116153060611772,
+          56.93095714174922,
+          24.131599671388233,
+          56.93938462141622
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "island.bridge.main.road"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 15322
       }
     }
   ],
   "eviction": {
     "disposed": true,
     "liveModelGeometries": 0,
-    "liveSupportGeometries": 0,
-    "groundRestored": true,
-    "waterRestored": true
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": false,
+    "unchanged": true
   },
   "errors": [],
-  "notes": "One shared Molen material library loads each of three material graphs once for all14 real placed components. The image is this component in its assembly group, not an isolated or synthetic preview."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

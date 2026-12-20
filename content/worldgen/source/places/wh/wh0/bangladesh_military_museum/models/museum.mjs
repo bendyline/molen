@@ -13,6 +13,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import layout from '../exterior-layout.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.85 },
@@ -237,19 +238,19 @@ function build(out, detail) {
   dome(out, detail);
 }
 
-export const buildSkyline = outward(function buildSkyline(out) {
+export const buildSkyline = layered(outward(function buildSkyline(out) {
   build(out, { domeSides: 14, domeRows: 5, domeFrame: 0, arcSteps: 11, sparse: true, steps: 2 });
-});
+}));
 
-export const buildDistrict = outward(function buildDistrict(out) {
+export const buildDistrict = layered(outward(function buildDistrict(out) {
   build(out, { domeSides: 18, domeRows: 6, domeFrame: 0, arcSteps: 24, steps: 5 });
-});
+}));
 
-export const buildStreet = outward(function buildStreet(out) {
+export const buildStreet = layered(outward(function buildStreet(out) {
   build(out, { domeSides: 22, domeRows: 7, domeFrame: 0.075, arcSteps: 32, steps: 7 });
-});
+}));
 
-export const buildCloseup = outward(function buildCloseup(out) {
+export const buildCloseup = layered(outward(function buildCloseup(out) {
   build(out, {
     domeSides: 30,
     domeRows: 9,
@@ -257,4 +258,4 @@ export const buildCloseup = outward(function buildCloseup(out) {
     arcSteps: 48,
     steps: 8,
   });
-});
+}));

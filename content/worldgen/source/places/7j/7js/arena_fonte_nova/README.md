@@ -16,7 +16,7 @@ Specific renovated Arena Fonte Nova: continuous oval pale membrane roof/closed u
 
 ## Model and axes
 
-60,814 triangles; 182,442 vertices; 4 material groups; 7,300,632 bytes. Native bounds: -113.796, -7.137, -131.712 to 113.637, 53.060, 176.558. Source hash: `sha256:c99bd8652e3fdffc98ceebe62996ae135c6c7b4166730d119e064164968e1658`.
+60,936 triangles; 182,808 vertices; 4 material groups; 7,315,272 bytes. Native bounds: -113.796, -7.137, -131.712 to 113.637, 53.060, 176.558. Source hash: `sha256:749f4326cc47753e40c69717c8135927a112e8ffc63cb4555b5f51e326451ffd`.
 
 {"x":"east","y":"up","z":"south"}
 

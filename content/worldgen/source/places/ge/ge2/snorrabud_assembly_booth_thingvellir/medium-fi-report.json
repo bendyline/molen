@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:88e74e60ea98dbe83f6ac18e4aabd0c65b868609f25a418d265de1a5c4e78640",
   "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:80f9332c878121d4280d6fe529518a39faf8753440f8b903fde93e2ca8d13346",
+      "hash": "sha256:148fe1e72758b98b43ed89c800e543d41248c5f0b30b4f1368bc9dae8d058b1b",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -152,7 +159,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ee3d2e82ab74ae9cd4460a7522cd1093acbdb28bbef371f1ead521864e717243",
+      "hash": "sha256:32cafb5a59d1bc140f1728b688cf6ae0ac8883b1dcb00f8ac870fa219a3a690f",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -200,7 +207,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d38f59396aa7e7e04c57b1fe4f086160c53208429884403847b5fc785ca740e8",
+      "hash": "sha256:6cc5687dcc8af8562d8c8777f299f8094b136dffdee9acca1220307f71da5db0",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -248,7 +255,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5c65a892dc8b6c4d826657923c45564d32bb04e90137c12dfdd5b77e27bb5fde",
+      "hash": "sha256:3f3addcc1855fc07697f6aa48479b598ef301301b60f4f682773cfc36998a9e0",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -296,7 +303,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:48bfbb812f4b22fe7d84d7721a5db91537785ea62c9794b61c1116fadd179a84",
+      "hash": "sha256:bd066c71aa35bca8c58661e3f9c35988a8801dbf27fbf311c3dbe5ec039b48ef",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e32abb0634c9caef35e1aebfe0d929bdc88d247cdaf70633b7eae2fb51c45dc7",
+      "hash": "sha256:9e5ed4c3dd59c61254a4bf0e57965e8051e1e5eb030bc840a8578d10b0be3e89",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -392,7 +399,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3450a26251da20dc1b61f93c799dca84ad8ad6f3dd594384bd6827441d8601f8",
+      "hash": "sha256:ee3155b9445d4fec7666a14ab0fae937997f742e777e61fbc252df8d02521d52",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -440,7 +447,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:aeba8446496c0340b121691b8bdaf159f25974c749e7a60272158219a6f834ce",
+      "hash": "sha256:6f6bb872c2956773358d4467f2fa1a8d5c9f165641a1d14074fd948649780939",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -488,7 +495,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:07f1eda83744d415a68f2f54f3cbd76017795906c8d8b334255e8d205cc83a84",
+      "hash": "sha256:6b3ce802eb94eaac8a6ea6fa7dc0ea1528cf41ef52b214f2babecca95f8db07f",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -536,7 +543,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cf0a9cccb2e7b7749a564904cb536df3653b32839e7d70092740a895c4d37d86",
+      "hash": "sha256:743436a9e6e75db021b15871e57aa6ce3eeade9ca8dc9cecf83dc061917392c8",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:911e5c47c9e1a41f4c703f351959255adc24613e304173adcdc589047cf60998",
+      "hash": "sha256:295722b4b21d2b90600ccf82dd251d21a96f8545cb61ba13f27a620d94070099",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -632,7 +639,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8bfc0cf3a59ff78698077bdff667b0f92989b12e65facd31501af1e2846502f8",
+      "hash": "sha256:1c4d504b659fd217f37736a08ba43693b8e61a03fb25baf1afd8170c7b64eee9",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -680,7 +687,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a57ab5a2557cd328ca97c9135c074f98068a1b54cd022b0f3ff3f93953462c2e",
+      "hash": "sha256:ef0e0d085b5c13fd5c2e87a877005216296613fa80d0f42618f97b462bde604a",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -728,7 +735,7 @@
     },
     {
       "path": "medium-fi/two-low-booth-remains-above-the-valley.png",
-      "hash": "sha256:90a106c0a5a56677b5c22a8e241605344d321b8b582ded2ca5bc56714b7fe101",
+      "hash": "sha256:136a62ec6cf7a4ac37d4ae5095264c9f7f0ff473858f246490f056c72d0d7828",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -776,7 +783,7 @@
     },
     {
       "path": "medium-fi/weathered-turf-and-the-open-depressions.png",
-      "hash": "sha256:a0160a560695c946f8c12f1495eae53e3337b9124918dfae626778d6139d57cf",
+      "hash": "sha256:0b651c09245749f6d8003923ba5bb218cef4449d61f5776db69498a19f8086c8",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/mapped-booth-plan-and-timber-path.png",
-      "hash": "sha256:99039f831c07b40e098561f5e92ee2513c2542943e49c08a3813c814aeaaff2a",
+      "hash": "sha256:6bfeba3b1739b2f024421046c70009d879dd0f62020dc65ef50a2eb790d109ee",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -872,7 +879,7 @@
     },
     {
       "path": "medium-fi/present-ruin-shape-from-the-southwest.png",
-      "hash": "sha256:ed4d6e0231fc361a008bb1ba49b44bc878c9c9f1468276ae9b8ad701e71cbc73",
+      "hash": "sha256:a4c147ab115ba9ae4c28f09c59441862ac40e72ff87b16d6ea7d7707499c0485",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -920,7 +927,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8b6bfb5a09e3220cbe70e2806eaeaa1cd98417e338677336ec6f0676d8e3c00b",
+      "hash": "sha256:21c7b9de566ff0a67802233f145f4cd88aea3ccd6eee4d3e2b32dd5715039a74",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -968,7 +975,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e32abb0634c9caef35e1aebfe0d929bdc88d247cdaf70633b7eae2fb51c45dc7",
+      "hash": "sha256:9e5ed4c3dd59c61254a4bf0e57965e8051e1e5eb030bc840a8578d10b0be3e89",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -1016,7 +1023,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8a3dc88ce036b1388a10b2686792ec6c48a692812670e62bad872da97b8e4f74",
+      "hash": "sha256:c63f02a174da87c47043872c57613cd5d2f185069289002d00f9e00fa85465d4",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fcb8080b331d2b95795b5ad1f0236013996e3a808b45969c72bb82115e3330b5",
+      "hash": "sha256:274fa3861fe9379f1adeca6d257a3788aa0c6ea08ec180d73080119b78d3d563",
       "state": {
         "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
         "runtimeHash": "sha256:4776d51a7ef91cdd1c0d30718d3ce4cc132eb50cc82ddb6a332d1602be9c5f98",

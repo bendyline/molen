@@ -12,4 +12,4 @@ Exterior of the identified historic church, excluding separate parish and office
 
 Unpublished stack and roof heights are estimated from the mapped plan and verified photographs.
 
-Build: `node content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/models/generate-trinity-episcopal-cathedral-san-jose-california.mjs`. Add `--check` to verify exact regeneration. 8479 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/models/generate-trinity-episcopal-cathedral-san-jose-california.mjs`. Add `--check` to verify exact regeneration. 8497 triangles; 6 materials; no embedded photographs.

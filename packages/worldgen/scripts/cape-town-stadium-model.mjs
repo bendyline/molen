@@ -1,8 +1,11 @@
 /** Cape Town's glass cable-wheel, silver veil, three-tier bowl and raised entry podium. */
+
 import { readFileSync } from 'node:fs';
 import { beam } from './authored-structure-mesh.mjs';
 import { capePlan } from './cape-town-plan.mjs';
+import { layered } from './layered-faces.mjs';
 import { transformed } from './lighthouse-models.mjs';
+import { outward } from './outward-faces.mjs';
 import { chair, face } from './stadium-models.mjs';
 import { box, tube, tubePath } from './structure-mesh.mjs';
 
@@ -756,17 +759,41 @@ function buildCapeTownRuntime(out, tier) {
   }
 }
 
-export const buildCapeTownSkyline = (out) => buildCapeTownRuntime(out, 0);
-export const buildCapeTownDistrict = (out) => buildCapeTownRuntime(out, 1);
-export const buildCapeTownStreet = (out) => buildCapeTownRuntime(out, 2);
-export const buildCapeTownCloseup = (out) => buildCapeTownRuntime(out, 3);
+export const buildCapeTownSkyline = layered(
+  outward((out) => buildCapeTownRuntime(out, 0), {
+    grade: -11,
+    open: ['veil', 'acrylic'],
+    maxTriangles: 1000,
+  }),
+);
+export const buildCapeTownDistrict = layered(
+  outward((out) => buildCapeTownRuntime(out, 1), {
+    grade: -11,
+    open: ['veil', 'acrylic'],
+    maxTriangles: 4000,
+  }),
+);
+export const buildCapeTownStreet = layered(
+  outward((out) => buildCapeTownRuntime(out, 2), {
+    grade: -11,
+    open: ['veil', 'acrylic'],
+    maxTriangles: 16000,
+  }),
+);
+export const buildCapeTownCloseup = layered(
+  outward((out) => buildCapeTownRuntime(out, 3), {
+    grade: -11,
+    open: ['veil', 'acrylic'],
+    maxTriangles: 64000,
+  }),
+);
 
 export const capeTownStudy = {
   id: 'cape_town_stadium',
   key: 'cape_town_stadium',
   wikidataId: 'Q173559',
   title: 'Cape Town Stadium',
-  build: buildCapeTown,
+  build: layered(buildCapeTown),
   metricTriangleUv: true,
   smoothNormalSlots: ['trim', 'foundation', 'roof'],
   size: [450, 50, 435],

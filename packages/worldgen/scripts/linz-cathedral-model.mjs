@@ -9,7 +9,11 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -891,6 +895,9 @@ function build(out, d) {
     hip(cut, R(14, z < 0 ? -27 : 17, 33, z < 0 ? -16.5 : 27), 19, 24);
     hip(cut, R(-61, z < 0 ? -26 : 8.3, -46, z < 0 ? -9 : 25), 19, 25);
   }
+  // The flat strips between the transept and the choir chapels. They belong to the body's roof above, but
+  // that is one wide sheet under all the others, and what shows of it here was taken for its underside.
+  for (const z of [-32, 16.4]) cap(face, R(11, z, 14, z + 15.6), 19.015, 'roof');
   hip(cut, plans.eastLower, 19, 27);
   // The small mapped western part stays a low enclosure,not swallowed by the19m body.
   if (d >= 1) {
@@ -965,10 +972,22 @@ function build(out, d) {
     }
   }
 }
-export const buildLinzCathedralSkyline = outward((o) => build(o, 0), { grade: -2 }),
-  buildLinzCathedralDistrict = outward((o) => build(o, 1), { grade: -2 }),
-  buildLinzCathedralStreet = outward((o) => build(o, 2), { grade: -2 }),
-  buildLinzCathedralCloseup = outward((o) => build(o, 3), { grade: -2 });
+export const buildLinzCathedralSkyline = layered(
+    outward((o) => build(o, 0), { grade: -2 }),
+    { over: LAYERS },
+  ),
+  buildLinzCathedralDistrict = layered(
+    outward((o) => build(o, 1), { grade: -2 }),
+    { over: LAYERS },
+  ),
+  buildLinzCathedralStreet = layered(
+    outward((o) => build(o, 2), { grade: -2 }),
+    { over: LAYERS },
+  ),
+  buildLinzCathedralCloseup = layered(
+    outward((o) => build(o, 3), { grade: -2 }),
+    { over: LAYERS },
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const linzCathedralStudy = {
   id: 'new_cathedral_linz',
@@ -979,7 +998,10 @@ export const linzCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: outward((o) => build(o, 4), { grade: -2 }),
+  build: layered(
+    outward((o) => build(o, 4), { grade: -2 }),
+    { over: LAYERS },
+  ),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

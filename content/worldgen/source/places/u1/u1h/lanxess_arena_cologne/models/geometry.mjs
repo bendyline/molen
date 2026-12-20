@@ -8,6 +8,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from './site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   granite: { slot: 'foundation', graph: 'stone_granite', roughness: 0.95 },
@@ -299,7 +300,7 @@ function build(out, detail) {
   canopy(out, detail);
   archSteel(out, detail);
 }
-export const buildSkyline = (out) => build(out, 'skyline');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildStreet = (out) => build(out, 'street');
-export const buildCloseup = (out) => build(out, 'closeup');
+export const buildSkyline = layered((out) => build(out, 'skyline'));
+export const buildDistrict = layered((out) => build(out, 'district'));
+export const buildStreet = layered((out) => build(out, 'street'));
+export const buildCloseup = layered((out) => build(out, 'closeup'));

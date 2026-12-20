@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.winter_palace_hotel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.winter_palace_hotel",
-    "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae"
+    "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48"
   },
-  "sourceHash": "sha256:9f6b4e903601400690ec282b5ea3cb843551a3a12dd564ca66c18d92711ba36e",
-  "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:548191bbd2e07a34f0b0aad46a7b904174153a5f0fa138e6ecec2e1fb781d653",
+  "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
-      "bytes": 64504,
-      "gzipBytes": 15451,
-      "triangles": 760,
-      "cpuBytes": 58272,
-      "gpuBytes": 58272,
+      "hash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
+      "bytes": 78668,
+      "gzipBytes": 18451,
+      "triangles": 948,
+      "cpuBytes": 72432,
+      "gpuBytes": 72432,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:596d925c058b903ea175a1393e8a18310ac7626927b44d3b9f4c5c64f5e9542e",
-      "bytes": 247208,
-      "gzipBytes": 55204,
-      "triangles": 3131,
-      "cpuBytes": 240944,
-      "gpuBytes": 240944,
+      "hash": "sha256:45f13209727a6dc1e05c01c03f73e9f1011bc9c1d1784e4d8b60a119bf0d6efd",
+      "bytes": 309932,
+      "gzipBytes": 71638,
+      "triangles": 3949,
+      "cpuBytes": 303668,
+      "gpuBytes": 303668,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:19f14994b3d9354dc15b5373a54118385163d99e8f538b75300f85871e9cc114",
-      "bytes": 1041056,
-      "gzipBytes": 249868,
-      "triangles": 13476,
-      "cpuBytes": 1033560,
-      "gpuBytes": 1033560,
+      "hash": "sha256:8cd58cdc6fcdf0ccff720d12fc81840e57fd976f0f0f79843eee2d2098c42c78",
+      "bytes": 1231800,
+      "gzipBytes": 299243,
+      "triangles": 15962,
+      "cpuBytes": 1224300,
+      "gpuBytes": 1224300,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
-      "bytes": 2575312,
-      "gzipBytes": 565606,
-      "triangles": 34198,
-      "cpuBytes": 2567796,
-      "gpuBytes": 2567796,
+      "hash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
+      "bytes": 2971488,
+      "gzipBytes": 664534,
+      "triangles": 39345,
+      "cpuBytes": 2963972,
+      "gpuBytes": 2963972,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c8e1daf275914e21161a8977f0d82f576460eed1f0714c45002064c6f8248b00",
+      "hash": "sha256:85990b6662c7347cb994bbe393a465393cf200e745291b900918bed1558ce783",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e416f45025f1801ce98b27ccd386b84bc9a9ecff86d4c55fceeaf68e31a929fe",
+      "hash": "sha256:3bc548b9073b5b4815a3cf3723cfcf1242563fdfd23118dbb8533ef87ce14096",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4d121be13a736ee3758d65096441fc0751b9d8162383b700acdba5fd606a5286",
+      "hash": "sha256:ab0f6b45c4162ca97b7c94d0eeb99e9524a4be9bb3a634f88f27caa5ed065be7",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a28290ae0d8374d82b95fbe70a1f7f8574dce2ac009e0b5e317e2c235d6c7ca9",
+      "hash": "sha256:3dfdfae96ff33abd33fd95d417e9c5725de307db608160c4c2212bb80657f1e5",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:689db3ac226c16a44041088d4c268ef3fd9d48f5e000e921c3831e53ecb0ec75",
+      "hash": "sha256:b01dabe608aca611efe261efe658c40b7841e0d69032173149b5275754b3fe71",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:596d925c058b903ea175a1393e8a18310ac7626927b44d3b9f4c5c64f5e9542e",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:45f13209727a6dc1e05c01c03f73e9f1011bc9c1d1784e4d8b60a119bf0d6efd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 54373,
+        "triangles": 55191,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:dceaae8d3d45e6d4436ede5e6a1e7b064ee8c41d5413eef793de1cc9622f132c",
+      "hash": "sha256:67acc8a6b3248c2d9a99974b7cb4d45f590463ddadac397d5b58b85fd21a06ee",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:596d925c058b903ea175a1393e8a18310ac7626927b44d3b9f4c5c64f5e9542e",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:45f13209727a6dc1e05c01c03f73e9f1011bc9c1d1784e4d8b60a119bf0d6efd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54373,
+        "triangles": 55191,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:369df42af349483d34ea845c091e2afe7681679bb5517bd76f924caaa5036b59",
+      "hash": "sha256:3a17d65e9631b574acb2f45323877d98f55756cf6d10ca8314ac115191d8334b",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:596d925c058b903ea175a1393e8a18310ac7626927b44d3b9f4c5c64f5e9542e",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:45f13209727a6dc1e05c01c03f73e9f1011bc9c1d1784e4d8b60a119bf0d6efd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 54373,
+        "triangles": 55191,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:37346fb2b158cbcf9595e2f39cc7c704de67a9b51e7287324beae4ed42dec320",
+      "hash": "sha256:23e074bc63c43b3315956803f4764568727120a4955ff0c1bf331dc7a4cfff1b",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:596d925c058b903ea175a1393e8a18310ac7626927b44d3b9f4c5c64f5e9542e",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:45f13209727a6dc1e05c01c03f73e9f1011bc9c1d1784e4d8b60a119bf0d6efd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54373,
+        "triangles": 55191,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5e253ccb21b4cac0eb120dcf774fb49e07e0f2ad560ee825552c1fd42a14d092",
+      "hash": "sha256:66ff36e32ca4a1a3433622d20552608e873f9938c6a1a839d4704e38498373bc",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 52002,
+        "triangles": 52190,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:64d2fc5099a0b7b54436f0ead3a6713f6b79738b8225d6ad0f0231d4d2b764df",
+      "hash": "sha256:304c40a5f0fef0a0707bff388e86e1bd43a8cab956f65628c48530297c0d9d27",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52002,
+        "triangles": 52190,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b7fe0237cd9250bb2a49ce31767441542913698c950541619f13439f954689c7",
+      "hash": "sha256:eb279e964d3bed832c4144e6181dd561f6509f333d7d0dc2848474fd4e5fbd02",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 52002,
+        "triangles": 52190,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d4b28c59cf1676190c538a602cb62bb5979d62de977ac4cad6b795c2b5df8dff",
+      "hash": "sha256:0803d892c19a1955a7a105bed3a30b8c7d97e93df3c875652717840463510426",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52002,
+        "triangles": 52190,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:757ea8111ce21be8ebdf3587e6548c37e92701574db14cfca34a2a1ff8f22dd8",
+      "hash": "sha256:048e70cfcb9934c0f64a97af23af834fee7336d1bd035f63891b04d481c587b6",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 45762,
+        "triangles": 45950,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nile-front.png",
-      "hash": "sha256:d5648838b57174e33745690348e4730782b54309ec49282a9a0ba88dbe9ebe37",
+      "hash": "sha256:ac2a625695dba57d15d3ee6d094fa4ffc8a5e31e302f6535191db047f086ff4f",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/double-stair.png",
-      "hash": "sha256:337c0de994ed196468768d1b30f0af3ef4e4db77948790924e621c54b741e971",
+      "hash": "sha256:d905c97d46e2828f54071470f217213f8caec5ddb4400d3b73f49d11171d4e65",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-range.png",
-      "hash": "sha256:f19174cc74953c7d2f461a66887999a0e4868393c8d54f3724c6a0fd9d16af19",
+      "hash": "sha256:c3f4be794de58b51dc0c143159b9b05dcca44bae11670cec1ac9c9d10aa5833d",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/winter-palace-hotel-skyline.png",
-      "hash": "sha256:8f21a76d8b8f83664f3d6f476287519480d3ea59171eafdede91692fe192ade5",
+      "hash": "sha256:41161353a5496a3efdfb3a5706559748a94af8d9571005b0c8da35647b490739",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52002,
+        "triangles": 52190,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/winter-palace-hotel-district.png",
-      "hash": "sha256:36073205e7326488abf13dc803de3a24bef82a52407c4e27ccd60c9404e78915",
+      "hash": "sha256:328912fca20c345c4dcf5c5130302510b2f715cdb79879a0fab8b56c114f6ec0",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:596d925c058b903ea175a1393e8a18310ac7626927b44d3b9f4c5c64f5e9542e",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:45f13209727a6dc1e05c01c03f73e9f1011bc9c1d1784e4d8b60a119bf0d6efd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54373,
+        "triangles": 55191,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/winter-palace-hotel-street.png",
-      "hash": "sha256:97b477b44f4df178cb788b77120bc116549539949f676c8c893f4585299cc830",
+      "hash": "sha256:680305fed78a60bfed0544429f7372ac445418b0c1153b00f0dee83dce370025",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:19f14994b3d9354dc15b5373a54118385163d99e8f538b75300f85871e9cc114",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:8cd58cdc6fcdf0ccff720d12fc81840e57fd976f0f0f79843eee2d2098c42c78",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64718,
+        "triangles": 67204,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/winter-palace-hotel-closeup.png",
-      "hash": "sha256:5d85501bf941ccf389cdd40b21ee29d031070b50fef37dc51476f98f7dfcddcb",
+      "hash": "sha256:dd03526feaa0056687c70b29ae932a24e272f78f92f971625c166aaab97c3f7a",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:36be5b048d097def8b57ab06777feb323025fefdd50f5f967e0bd1dc82dc7ffb",
+      "hash": "sha256:0c85d720ac17b09d1ea1e64360753456e8c489e12f6e6847c8f798995e2d7ce9",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:581a60d763b6b2537dc1ffd4021d1fd79e220391a0fe2103563ee9f92099bc17",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:b70c8d4a83e4a635a3794bd21cca47722cd9645b67e22f1d0e645c46de42af84",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52002,
+        "triangles": 52190,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:dceaae8d3d45e6d4436ede5e6a1e7b064ee8c41d5413eef793de1cc9622f132c",
+      "hash": "sha256:67acc8a6b3248c2d9a99974b7cb4d45f590463ddadac397d5b58b85fd21a06ee",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:596d925c058b903ea175a1393e8a18310ac7626927b44d3b9f4c5c64f5e9542e",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:45f13209727a6dc1e05c01c03f73e9f1011bc9c1d1784e4d8b60a119bf0d6efd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54373,
+        "triangles": 55191,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b9d7d213f6c88e103fa8f375ab1df6960e1c17e83ca369aaa34518f47334d865",
+      "hash": "sha256:5a7d560c34d97405f90d22ad6eecc631f231856992386ac0de741e69a366ad59",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:19f14994b3d9354dc15b5373a54118385163d99e8f538b75300f85871e9cc114",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:8cd58cdc6fcdf0ccff720d12fc81840e57fd976f0f0f79843eee2d2098c42c78",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64718,
+        "triangles": 67204,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:93998b8fcc67cf078f21354a2cee41dd440dbc69655e03f3f464297983546008",
+      "hash": "sha256:ebf041b3f3ad7cf5052e406601437686f787b43e6ad3756992ad8f9565e7f846",
       "state": {
         "assetId": "molen.worldgen.structure.winter_palace_hotel",
-        "runtimeHash": "sha256:b503be6630c6d5210a7daac323d9a217ede831ffa3c3c8bbad8d1be6cd483cae",
-        "lodHash": "sha256:86ec2e14b26a49172d7e1b470ba1562f3d2b994c02c63b2a970a773d62793712",
+        "runtimeHash": "sha256:9f51726eedd038d3b9facfb34889ef406c393c2809b9d6972d235a44a5162c48",
+        "lodHash": "sha256:2e5081195115fa8a981aa9524c4a7040293dbefbfc91c22d43f38173a5b5d7d2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 85440,
+        "triangles": 90587,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/winter_palace_hotel/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

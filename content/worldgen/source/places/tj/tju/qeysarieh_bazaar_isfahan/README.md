@@ -20,4 +20,4 @@ Exactly one already-clearedpublishedQuallaCoste1840engraving, originalnativeSHA1
 
 IndividualQeysariehbuilding/actualplacement; wholeGrandBazaar2kmroute/courtcollection remainsunfinished. No whole-cityslab or core-only parentcompletion. Dated2026approximatepreview/currentWorldEligiblefalse. FourLODskeepfullnativeplan/allcourts/entirephysicalbody, mainportalopening andhallvault/oculi; smallerrecess/rib/trimdetails reduce atdistance.
 
-Build: `node content/worldgen/source/places/tj/tju/qeysarieh_bazaar_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 16836 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tju/qeysarieh_bazaar_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 16921 triangles; 5 materials; no embedded photographs.

@@ -28,4 +28,4 @@ Masonry bank/sluice returns remain open; stone course treatment authored from pr
 
 Pregeometry source-map coarse outlines remain unchanged; actual narrow physical openings will come from final mesh footprints, not a broad terrain pad.
 
-Build: `node content/worldgen/source/places/t4/t48/marib_dam/models/generate-marib.mjs`. Add `--check` to verify exact regeneration. 21812 triangles; 2 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/t4/t48/marib_dam/models/generate-marib.mjs`. Add `--check` to verify exact regeneration. 21821 triangles; 2 materials; no embedded photographs.

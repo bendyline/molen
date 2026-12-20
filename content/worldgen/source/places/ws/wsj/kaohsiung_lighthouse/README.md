@@ -20,4 +20,4 @@ Independent museum683896246/signal891000539/fort/other detached compound buildin
 
 Independent256m129x129field/all16641values/two raw tilebytes frozen before geometry and unchanged.40.3312m provider-relative approach datum/absolute-357.0477..43.6849m contains implausible coastal composite pits, not bathymetry/foundation control; official58.2m light elevation and native50m landmark heights not terrain-fit constraints. Portable/shared/context flat fixtures separate; ordinary native preview/replaceFootprint=false, true hilltop entry grade and host contact unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=kaohsiung_lighthouse`. Add `--check` to verify exact regeneration. 9648 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=kaohsiung_lighthouse`. Add `--check` to verify exact regeneration. 9445 triangles; 5 materials; no embedded photographs.

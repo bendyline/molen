@@ -12,4 +12,4 @@ This placement is the main Tam Bảo hall. The surrounding entrance structures, 
 
 Rear subdivision, roof height, roof sculptures and the platform profile are approximate.
 
-Build: `node content/worldgen/source/places/w7/w7e/thien_tru_pagoda/models/generate-thien-tru-pagoda.mjs`. Add `--check` to verify exact regeneration. 3906 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w7/w7e/thien_tru_pagoda/models/generate-thien-tru-pagoda.mjs`. Add `--check` to verify exact regeneration. 4114 triangles; 6 materials; no embedded photographs.

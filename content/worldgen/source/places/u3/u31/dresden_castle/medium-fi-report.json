@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.dresden_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.dresden_castle",
-    "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98"
+    "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d"
   },
-  "sourceHash": "sha256:c6341b53aae32af7bc15cdc6159b7bfd5d0ab114bb7364808834fa4088c315d4",
-  "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:46529ce55d0a0ff60e9c5a7ca6bf81ae46bfaa68bd208585b3f4af292a92d92c",
+  "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c8948d9a4cdbaaf13242c030527542d116c4d3f1462b5db5716a46b70bcbb99f",
-      "bytes": 76536,
-      "gzipBytes": 19958,
-      "triangles": 987,
-      "cpuBytes": 75116,
-      "gpuBytes": 75116,
+      "hash": "sha256:755111bb970644ac5ba369c50ad9b87ab78213c10235f4878a0c0326f3660abf",
+      "bytes": 82412,
+      "gzipBytes": 23578,
+      "triangles": 1000,
+      "cpuBytes": 76276,
+      "gpuBytes": 76276,
       "errorMeters": 3,
-      "drawCalls": 1
+      "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:42552c41423b80009b82c201ca3eff2ca6ec2d2af5768766983faf806670ae78",
-      "bytes": 166240,
-      "gzipBytes": 42594,
-      "triangles": 2079,
-      "cpuBytes": 158996,
-      "gpuBytes": 158996,
+      "hash": "sha256:00954ed937a191c202bb8aa2479da66f818dac5e3b50a44e56e038ccb7939667",
+      "bytes": 215216,
+      "gzipBytes": 54728,
+      "triangles": 2740,
+      "cpuBytes": 207964,
+      "gpuBytes": 207964,
       "errorMeters": 3,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:87de807636bdda78d57a908a78ada24b7c3cdbc4e66c8ad04d7d15a310e8e7d4",
-      "bytes": 1011040,
-      "gzipBytes": 265133,
-      "triangles": 13452,
-      "cpuBytes": 1001560,
-      "gpuBytes": 1001560,
+      "hash": "sha256:5909d2bdf285716e31004c6b9c43015e44faee0ccb28d16fc1856e0c02cbfa0b",
+      "bytes": 1201576,
+      "gzipBytes": 322891,
+      "triangles": 15996,
+      "cpuBytes": 1192076,
+      "gpuBytes": 1192076,
       "errorMeters": 1.5,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
-      "bytes": 7341176,
-      "gzipBytes": 1625674,
-      "triangles": 61144,
-      "cpuBytes": 7337280,
-      "gpuBytes": 7337280,
+      "hash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
+      "bytes": 7682940,
+      "gzipBytes": 1766890,
+      "triangles": 63992,
+      "cpuBytes": 7679040,
+      "gpuBytes": 7679040,
       "errorMeters": 0,
       "drawCalls": 8
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a84c42434de04513fef565832c45ca23af2c050e01d5299a23bceb3af9a7aef0",
+      "hash": "sha256:c16e95c69de38e5c1ed129b41097abadbb8e5c142c7c4c18755bd6eade5ae623",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -132,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:32dfefea819d4b3e1867f777d7d93aa1c4ee402f3941ed37aad9bfad89f74920",
+      "hash": "sha256:5b4f4956a5b8070ff52b6350cbac8634f57888730996afb502d28351c23b9bab",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -175,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:377c6239b71bbc77a9f36254bb60fb798b02c9bf4c7b765934e966deb7853a76",
+      "hash": "sha256:429394a33984fef9ecc801ca5b4b4efc8e820cc03c4e50ced4ffc02d9b87c3ec",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -218,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:39ca38b62ccc5161e4b971b73db4a4332ae35f542b855d258ae2433fcceda0c1",
+      "hash": "sha256:e522d0e6287cb4aaa13ec4b6b28c44dc767540e3b9e05da4e773fa0714c667ff",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -261,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c2b927e0832b2ac565dc6db048cd53354788a5dc1fcd4bdbc34d0ec878a41c24",
+      "hash": "sha256:559af7599c84d989e441abde40e19f9a639461736bec9a82e4da4b0289171cac",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:42552c41423b80009b82c201ca3eff2ca6ec2d2af5768766983faf806670ae78",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:00954ed937a191c202bb8aa2479da66f818dac5e3b50a44e56e038ccb7939667",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 108717,
+        "triangles": 109378,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -304,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7dbf7b6fbb44354277c679c3111020d7801d50937d7ef2ae3d7642550b23bec8",
+      "hash": "sha256:d772b2a745732960af0c9d53459bec0b58b30373cb6b6d514e4b29713e186a91",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:42552c41423b80009b82c201ca3eff2ca6ec2d2af5768766983faf806670ae78",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:00954ed937a191c202bb8aa2479da66f818dac5e3b50a44e56e038ccb7939667",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 108717,
+        "triangles": 109378,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -347,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a4a3230288e159cc5fed8c63569eda6f0f1c9d4d1a7a50436f817b77bdc0a212",
+      "hash": "sha256:99398f676945b347aef0a3b69acbba2d99ba6d028ef6e4b410c72693a25d1280",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:42552c41423b80009b82c201ca3eff2ca6ec2d2af5768766983faf806670ae78",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:00954ed937a191c202bb8aa2479da66f818dac5e3b50a44e56e038ccb7939667",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 108717,
+        "triangles": 109378,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -390,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:29eaef03a3a7546262a2573a07588c708acac66e1576f4ee92c3d8c5668f0183",
+      "hash": "sha256:7681af551e29fa9728a860a4e270ab0f0d1c4d478c9d83162825f58f6637a825",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:42552c41423b80009b82c201ca3eff2ca6ec2d2af5768766983faf806670ae78",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:00954ed937a191c202bb8aa2479da66f818dac5e3b50a44e56e038ccb7939667",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 108717,
+        "triangles": 109378,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -433,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:56ffb8dab3ac357cd428ba225d20f5c6ba2460cf32b4c26c5b3b3ca911fffdda",
+      "hash": "sha256:8a2b542ea1468056225e9daf774ec65fd6a89418ad84d63e4465bd9eba6eba1b",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:c8948d9a4cdbaaf13242c030527542d116c4d3f1462b5db5716a46b70bcbb99f",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:755111bb970644ac5ba369c50ad9b87ab78213c10235f4878a0c0326f3660abf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 107581,
+        "drawCalls": 12,
+        "triangles": 107638,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -476,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:09fb44c55c12afa0af8314ee6855444725ae92b7bb4e2b66aa39e5407ac9cb9b",
+      "hash": "sha256:b117f2b6c63ad59c5a54c97e4623c833ec13f7a64e1bb8a3e0ff501d66d357cf",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:c8948d9a4cdbaaf13242c030527542d116c4d3f1462b5db5716a46b70bcbb99f",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:755111bb970644ac5ba369c50ad9b87ab78213c10235f4878a0c0326f3660abf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 107581,
+        "drawCalls": 12,
+        "triangles": 107638,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -519,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:eccdde65a0572cebb344c2b3322d918f15c192fff61b3c865dd7fdf5d1bb7006",
+      "hash": "sha256:f4de5ca0eb7dc7add50244d3490ace00bb9ee585723810d3ac30871c6c8b1c0b",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:c8948d9a4cdbaaf13242c030527542d116c4d3f1462b5db5716a46b70bcbb99f",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:755111bb970644ac5ba369c50ad9b87ab78213c10235f4878a0c0326f3660abf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 107581,
+        "drawCalls": 12,
+        "triangles": 107638,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -562,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ec0b906c41c4e9bf6f1b08e9724c8a1a19053dc25739f0d19f2e9bec93c1c294",
+      "hash": "sha256:739ebeebc989d12ba5bfd5dc1aec84fc8913b350d30f0f4062cabf028a8fd30f",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:c8948d9a4cdbaaf13242c030527542d116c4d3f1462b5db5716a46b70bcbb99f",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:755111bb970644ac5ba369c50ad9b87ab78213c10235f4878a0c0326f3660abf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 107581,
+        "drawCalls": 12,
+        "triangles": 107638,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -605,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0655773ce0b9a575755aeabb75f12dd1715cbfa10513ebca64b11d7aaa462737",
+      "hash": "sha256:959e87dd93f9ecc4750a0ca10e1063bcca82e97529510a7b7603781cec6024a8",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:c8948d9a4cdbaaf13242c030527542d116c4d3f1462b5db5716a46b70bcbb99f",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:755111bb970644ac5ba369c50ad9b87ab78213c10235f4878a0c0326f3660abf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
-        "triangles": 101341,
+        "drawCalls": 7,
+        "triangles": 101354,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -648,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-front.png",
-      "hash": "sha256:9db2142aae5ed478354f3098c05810c8e8fe83625d9f78f96bab6922941b3b81",
+      "hash": "sha256:e5e324cba1680efe91c210218a75dd20a84b9ffd2e82d63087694ade1813a259",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -691,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/great-court.png",
-      "hash": "sha256:3e31e342d2bdc2360d7505f5966a65716001e084b261b75dca42f9d2c5701c85",
+      "hash": "sha256:c87492c690b5a0085a96877bf4f5c08d60fc91dc01960ab5c7a711a864c92239",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -734,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/small-court.png",
-      "hash": "sha256:769e4f358603fd410a9481b3e95c887b8185ae5c825c4925629e34f65531fc26",
+      "hash": "sha256:09000fd6d69c342f03b50cd2360b424e68f92a981cd7b91d83bdf839bb9ac1c1",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -777,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hausmann-lantern.png",
-      "hash": "sha256:6962d02707e4812e658bee9e2d844efcefa689ce56cb5f021015f11930a2f5ad",
+      "hash": "sha256:92942b44b54d58f7c14df4a37be49007f27c23b0471b46142dba29a6de48aa6c",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -820,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hausmann-profile.png",
-      "hash": "sha256:c4a3a6bda5dbbe9e7b1721bf884d523486344ba47ecfab3b4be6c937efe9aa24",
+      "hash": "sha256:d3084c5eb9f36f2999c742190f3cf32ac0684224dbe8be96d2937f28415cf253",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -863,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hausmann-clock.png",
-      "hash": "sha256:f0c70a112cbdb0383c8f59a401df62cdcb3361248900bb96eaff335f074ea273",
+      "hash": "sha256:95613f86a3c89e4e5212f2d796ce9ba988171d66b28ff9e7325457e3e3e23132",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -906,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/etfe-roof.png",
-      "hash": "sha256:ec1d8303e1dad93343f73444e58e26c6f7698a90534e4ed2e70892653feaf1d8",
+      "hash": "sha256:873d895065a15e8cedee7a9af5694a5b029a10830ef811ebe30167869a670aec",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -949,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/georgentor.png",
-      "hash": "sha256:cd0067cc0aa850c466fe63e304b53e5a6691999f46141d991af2ec218f577583",
+      "hash": "sha256:6f0cd91936f7ce86731c86973b80e37eb2e0e094d2d0b42ea07655b1f67fc2c8",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -992,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/long-arcade.png",
-      "hash": "sha256:7ee7b2bb00355163c65e178a8b3ebd4124b5f3a3d760816a0c1a8dcd1a1e0462",
+      "hash": "sha256:cb8e9a32fa49f4dcadd374f977b67a1483563b034df101f190a299a73bad69a9",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -1035,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/furstenzug-frieze.png",
-      "hash": "sha256:5a42529b2676a444f754de8af6e441e9706a14f2c935a113a53b28622e06a32a",
+      "hash": "sha256:6ebedc23152960dde6ade7ca5ebf35f8ec6c2f7c6d516ca698d320d34671cbcd",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -1078,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:83a59be5e5ff7623903dba1c348e7d56b6b63640b8c4986c16778d80ac6e7e09",
+      "hash": "sha256:95fb0844dae7dbb44a264f6e919e0e769828f462bd3ab2e183b054630a23be50",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:c8948d9a4cdbaaf13242c030527542d116c4d3f1462b5db5716a46b70bcbb99f",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:755111bb970644ac5ba369c50ad9b87ab78213c10235f4878a0c0326f3660abf",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 107581,
+        "drawCalls": 12,
+        "triangles": 107638,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -1121,23 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7dbf7b6fbb44354277c679c3111020d7801d50937d7ef2ae3d7642550b23bec8",
+      "hash": "sha256:d772b2a745732960af0c9d53459bec0b58b30373cb6b6d514e4b29713e186a91",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:42552c41423b80009b82c201ca3eff2ca6ec2d2af5768766983faf806670ae78",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:00954ed937a191c202bb8aa2479da66f818dac5e3b50a44e56e038ccb7939667",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 108717,
+        "triangles": 109378,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -1164,23 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d665af156726abe1af587134cb7bb36175e16b9db1ea0f9eed41699f2a672d21",
+      "hash": "sha256:fc8f0f8f6772a166946d6707886733ab910d722733a1f790354185346d494b01",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:87de807636bdda78d57a908a78ada24b7c3cdbc4e66c8ad04d7d15a310e8e7d4",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:5909d2bdf285716e31004c6b9c43015e44faee0ccb28d16fc1856e0c02cbfa0b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 120123,
+        "triangles": 122667,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -1207,23 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:999a0118e97e4d5cdf0c424b14f50f625ff42d70cb3c32be70f1302a8660eb5e",
+      "hash": "sha256:0c865bcfdec3bc553e75598fc3e25c0039ab80275ddcb15ebac538d3a51d9073",
       "state": {
         "assetId": "molen.worldgen.structure.dresden_castle",
-        "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
-        "lodHash": "sha256:7113964f6e3958443152f551182e37341d50af8b4e98ee3a6186820580be54c6",
+        "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+        "lodHash": "sha256:4988da3d17e8d667e820be6403bc2e169548250fc98b974283be68f0729e2688",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 169256,
+        "triangles": 172104,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u31/dresden_castle/terrain-review.terrain.json",
@@ -1250,6 +1467,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.6,
+        "reviewCenter": [
+          43.5457,
+          49.135,
+          -61.8761
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

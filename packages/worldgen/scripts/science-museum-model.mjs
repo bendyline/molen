@@ -2,8 +2,12 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildScienceMuseum } from './science-museum-geometry.mjs';
 import { MATERIAL_REPEAT_METERS } from './standard-materials.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/gc/gcp/science_museum/',
@@ -100,10 +104,10 @@ function build(out, detail) {
   };
   buildScienceMuseum(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildScienceMuseumSkyline = (o) => build(o, 0),
-  buildScienceMuseumDistrict = (o) => build(o, 1),
-  buildScienceMuseumStreet = (o) => build(o, 2),
-  buildScienceMuseumCloseup = (o) => build(o, 3);
+export const buildScienceMuseumSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildScienceMuseumDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildScienceMuseumStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildScienceMuseumCloseup = layered((o) => build(o, 3), { over: LAYERS });
 export const scienceMuseumStudy = {
   id: 'science_museum',
   key: 'science_museum',

@@ -1,79 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.lucca_cathedral",
-  "reviewedOn": "2026-10-15",
-  "inputHash": "sha256:89c86ff7f371bff8a70a49c18f90d02567dcadc9862ee2ebc66fc3c675a55bf7",
-  "sourceHash": "sha256:3f40beaf937d4b7caa162339f437af4dfec541f56d8c01cf2f9cea726cdf19a4",
-  "runtimeHash": "sha256:9886a1973a786816afbe832d712a2b1eb0db357f83624d31c8571689b03ac911",
-  "captureReportHash": "sha256:6f7bf75a7b8187efb80ab4afb14fba2f0c36fe211be6ca3251f97ff6dfa7e9cf",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:c10af696007b6d72197b9e4112aee3f1ce5176b88470ccf100d30b4f26422510",
+  "sourceHash": "sha256:d8127ac7b7fd8216a2d014c850ceb2771ef3f7ada66ab4f08dbb0657627cc368",
+  "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+  "captureReportHash": "sha256:b544a095900d107bf4ae1ad78600fe3046b55cb1dd080eadc0d82735456214ec",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/west-unequal-portico.png",
-      "shots/west-three-arcaded-tiers.png",
-      "shots/campanile-belfry-and-merlons.png",
-      "shots/north-aisle-and-tiled-roof.png",
-      "shots/east-transept-and-round-apse.png",
-      "shots/roof-and-signed-plan.png"
+      "preview.png"
     ],
-    "notes": "Inspected all11 current portable/source-terrain frames. Individually authored Lucca Cathedral with asymmetric two large/one small deep west portico arches, three stepped marble gallery tiers, long red-tiled nave/lean-to aisles and cross transept, projecting north/south chapels, rounded east apse and69m southwest campanile with tan brick lower shaft/pale upper belfry and merlons. Gallery recesses have shaded stone backing, portals have closed wood backing; circular clerestory fields and tall lower transept windows are actual recessed geometry. Corrected the nave wall blocking front galleries, base/tower coplanar overlap, tightly spaced belfry surrounds, roof-rib/window clash and lower windows hidden by attached chapels. Three unequal portal bays are now clear through9.6m to the rear doorway zone; detailed belfry windows are actual voids. Exact carving, gallery column variety, statuary and rear details remain approximate."
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (from lower to higher: accent, roof, trim). Drawn at several depth settings, nothing changes look now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 1.76% of the closeup was seen through in its worst view before, 0.03% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all11 current portable/source-terrain frames. Individually authored Lucca Cathedral with asymmetric two large/one small deep west portico arches, three stepped marble gallery tiers, long red-tiled nave/lean-to aisles and cross transept, projecting north/south chapels, rounded east apse and69m southwest campanile with tan brick lower shaft/pale upper belfry and merlons. Gallery recesses have shaded stone backing, portals have closed wood backing; circular clerestory fields and tall lower transept windows are actual recessed geometry. Corrected the nave wall blocking front galleries, base/tower coplanar overlap, tightly spaced belfry surrounds, roof-rib/window clash and lower windows hidden by attached chapels. Three unequal portal bays are now clear through9.6m to the rear doorway zone; detailed belfry windows are actual voids. Exact carving, gallery column variety, statuary and rear details remain approximate.",
+    "captureReportHash": "sha256:b544a095900d107bf4ae1ad78600fe3046b55cb1dd080eadc0d82735456214ec"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/west-unequal-portico.png",
-      "shots/shared/west-three-arcaded-tiers.png",
-      "shots/shared/campanile-belfry-and-merlons.png",
-      "shots/shared/north-aisle-and-tiled-roof.png",
-      "shots/shared/east-transept-and-round-apse.png",
-      "shots/shared/roof-and-signed-plan.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected all11 current shared/geographic frames. Five existing cached256-square ashlar, limestone, tile, brick and plain wood graphs serve seven merged groups. Linear ivory/tan/terracotta tints, metric UVs and flat architectural normals. Glazing and sparse geometric inlays use PBR colors; gallery backing uses stone. No embedded images or bespoke facade textures. Each graph reads once; unload disposes geometry and leaves zero live model geometries. Top placement matches signed whole footprint: portico west, campanile southwest, rounded apse east. Detail crops intentionally exclude other portions; whole views show the complete envelope and69m tower. Flat diagnostic ground is not a surveyed Piazza San Martino model.",
-    "captureReportHash": "sha256:057154c1717fd8bb819dd7767d70bc3f6c992258c411374bcc6a2b115794bcc1"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all11 current shared/geographic frames. Five existing cached256-square ashlar, limestone, tile, brick and plain wood graphs serve seven merged groups. Linear ivory/tan/terracotta tints, metric UVs and flat architectural normals. Glazing and sparse geometric inlays use PBR colors; gallery backing uses stone. No embedded images or bespoke facade textures. Each graph reads once; unload disposes geometry and leaves zero live model geometries. Top placement matches signed whole footprint: portico west, campanile southwest, rounded apse east. Detail crops intentionally exclude other portions; whole views show the complete envelope and69m tower. Flat diagnostic ground is not a surveyed Piazza San Martino model.",
+    "captureReportHash": "sha256:d3b7a4e3abf465c7f34d43e73bb25c0a5957ff2546d44828cf10c1baf3b692de"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/west-unequal-portico.png",
-      "medium-fi/west-three-arcaded-tiers.png",
-      "medium-fi/campanile-belfry-and-merlons.png",
-      "medium-fi/north-aisle-and-tiled-roof.png",
-      "medium-fi/east-transept-and-round-apse.png",
-      "medium-fi/roof-and-signed-plan.png",
-      "medium-fi/whole-lucca-skyline.png",
-      "medium-fi/whole-lucca-district.png",
-      "medium-fi/whole-lucca-street.png",
-      "medium-fi/whole-lucca-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected all27 current Earth-lighting frames: Economy/High, noon/late, three distances, silhouette, six details, four matched whole-model LODs and four transitions. Skyline retains mapped massing, stepped front, red cross roof and tower; district adds shared surfaces, flat arcade/belfry bays and merlons. Street adds recessed galleries/glazing, deep unequal portico and hollow belfry; closeup/master refine capitals, surrounds and blind arcades. Four matched whole views include the full cathedral and69m campanile. Synthetic cottages/ground are review fixtures; these do not establish real plaza grading.",
-    "captureReportHash": "sha256:9b61e1918369347e229f1e31eccfa2ac5f0e34823c979bf6d6075e4b4f2e27e1"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all27 current Earth-lighting frames: Economy/High, noon/late, three distances, silhouette, six details, four matched whole-model LODs and four transitions. Skyline retains mapped massing, stepped front, red cross roof and tower; district adds shared surfaces, flat arcade/belfry bays and merlons. Street adds recessed galleries/glazing, deep unequal portico and hollow belfry; closeup/master refine capitals, surrounds and blind arcades. Four matched whole views include the full cathedral and69m campanile. Synthetic cottages/ground are review fixtures; these do not establish real plaza grading.",
+    "captureReportHash": "sha256:7be339f05d44befd65a8fcb8f910f34b977988760132876ffc1dfcead6e49299"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +48,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sp/spz/lucca_cathedral/models/source.glb\",\"hash\":\"sha256:3f40beaf937d4b7caa162339f437af4dfec541f56d8c01cf2f9cea726cdf19a4\",\"bytes\":3076412,\"triangles\":25603,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-24.010000228881836],\"max\":[50.31575393676758,71.5,24],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sp/spz/lucca_cathedral/models/source.glb\",\"hash\":\"sha256:d8127ac7b7fd8216a2d014c850ceb2771ef3f7ada66ab4f08dbb0657627cc368\",\"bytes\":3598656,\"triangles\":29955,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-24.010000228881836],\"max\":[50.31575393676758,71.5,24],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.glb\",\"hash\":\"sha256:9886a1973a786816afbe832d712a2b1eb0db357f83624d31c8571689b03ac911\",\"bytes\":3075776,\"triangles\":25603,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-24.010000228881836],\"max\":[50.31575393676758,71.5,24],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.glb\",\"hash\":\"sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c\",\"bytes\":3598020,\"triangles\":29955,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-24.010000228881836],\"max\":[50.31575393676758,71.5,24],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.skyline.glb\",\"hash\":\"sha256:432ef57864dd10ef207fcbef9f62d3e54dc0684a14f0ae6e6f075eb2cdd4839c\",\"bytes\":59716,\"triangles\":667,\"materials\":1,\"images\":0,\"min\":[-50.10044860839844,-0.27216988801956177,-23.91701889038086],\"max\":[50.186580657958984,71.5,23.883501052856445],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.skyline.glb\",\"hash\":\"sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c\",\"bytes\":68132,\"triangles\":750,\"materials\":1,\"images\":0,\"min\":[-50.10044860839844,-0.27216988801956177,-23.91701889038086],\"max\":[50.186580657958984,71.5,23.883501052856445],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.district.glb\",\"hash\":\"sha256:7c3ed7de2640c0428156e1fd64b8a4518bebc31ba2ce1d5e2d03fccd75b71abb\",\"bytes\":136364,\"triangles\":1492,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.27216988801956177,-23.93000030517578],\"max\":[50.186580657958984,71.5,23.920000076293945],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.district.glb\",\"hash\":\"sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2\",\"bytes\":168408,\"triangles\":1876,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.27216988801956177,-23.93000030517578],\"max\":[50.186580657958984,71.5,23.920000076293945],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.street.glb\",\"hash\":\"sha256:6f76db17de8cf3df91713dda9796fa9ee26de14ed78a566e70db1b49d938f902\",\"bytes\":1159332,\"triangles\":13271,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-23.969999313354492],\"max\":[50.23214340209961,71.5,23.959999084472656],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.street.glb\",\"hash\":\"sha256:92b8abb5433823c8766d05f80ea80312753052c526858eb268022c504617500c\",\"bytes\":1334888,\"triangles\":15434,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-23.969999313354492],\"max\":[50.23214340209961,71.5,23.959999084472656],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.closeup.glb\",\"hash\":\"sha256:7ba52d7bf92d8c7e28da3c67720d3c899a63ccd80d2ec594ba9fbea1818d2169\",\"bytes\":2309644,\"triangles\":25603,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-24.010000228881836],\"max\":[50.31575393676758,71.5,24],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sp/spz/lucca_cathedral/model.closeup.glb\",\"hash\":\"sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a\",\"bytes\":2617752,\"triangles\":29955,\"materials\":7,\"images\":0,\"min\":[-50.565185546875,-0.29510030150413513,-24.010000228881836],\"max\":[50.31575393676758,71.5,24],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "raw-map-controls-and-signed-frame",

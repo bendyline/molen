@@ -14,4 +14,4 @@ The main tower dimensions and functional levels follow Disney documentation. Ind
 
 The photographer’s 2010 views establish color and architecture. Recent furniture, refurbishments, fitted interiors, logos and artwork are outside the model scope.
 
-Build: `node content/worldgen/source/places/dj/djj/disney_s_contemporary_resort/models/generate-disney-contemporary-resort.mjs`. Add `--check` to verify exact regeneration. 12666 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dj/djj/disney_s_contemporary_resort/models/generate-disney-contemporary-resort.mjs`. Add `--check` to verify exact regeneration. 12922 triangles; 5 materials; no embedded photographs.

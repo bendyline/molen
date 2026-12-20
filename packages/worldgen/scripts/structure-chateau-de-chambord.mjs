@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
@@ -1461,9 +1462,9 @@ function build(o, d) {
   paving(o, d);
 }
 export const chambordClose = (o) => build(o, 3),
-  chambordStreet = outward((o) => build(o, 2), { grade: -4, maxTriangles: 16000 }),
-  chambordDistrict = outward((o) => build(o, 1), { grade: -4 }),
-  chambordSkyline = outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 });
+  chambordStreet = layered(outward((o) => build(o, 2), { grade: -4, maxTriangles: 16000 })),
+  chambordDistrict = layered(outward((o) => build(o, 1), { grade: -4 })),
+  chambordSkyline = layered(outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }));
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.95, metallic: 0 },
   trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
@@ -1495,7 +1496,7 @@ export const chambordModel = {
     { name: 'entry-portal', position: [entranceX + 8, 4, 91], lookAt: [entranceX, 3, 64] },
   ],
   mediumFiContext: { scale: 1.3, cameraYaw: 0, groundY: -4 },
-  build: outward(chambordClose, { grade: -4 }),
+  build: layered(outward(chambordClose, { grade: -4 })),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

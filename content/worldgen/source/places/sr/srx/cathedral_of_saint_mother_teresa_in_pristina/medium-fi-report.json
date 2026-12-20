@@ -1,36 +1,50 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
-  "sourceHash": "sha256:c1bf5e61c56bdbb51de66cb04785738486bfb0f2ee20768c6aa1aa87ae9328a4",
-  "runtimeHash": "sha256:dc462b30e615e952fd407a767444c947dd371d81f261a4b4a21f842baaa7d540",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+    "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c"
+  },
+  "sourceHash": "sha256:c0d0993515de4d91f9938786d197ccd4f2263d4325d6b3b0b5a5d786a1c97c22",
+  "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5c392740afbbc11d0b31a51c02e44bdd6f39ad91c877028959704fee7f052186",
+      "hash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
       "bytes": 64092,
-      "gzipBytes": 10578,
+      "gzipBytes": 10754,
       "triangles": 633,
       "cpuBytes": 62660,
       "gpuBytes": 62660,
@@ -52,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ecc0c19bdc9353d53d194cda599d07b58ef709893b83b8936ce08d84987f86cd",
+      "hash": "sha256:114c8672529cc3bd72de2061e049dfb1b78213765157861c4a175ddb3356287b",
       "bytes": 1044564,
-      "gzipBytes": 314324,
+      "gzipBytes": 314461,
       "triangles": 11543,
       "cpuBytes": 1036080,
       "gpuBytes": 1036080,
@@ -64,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:88b4645315508ca771fdbc534145e28efc062f931417d71fc12344d41ca0645a",
+      "hash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
       "bytes": 1761048,
-      "gzipBytes": 538906,
+      "gzipBytes": 539001,
       "triangles": 19100,
       "cpuBytes": 1752536,
       "gpuBytes": 1752536,
@@ -90,8 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:938036e77e53ea13c5f984c20bbfe9252d297bc74c81f4d0ceb54638eb78e09d",
+      "hash": "sha256:901963526d76459c906c8e199c49bda82536d0387d7fe84080ce89d37d6f2756",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -124,13 +141,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b60080a847f2b33fc2a0ecd17910b78d5f6795b5b82353969498c26e9541d54f",
+      "hash": "sha256:d3bdf2266e79572bdb07c772ed232eedcc360944e41de80d11e07b5590dedc03",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -163,13 +192,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4ac996d8c2677bf4cf7d3292acd69fdba8e4a3e24aa741724567da140c07cdce",
+      "hash": "sha256:d2265e51a883ada00e900efbc15c38c28617725d02e1634ca50f624006de7906",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -202,13 +243,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1c1bb5920b7a2dcd7ca0f594f239de9b36766e8f4d84e8f0786ca2e9598b0805",
+      "hash": "sha256:29db0952e68488001184014a998d1f813316167b4b2aa431b2c24ac05bb82ad0",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -241,13 +294,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:60aae45df28f4689dc523732fd5807a4083feb3519643b4a97184ad695544656",
+      "hash": "sha256:d99ebefbd705b7cb90fdbc1b4af70dc21cef19b158bbb81f7be987c1489d6bd3",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:fa8803104170b15d639660a0afadd4ef1bff2baa3fa9712be9420b262b841b97",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -280,13 +345,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2902c2e4bb31afc33501d9be9ab8f6f8aa6bb672e3486b51f3bc2db2182473d1",
+      "hash": "sha256:9fb605391964c42f3cc2a4e17f5f4d60cfe9d7760ae1a7896b6680ec806b2204",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:fa8803104170b15d639660a0afadd4ef1bff2baa3fa9712be9420b262b841b97",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -319,13 +396,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:72dcc0a5e722007b8a4a09e422eb7f858ea18276785569ef3ff40e4e06412697",
+      "hash": "sha256:fe8670bcaa1f24f448c7a231ed499a10f892531e6225a939546ea850177cf43c",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:fa8803104170b15d639660a0afadd4ef1bff2baa3fa9712be9420b262b841b97",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -358,13 +447,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f19bfdbaa0c3d0d8ea760214309af3722077de432ccc12ba280dbec7d0860cee",
+      "hash": "sha256:a4d116723c657356ac0079590c2b120966053c95173ff54bcf34de2fb96d6e67",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:fa8803104170b15d639660a0afadd4ef1bff2baa3fa9712be9420b262b841b97",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -397,13 +498,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:581fd9d35e9641cab18122ddecc16db0af29188357c2773cfba40831ca2cc8db",
+      "hash": "sha256:65d114c0e6117845e441babdb03939ac97808df03350bba94a691138a6d9ccfe",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -436,13 +549,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:81ff31f65dae7d37d4eb61032d7622d4a1773d6a18aafa66bf921370b379a5ee",
+      "hash": "sha256:5125c9b5f46c0b024408b47dc8b7cf144d5104cae6d66a1afe64eb86c27a2e09",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -475,13 +600,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e78d7aaf96670c9bca73e2fbdf0fc26b12f1530b8748cdd26bcb0f1b39ed0e88",
+      "hash": "sha256:3e9204e9445dac61d6b3488a782b6be210280d31b166ff02a72bdc05701948ba",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -514,13 +651,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bda6e8d7b568b2b14c28fe7e31f34e89f43a72f985b310861fbc3e082dbcab27",
+      "hash": "sha256:75a2ac8110182f977d11045f3805cbece977541cf9808e2b48006eb017bfae59",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -553,13 +702,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8ee127dc90c72b521ce2779a34838daed3d8d3aa5b7d9bb33e82c6bfe8502ca1",
+      "hash": "sha256:9fb3e99c248492860d5305bd6aabde60586a03b1f935b6b5a97d8f356102336f",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -592,13 +753,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-completed-campaniles.png",
-      "hash": "sha256:a578bb89c03265f122a13485bf0d45a98b8d6249cc73e7700830fd83fb7e8529",
+      "hash": "sha256:56bdfc13c6cc7886212f371f2ca1e59d479b3839261df74aae96dd606c83334c",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -631,13 +804,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-rose-and-open-porch.png",
-      "hash": "sha256:fd506881ff3fe0403b8c51c339e7c13a32f7e8d23651ed2cc0f8d8c464f8b73e",
+      "hash": "sha256:653648836943fe86389167061886b6051ce100be2a483bf4b1e23a98ea9cd912",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -670,13 +855,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paired-clerestory-and-red-aisle-roof.png",
-      "hash": "sha256:023e03919b3f530630f6a4a78a8f182b63cafbb796fee7753b28ea7f2ec229bc",
+      "hash": "sha256:3bbeb996df5a2264c83dcb2d9e4c2103747488cb7659c0dc82343035d022ee82",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -709,13 +906,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-apse-and-transept.png",
-      "hash": "sha256:55222d6aa0695f4607773dde97da11c69099ade29d63da6eeded8cfe4bda9b58",
+      "hash": "sha256:01dbb2f03cf1c28dfa53aef9b9dc368548d03e707fafe3e19b32434b9d572b18",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -748,13 +957,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/low-platform-and-second-tower.png",
-      "hash": "sha256:796757e53f8930c40fe8b4587ecd16cef8b3e25bba65b09a2c43be51dd4e4162",
+      "hash": "sha256:1569b3ab764188187bdf1eec889283f5d5b25b9233b0c75de20f7839db1b6948",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -787,13 +1008,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-stairs-and-porch-tunnel.png",
-      "hash": "sha256:ca40d2f9109cb42320ee3d92c9539ad2092ae4b4a35c0a4692f95c17b860554e",
+      "hash": "sha256:1a21337006c17da5d63e3cdfafb847846a430e5331fcc7264a0290ad9741194c",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -826,13 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-pristina-skyline.png",
-      "hash": "sha256:966211edde82acfb01db990763ebe97cbd7cb52d35c04296d83281edbba23f67",
+      "hash": "sha256:7652979adf2cc5daf6bde0b9128d1bbfd2df092299b6be095f2c23f788d399f7",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -865,13 +1110,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-pristina-district.png",
-      "hash": "sha256:aff38460f7d7c99830c624213fc91b593c74962b0eae064abe3a9ddfcbfbf7ff",
+      "hash": "sha256:c05e30b095f97659b95885bd6ed8c2e33621df97d404ebc12b0544d989cde423",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:fa8803104170b15d639660a0afadd4ef1bff2baa3fa9712be9420b262b841b97",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -904,13 +1161,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-pristina-street.png",
-      "hash": "sha256:d305ff74ef611cc39f2eddc8293c8ef2868e025be9566383ccd395f7dc3113c3",
+      "hash": "sha256:6ec25751cbd9386469a05f0c8e97d3ba8f1fbe59e79069459d371358e7443aec",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:114c8672529cc3bd72de2061e049dfb1b78213765157861c4a175ddb3356287b",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -943,13 +1212,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-pristina-closeup.png",
-      "hash": "sha256:d72576c4b0e0c4dc4ae1a357aa2341389b94fc40590de1444da6765e0dc11679",
+      "hash": "sha256:6c258df4b3932454820323d7cf56d0aa8d538a3fea51e994e3350310c18a4bd5",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -982,13 +1263,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cc87786d6ac15354d835c0a9cca8ea3e595c4c8a44adffe6b1e6523bf86823da",
+      "hash": "sha256:c306f087a46c6f5f3c7fecabd6d23b849955d238737096d4e0a0cbfccce61909",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1c43bf538bc4845defd0bdb52fab817b1df627f733e6ab4b6f83c50b4ce91e4d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1021,13 +1314,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2902c2e4bb31afc33501d9be9ab8f6f8aa6bb672e3486b51f3bc2db2182473d1",
+      "hash": "sha256:9fb605391964c42f3cc2a4e17f5f4d60cfe9d7760ae1a7896b6680ec806b2204",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:fa8803104170b15d639660a0afadd4ef1bff2baa3fa9712be9420b262b841b97",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1060,13 +1365,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b7b4f023716114f7b8e6b758eb56436bb83bd2d68d1aef6128d4b6f4f041c569",
+      "hash": "sha256:30ff873278c54f0627380a941a9b06bdc49f05210b3b432352200a0589dc04f6",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:114c8672529cc3bd72de2061e049dfb1b78213765157861c4a175ddb3356287b",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1099,13 +1416,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:60b7b3effbf9c44eeb6f7803d3d6d1031656024a9c390e41b2a574a26503ac5a",
+      "hash": "sha256:0beadb79ef9ba1676be7167031db10f84b67fb57e5f8df379da63cf1b6170a01",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_saint_mother_teresa_in_pristina",
+        "runtimeHash": "sha256:f276ba9ddbb98a703ddc914c0adfb48c9851c89dbd6fee112eb81f46b6be110c",
+        "lodHash": "sha256:1f2ab7284ef07814c9040fc902ebe3a3152220cf2a00ed8bcdc719fe570bc221",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1138,7 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          10.5258,
+          34.5095,
+          -12.3807
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

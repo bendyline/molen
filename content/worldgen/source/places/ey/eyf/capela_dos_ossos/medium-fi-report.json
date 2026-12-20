@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.capela_dos_ossos",
-  "sourceHash": "sha256:d618ff81f2b2bf282bd2b515b04fc766677f04b7920693946e6c3375bdec84c8",
-  "runtimeHash": "sha256:1cf19ea0ed79f981ee1ca8482a246bd89edc59f7f532a8eb68a6f84a691f96a8",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.capela_dos_ossos",
+    "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25"
+  },
+  "sourceHash": "sha256:e23abc97f300900a5a58b5713fa520f44a13bc21a0c6e44411c5123b6ef47313",
+  "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4956648699a8efccdf945cd41fc0c2175b21dc8cbdc15671bb1e66f126ef2381",
-      "bytes": 98960,
-      "gzipBytes": 18132,
-      "triangles": 972,
-      "cpuBytes": 97524,
-      "gpuBytes": 97524,
+      "hash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
+      "bytes": 99652,
+      "gzipBytes": 18382,
+      "triangles": 979,
+      "cpuBytes": 98216,
+      "gpuBytes": 98216,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b12436a05808d81126c2c92af11827ba3b85246b8379f981d8b584865d57394e",
-      "bytes": 333680,
-      "gzipBytes": 85980,
-      "triangles": 3637,
-      "cpuBytes": 323832,
-      "gpuBytes": 323832,
+      "hash": "sha256:1e71ae5b82e30ec898aad98a18cd8d309f13d532ea53f37a04e652322c730187",
+      "bytes": 334956,
+      "gzipBytes": 86550,
+      "triangles": 3652,
+      "cpuBytes": 325108,
+      "gpuBytes": 325108,
       "errorMeters": 0.5,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9f26c4b5823d353215695b79e2d17ee04319853f3a066a2d465f5f1011763c9b",
-      "bytes": 1496332,
-      "gzipBytes": 459418,
-      "triangles": 14685,
-      "cpuBytes": 1486428,
-      "gpuBytes": 1486428,
+      "hash": "sha256:e1b44f38c21736a4b61a1942bda584d053afd9bdccf6c5fc7736f66027fb2a7a",
+      "bytes": 1497724,
+      "gzipBytes": 460082,
+      "triangles": 14701,
+      "cpuBytes": 1487820,
+      "gpuBytes": 1487820,
       "errorMeters": 0.15,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:280dab3b28727232d264d5f90ad63eca092344362b5f6644f5c3e0bb16394f99",
-      "bytes": 5844868,
-      "gzipBytes": 1654880,
-      "triangles": 54368,
-      "cpuBytes": 5834916,
-      "gpuBytes": 5834916,
+      "hash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
+      "bytes": 5846256,
+      "gzipBytes": 1655586,
+      "triangles": 54384,
+      "cpuBytes": 5836308,
+      "gpuBytes": 5836308,
       "errorMeters": 0.05,
       "drawCalls": 8
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9c7190206187a4a93f0d7d1b0be05a56bb49ee078beeb2241d6e1bb87afa9857",
+      "hash": "sha256:4c06a3fd51e4e99b99f37ec9c6764382e9401ad11f8248246a2cd34f45259dd6",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -105,12 +122,12 @@
         },
         "position": [
           36.268299999999996,
-          42.6034,
+          42.5884,
           95.23259999999999
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -127,20 +144,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c29ff6d0f86ddbc212cf89e3bd5baef13407c22a493b61998b602db4a7c4237c",
+      "hash": "sha256:06ff129e8042f36e3ec864bf20b8e418b6f801e609ea22a4a995ac1e61efe59e",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -148,12 +176,12 @@
         },
         "position": [
           36.268299999999996,
-          42.6034,
+          42.5884,
           95.23259999999999
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -170,20 +198,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:91e4f5c7a08d55682fc41137471d2265a6f23c2e7c0fa60941d940ce3cb6777d",
+      "hash": "sha256:76752a645cc68af5b297ed3e89996f96893221d20ff755a25ef0e7a8345a5bd6",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -191,12 +230,12 @@
         },
         "position": [
           36.268299999999996,
-          42.6034,
+          42.5884,
           95.23259999999999
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -213,20 +252,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6868d920f9f7e961acd4ba907294db21b124dc038bd4efa5f138e1748f08f2e6",
+      "hash": "sha256:4a14216d76695664ff940ddf5bef8267ea2b1f70add398192d60e1f0c55c54ab",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -234,12 +284,12 @@
         },
         "position": [
           36.268299999999996,
-          42.6034,
+          42.5884,
           95.23259999999999
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -256,20 +306,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:65b6ecac6338ea370c823004079c0834e20d961416e749a3143412eddb294dbb",
+      "hash": "sha256:b11d929b84c267b70d807c72d62765141ca2ed99280378b80a5d31f598ec8913",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e71ae5b82e30ec898aad98a18cd8d309f13d532ea53f37a04e652322c730187",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 142455,
+        "triangles": 142470,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -277,12 +338,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -299,20 +360,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:908699bd7768e0cbafe6285978dc5ffe25c4529384acdeb4b2710415efa15b3f",
+      "hash": "sha256:7c5d053b44339d8aae04e43642727e8f7585615e2a153ec0e138193528cbd922",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e71ae5b82e30ec898aad98a18cd8d309f13d532ea53f37a04e652322c730187",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142455,
+        "triangles": 142470,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -320,12 +392,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -342,20 +414,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8c6e1cae3581671a569eecb37e16cb5144662dcb921049b980828c8fb8cc9eac",
+      "hash": "sha256:2414a321059cd27664d90c095d0b5c5a653f663c4c5d15a8da3dd67fe4b4a88a",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e71ae5b82e30ec898aad98a18cd8d309f13d532ea53f37a04e652322c730187",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 142455,
+        "triangles": 142470,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -363,12 +446,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -385,20 +468,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0b97efa3842b9dfa1803f25bc0f6c78a19541a23352eaa8e66f5440cce27280e",
+      "hash": "sha256:50edf99da2735019f250383b95a5c742cfed4e8ccb6c4f0a335da21ed8cd83e0",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e71ae5b82e30ec898aad98a18cd8d309f13d532ea53f37a04e652322c730187",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142455,
+        "triangles": 142470,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -406,12 +500,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -428,20 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:183ef8e30976aa0adfba986a844c751c45d5186644b9b63abbf0788f17d653ad",
+      "hash": "sha256:41242d2b86c556de92630444e8e0e3ebb4ffddf8c8cc2f3dfd70ebae303c548d",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139790,
+        "triangles": 139797,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -449,12 +554,12 @@
         },
         "position": [
           211.46829999999997,
-          131.4034,
+          131.3884,
           398.8326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -471,20 +576,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6bd9dabf204255c693dd2174dc6e268c53701b8c2700f13d70f33748ff077191",
+      "hash": "sha256:fe4019768ed067ae15d671359851f63d97be6037f2119e6fa754ffa022cf0a4e",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139790,
+        "triangles": 139797,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -492,12 +608,12 @@
         },
         "position": [
           211.46829999999997,
-          131.4034,
+          131.3884,
           398.8326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -514,20 +630,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b10d94832b977f055cf304f5d327074c9e28d4a7a462526d6bf4371bfa0833b3",
+      "hash": "sha256:e475d9c9e799e977c1946afbc386f68f53cfb3ac6bd19996d3783ed15e387b36",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139790,
+        "triangles": 139797,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -535,12 +662,12 @@
         },
         "position": [
           211.46829999999997,
-          131.4034,
+          131.3884,
           398.8326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -557,20 +684,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bfa5fc201865eae0ffeec7f867864b39c0a8b3d56d6705d108266068be68a98f",
+      "hash": "sha256:ab8f299ce74723f3490358d4f1ef90e3231a03d2a35bfaeadc94d9618a94e27a",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139790,
+        "triangles": 139797,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -578,12 +716,12 @@
         },
         "position": [
           211.46829999999997,
-          131.4034,
+          131.3884,
           398.8326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -600,20 +738,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:eebec4c4ecb3bef1d27fa2034951ab429ee5179f3775f464d34f95e8e9e1680f",
+      "hash": "sha256:71f07b641d7c36d4ca3b910a9d0caef17a2e9d1e68212bc4b073b1d476b95134",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 134094,
+        "triangles": 134101,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -621,12 +770,12 @@
         },
         "position": [
           211.46829999999997,
-          131.4034,
+          131.3884,
           398.8326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -643,20 +792,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-host-portico-pinnacles-and-chapel-courtyard-entry.png",
-      "hash": "sha256:1ddba2f771e48fe928b84262553e1f38ef642ae240840d14fcb68f0a6f8fb537",
+      "hash": "sha256:d4c4fba2f76d35b6143c238940843296d5087563c022f0019e1e16f9d5bfdf6f",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 192165,
+        "triangles": 192181,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -686,20 +846,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chapel-stone-portal-and-traversable-vestibule.png",
-      "hash": "sha256:e73ef3444023cec992b02742ba00ec4a66005b7b5b19be4dfb24f30eed30eac5",
+      "hash": "sha256:25f1f2df1334974c6f0e6ae2e414000c5ddb69f7f53f38c4cdc005141fdd0e49",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -729,20 +900,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-aisle-ossuary-vaults-piers-and-gilded-altar.png",
-      "hash": "sha256:8fffe8e659f01185e9a58de17e6cb451ca40849dbfc6c08e9dc0e407eef095e3",
+      "hash": "sha256:48016d6c76c54b493449a07f0b1346b4ff77d2f0450a7c8da49015030e3f13b7",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -772,20 +954,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bone-wall-skull-cavities-and-groin-vault.png",
-      "hash": "sha256:9c79172cf31b3a3311fee485667542f5bf4e9931c60b37d601021337bf484b7c",
+      "hash": "sha256:d7c6c6edc83ee71b3ae292b300186fbc16deec93e8bee4792ba1c59b2e45580a",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 192165,
+        "triangles": 192181,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -815,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/capela-skyline.png",
-      "hash": "sha256:11e369bddf4828e5f840197d5e2f531d148d0df6bf8607a947e21d170544cdbf",
+      "hash": "sha256:e6a75bf93446322c65c6c610484869ae1bbefa904d4cfc3626ccbbb939ee5ab8",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139790,
+        "triangles": 139797,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -858,20 +1062,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/capela-district.png",
-      "hash": "sha256:21c0a8fff841f554b3722d7bd8d2b9593698d9a02546924c4ae0d1fbd6f09ba7",
+      "hash": "sha256:87ba9774127b510c9fad841cf5db9548504abe6b3a8d6d5681376eb8b95c954f",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e71ae5b82e30ec898aad98a18cd8d309f13d532ea53f37a04e652322c730187",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142455,
+        "triangles": 142470,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -901,20 +1116,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/capela-street.png",
-      "hash": "sha256:f7dc75f03d66a0c4532fad297e36827969358ec018fe25caeadb78b83c406712",
+      "hash": "sha256:f1c24ec275be2103fa3e3b706fd901eceb66a803bc4748ddaf1ed619f27ac1f8",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:e1b44f38c21736a4b61a1942bda584d053afd9bdccf6c5fc7736f66027fb2a7a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 153503,
+        "triangles": 153519,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -944,20 +1170,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/capela-closeup.png",
-      "hash": "sha256:8d37bdbc3eea1cec8e1255914fadbc3961692574871f9416c876b153a1e4dfb5",
+      "hash": "sha256:cfaf0175ef36e360538139e65aeb5766eb34b55d36d6c432d699af16c91f9432",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -987,20 +1224,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d493650ded883a81294da926cb3f253702730b2fe18e5ab6a6b434078714bdae",
+      "hash": "sha256:a6567732ca87cee32101f5610a911bfef137b53de644c86c0140df928367b74d",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e9cb103b06ea7199eb668cc20bb58c160e6ef0c5474c28fcfca7302da0b98c7",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139790,
+        "triangles": 139797,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -1008,12 +1256,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -1030,20 +1278,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:908699bd7768e0cbafe6285978dc5ffe25c4529384acdeb4b2710415efa15b3f",
+      "hash": "sha256:7c5d053b44339d8aae04e43642727e8f7585615e2a153ec0e138193528cbd922",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:1e71ae5b82e30ec898aad98a18cd8d309f13d532ea53f37a04e652322c730187",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142455,
+        "triangles": 142470,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -1051,12 +1310,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -1073,20 +1332,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e3810719003b07245317fb79ad09825c617068f7910dfea6858cc6b3bffa8594",
+      "hash": "sha256:839190db4ea59e4b5774cf3ed144cee0b3b7dcc7309e627618f9683aa26a0e0f",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:e1b44f38c21736a4b61a1942bda584d053afd9bdccf6c5fc7736f66027fb2a7a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 153503,
+        "triangles": 153519,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -1094,12 +1364,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -1116,20 +1386,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:dbfb23977da6923703dd308708227b55aa59cf2bd574f3a75fe6ff291af5f466",
+      "hash": "sha256:1516946bce1f78f07ebc8cbed7de74c4c091109302d91d29f97e328e6284b6ed",
       "state": {
+        "assetId": "molen.worldgen.structure.capela_dos_ossos",
+        "runtimeHash": "sha256:b7ef0e7a696d1e9886294a864b0bd2d2d55cdb63c24c0b7fab1d849caa731a25",
+        "lodHash": "sha256:ef75431257a38b195ca36e100a0dd3b3cf3e96eab8a1499c2accf240a874d3b7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 193186,
+        "triangles": 193202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyf/capela_dos_ossos/terrain-review.terrain.json",
@@ -1137,12 +1418,12 @@
         },
         "position": [
           95.0683,
-          85.8034,
+          85.7884,
           197.2326
         ],
         "lookAt": [
           -21.3317,
-          24.6034,
+          24.5884,
           -4.3674
         ],
         "graphReads": {
@@ -1159,8 +1440,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          -21.3317,
+          11.3884,
+          -4.3674
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

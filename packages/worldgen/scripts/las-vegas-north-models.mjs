@@ -2,6 +2,7 @@
 import earcut from 'earcut';
 import { beam, beamPath, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { block, color, curvedSlab, pavilion, ringTower } from './las-vegas-geometry.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
@@ -3600,7 +3601,7 @@ export const northModels = [
       'Standard World Explorer surface grading over retained original effective zoom-13 relief.',
     limitations:
       'Glazing, roof steps and entry treatment approximate the exterior. The valet driveway and nearby sidewalk retain their native routes.',
-    build: trumpInternational,
+    build: layered(trumpInternational),
   },
   {
     id: 'fashion_show_las_vegas',
@@ -3642,7 +3643,7 @@ export const northModels = [
     streetCamera: { position: [128, 19, 350], lookAt: [-23, 19, 238], fov: 52 },
     limitations:
       'Representative façade, roof details and column casing. The Cloud uses the inventoried outline and published slopes. Public footways and bridges remain native.',
-    build: outward(fashionShow),
+    build: layered(outward(fashionShow)),
   },
   {
     id: 'resorts_world_las_vegas',

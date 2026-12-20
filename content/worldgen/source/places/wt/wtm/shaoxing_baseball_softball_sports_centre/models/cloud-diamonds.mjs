@@ -10,6 +10,10 @@ import {
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['screen', 'concrete', 'frame'];
 
 export const surfaces = {
   membrane: { graph: 'metal_painted', slot: 'roof', metallic: 0.03, roughness: 0.76 },
@@ -878,6 +882,6 @@ function build(out, detail) {
   gymnasium(out, detail);
 }
 
-export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
-export const buildMaster = outward((out) => build(out, 2));
+export const buildSkyline = layered(outward((out) => build(out, 0), { maxTriangles: 1000 }), { over: LAYERS });
+export const buildDistrict = layered(outward((out) => build(out, 1), { maxTriangles: 4000 }), { over: LAYERS });
+export const buildMaster = layered(outward((out) => build(out, 2)), { over: LAYERS });

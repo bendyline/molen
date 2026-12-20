@@ -14,4 +14,4 @@ The stair centerlines follow mapped approaches. Individual step risers, granite 
 
 The model covers the building and its connected stairs. Independent monuments, scattered lamps, the visitor underground entrance and interiors are outside the model scope.
 
-Build: `node content/worldgen/source/places/dn/dnn/south_carolina_state_house/models/generate-south-carolina-state-house.mjs`. Add `--check` to verify exact regeneration. 20822 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnn/south_carolina_state_house/models/generate-south-carolina-state-house.mjs`. Add `--check` to verify exact regeneration. 20846 triangles; 6 materials; no embedded photographs.

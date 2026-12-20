@@ -12,4 +12,4 @@ The source does not provide measured sizes for openings, trim, the exact positio
 
 The structure covers the tower exterior. The separate plaza facilities and interior tank mechanism are outside the model scope.
 
-Build: `node content/worldgen/source/places/9q/9qd/old_fresno_water_tower/models/generate-old-fresno-water-tower.mjs`. Add `--check` to verify exact regeneration. 16432 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9qd/old_fresno_water_tower/models/generate-old-fresno-water-tower.mjs`. Add `--check` to verify exact regeneration. 16460 triangles; 6 materials; no embedded photographs.

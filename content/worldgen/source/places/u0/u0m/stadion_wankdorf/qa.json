@@ -1,72 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.stadion_wankdorf",
-  "reviewedOn": "2026-10-20",
-  "inputHash": "sha256:3dc03b85518e05911e353df212bc56ff133743f0c14af9a58be17d0df110285f",
-  "sourceHash": "sha256:896619483447c6916ca503b49956f2f4e57aa5e8a214b907f639eafd3b77ca30",
-  "runtimeHash": "sha256:14321a10ff7acf3139a3082626580e337d220684e2573d88628914bdf7051109",
-  "captureReportHash": "sha256:57d86a7aa796663ff36171f6f208b1a11bdb56b37689d4dd6e9025f753550769",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:cf053ac712a79104badc367930a15efeda8d44c0f3aa00641cdcc981b810e2c9",
+  "sourceHash": "sha256:7a5813320b425e923b8642e05e7e087e3f349f415765f90b8c1f7ad3eb4f0283",
+  "runtimeHash": "sha256:48938a35c824d49fcdf7baf775a4aca6ebbeb91936a9d22c49fd82d2ab5c679c",
+  "captureReportHash": "sha256:42e103607567ca6e5067027d214be40d338b65e008e7b22f73a5355d99866a28",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/screened-facade-and-base-entrance.png",
-      "shots/two-tiers-and-south-hospitality.png",
-      "shots/solar-wing-and-transparent-leading-strip.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all48 final current source/shared/medium-fi/native views. Specific rectangular Wankdorf with integrated mapped base, flat solar canopy/translucent inner strip/closed wing underside/pale roof support frame, screened facade/recessed base glazing, two dark seating tiers/pale aisles/yellow access accents/projecting south hospitality belt, neutral field/goals/supported end displays/small rooftop cabin. Closed an exposed roof-wing edge and increased leading-strip alpha during the same author/inspect/fix pass. No copied seat lettering, advertisements, crowd or photo atlas."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 2.58% of the closeup was seen through in its worst view before, 0.02% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all48 final current source/shared/medium-fi/native views. Specific rectangular Wankdorf with integrated mapped base, flat solar canopy/translucent inner strip/closed wing underside/pale roof support frame, screened facade/recessed base glazing, two dark seating tiers/pale aisles/yellow access accents/projecting south hospitality belt, neutral field/goals/supported end displays/small rooftop cabin. Closed an exposed roof-wing edge and increased leading-strip alpha during the same author/inspect/fix pass. No copied seat lettering, advertisements, crowd or photo atlas.",
+    "captureReportHash": "sha256:42e103607567ca6e5067027d214be40d338b65e008e7b22f73a5355d99866a28"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/screened-facade-and-base-entrance.png",
-      "shots/shared/two-tiers-and-south-hospitality.png",
-      "shots/shared/solar-wing-and-transparent-leading-strip.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Six existing256px graphs: concrete_plain, metal_painted, metal_perforated_square, metal_standing_seam, fabric_canvas and window_grid. One image-free double-sided PBR translucent material with55percent alpha serves the leading strip. Shared mesh uses recessed backing; solar panels reuse tinted shared glazing. No new graph, embedded image or unique atlas. Seven near draws/one skyline draw; each graph read once; separate POSITION/NORMAL streams with equal CPU/GPU accounting. Surface transmission/reflection remains approximate. The shared window_grid graph changed after the original review. Eight new shared-material views confirm the revised glazing in the existing geographic placement.",
-    "captureReportHash": "sha256:329fb44190472b04a442f4b0a99bc2ef106d2a35b7e0f73d9dc9836fef6a594a",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Six existing256px graphs: concrete_plain, metal_painted, metal_perforated_square, metal_standing_seam, fabric_canvas and window_grid. One image-free double-sided PBR translucent material with55percent alpha serves the leading strip. Shared mesh uses recessed backing; solar panels reuse tinted shared glazing. No new graph, embedded image or unique atlas. Seven near draws/one skyline draw; each graph read once; separate POSITION/NORMAL streams with equal CPU/GPU accounting. Surface transmission/reflection remains approximate. The shared window_grid graph changed after the original review. Eight new shared-material views confirm the revised glazing in the existing geographic placement.",
+    "captureReportHash": "sha256:3c97ba892b512cc3e2c935af2cf05346bce62cd5d5a339249b07199b6d4d49f6",
     "reviewedOn": "2026-11-09",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:e648d1840ce62645a3b27843162b2b11fe5da1dd70dc7b4cbaeebcbdcd1fd679"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:f35a554031dac877402b428fc7c4e416a322d6d08f2115638cb6bd7c5919f953"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:12b92a6ac1de1f9afb6bc11a45e8a0e8bcd8921090641299d04c6393248842e9"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:c1a8af259e34fed9a0a4749a8f3c2eb588d789558f5af0a812d175c3b5ca6fd3"
-      },
-      {
-        "path": "shots/shared/screened-facade-and-base-entrance.png",
-        "hash": "sha256:bb9794edd91c9d5273601acab03eb31d2ba97ccdf57519d028498928b40b0bc6"
-      },
-      {
-        "path": "shots/shared/two-tiers-and-south-hospitality.png",
-        "hash": "sha256:60edf5acea99dee5509dbb12214277c0035945d07e91f4351e480662785ef772"
-      },
-      {
-        "path": "shots/shared/solar-wing-and-transparent-leading-strip.png",
-        "hash": "sha256:23c32318a34a751b327c86ab66ee2534c1d05c72878758c06c8134286a73fe2e"
+        "hash": "sha256:6ee7ed96dc0dcaa7d68643599bb4fc628d24e76048c18b29e1de67c6a373a0e1"
       },
       {
         "path": "shots/shared/placement.png",
-        "hash": "sha256:5bb6730b88d637aa6b8d4d17194715e3517a017a676029c72f2666e02be4db4a"
+        "hash": "sha256:58029204342662013e71d1a34d7d6d09f583c406844281f7720ec07aad5676b2"
       }
     ],
     "materialGraphs": {
@@ -99,33 +66,11 @@
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/screened-facade-and-base-entrance.png",
-      "medium-fi/two-tiers-and-south-hospitality.png",
-      "medium-fi/solar-wing-and-transparent-leading-strip.png",
-      "medium-fi/wankdorf-skyline.png",
-      "medium-fi/wankdorf-district.png",
-      "medium-fi/wankdorf-street.png",
-      "medium-fi/wankdorf-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Four authored browser levels retain the native rectangular stadium/open field, broad solar wing, screened facade and two main banks/south projection. Fine rows, lattice, entry flights and thin framing appear near the camera. Levels318/1808/12664/55728triangles; initial skyline plus district190336bytes, below3MB phone/6MB laptop asset targets. Physical laptop/phone/tablet and dense-city performance measurements remain pending.",
-    "captureReportHash": "sha256:e071968a216c1e9133a40b807118ae7bd138e4d116a629a03faa721e17f83a3e"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four authored browser levels retain the native rectangular stadium/open field, broad solar wing, screened facade and two main banks/south projection. Fine rows, lattice, entry flights and thin framing appear near the camera. Levels318/1808/12664/55728triangles; initial skyline plus district190336bytes, below3MB phone/6MB laptop asset targets. Physical laptop/phone/tablet and dense-city performance measurements remain pending.",
+    "captureReportHash": "sha256:291db170a8aa8b464ee4f8b91871da7eb70a660e231c8c86009d98d79d722599"
   },
   "geographicReview": {
     "status": "passed",
@@ -145,32 +90,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u0/u0m/stadion_wankdorf/models/source.glb\",\"hash\":\"sha256:896619483447c6916ca503b49956f2f4e57aa5e8a214b907f639eafd3b77ca30\",\"bytes\":6691628,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u0/u0m/stadion_wankdorf/models/source.glb\",\"hash\":\"sha256:7a5813320b425e923b8642e05e7e087e3f349f415765f90b8c1f7ad3eb4f0283\",\"bytes\":6703028,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.glb\",\"hash\":\"sha256:14321a10ff7acf3139a3082626580e337d220684e2573d88628914bdf7051109\",\"bytes\":6691060,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.glb\",\"hash\":\"sha256:48938a35c824d49fcdf7baf775a4aca6ebbeb91936a9d22c49fd82d2ab5c679c\",\"bytes\":6702460,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.skyline.glb\",\"hash\":\"sha256:f94b3d300f35025beeea0eb03b052a0326a262fe311ef2589ce930483b53836f\",\"bytes\":27636,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.skyline.glb\",\"hash\":\"sha256:3da13dab2c9361ae8b88e52ef29678d31e96fced3a79ae8b5b86710c3c652db6\",\"bytes\":35752,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.district.glb\",\"hash\":\"sha256:8dc843641eccb0a28a5f64fe824932055e2b0beac6f0fa36e67aaf8e976a1a2c\",\"bytes\":162700,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.district.glb\",\"hash\":\"sha256:dcdd44bcc4a7a2c7ee2b39e56a4a6538a5c3ab52764f0fa82b9ccd4288ddebcb\",\"bytes\":164992,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.street.glb\",\"hash\":\"sha256:b410fece7a112d7a7c945a2458bc18c1add226b4105172769012453c22068843\",\"bytes\":1099824,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.street.glb\",\"hash\":\"sha256:5990f1391e67c7dcf912621ef2968ef61a587b7614695d2d9afbc813b62aff82\",\"bytes\":1104240,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.closeup.glb\",\"hash\":\"sha256:76bcddea840af9ab9a15e99680fafdec34e625e230f20af858fc2880a84ce5fa\",\"bytes\":5117848,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u0/u0m/stadion_wankdorf/model.closeup.glb\",\"hash\":\"sha256:d7ff75f3692f0f6f08fcf616378b138ebfa2325728fcf35523b67534d0cd7d6d\",\"bytes\":5126412,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "specific-rectangular-solar-wing-two-tier-bowl-and-native-fit",

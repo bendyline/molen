@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { beam, loft } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 
 const concrete = rgb('bdbfb3'),
   edge = rgb('c5c7b9'),
@@ -106,9 +107,9 @@ function build(out, _frame, d = 3) {
     for (let x = -220; x < 225; x += 22.4)
       for (const z of [-7.99, 7.99]) B(out, 'concrete', x, -2.18, z, 0.045, 2.13, 0.025, soffit);
 }
-export const bloukransBridgeSkyline = (out, frame) => build(out, frame, 0);
-export const bloukransBridgeDistrict = (out, frame) => build(out, frame, 1);
-export const bloukransBridgeStreet = (out, frame) => build(out, frame, 2);
+export const bloukransBridgeSkyline = layered((out, frame) => build(out, frame, 0));
+export const bloukransBridgeDistrict = layered((out, frame) => build(out, frame, 1));
+export const bloukransBridgeStreet = layered((out, frame) => build(out, frame, 2));
 export const bloukransBridgeModel = {
   id: 'bloukrans_bridge',
   key: 'bloukrans_bridge',
@@ -117,7 +118,7 @@ export const bloukransBridgeModel = {
   title: 'Bloukrans Bridge',
   category: 'bridge',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(build),
   surfaces,
   brief:
     '451m N2 concrete deck arch bridge with272m single broad arch, approximately62m arch rise, paired open vertical spandrel columns, approach piers and abutments, two-lane charcoal roadway, pale slotted concrete parapets, narrow under-deck catwalk and central bungee platform. River gorge and detached visitor buildings are excluded;216m river clearance is a site fact, not an invented line of tall piers.',

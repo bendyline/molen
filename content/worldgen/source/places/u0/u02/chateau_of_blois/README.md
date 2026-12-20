@@ -10,4 +10,4 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 Mapped roof and part heights are approximate. Courtyard grades, fine sculpture and details of partially hidden elevations are interpreted. Interiors and unrelated neighboring buildings are outside the model.
 
-Build: `node content/worldgen/source/places/u0/u02/chateau_of_blois/models/generate-chateau-of-blois.mjs`. Add `--check` to verify exact regeneration. 29239 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u0/u02/chateau_of_blois/models/generate-chateau-of-blois.mjs`. Add `--check` to verify exact regeneration. 29341 triangles; 6 materials; no embedded photographs.

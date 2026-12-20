@@ -8,6 +8,7 @@ import { createArchitecturalSurfaceAuthoring } from './architectural-surface-aut
 import { validateAuthoredMesh } from './authored-structure-mesh.mjs';
 import { hashEvidenceText } from './evidence-text-hash.mjs';
 import { biomeJson } from './format-json.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildMalagaLevel } from './malaga-cathedral-model.mjs';
 import { structureAssetSidecarPath } from './structure-asset-paths.mjs';
 import { hashBytes, readOptionalJson, writeIndex } from './structure-model-files.mjs';
@@ -35,7 +36,7 @@ async function emit(path, bytes) {
 const json = (path, value) => emit(path, Buffer.from(biomeJson(value, path)));
 const builder = new MeshBufferBuilder(),
   authoring = createArchitecturalSurfaceAuthoring(brief.surfaces);
-buildMalagaLevel(authoring.wrap(builder), 'master');
+layered(buildMalagaLevel)(authoring.wrap(builder), 'master');
 const mesh = builder.finalize();
 validateAuthoredMesh(mesh, id);
 const materials = authoring.materials(mesh.groups),

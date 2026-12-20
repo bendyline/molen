@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.egyptian_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.egyptian_museum",
-    "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89"
+    "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba"
   },
-  "sourceHash": "sha256:54520c141b3dc960a157cb220e8ae1745248ec2c8b622dcc0df535847611c42c",
-  "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:5503a153299fd10beed9a861894c95454572a5898a122ede4dcc8a4db3afb698",
+  "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
-      "bytes": 78352,
-      "gzipBytes": 20006,
-      "triangles": 984,
-      "cpuBytes": 73372,
-      "gpuBytes": 73372,
+      "hash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
+      "bytes": 79636,
+      "gzipBytes": 20639,
+      "triangles": 1000,
+      "cpuBytes": 74656,
+      "gpuBytes": 74656,
       "errorMeters": 1.08,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0a7b4a1b941cdc0e73279332599aea281497ae0d73c6048e4a27eb9acb75c674",
-      "bytes": 288336,
-      "gzipBytes": 74461,
-      "triangles": 3566,
-      "cpuBytes": 282148,
-      "gpuBytes": 282148,
+      "hash": "sha256:08ec2cead12ab2c17f8efa6298fe3f8658d509ae49f01cbc68cadeaa69806586",
+      "bytes": 312216,
+      "gzipBytes": 80742,
+      "triangles": 3897,
+      "cpuBytes": 306024,
+      "gpuBytes": 306024,
       "errorMeters": 0.56,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:66b089fe53bc7398dfadf1509b8fcf38a5bddf823a01d840274152128f2c72b3",
-      "bytes": 780128,
-      "gzipBytes": 169941,
-      "triangles": 9603,
-      "cpuBytes": 773912,
-      "gpuBytes": 773912,
+      "hash": "sha256:a0ec62887884fe03384c5905943a4085bc3755d0dbc1cb7866cf29edf2f8f1b1",
+      "bytes": 841332,
+      "gzipBytes": 186682,
+      "triangles": 10418,
+      "cpuBytes": 835108,
+      "gpuBytes": 835108,
       "errorMeters": 0.2,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
-      "bytes": 963092,
-      "gzipBytes": 203986,
-      "triangles": 11890,
-      "cpuBytes": 956868,
-      "gpuBytes": 956868,
+      "hash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
+      "bytes": 1025028,
+      "gzipBytes": 221239,
+      "triangles": 12719,
+      "cpuBytes": 1018796,
+      "gpuBytes": 1018796,
       "errorMeters": 0.055,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c873b38aa5fe1f2215e0920d48472f661e6c24eccf8849daed12cc34945ade80",
+      "hash": "sha256:0ebe12c3c93ff6b26f80a6ed7926a2ad3d288893da8fd5232bf36873b2c2cabe",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5fd737a56226e155539e0950e23fb9af01fb1308855bd674801e34ec8481ca7c",
+      "hash": "sha256:ae9b9f4192d58325144fef8ef592b9416387add4abf247091c567c5733116e80",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b3e445204fb23eadaf877c9c3cf1ef35e46b6787898b8b808bd05f59c51a8747",
+      "hash": "sha256:ba072699e3bf542b147973ab61eb09de25f5fc8582bcaecff98df3320521ef65",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a6e249b32590eb23cb8b384ba5cfdaa939ccc1a7a695f7c735389a25509b4af0",
+      "hash": "sha256:faa5176cbd651ab6ae40253503b331a9c5fc8d886da576d8261965031e941b2b",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f2ef044a3979afdf64ae7666352f8b0f42545bb99b4461e0075a68cd0c3eab04",
+      "hash": "sha256:b2b5a1f019a96df33a26495567a812dc04621ef78322718be47c960f3020e571",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:0a7b4a1b941cdc0e73279332599aea281497ae0d73c6048e4a27eb9acb75c674",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:08ec2cead12ab2c17f8efa6298fe3f8658d509ae49f01cbc68cadeaa69806586",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42576,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:476327cd00fa468b003ccac0845dbc284c9ee43ef25829c15ac81febf334d607",
+      "hash": "sha256:a6c609505a30f32476b7dfbf11f9557c85c3705077c58e495470e7dd987aa743",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:0a7b4a1b941cdc0e73279332599aea281497ae0d73c6048e4a27eb9acb75c674",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:08ec2cead12ab2c17f8efa6298fe3f8658d509ae49f01cbc68cadeaa69806586",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42576,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:67ce255b4dbaea947126c975ea73f3824c166e5f840b93c5636d89f73e296de4",
+      "hash": "sha256:0c7eb150c2daa42444b06e0e84a73a436db58e7c20ff0775894be8146b533a71",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:0a7b4a1b941cdc0e73279332599aea281497ae0d73c6048e4a27eb9acb75c674",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:08ec2cead12ab2c17f8efa6298fe3f8658d509ae49f01cbc68cadeaa69806586",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42576,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:640658aaadae80a8d0944a88e0c4d5a31a54afdb978f19e7c601dedb9f85fdd6",
+      "hash": "sha256:2441a626b1a2f7da9b6f0957606adf0d48ec71012d12737352665dec192e3f1d",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:0a7b4a1b941cdc0e73279332599aea281497ae0d73c6048e4a27eb9acb75c674",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:08ec2cead12ab2c17f8efa6298fe3f8658d509ae49f01cbc68cadeaa69806586",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42576,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4d90575e86735ce1a5a6f1c2a4b117d373766939288edaf84db723032bb5954d",
+      "hash": "sha256:ff2cf52079506faca29c5ea3d9be22b44e5eb4afb2933d7ea1fef87d7e4b289c",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:02c41926cf94751f587c70ef6f6b3d328f8cc8db60d0a92a32e76e70cb94a466",
+      "hash": "sha256:b0808c4483b52821a8a0734d56bb38d4349bb05c3b8a3d0d6835d9fffd72f0d4",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1bea7cf28038ca7d0c910cea8d3425c741b49cc98ccf95b7d38cb563c64d20a5",
+      "hash": "sha256:45e9fe5b1eba657251b0dc1a9e12d8306f3c7465a0b1a988b09edf9875f14ee2",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:886cd977ad0b4c38c57e789b73b481ef40df0413420d442286d2c8b0ce8f695f",
+      "hash": "sha256:da0b3b13cb9f8c41f9c5fabdfcde679402d9f2921538d4cb4306480654c322b0",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d05643cf75c8ce693a602eabe30b21318385c2b818ac5a3ce01deaaf4dd28693",
+      "hash": "sha256:e6db2c5ec165aee73edd9fc017258a31217ee2a93d60a3baeca6795be73c19dd",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33754,
+        "triangles": 33770,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tahrir-arch-and-ionic-portal.png",
-      "hash": "sha256:ccadbadbf639c91aaf1709e2710caa73b46d8a4e88518ad3efc4c86f2667171d",
+      "hash": "sha256:451bf8230c8211c507944624dcb0bab9598dc81059138026cc29915ecb01dc8c",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-corner-pavilions-and-salmon-wings.png",
-      "hash": "sha256:1e59db65e21ce82f0f743350419bcfbcfa3c7b4a80149b5a68ce0ffba55deab4",
+      "hash": "sha256:08ca9062ff64fab69572c6b53f69ae2144e3c2e03ed209b4f83d3ca69eb3008f",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-arched-windows-and-gallery-skylights.png",
-      "hash": "sha256:97c2a1977e76452979b9cceb3069bd1399d8d600b14e3981f9df7c83e04e26a5",
+      "hash": "sha256:5412b2c6ca2af265ea0998b76cb38c88e59688d5b1be091c21d0d2b311ff3684",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-egyptian-museum-skyline.png",
-      "hash": "sha256:0aaa53aa16c3351107bf13c2b4d9a5a0593126cc86611ee1888aa4fabd295794",
+      "hash": "sha256:2e56b981c1c343572882114d7c5d741ed6e15ec0531e2b961d28ad11250ad9f4",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-egyptian-museum-district.png",
-      "hash": "sha256:326e9234d7ad5a220c36308bb29753afb69909e94c5fc2b36148a1c1ba22c243",
+      "hash": "sha256:8b57e567ac2250e03b57335ca1308de86f4c080aa6a35c3ae63b22cca80e3030",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:0a7b4a1b941cdc0e73279332599aea281497ae0d73c6048e4a27eb9acb75c674",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:08ec2cead12ab2c17f8efa6298fe3f8658d509ae49f01cbc68cadeaa69806586",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42576,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-egyptian-museum-street.png",
-      "hash": "sha256:f429e0829e987b3eca1faed6ddeb0819d70fab39ed7e240ebe4792accb3ae746",
+      "hash": "sha256:21f2318b24cc172648a535d0228bc7f949e5ae1b58eb31e419b879d74f5d4383",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:66b089fe53bc7398dfadf1509b8fcf38a5bddf823a01d840274152128f2c72b3",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:a0ec62887884fe03384c5905943a4085bc3755d0dbc1cb7866cf29edf2f8f1b1",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48613,
+        "triangles": 49428,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-egyptian-museum-closeup.png",
-      "hash": "sha256:fc4c59973de6da1ec7139e6ca94a1ece3d7123bbd4b58c521cd6a180c38b4b86",
+      "hash": "sha256:0cf55b289c40e7073b0bd5309692639a59862999bce07ec00b51f1db48ef8ef6",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fc7d1219c83cbe41dccef7e4a18ff304dc377ac89c3a5760d1dec8406bb1b550",
+      "hash": "sha256:b177c5879a4b777b2870a51616173a606bea3ffb3785d6abbd44dfadd26dc151",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:4f93c357399f638185aca4f3c7ec847f6d7b48ba07cb768049eb6f4b61219baf",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:fb0574c6dbb2e7ca29caef3c2113c8390122651e98068a68eb9a9a2d40e4537d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39994,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:476327cd00fa468b003ccac0845dbc284c9ee43ef25829c15ac81febf334d607",
+      "hash": "sha256:a6c609505a30f32476b7dfbf11f9557c85c3705077c58e495470e7dd987aa743",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:0a7b4a1b941cdc0e73279332599aea281497ae0d73c6048e4a27eb9acb75c674",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:08ec2cead12ab2c17f8efa6298fe3f8658d509ae49f01cbc68cadeaa69806586",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42576,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:61da6b6cea80ef87fb854456583ebd01d275ff8717fa3eba077fc74ea616af36",
+      "hash": "sha256:fb3799bbd8dd99fe0859a9c179a509a40d60e5f645edbaef69b7794fa2bc72b9",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:66b089fe53bc7398dfadf1509b8fcf38a5bddf823a01d840274152128f2c72b3",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:a0ec62887884fe03384c5905943a4085bc3755d0dbc1cb7866cf29edf2f8f1b1",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48613,
+        "triangles": 49428,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:83428eb3e8f966ffe9149a479ab671cdecb733334bcb5ab75e0bd99d7056f9cf",
+      "hash": "sha256:af10373bb745401370c50220958b13ff8056d294942739015f7942838159b429",
       "state": {
         "assetId": "molen.worldgen.structure.egyptian_museum",
-        "runtimeHash": "sha256:401f1e33fc83eaac80171f66ab71837843c1c861137368b46bf897d272176b89",
-        "lodHash": "sha256:6ac04117b414c51ad8e0c2e470c721fbe26545af569acb80266e91bff51e71c6",
+        "runtimeHash": "sha256:a591640c7fa7ae4a927a119520b2d5b04182c75bbf20ceb3738ada5f64f983ba",
+        "lodHash": "sha256:9433b28ba9c80c913e3bf43945f9a3a5ae575cf39e0b758fd5dfcd743a1a471b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50900,
+        "triangles": 51729,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/egyptian_museum/terrain-review.terrain.json",
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -0.0503,
+          8.4036,
+          -0.026
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

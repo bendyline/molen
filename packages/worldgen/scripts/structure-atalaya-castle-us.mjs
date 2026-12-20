@@ -1,4 +1,5 @@
 /** Atalaya: native whole-house frame and seven cleared published exterior references. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -589,10 +590,10 @@ function build(o, _f, d = 3) {
   studio(o, d);
   fixtures(o, d);
 }
-export const atalayaCastleSkyline = (o, f) => build(o, f, 0),
-  atalayaCastleDistrict = (o, f) => build(o, f, 1),
-  atalayaCastleStreet = (o, f) => build(o, f, 2),
-  atalayaCastleCloseup = (o, f) => build(o, f, 3);
+export const atalayaCastleSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  atalayaCastleDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  atalayaCastleStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
+  atalayaCastleCloseup = outward((o, f) => build(o, f, 3), { maxTriangles: 64000 });
 export const atalayaCastleModel = {
   id: 'atalaya_castle_us',
   key: 'atalaya_castle_us',

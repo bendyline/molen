@@ -14,4 +14,4 @@ The 2023 creator-dedicated exterior establishes visible palette, stone contrast,
 
 The original terrain shows a substantial slope behind the standing church. Footing contact, steps and individual visible stone courses are approximate.
 
-Build: `node content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/models/generate-ouro-preto-sao-francisco.mjs`. Add `--check` to verify exact regeneration. 6842 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/models/generate-ouro-preto-sao-francisco.mjs`. Add `--check` to verify exact regeneration. 6880 triangles; 6 materials; no embedded photographs.

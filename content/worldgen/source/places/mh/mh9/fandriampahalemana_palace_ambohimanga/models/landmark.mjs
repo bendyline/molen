@@ -503,6 +503,8 @@ function palace(out, stage) {
     ];
     timberWall(out, f, len, 0.22, lowerEave, lower, stage);
     timberWall(out, f, len, deck, wallTop, upper, stage);
+    // The edge of the upper floor, where no gallery runs in front of it.
+    plane(out, 'wood', f, rect(0, len, lowerEave, deck), [], 0, silver);
   }
   const porch = [
     [0.18, 0.125],

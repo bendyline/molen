@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:e16da2cc8d39497586bf63b94ed0e322b2a3f8f9f62f6585871087ca8f3b66aa",
   "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
-      "bytes": 75124,
-      "gzipBytes": 21233,
-      "triangles": 966,
-      "cpuBytes": 73692,
-      "gpuBytes": 73692,
+      "hash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
+      "bytes": 78064,
+      "gzipBytes": 22362,
+      "triangles": 1000,
+      "cpuBytes": 76632,
+      "gpuBytes": 76632,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9cbe8d47cedc5f7ee24fd92a8ca61ebdb76e9b3c7204786c7f96c6ed1f6c7800",
-      "bytes": 303088,
-      "gzipBytes": 81070,
-      "triangles": 3969,
-      "cpuBytes": 295656,
-      "gpuBytes": 295656,
+      "hash": "sha256:3fd26cdb82cee811df5e8ad61cef2a619a2c4c8768e7241d2daf0647d8b4512f",
+      "bytes": 309964,
+      "gzipBytes": 85473,
+      "triangles": 4000,
+      "cpuBytes": 302536,
+      "gpuBytes": 302536,
       "errorMeters": 2,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:253ea9e4f0b1ff70a3c25c0ce0e32405eaa876dabb6fd15a1edd293ec8b3c464",
-      "bytes": 977716,
-      "gzipBytes": 249811,
-      "triangles": 12966,
-      "cpuBytes": 970244,
-      "gpuBytes": 970244,
+      "hash": "sha256:77617ffc717095cf3a0e301fecaddd226a4400a53c0be80134e5465a2d627c5b",
+      "bytes": 1059576,
+      "gzipBytes": 276278,
+      "triangles": 14032,
+      "cpuBytes": 1052096,
+      "gpuBytes": 1052096,
       "errorMeters": 1,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
-      "bytes": 4612320,
-      "gzipBytes": 1054099,
-      "triangles": 57774,
-      "cpuBytes": 4604820,
-      "gpuBytes": 4604820,
+      "hash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
+      "bytes": 4887452,
+      "gzipBytes": 1129170,
+      "triangles": 61087,
+      "cpuBytes": 4879948,
+      "gpuBytes": 4879948,
       "errorMeters": 0.35,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cc85e8259943a61dc68e657b25e33c926963b2d058492a7dc369402c1d8a63ad",
+      "hash": "sha256:c5885da58e002c4f051e87687eb25d25e55aa1d046350bc2b2ebcc26af033d51",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:39c54a4d30098ef4eae7cf0c38cab80488fc2ac08365acdc03b17a924b37a40c",
+      "hash": "sha256:18eee094987e1c093dc1c7996eee351c162a6c5aa8fd3497c74b885f3524f06b",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b61391bc2ecf88f75fb084207529f3f64fcde4e6f17659759496917ce466b586",
+      "hash": "sha256:cc0407ee54fea8dd9cffc85e503bc5505adfb7647df3ab248c0a5182307ccfe7",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f05e51e981532a52fd4c37dbaa3e65ed33be2353da6563001e66af9186b7aa7c",
+      "hash": "sha256:6d80c7ddeb723da7051a962ba07e78af80855a6ac8c46fc911708e47faf75ee3",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:828e9989249c8aec31f82f28042a0ce716883614fbbe21234896134e9da71184",
+      "hash": "sha256:0b7a6211df55a75563a7eb4cc269e8730d4cb3b991a9b7497e270d62eb70653c",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9cbe8d47cedc5f7ee24fd92a8ca61ebdb76e9b3c7204786c7f96c6ed1f6c7800",
+        "lodHash": "sha256:3fd26cdb82cee811df5e8ad61cef2a619a2c4c8768e7241d2daf0647d8b4512f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42435,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:59d45b57310e6c8ee77a3aab52be6c18f4bd7bf6d034f356e92e013f23e875e2",
+      "hash": "sha256:eff57a200cc2afb39b44fa32f5dbff9d8dad5508a70380815d11762b6d89d558",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9cbe8d47cedc5f7ee24fd92a8ca61ebdb76e9b3c7204786c7f96c6ed1f6c7800",
+        "lodHash": "sha256:3fd26cdb82cee811df5e8ad61cef2a619a2c4c8768e7241d2daf0647d8b4512f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42435,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:dc50e3aa9b298f9bf40874a0ab86c3dca0468c1137cf4fddbd59496bdaf63989",
+      "hash": "sha256:1b413a34819e07dadf4cfdb6ce7962823b14f48f570e9981b44865d14f35fb6c",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9cbe8d47cedc5f7ee24fd92a8ca61ebdb76e9b3c7204786c7f96c6ed1f6c7800",
+        "lodHash": "sha256:3fd26cdb82cee811df5e8ad61cef2a619a2c4c8768e7241d2daf0647d8b4512f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42435,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:df704f0c1e7728820d456e9c20ae7bc4b9a1ef785d075a392a7b74ba127ff7c6",
+      "hash": "sha256:58a0778e447e3afdb40572a7944ce13ea7e907b43cc55ecfc658e6bc6939a404",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9cbe8d47cedc5f7ee24fd92a8ca61ebdb76e9b3c7204786c7f96c6ed1f6c7800",
+        "lodHash": "sha256:3fd26cdb82cee811df5e8ad61cef2a619a2c4c8768e7241d2daf0647d8b4512f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42435,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b7ba19b014ff3a2a04a7390aefa9941d57a6d7bf351d241b5b0a025b5c4707b0",
+      "hash": "sha256:d09c826562cd06e86e8f9ed0343354761812212038857e8c12dabf372ce83f2b",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
+        "lodHash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39432,
+        "triangles": 39466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:36e5fdb5b51f66512c6967b1ab0ab08e3b77f120728375d173ce4d710e050c93",
+      "hash": "sha256:42a5a68c9a21c70393eaa4973026c28ff3755f21c306d1e4db58d58447653e3f",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
+        "lodHash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39432,
+        "triangles": 39466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6fe1fa8dacda04d4e3c7f6899e2ee0496c5f1aa6922810f160b32a5c1fb25a64",
+      "hash": "sha256:bce5e0d0f416ffb8cb325f10b4b8075e4a94d5f5fbfe40dd62a391ea7ca85908",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
+        "lodHash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39432,
+        "triangles": 39466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7ef11564042b988bd4b883db237bbe98c370453434b5a998fb709691d5bc68c2",
+      "hash": "sha256:95c85c9a6177a6bcfd86c4390a480be2c2212c0f2b7f63da974cc4e000b67c9a",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
+        "lodHash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39432,
+        "triangles": 39466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:66599ffdcfcfe84fd6585f3c7877dfa3fba988d1a85ac45b7446c4e2baf6565b",
+      "hash": "sha256:dad6291f2fb7553325408aebf717c1435bd1cdab87de5c196a85f9df3917b0b7",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
+        "lodHash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33736,
+        "triangles": 33770,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-south-palace-wings-and-trellises.png",
-      "hash": "sha256:8af13a8d3813d647ec2e01c47e0852fe0334b926e7261dcbb10050d531d4039c",
+      "hash": "sha256:ee8e04f91a15ce28783a359174ede413cded87e2e2004530e8f8cc90dd543d82",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-north-court-and-colonnades.png",
-      "hash": "sha256:4a929e3b0f873ec4aa0afef144daa230f573a9a1d915e65461b388c52f8c62a9",
+      "hash": "sha256:807aef3bb775e01653eff663b2b767f730e25ad7cbd9bf9af926832f712b3228",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-ensemble-plan.png",
-      "hash": "sha256:d24b368aeeca053ed136b7a42f3d04dfb7167b60d58bd5b9986c08a1af01c28f",
+      "hash": "sha256:58fbe8a9a89469defc1dcc9754299a87ef3286cbaf4733d65603779d81bb22f7",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-bowed-dome-oculi-and-herms.png",
-      "hash": "sha256:8efd57e203d19ba8252d62b7cedcd59dc7cf859e5dd5cfd42b0fb8227deb630b",
+      "hash": "sha256:85f51a8a5423c4bb82f15a78c11499369ec853c441781f1d4c88f1bacca3ea53",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-court-paired-open-column-rows.png",
-      "hash": "sha256:d67542e2a544973fa98a999dfd9299150f0949917d0b0d571ee835f33b333d72",
+      "hash": "sha256:9c3390f5e262b2597dc1410f510c35ea866ee26dc149c375f7382fbfffc5ba49",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/outer-colonnade-bays-and-soffit.png",
-      "hash": "sha256:28643b60ec5082ff1c2c24734316c8af8a1acf254b95e21ba2abc41ccdc14ce9",
+      "hash": "sha256:27861606ff55fa3418b504641b001db4d6346443f6cf2a0064e8829f95250110",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-wing-trellis-walk-and-gazebo.png",
-      "hash": "sha256:9d70da128f0b4e8ba2a7e6a29126d68c1733322bcf7c32b61703f4d478e2c616",
+      "hash": "sha256:8b39cadfec7d22bf4e1319c3df16828e59c819334e41b51c891ed6744fff2cfa",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-wing-round-bay-and-trellis.png",
-      "hash": "sha256:4a0afbc671d1a2a7c9434bfb9a2ae01935c25dd09b6904472bf6b73cac197252",
+      "hash": "sha256:c27b207480d3794bad4882304c46babf57ffb3d5078360ee2a723a380909c422",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-ensemble-skyline.png",
-      "hash": "sha256:65f92e09f51637420bd0e41df1026781c1193f9949ea75c74fd67d8b8312476d",
+      "hash": "sha256:4a53dcf8a01c69de465a4511c9dde787d42ea0d5e71aa6a95d2c1d4ed5c73640",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
+        "lodHash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39432,
+        "triangles": 39466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-ensemble-district.png",
-      "hash": "sha256:b78b499dfb9de85c561590f40db51eb28562042294c8ef5bb42c2597c8419cf0",
+      "hash": "sha256:78105da87e6d33573d0ea6d770eff784c96b6a06b2deb4edc3e55dc006a78e58",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9cbe8d47cedc5f7ee24fd92a8ca61ebdb76e9b3c7204786c7f96c6ed1f6c7800",
+        "lodHash": "sha256:3fd26cdb82cee811df5e8ad61cef2a619a2c4c8768e7241d2daf0647d8b4512f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42435,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-ensemble-street.png",
-      "hash": "sha256:72ee3ce0119e96aba471102ae24c13d1d773bb21b1f3642b62704ed40a039f5b",
+      "hash": "sha256:42cb5f9a0ccb4c3d90288185073a033afd120bead7f3f916d50794a811b03dd7",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:253ea9e4f0b1ff70a3c25c0ce0e32405eaa876dabb6fd15a1edd293ec8b3c464",
+        "lodHash": "sha256:77617ffc717095cf3a0e301fecaddd226a4400a53c0be80134e5465a2d627c5b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51432,
+        "triangles": 52498,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1147,23 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-ensemble-closeup.png",
-      "hash": "sha256:8af13a8d3813d647ec2e01c47e0852fe0334b926e7261dcbb10050d531d4039c",
+      "hash": "sha256:ee8e04f91a15ce28783a359174ede413cded87e2e2004530e8f8cc90dd543d82",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1191,23 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-paired-open-colonnades.png",
-      "hash": "sha256:03052206e90c15e1ca0e14d081e38d3437b36338c313cb295c6628ae3668c223",
+      "hash": "sha256:b7f175fec85e59e4c91fd94189f56f7129f32726495a81036fe5a6478a63048b",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:253ea9e4f0b1ff70a3c25c0ce0e32405eaa876dabb6fd15a1edd293ec8b3c464",
+        "lodHash": "sha256:77617ffc717095cf3a0e301fecaddd226a4400a53c0be80134e5465a2d627c5b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51432,
+        "triangles": 52498,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1235,23 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/closeup-bowed-dome-and-herms.png",
-      "hash": "sha256:8efd57e203d19ba8252d62b7cedcd59dc7cf859e5dd5cfd42b0fb8227deb630b",
+      "hash": "sha256:85f51a8a5423c4bb82f15a78c11499369ec853c441781f1d4c88f1bacca3ea53",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1279,23 +1494,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:738bc3057490dd3152df4b99f944f5c73666d844b00f2171b21e6903ae2adaad",
+      "hash": "sha256:e6c8279e1598aedf70d9cce1bb41d963f8df7e413765f33bce0a24a1e47ea25e",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9256a4c388eba660581fcda9abc8e554ac648d40a7342d71b9b55c5b62ad93a6",
+        "lodHash": "sha256:09de90bcb11db72b4280a41306609f84ec2cca7ffd31fa16ceb98efe2af05c28",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39432,
+        "triangles": 39466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1323,23 +1546,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:59d45b57310e6c8ee77a3aab52be6c18f4bd7bf6d034f356e92e013f23e875e2",
+      "hash": "sha256:eff57a200cc2afb39b44fa32f5dbff9d8dad5508a70380815d11762b6d89d558",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:9cbe8d47cedc5f7ee24fd92a8ca61ebdb76e9b3c7204786c7f96c6ed1f6c7800",
+        "lodHash": "sha256:3fd26cdb82cee811df5e8ad61cef2a619a2c4c8768e7241d2daf0647d8b4512f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42435,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1367,23 +1598,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6e994272200ab5f06b34e3daf4430f40ff8f0585eebc8a226a9625792acca536",
+      "hash": "sha256:e516b5f3feea23f2f8717e5824404470cc55b235e880687aebfa7d17d75c3fa8",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:253ea9e4f0b1ff70a3c25c0ce0e32405eaa876dabb6fd15a1edd293ec8b3c464",
+        "lodHash": "sha256:77617ffc717095cf3a0e301fecaddd226a4400a53c0be80134e5465a2d627c5b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51432,
+        "triangles": 52498,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1411,23 +1650,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2405a396ac004112232a762563c355643a2e91867f548522b1017b4049119134",
+      "hash": "sha256:4457e6c41edcb7c0624e9518605dd6ea952da25875741a8c2febf14836fb50cc",
       "state": {
         "assetId": "molen.worldgen.structure.sanssouci_palace",
         "runtimeHash": "sha256:8652d2f15d2ea48951202b802be40f5557796ca24981eb68d46c462dc833d5fa",
-        "lodHash": "sha256:b68815ce3bd356a18ae86bf1ae73b00609f1e11ad43a917d0af4e4d95a777176",
+        "lodHash": "sha256:e63fe6d28c29038c7b955a27c0e158f184c4f251cf36e5673b41575d94640331",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96240,
+        "triangles": 99553,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sanssouci_palace/terrain-review.terrain.json",
@@ -1455,8 +1702,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2375,
+          6.4686,
+          0.0795
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -10,7 +10,7 @@ const mapBytes = readFileSync(structureSourcePath('vijaya_stambha', 'map-frame.j
 const map = JSON.parse(mapBytes);
 const tau = Math.PI * 2,
   slot = 'yser_stone';
-const sand = [0.61, 0.4, 0.22],
+export const sand = [0.61, 0.4, 0.22],
   light = [0.7, 0.53, 0.32],
   pale = [0.76, 0.66, 0.48];
 const tint = (k, b = sand) =>
@@ -20,7 +20,7 @@ const tint = (k, b = sand) =>
       (i === 0 ? 0.01 : 0),
   );
 // The plan is a stepped cross. Its projecting cardinal bays and reentrant corners remain visible on every level.
-function plan(r) {
+export function plan(r) {
   const a = r * 0.32,
     b = r * 0.67;
   return [

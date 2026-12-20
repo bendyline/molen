@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.bran_castle",
-  "sourceHash": "sha256:b25949c6ee650d1837c75839acf40e8acf4768811d0555b38d3d471b0de1ea11",
-  "runtimeHash": "sha256:07fc69ba8fca25813830b61138456f0db51303987cfa35018a01d160e0eea87e",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.bran_castle",
+    "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af"
+  },
+  "sourceHash": "sha256:7b1febee7e416a692627a7d1d5ed4c7fee5a11c5aecdb7349a2fc256cd90a583",
+  "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fdee629103e2c1f13387e6e21f8eebf81bdab0591ce6d28dc2040455a6c09199",
-      "bytes": 66704,
-      "gzipBytes": 12855,
-      "triangles": 786,
-      "cpuBytes": 65268,
-      "gpuBytes": 65268,
+      "hash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
+      "bytes": 85468,
+      "gzipBytes": 16362,
+      "triangles": 997,
+      "cpuBytes": 84032,
+      "gpuBytes": 84032,
       "errorMeters": 1.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6cab733364a16acf9df4b976cb72420edf01a485b8a27208ada935cbccaf1bda",
-      "bytes": 166116,
-      "gzipBytes": 42856,
-      "triangles": 2504,
-      "cpuBytes": 157552,
-      "gpuBytes": 157552,
+      "hash": "sha256:2f7ccf3194d0b482c059243518cff957e1c72a588ce5482498f5ed7b3ce674f5",
+      "bytes": 225324,
+      "gzipBytes": 56108,
+      "triangles": 3429,
+      "cpuBytes": 216740,
+      "gpuBytes": 216740,
       "errorMeters": 0.75,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f95c232df9589328983cf70b9a7643dcf0e8fe2dd9cd160c0d792fd669b3a50d",
-      "bytes": 305048,
-      "gzipBytes": 71224,
-      "triangles": 4424,
-      "cpuBytes": 296440,
-      "gpuBytes": 296440,
+      "hash": "sha256:0551b4076967c09e6d1c7e8f91f229d4e85c1de2bda136836f5b8cfd17c642ce",
+      "bytes": 373964,
+      "gzipBytes": 86586,
+      "triangles": 5498,
+      "cpuBytes": 365340,
+      "gpuBytes": 365340,
       "errorMeters": 0.35,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:84f5488be43628539589a0747f3f893547fdbd339f3416237a8ea1cbb4cfc743",
-      "bytes": 2553220,
-      "gzipBytes": 799483,
-      "triangles": 33258,
-      "cpuBytes": 2544556,
-      "gpuBytes": 2544556,
+      "hash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
+      "bytes": 2731540,
+      "gzipBytes": 861551,
+      "triangles": 35635,
+      "cpuBytes": 2722872,
+      "gpuBytes": 2722872,
       "errorMeters": 0.15,
       "drawCalls": 7
     }
@@ -77,7 +91,7 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:44a34ff64de0d55168ad64ad44d1da2af2f56f9c13344aeaab539c3b5623381b"
+      "hash": "sha256:6e294f2341cdcd27b716108e43c4c784e4a0533aa9e1971f5812dc71acb3f7e9"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9367bfca1df0e383228b151a49132bae93261940e03e0ca7f59f8dbd5aad1476",
+      "hash": "sha256:3761ff933ad1034266c547e21e81a00ac3dcb286c9b40b038ac90deca227d057",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -126,19 +143,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3950d1d57df39f6eb1875b677722a5628657e21f0bf51a90c12155d458b491a9",
+      "hash": "sha256:3733913ca3e3c734b724eed71cbd91c0452ab464e63f05da8462980f94a8e658",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -167,19 +196,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6797b09c2757e4918c759865722e8a37742e06ebf2d5146b56e1247b9964f376",
+      "hash": "sha256:5e20ebdfba973f58ee781a37208bbde36d3d1e5f9226818d4777e472c56b6824",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -208,19 +249,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0752c6b7972e612ef180e9c9141b55d34a69ad6acfdd83785be7aca4a9675ba4",
+      "hash": "sha256:754a3d13ab24ee4af96740e991aeadd56de0859ff62885ce6d8141c344cf997d",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -249,19 +302,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c7af357759ac5c1917751ea8f21e343daea9a2b29b4e68387aa574b43ddee062",
+      "hash": "sha256:a145600bf49747a51058c26261948b624d0dfbe2ad0b5e4b3b7f53ff6f62a279",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:2f7ccf3194d0b482c059243518cff957e1c72a588ce5482498f5ed7b3ce674f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 17450,
+        "triangles": 18375,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -290,19 +355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a17f516a77c426ae6883fdfde3c6554ae6792aef545a7afcfe74c8c14502c533",
+      "hash": "sha256:8791a822ac12a344e3b2620f5044f9486f0b75611f593bb86f939645de596588",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:2f7ccf3194d0b482c059243518cff957e1c72a588ce5482498f5ed7b3ce674f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17450,
+        "triangles": 18375,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -331,19 +408,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c81987417823f302ab4ec143a534b2d2b6224d7f8dde6c4feb5ce825d1e30a79",
+      "hash": "sha256:9f1fca65a7cca7a81c50f09c3fbed1ae135ebd3c06809c85c016e245ca9a8f4b",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:2f7ccf3194d0b482c059243518cff957e1c72a588ce5482498f5ed7b3ce674f5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 17450,
+        "triangles": 18375,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -372,19 +461,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:05b91d71aa95acfca442e99e7220ad7e32f50d641820c19b0341b08feec35111",
+      "hash": "sha256:1237dd0dbd6e0ce9ccc9a4e8863f58fbe8e738c02ec5e7c92abc4286e4f13e73",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:2f7ccf3194d0b482c059243518cff957e1c72a588ce5482498f5ed7b3ce674f5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17450,
+        "triangles": 18375,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -413,19 +514,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:823043209467fa0158519973c40118a66754b73549f5388655377062774d944a",
+      "hash": "sha256:d37922dcb79d7823c6c8de01de462966a829d27d57e582f9d5763d127f29dbdf",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 15732,
+        "triangles": 15943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -454,19 +567,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6a82222bd838a085e4ecf438ecfd593c538d00c8f15351d3974cee958e2e0c2a",
+      "hash": "sha256:5f2f0607c74ed7be1fe8cad14202ddd11e0978b2daeb9d8a620c9f79445d052c",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15732,
+        "triangles": 15943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -495,19 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8c6306884eda3ab49c9bfd007d7d2803033eb5bec50103b2b6e5cc899ab7ffba",
+      "hash": "sha256:ad1c39a0869f8cba29bc2ba85030da0b60dc8829f6f3b7800037666ac885a326",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 15732,
+        "triangles": 15943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -536,19 +673,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:20e94ea8c4b9534250fe305d5017129ff27341cdfa739fcc0da96e8447ee6b6d",
+      "hash": "sha256:a6813532e25a5b46c561b68ec036586f8db30d1b72e9a581c2c962ec8b68efb1",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15732,
+        "triangles": 15943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -577,19 +726,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:aa30a651fa2d6ba7d8bf38a486884ee7da13443d5d7fa1b125edf94ec1e16694",
+      "hash": "sha256:173df6450c09527ea107ea3c2e26581ef57e4e38d8a80327260e6b8f7a27e9be",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 9492,
+        "triangles": 9703,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -618,19 +779,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/round-western-tower.png",
-      "hash": "sha256:9b9f4569c2fd55fa7f5966a3a2e08f3020c2b5e66a7276444e7b66efb8657ec9",
+      "hash": "sha256:9862be0aacd5764ccdd32fac95ffbca8ef23ab5e39739bd4d11a53fa1cf21897",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -659,19 +832,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/keep-scallops-and-belfry.png",
-      "hash": "sha256:82e93ede73e54e81b9cedd53739f931dc43d6a24f750612b2124c2df7106ac71",
+      "hash": "sha256:f80d670f748d7d8c5cd29d4240f96acdf3d3478f9ba91d4156e269e9e01d041b",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -700,19 +885,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/keep-steep-roof.png",
-      "hash": "sha256:97f018090d16933332f9b20e83ccfc6f07fde060b0e1db472b7de91a1d510a59",
+      "hash": "sha256:61d69e0a66f5b93d767673a504e628ad7a74bca32f085c5513a0efe13ecd33de",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -741,19 +938,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eastern-stone-tower.png",
-      "hash": "sha256:83fdfb19db16a7b6a04cbc4add81f65855319a94799d70873083b01fc44a186c",
+      "hash": "sha256:4c6b565cd94aacff24b4a67ae7283bc19572374536948a538c978e5c6fa81c5c",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -782,19 +991,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-stair-turret.png",
-      "hash": "sha256:135ab24f439cbf80c5fcc7fc537328fd99971af8ecb60b60063fe5a889f03459",
+      "hash": "sha256:f795f3c0b7c66bc7f0ec0b0beb87cfebf34e6935c741a95e9658810d468c24bb",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -823,19 +1044,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-courtyard-gallery.png",
-      "hash": "sha256:3eb3880a1c91403253896279a5221306dcad1ba4897e68b9b08d8a0c976329ca",
+      "hash": "sha256:1e9bb61402900c6f9420cf1d84f61199e1a4d62834da2850172a027e0ad65698",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -864,19 +1097,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-well.png",
-      "hash": "sha256:e72868406280b820e0dc37d2b12cd1799c6675392dc3ab0280ea4eab6368d775",
+      "hash": "sha256:78f8dd7f6de6a57da92f583553733167e399a37c16c0111b641331b591304870",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -905,19 +1150,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southern-entry-stairs.png",
-      "hash": "sha256:7a17274cb745ef00f0f05ed17d5fb831be9d22a0f5977b6d492620f49612c9c1",
+      "hash": "sha256:5abf7e9f8a4cb28d5df944f35ef3a840b08a28ec772805699a9bb6d1efaacfbe",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -946,19 +1203,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-roof-plan.png",
-      "hash": "sha256:58befdfc734f0187c7323efc807d1ccf6cb43941dcb10bd49d6be893be96a1c8",
+      "hash": "sha256:53240c14b19e5e85f40d25b04eb5d4b487d596fc782eb5a700ffcc3f019b2d0b",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -987,19 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bran-skyline.png",
-      "hash": "sha256:b42a9bc339ede927db24c5dad7b6fa589783d24e23e759f14a0b585ed78ad0dc",
+      "hash": "sha256:9af0990e77b28cbbce52b70995e1b4ca201fe969f6bec347e4fb60051c289bd6",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15732,
+        "triangles": 15943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1028,19 +1309,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bran-district.png",
-      "hash": "sha256:96135c36251197c1bfedff473739f2dbdb3c99e40766e9b6ec093a318697db0c",
+      "hash": "sha256:d386e9e1a530b43e60d44e30b77d89f7ff3b06a9cfc7b16e8bffa52ebfbc9a55",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:2f7ccf3194d0b482c059243518cff957e1c72a588ce5482498f5ed7b3ce674f5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17450,
+        "triangles": 18375,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1069,19 +1362,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bran-street.png",
-      "hash": "sha256:0c0ebad4de1b0dcc4396eb31b3be2f9a8bbdd07029e8532bb9b588cadab1a877",
+      "hash": "sha256:dc1cb111fa88929258a61bfebb0db06e2154a674b6a7072b3730ee34fe75852d",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:0551b4076967c09e6d1c7e8f91f229d4e85c1de2bda136836f5b8cfd17c642ce",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 19370,
+        "triangles": 20444,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1110,19 +1415,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bran-closeup.png",
-      "hash": "sha256:4715ca2b5d88629c3b4fef6dc11dfee70708259e04342a099fa8565b48cd5914",
+      "hash": "sha256:362453d689172e1cd7b9ae0ae6f3272f6f8d74e7bbc859c1c403eb64b9f4fb1c",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1151,19 +1468,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4f9d0b45e216eaea26f92687c30351f4134e9a4d80d811d5b92afa68387035c4",
+      "hash": "sha256:a088449b0683bbdf1feba7d9d5e3d26f45e8772c5e17ea6e9f87e2228470dad6",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:356e49cfe149c32c0584224b35511e271c4781b66450f6a146fe2fef8e37af21",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15732,
+        "triangles": 15943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1192,19 +1521,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a17f516a77c426ae6883fdfde3c6554ae6792aef545a7afcfe74c8c14502c533",
+      "hash": "sha256:8791a822ac12a344e3b2620f5044f9486f0b75611f593bb86f939645de596588",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:2f7ccf3194d0b482c059243518cff957e1c72a588ce5482498f5ed7b3ce674f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17450,
+        "triangles": 18375,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1233,19 +1574,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a83cbf879353cca160ae698f1400f04b242356872d1de0120fcecc66a0c74533",
+      "hash": "sha256:6d03d9e8d2c7c5114ea05fdd041c74f4a6b2ac02f73f4bd67093b7a21167d23d",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:0551b4076967c09e6d1c7e8f91f229d4e85c1de2bda136836f5b8cfd17c642ce",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 19370,
+        "triangles": 20444,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1274,19 +1627,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:56a74298eca42908e139d9a2ff463c11de72cdbb13342979d4f537430cea389d",
+      "hash": "sha256:95e735d4e2e6c8feac7d4e157a0041488bc7f4685acf0aa28135d4b56a9c6d43",
       "state": {
+        "assetId": "molen.worldgen.structure.bran_castle",
+        "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+        "lodHash": "sha256:d6058c0c32b2614783f8dd719d817182e960ee5848adfa25bd477d8831c78419",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48204,
+        "triangles": 50581,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u84/bran_castle/terrain-review.terrain.json",
@@ -1315,7 +1680,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2677,
+          16.5379,
+          1.9797
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

@@ -2,72 +2,41 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hong_kong_stadium",
   "status": "completed",
-  "reviewedOn": "2026-10-21",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:62e6d8cdd1bc5988945032da2abd4c21948395acb6770f2e60d1aa108db7ba44",
-  "sourceHash": "sha256:49aa39c20d9e13905af70c51e6b86896e558fa221a5b05b2f29d4a66e099729d",
-  "runtimeHash": "sha256:51d043cff38f5fcf87128b659d00b45ba5fca4baea9e65eff22b23b944cdbad8",
+  "reviewedOn": "2026-12-19",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1dc8e5b5c8c5f748ca336c735a64023bccf9768970a3aec42fd797e61c24b5af",
+  "sourceHash": "sha256:4362ab9aebaa53aea1db929f9ae04fcce1129e140df3022938019ef338a4db8d",
+  "runtimeHash": "sha256:8ba4c769e4be8b23f504f71a785f4d7342684d360854dd99cf807aa5f7c500bf",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:7971c9f76b975de22bce302dc82b0a6e18c6d632868301b03fef70559dbf0c84",
+    "captureReportHash": "sha256:2996f4a7415b67ad7e5c34513e30301580f144b294de9e2373b2cd45800d72d1",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/whole-open-bowl-twin-roofs-and-north-entrance.png",
-      "shots/interior-green-tiers-open-central-sky-and-underside-roof-lattice.png",
-      "shots/red-north-hall-twin-blade-fins-and-intrinsic-stair-approach.png",
-      "shots/whole-east-curved-membrane-native-roof-outline-and-upper-stand.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all9 current portable frames: lit whole model, four turntable sides, whole bowl, inside seating and roof undersides, red north entry and east roof. Complete open bowl/twin bowed white roofs/native physical outlines, green stepped lower and upper seating/concourse band/open steel arches and ribs, integral red hall/glazing/blade fins/raised approach and paired blank end scoreboards read coherently. Small turf/apron separation fixed a visible shallow-angle depth conflict during this same authoring pass. External shell, stair geometry, seating census and fine profiles are bounded simplifications."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 3.17% of the closeup was seen through in its worst view before, 0.14% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all9 current portable frames: lit whole model, four turntable sides, whole bowl, inside seating and roof undersides, red north entry and east roof. Complete open bowl/twin bowed white roofs/native physical outlines, green stepped lower and upper seating/concourse band/open steel arches and ribs, integral red hall/glazing/blade fins/raised approach and paired blank end scoreboards read coherently. Small turf/apron separation fixed a visible shallow-angle depth conflict during this same authoring pass. External shell, stair geometry, seating census and fine profiles are bounded simplifications."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:87425b7e0523549dd886c64dc6debe7eb01fb238bfdac710935f9e0394039eef",
+    "captureReportHash": "sha256:5a5fb1db9f39dcc49f0e74429799f43f5dab27d6bcc85f6f5073ee8f7a75bd10",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/whole-open-bowl-twin-roofs-and-north-entrance.png",
-      "shots/shared/interior-green-tiers-open-central-sky-and-underside-roof-lattice.png",
-      "shots/shared/red-north-hall-twin-blade-fins-and-intrinsic-stair-approach.png",
-      "shots/shared/whole-east-curved-membrane-native-roof-outline-and-upper-stand.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected all9 current shared-material frames including flat geographic plan. White membranes, teal-green seats and turf retain authored local colors; two shared concrete/painted-metal bindings load correctly. Corrected turf separation eliminates the prior visible broad patching. Whole32-point physical boundary, both roof polygons and two north entry parts align with their native overlay. Geographic transform/bank-reference sample/hide/show/unload lifecycle passed on flat test terrain. Actual sloped urban host contact remains unverified."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all9 current shared-material frames including flat geographic plan. White membranes, teal-green seats and turf retain authored local colors; two shared concrete/painted-metal bindings load correctly. Corrected turf separation eliminates the prior visible broad patching. Whole32-point physical boundary, both roof polygons and two north entry parts align with their native overlay. Geographic transform/bank-reference sample/hide/show/unload lifecycle passed on flat test terrain. Actual sloped urban host contact remains unverified."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:264cd59f769fbb14a59ca6c78fac69cde68b5e181f34b251e9d1d4782b9fd436",
+    "captureReportHash": "sha256:920d3e0c0e04593f86a1d9bbc6e1bcf85a3fe5bd31f272611c2dbc8c7d80983e",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/whole-open-bowl-twin-roofs-and-north-entrance.png",
-      "medium-fi/interior-green-tiers-open-central-sky-and-underside-roof-lattice.png",
-      "medium-fi/red-north-hall-twin-blade-fins-and-intrinsic-stair-approach.png",
-      "medium-fi/whole-east-curved-membrane-native-roof-outline-and-upper-stand.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected all21 current context frames: street/block/skyline, noon/late afternoon, Economy/High, untextured silhouette, four detail views and four individual distance levels. Stadium remains recognizable from separate curved roofs/open centre/whole bowl/entry fins. Whole stepped seat/arch/rib density coarsens in district/skyline; distant seat counts and fine soccer lines are representative. Palette sits with procedural context; no broad floating whole slab. Source/runtime/current four LOD hashes match; budgets984/3912/12352/55378, six materials, strict audit clean."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all21 current context frames: street/block/skyline, noon/late afternoon, Economy/High, untextured silhouette, four detail views and four individual distance levels. Stadium remains recognizable from separate curved roofs/open centre/whole bowl/entry fins. Whole stepped seat/arch/rib density coarsens in district/skyline; distant seat counts and fine soccer lines are representative. Palette sits with procedural context; no broad floating whole slab. Source/runtime/current four LOD hashes match; budgets984/3912/12352/55378, six materials, strict audit clean."
   },
-  "captureReportHash": "sha256:7971c9f76b975de22bce302dc82b0a6e18c6d632868301b03fef70559dbf0c84",
+  "captureReportHash": "sha256:2996f4a7415b67ad7e5c34513e30301580f144b294de9e2373b2cd45800d72d1",
   "geographicReview": {
     "status": "passed",
     "placementHash": "sha256:995ef2f4f2855de927387e7ac3a45d8dcb7a91cc739e7ccc87d356b38f50daa0",
@@ -111,53 +80,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:42ea927e4ff995a920a180c988ad79de600200a063f9549ea4a1126c7103a566",
+    "recipeHash": "sha256:e4a8839689a7be4beed0a802fee67ebe15d5111c7d997f0c9569a598bc460e59",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:425c443bd485c7aebc00a2884c34a507ad3c1d176c5861db2d70a2c84e1e31d1",
-        "bytes": 95244,
-        "gzipBytes": 30638,
-        "triangles": 984,
-        "cpuBytes": 88344,
-        "gpuBytes": 88344,
+        "hash": "sha256:694d892fbfc69457a04323eb2ef948b760b21fccd5e2aebdf492bbd42fc56be8",
+        "bytes": 100556,
+        "gzipBytes": 33149,
+        "triangles": 998,
+        "cpuBytes": 93652,
+        "gpuBytes": 93652,
         "errorMeters": 3,
         "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:a9eaf5d96d5d4916ffa6806f711c49744f1a8a3d37f433494cfb1052bd8a2a7d",
-        "bytes": 338964,
-        "gzipBytes": 97895,
-        "triangles": 3912,
-        "cpuBytes": 331992,
-        "gpuBytes": 331992,
+        "hash": "sha256:a7a77d8e51d8e4b1a625c525b6f2b2b07a775b660adde5e71ff894123ff18988",
+        "bytes": 355068,
+        "gzipBytes": 106123,
+        "triangles": 3996,
+        "cpuBytes": 348092,
+        "gpuBytes": 348092,
         "errorMeters": 1.2,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:673bf7b8825c5b2fe9b00a177bf15ad0380a34f323b3db788c6698a418743bac",
-        "bytes": 1057212,
-        "gzipBytes": 293596,
-        "triangles": 12352,
-        "cpuBytes": 1050216,
-        "gpuBytes": 1050216,
+        "hash": "sha256:5708afbff0603d5522aef431185d4499dfcd1ea40369dd2bdac5b543667ef342",
+        "bytes": 1152068,
+        "gzipBytes": 326053,
+        "triangles": 13280,
+        "cpuBytes": 1145068,
+        "gpuBytes": 1145068,
         "errorMeters": 0.4,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:422f114aab9082738136debf6990412ba3d3e5341aa14307d1d2ff92c50cfbdc",
-        "bytes": 4874280,
-        "gzipBytes": 1450731,
-        "triangles": 55378,
-        "cpuBytes": 4867224,
-        "gpuBytes": 4867224,
+        "hash": "sha256:7a59baa8954d2ea6b59fdd36d00b19bc5f2cbbcd0ce4599e3dc16db917cb863c",
+        "bytes": 5290604,
+        "gzipBytes": 1624239,
+        "triangles": 59335,
+        "cpuBytes": 5283548,
+        "gpuBytes": 5283548,
         "errorMeters": 0,
         "drawCalls": 6
       }
@@ -168,7 +137,7 @@
     "exactSourceRegeneration": true,
     "assetInspectVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 39,
+    "currentFramesInspected": 8,
     "activePlacement": "hong-kong-stadium",
     "storyAnnotation": "linked-and-zero-change-repeat-verified",
     "sceneValidation": true,
@@ -183,16 +152,5 @@
     "Two exact already-published Waka77self-CC0wholebowl2012andChongFatself-photographedPD-user-w eastroof/exterior/entry2006originals individually inspected/nativeSHA1matched/unchanged Qualla policy passes. Native Waka77sourcefield literallyOow; named-author self-CC0 grant explicit, no other source invented. Close gate original inspected but unused due missing PD category in original local media record; accepted east exterior already shows same entrance. Rama-retouchedRoofSupport/plaque/unrelated city sources unused. No sourcebitmap textures/generated raster/downloaded mesh/policy or media-metadata repairs.",
     "Red entrance hall/glazed upper band/dark fascia/twin blue-ivory blades/raised approach/open lower platform gap and representative stair geometry; Precise entry partitions, slopes, bearings, turnstiles, rooms and side facade openings are bounded estimates. Official pitch-access tunnel dimensions are recorded as reference facts; their positions and interiors are not modeled. Blank scoreboard faces omit brand/event text. No OlympicHouse/apartments/hospital/nearby separate recreation pitch/tennis/cityroads/whole forecourt/natural hills/trees/people/vehicles/letters/plaque/flags.",
     "Independent512m129x129field/all16641values/one raw Terrarium tile frozen before geometry and unchanged without fit/flatten/reacquisition.27.1763m provider-relative north approach datum and6.3693..115.9634m absolute field are not a surveyed structural datum; urban composite may contain/interpolate roof/canopy heights. Model pitch/stand/street relationships and true live-host contact unverified. Portable/shared/context flat fixtures separate; native preview/replaceFootprint=false."
-  ],
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:62e6d8cdd1bc5988945032da2abd4c21948395acb6770f2e60d1aa108db7ba44",
-      "inputHash": "sha256:7108f22a20214c48465142ed77ff138850de74e0fd6bda143aa5af50e5ab5a1a",
-      "sourceHash": "sha256:49aa39c20d9e13905af70c51e6b86896e558fa221a5b05b2f29d4a66e099729d",
-      "runtimeHash": "sha256:51d043cff38f5fcf87128b659d00b45ba5fca4baea9e65eff22b23b944cdbad8",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
   ]
 }

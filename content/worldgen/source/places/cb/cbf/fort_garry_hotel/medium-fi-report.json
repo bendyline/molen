@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fort_garry_hotel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fort_garry_hotel",
-    "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9"
+    "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a"
   },
-  "sourceHash": "sha256:daf7cc358fae5e8bf77ab8f60ad022a7eb84127ecca5e9ae5d52dc990c96fa91",
-  "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:4c3c5718c2b700b6744d635a98505e9bee6662a92ee3f980ecfbc24b3793c93f",
+  "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
-      "bytes": 60624,
-      "gzipBytes": 17127,
-      "triangles": 736,
-      "cpuBytes": 55752,
-      "gpuBytes": 55752,
+      "hash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
+      "bytes": 60792,
+      "gzipBytes": 17159,
+      "triangles": 738,
+      "cpuBytes": 55908,
+      "gpuBytes": 55908,
       "errorMeters": 1.25,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a702b662339e59154c1da88bf32ad47601c46df9b67a399d627eb85928ccb16a",
-      "bytes": 282648,
-      "gzipBytes": 63694,
-      "triangles": 3656,
-      "cpuBytes": 275448,
-      "gpuBytes": 275448,
+      "hash": "sha256:b084a2ee364dbbb7a61d30c0acf99cd5c350026d3455cba1af2d34651ad3a3b4",
+      "bytes": 282820,
+      "gzipBytes": 63733,
+      "triangles": 3658,
+      "cpuBytes": 275604,
+      "gpuBytes": 275604,
       "errorMeters": 0.56,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b4f0502863c4037e530a32d442ae9a8b94faedcd148d04ff4f0eae0a23e981c8",
-      "bytes": 1023984,
-      "gzipBytes": 241611,
-      "triangles": 13268,
-      "cpuBytes": 1016764,
-      "gpuBytes": 1016764,
+      "hash": "sha256:416d9389c39bc7fe0fdfa0c0b5ed29c495c0ecb1ea87d3c6878d2959548ad8dc",
+      "bytes": 1024312,
+      "gzipBytes": 241758,
+      "triangles": 13272,
+      "cpuBytes": 1017076,
+      "gpuBytes": 1017076,
       "errorMeters": 0.19,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
-      "bytes": 1622772,
-      "gzipBytes": 463626,
-      "triangles": 21166,
-      "cpuBytes": 1615528,
-      "gpuBytes": 1615528,
+      "hash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
+      "bytes": 1623096,
+      "gzipBytes": 463840,
+      "triangles": 21170,
+      "cpuBytes": 1615840,
+      "gpuBytes": 1615840,
       "errorMeters": 0.061,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c5a7a6486a0af6e0afc51a8eedea3dc10966a6cf4c377511af2eede15cc6203d",
+      "hash": "sha256:0d318a508a6b6bdf5a80d135c129c49b10dd3b400c850e1b1e4583e116827580",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           49.682,
-          55.4508,
+          55.4658,
           67.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -135,29 +142,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:48f09c3451db9ce92dc4b7c8a3f7a426d6d490d01cb72953de34b3aeac2182c4",
+      "hash": "sha256:8922ca5c1bbdf587d24a620c004d13768dad20ded9c14a1ea9508d0ad13a9b5c",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -165,12 +172,12 @@
         },
         "position": [
           49.682,
-          55.4508,
+          55.4658,
           67.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -185,29 +192,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:44ef0935e65bc568a43f522ef6c39bf654081dcc319f17474401ac9f94a1ea3e",
+      "hash": "sha256:beaed8c419b8fe67ac7fae0c6f3bba0add7062ff1ad9b7754f4a475e09ea8074",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -215,12 +222,12 @@
         },
         "position": [
           49.682,
-          55.4508,
+          55.4658,
           67.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -235,29 +242,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4fa32bd0f572e0671c47485bee892579d99c4b24f2c3238e8d56dc63e6fc083f",
+      "hash": "sha256:eb73ea6259e5e13f68a5040a66fb4bb6147939793fc72c67442f14a53648bd02",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -265,12 +272,12 @@
         },
         "position": [
           49.682,
-          55.4508,
+          55.4658,
           67.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -285,29 +292,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:68e0a466f6dcbdb647a0dcf12ce66f07107b11bdd72f931de563b70e467b1f2e",
+      "hash": "sha256:169a144e4532881225700d18d4ac472d9015ed01bf800f21fe993653f23ef12d",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a702b662339e59154c1da88bf32ad47601c46df9b67a399d627eb85928ccb16a",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:b084a2ee364dbbb7a61d30c0acf99cd5c350026d3455cba1af2d34651ad3a3b4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42666,
+        "triangles": 42668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -315,12 +322,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -335,29 +342,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a13b55bd19f602bc466ddcc69994c6b99c64c3a2c86690374637412b9ec8295d",
+      "hash": "sha256:35964bdf24fede041d53b869e1dda8ad6603fc5be5bf14fe90b1fe3fe01b110b",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a702b662339e59154c1da88bf32ad47601c46df9b67a399d627eb85928ccb16a",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:b084a2ee364dbbb7a61d30c0acf99cd5c350026d3455cba1af2d34651ad3a3b4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42666,
+        "triangles": 42668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -365,12 +372,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -385,29 +392,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2ea6ea40e1db1cf146f58c09a73bbac18525564279cab2ff049839fd30541dcb",
+      "hash": "sha256:5577843498cdf3cf3d7a846cd272b02676383604bd84e71ab5dff7fae37106b0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a702b662339e59154c1da88bf32ad47601c46df9b67a399d627eb85928ccb16a",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:b084a2ee364dbbb7a61d30c0acf99cd5c350026d3455cba1af2d34651ad3a3b4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42666,
+        "triangles": 42668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -415,12 +422,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -435,29 +442,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4142a104de7cd13e7eff34f1f692457550d7d336e366099a40c27225626def15",
+      "hash": "sha256:a61a7f357a68d78a1ed8a2c9b39c3cc0efcfa79023f9fa0b10a01277da5ed7af",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a702b662339e59154c1da88bf32ad47601c46df9b67a399d627eb85928ccb16a",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:b084a2ee364dbbb7a61d30c0acf99cd5c350026d3455cba1af2d34651ad3a3b4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42666,
+        "triangles": 42668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -465,12 +472,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -485,29 +492,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1e316d967a6c1b5de5e54b39a4a23228186f8e819ca10dabc989b4524a0e1085",
+      "hash": "sha256:a41a70778ef44565fda08c992d0340e43ffe6a0c4748efee37af07db56b8f0eb",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39746,
+        "triangles": 39748,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -515,12 +522,12 @@
         },
         "position": [
           195.682,
-          129.45080000000002,
+          129.4658,
           320.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -535,29 +542,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7518c2b5efe42122643dc8fdc458bbfc1f18ad94b0d979be9fad794793811c0a",
+      "hash": "sha256:616d4d932e050a5b69f5ae049ad6b282292030282b869b96243be740a945040c",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39746,
+        "triangles": 39748,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -565,12 +572,12 @@
         },
         "position": [
           195.682,
-          129.45080000000002,
+          129.4658,
           320.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -585,29 +592,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a1df5c7ba3c29e1e9023bdc58d26068130d6bb0101b417b0d267b20f7f32af06",
+      "hash": "sha256:e388ee3f763fa6d8ad99336c75f3c5c49363c8ce692499749d54cd9fcd1bd12b",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39746,
+        "triangles": 39748,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -615,12 +622,12 @@
         },
         "position": [
           195.682,
-          129.45080000000002,
+          129.4658,
           320.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -635,29 +642,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8a21355a982c1e46f46b7b4d7b19a1c68a50cc9646369779a41bc6af23bac5e8",
+      "hash": "sha256:19d497b2e7745aefc486a8c14b9a6d6b7113c7a005a7775d0afdd68aac66a9da",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39746,
+        "triangles": 39748,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -665,12 +672,12 @@
         },
         "position": [
           195.682,
-          129.45080000000002,
+          129.4658,
           320.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -685,29 +692,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4328f11e276be4d78af026f9d7d1abe463b298d8933d0ebad54700d7704f13cb",
+      "hash": "sha256:e12692d32aec45609f4571af7d31401294edce7d62b3d0b108297d8cd9d1e29a",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33506,
+        "triangles": 33508,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -715,12 +722,12 @@
         },
         "position": [
           195.682,
-          129.45080000000002,
+          129.4658,
           320.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -735,29 +742,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/broadway-stair-and-copper-porte-cochere.png",
-      "hash": "sha256:e6918c875ba01a4c42a9985f99a5328d8d195852dba0319f0bde763861868920",
+      "hash": "sha256:a2387b9eca0621b07b6747c58bc19195946ae977ff950c65bf13477dc87c2976",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -785,29 +792,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-arcades-dormers-and-chimney.png",
-      "hash": "sha256:3a24517461d06a504aeae1ad4a0d60dd95c2173b1e4e346f2db3eee8beefe20d",
+      "hash": "sha256:4cfb0c89efe0aa899f616e0ac0b7d88843ed47e3d65d37444e1b1821e54bc259",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -835,29 +842,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-rotunda-and-roof-wings.png",
-      "hash": "sha256:fb4657d0ee52028bed0f5b43578c6a8ef864a15f6cef7100f6f4738ae329025d",
+      "hash": "sha256:fab458d54266620c8c1735aa55e827d50830d2bae1bbdca5fbb8b9010bc6f91f",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -885,29 +892,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-garry-hotel-skyline.png",
-      "hash": "sha256:6085ec7f9f9b0284ddbcec551eb14c815332efdc6c3ebc9bf2d6023cff4ac96a",
+      "hash": "sha256:098addf0dacabf4b46c1cb1380c4a6b75c9a1150f176af5061a8ffae913f40d3",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39746,
+        "triangles": 39748,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -935,29 +942,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-garry-hotel-district.png",
-      "hash": "sha256:bbb0811718145316c35a372396ac125ce51d3a92d5645687afea3b8aaf45b3a3",
+      "hash": "sha256:49bdcb8a6eda4d5005b9789bc8362100f82f3491161d2cadff079bcbf51600e2",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a702b662339e59154c1da88bf32ad47601c46df9b67a399d627eb85928ccb16a",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:b084a2ee364dbbb7a61d30c0acf99cd5c350026d3455cba1af2d34651ad3a3b4",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42666,
+        "triangles": 42668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -985,29 +992,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-garry-hotel-street.png",
-      "hash": "sha256:0b3276a8a710d361f75d1e536d742c329969868672eabcf7637fbe2f27b2abe8",
+      "hash": "sha256:e8fed9cbdeb7ac7fda882e1576176e83b1346a518f55600bdc296a08ec23d102",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:b4f0502863c4037e530a32d442ae9a8b94faedcd148d04ff4f0eae0a23e981c8",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:416d9389c39bc7fe0fdfa0c0b5ed29c495c0ecb1ea87d3c6878d2959548ad8dc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52278,
+        "triangles": 52282,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -1035,29 +1042,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-garry-hotel-closeup.png",
-      "hash": "sha256:67472f558817f96d84ecf07f411b61cc057ee1fdbf4197ca84078c8cfa29c0d8",
+      "hash": "sha256:88fbf83ad2fd2822fd6f8928efa98f63f0015cb10c8c416a70aa56b0cff053e1",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -1085,29 +1092,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cb10e4cfe88fcc1417cbfbea80993c3bb8b1a5651063fd22aa340e937995f4c0",
+      "hash": "sha256:60faa9e569a2867e0cb33214c273cb41be7d25bd3f9be8c0003ff3ab3bd0e9a0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a1f814beabc55d9dd0b65bd78a0e0daafcd55512ea8bd09ad20564e83bb1a790",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:f0b53d241114c2a198cc3872aeaefd3dd3f8afad09811b087f180fccf4bc8b22",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39746,
+        "triangles": 39748,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -1115,12 +1122,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -1135,29 +1142,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a13b55bd19f602bc466ddcc69994c6b99c64c3a2c86690374637412b9ec8295d",
+      "hash": "sha256:35964bdf24fede041d53b869e1dda8ad6603fc5be5bf14fe90b1fe3fe01b110b",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:a702b662339e59154c1da88bf32ad47601c46df9b67a399d627eb85928ccb16a",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:b084a2ee364dbbb7a61d30c0acf99cd5c350026d3455cba1af2d34651ad3a3b4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42666,
+        "triangles": 42668,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -1165,12 +1172,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -1185,29 +1192,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:cdd6ff9990a4f41883537d9b5f3b8c0dcd4bc80813e554db30555ecce2cfcf01",
+      "hash": "sha256:b8f836643b38502284cef51888f29b54e54ebbd348af8497aa9985ded9dbce16",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:b4f0502863c4037e530a32d442ae9a8b94faedcd148d04ff4f0eae0a23e981c8",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:416d9389c39bc7fe0fdfa0c0b5ed29c495c0ecb1ea87d3c6878d2959548ad8dc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52278,
+        "triangles": 52282,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -1215,12 +1222,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -1235,29 +1242,29 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:13aa07ab3f408ebc30f5e34959454c3225e8123660595eb826c6d6410d426e6a",
+      "hash": "sha256:740980e89347e41858de5bcc38d85e27e4f18353663009f5c9d60eec0be64aae",
       "state": {
         "assetId": "molen.worldgen.structure.fort_garry_hotel",
-        "runtimeHash": "sha256:44e6bf8b978597d2e4cdfc2146ad8aff5a058ab7ff0650493b06098038ccffc9",
-        "lodHash": "sha256:d0a5669886433c13ffbf72e5fa54b53d0f6854d555bde5e13f350611aaa50601",
+        "runtimeHash": "sha256:2799bdd539394207de4ec4975967fe3cb489c128f2dab50032dcc02d6f46086a",
+        "lodHash": "sha256:200d113c947664446473143dab24a2c825d2d84c57ff4830a3f1dad4b129e92e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60176,
+        "triangles": 60180,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/cb/cbf/fort_garry_hotel/terrain-review.terrain.json",
@@ -1265,12 +1272,12 @@
         },
         "position": [
           98.682,
-          91.4508,
+          91.4658,
           152.3708
         ],
         "lookAt": [
           1.682,
-          40.4508,
+          40.4658,
           -15.6292
         ],
         "graphReads": {
@@ -1285,14 +1292,14 @@
         "contextScale": 1,
         "reviewCenter": [
           1.682,
-          29.4508,
+          29.4658,
           -15.6292
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

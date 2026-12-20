@@ -968,7 +968,7 @@ export function buildStationLevel(o, level = 'master') {
   panel(o, c, controls.groups.main[0], 21.5, 'canopy');
   hip(o, c);
 }
-export const buildStationSkyline = outwardFaces((o) => buildStationLevel(o, 'skyline'));
-export const buildStationDistrict = outwardFaces((o) => buildStationLevel(o, 'district'));
-export const buildStationStreet = outwardFaces((o) => buildStationLevel(o, 'street'));
+export const buildStationSkyline = outwardFaces((o) => buildStationLevel(o, 'skyline'), { maxTriangles: 1000 });
+export const buildStationDistrict = outwardFaces((o) => buildStationLevel(o, 'district'), { maxTriangles: 4000 });
+export const buildStationStreet = outwardFaces((o) => buildStationLevel(o, 'street'), { maxTriangles: 16000 });
 export const buildStationCloseup = outwardFaces((o) => buildStationLevel(o, 'closeup'));

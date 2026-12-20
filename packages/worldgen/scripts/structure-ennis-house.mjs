@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, cleanRing, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -734,15 +735,15 @@ export function ennis(o, frame, d = 3) {
       );
   }
 }
-export function ennisSkyline(o) {
+export const ennisSkyline = layered(function ennisSkyline(o) {
   ennis(o, undefined, 0);
-}
-export function ennisDistrict(o) {
+});
+export const ennisDistrict = layered(function ennisDistrict(o) {
   ennis(o, undefined, 1);
-}
-export function ennisStreet(o) {
+});
+export const ennisStreet = layered(function ennisStreet(o) {
   ennis(o, undefined, 2);
-}
+});
 const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
   roof: { slot: 'roof', graph: 'membrane', roughness: 0.92, metallic: 0 },
@@ -768,7 +769,7 @@ export const ennisModel = {
     { name: 'gate-ironwork', position: [-20.8, 3.0, -17.5], lookAt: [-19.8, 2.6, -10.25] },
     { name: 'service-gate', position: [-16.1, 2.65, -13.25], lookAt: [-16.55, 2.4, -10.25] },
   ],
-  build: ennis,
+  build: layered(ennis),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

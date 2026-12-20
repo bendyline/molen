@@ -28,4 +28,4 @@ Independent256m/16641-height field/single raw tile acquired before floor and all
 
 Dated2016-11-29 ruined hotel phase only, based on dated actual eyewitness text; valid until2017-11-29. Proposed future renovation not represented as built. Qualla first13families, all imagery unused; attribution-only hotel photographs and unrelated public-domain airport images excluded without source questions. No photographic/survey/current replacement claim.
 
-Build: `node content/worldgen/source/places/ec/ec0/ducor_hotel/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 8796 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ec/ec0/ducor_hotel/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 8810 triangles; 4 materials; no embedded photographs.

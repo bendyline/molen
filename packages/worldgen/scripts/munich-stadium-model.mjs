@@ -30,10 +30,10 @@ function rayHits(poly, a) {
   }
   return hits;
 }
-const outer = (a) => Math.max(...rayHits(munichPlan.outline, a));
-const inner = (a) => Math.min(...munichPlan.stands.flatMap((s) => rayHits(s.outline, a)));
-const topY = (a) => 16 * Math.pow(Math.max(0, Math.sin(a)), 3);
-function rowPoint(a, t) {
+export const outer = (a) => Math.max(...rayHits(munichPlan.outline, a));
+export const inner = (a) => Math.min(...munichPlan.stands.flatMap((s) => rayHits(s.outline, a)));
+export const topY = (a) => 16 * Math.pow(Math.max(0, Math.sin(a)), 3);
+export function rowPoint(a, t) {
   return radial(a, inner(a) + (outer(a) - inner(a)) * t, fieldY + 1 + (17 + topY(a)) * t);
 }
 function pathSampler(ps) {
@@ -53,7 +53,7 @@ const outside = pathSampler([
   ...munichPlan.roof.slice(0, 76).reverse(),
   ...munichPlan.roof.slice(99, -1).reverse(),
 ]);
-const mastData = munichPlan.masts.map((m, i) => {
+export const mastData = munichPlan.masts.map((m, i) => {
   let nearest = { distance: Infinity, u: 0 };
   for (let n = 0; n <= 1200; n++) {
     const u = n / 1200,
@@ -68,7 +68,7 @@ const mastData = munichPlan.masts.map((m, i) => {
     peak: [22, 26, 30, 32, 32, 28, 24, 20][i],
   };
 });
-function roofPoint(u, v) {
+export function roofPoint(u, v) {
   const p = mix(inside(u), outside(u), v),
     end = Math.pow(Math.sin(Math.PI * u), 0.26);
   let y = (28 - 20 * Math.pow(v, 5)) * end + 1.6;
@@ -239,7 +239,7 @@ function track(out) {
     );
   }
 }
-const portalAngles = munichPlan.stands
+export const portalAngles = munichPlan.stands
   .filter((s) => s.name !== 'LOGE')
   .map((s) => {
     const ps = s.outline.slice(0, -1),

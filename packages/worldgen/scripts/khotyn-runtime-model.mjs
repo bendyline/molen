@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import './install-deterministic-math.mjs';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 export const khotynPalette = {
@@ -608,8 +609,8 @@ export function buildKhotynReviewed(o, level) {
   gate(out, detail);
   bridge(out, detail);
 }
-export const buildKhotynReviewedMaster = (o) => buildKhotynReviewed(o, 'closeup');
-export const buildKhotynReviewedSkyline = (o) => buildKhotynReviewed(o, 'skyline');
-export const buildKhotynReviewedDistrict = (o) => buildKhotynReviewed(o, 'district');
-export const buildKhotynReviewedStreet = (o) => buildKhotynReviewed(o, 'street');
-export const buildKhotynReviewedCloseup = (o) => buildKhotynReviewed(o, 'closeup');
+export const buildKhotynReviewedMaster = layered((o) => buildKhotynReviewed(o, 'closeup'));
+export const buildKhotynReviewedSkyline = layered((o) => buildKhotynReviewed(o, 'skyline'));
+export const buildKhotynReviewedDistrict = layered((o) => buildKhotynReviewed(o, 'district'));
+export const buildKhotynReviewedStreet = layered((o) => buildKhotynReviewed(o, 'street'));
+export const buildKhotynReviewedCloseup = layered((o) => buildKhotynReviewed(o, 'closeup'));

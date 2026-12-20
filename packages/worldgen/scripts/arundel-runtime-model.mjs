@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { buildArundelRuntime } from './arundel-castle-model.mjs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -62,8 +63,8 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildArundelReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildArundelReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildArundelReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildArundelReviewedStreet = (o) => reviewed(o, 'street');
-export const buildArundelReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildArundelReviewedMaster = layered((o) => reviewed(o, 'closeup'));
+export const buildArundelReviewedSkyline = layered((o) => reviewed(o, 'skyline'));
+export const buildArundelReviewedDistrict = layered((o) => reviewed(o, 'district'));
+export const buildArundelReviewedStreet = layered((o) => reviewed(o, 'street'));
+export const buildArundelReviewedCloseup = layered((o) => reviewed(o, 'closeup'));

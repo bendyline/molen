@@ -3,6 +3,7 @@ import {
   prism,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   cladding: { graph: 'metal_stainless', slot: 'wall', roughness: 0.47, metallic: 0.63 },
@@ -201,7 +202,8 @@ function frame(out, details) {
   box(out, 'cladding', [-40.4, 140.4, -7.4], [40.4, 143.8, 7.4], gold);
   box(out, 'glazing', [-40.4, 143.8, -7.11], [40.4, 147.2, 7.11], glass);
   box(out, 'cladding', [-40.4, 147.2, -7.4], [40.4, 149.7, 7.4], gold);
-  box(out, 'roof', [-40.5, 149.7, -7.42], [40.5, 150, 7.42], paleGold);
+  // 3 cm under the tops of the two legs, which reach the published height.
+  box(out, 'roof', [-40.5, 149.7, -7.42], [40.5, 149.97, 7.42], paleGold);
   if (!details) return;
   for (const z of [-7.19, 7.19]) {
     for (let i = 0; i <= 34; i++) {
@@ -223,6 +225,6 @@ function frame(out, details) {
   }
 }
 
-export const buildSkyline = (out) => frame(out, 0);
-export const buildDistrict = (out) => frame(out, 1);
-export const buildMaster = (out) => frame(out, 2);
+export const buildSkyline = layered((out) => frame(out, 0), { grade: 0 });
+export const buildDistrict = layered((out) => frame(out, 1), { grade: 0 });
+export const buildMaster = layered((out) => frame(out, 2), { grade: 0 });

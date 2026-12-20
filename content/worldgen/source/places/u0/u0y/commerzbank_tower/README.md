@@ -17,7 +17,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-29,944 triangles; 89,808 vertices; 5 material groups; 3,595,580 bytes. Native bounds: -30.485, 0.000, -28.080 to 30.485, 300.000, 27.936. Source hash: `sha256:80b10fc90b77af849a68c1a94dfbdd55f78557c4ec5ecd5fadfe996095281846`.
+30,112 triangles; 90,312 vertices; 5 material groups; 3,615,740 bytes. Native bounds: -30.485, 0.000, -28.080 to 30.485, 300.000, 27.936. Source hash: `sha256:fc5fa1e5db8ec5114f23afe135dd980fd026361306d4d50194fd6e039d6a5d9c`.
 
 {"up":"+Y","longitudinal":"+X east through signed asymmetric three-core plan","front":"-X western Große Gallusstraße19 main entry","origin":"Ground contact in exactQ151765 frame"}
 

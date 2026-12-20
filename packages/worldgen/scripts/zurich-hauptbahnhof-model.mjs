@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward as outwardFaces } from './outward-faces.mjs';
 import { lettering } from './stadium-lettering.mjs';
 
@@ -1042,22 +1043,30 @@ export function buildZurichLevel(out, level) {
   fittings(out, f, bar, d);
 }
 
-export const buildZurichSkyline = outwardFaces((out) => buildZurichLevel(out, 'skyline'), {
-  ground: ['plaza'],
-  grade: -7,
-  maxTriangles: 1000,
-});
-export const buildZurichDistrict = outwardFaces((out) => buildZurichLevel(out, 'district'), {
-  ground: ['plaza'],
-  grade: -7,
-  maxTriangles: 4000,
-});
-export const buildZurichStreet = outwardFaces((out) => buildZurichLevel(out, 'street'), {
-  ground: ['plaza'],
-  grade: -7,
-  maxTriangles: 16000,
-});
-export const buildZurichCloseup = outwardFaces((out) => buildZurichLevel(out, 'closeup'), {
-  ground: ['plaza'],
-  grade: -7,
-});
+export const buildZurichSkyline = layered(
+  outwardFaces((out) => buildZurichLevel(out, 'skyline'), {
+    ground: ['plaza'],
+    grade: -7,
+    maxTriangles: 1000,
+  }),
+);
+export const buildZurichDistrict = layered(
+  outwardFaces((out) => buildZurichLevel(out, 'district'), {
+    ground: ['plaza'],
+    grade: -7,
+    maxTriangles: 4000,
+  }),
+);
+export const buildZurichStreet = layered(
+  outwardFaces((out) => buildZurichLevel(out, 'street'), {
+    ground: ['plaza'],
+    grade: -7,
+    maxTriangles: 16000,
+  }),
+);
+export const buildZurichCloseup = layered(
+  outwardFaces((out) => buildZurichLevel(out, 'closeup'), {
+    ground: ['plaza'],
+    grade: -7,
+  }),
+);

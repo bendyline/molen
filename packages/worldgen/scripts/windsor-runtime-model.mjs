@@ -2,7 +2,11 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['carved', 'glass'];
 
 const map = JSON.parse(
   readFileSync(
@@ -1267,37 +1271,49 @@ function skyGeometry(out, detail) {
     );
   reviewedPrecinct(out, detail);
 }
-export const buildWindsorReviewedMaster = (o) => buildReviewed(o, 'closeup');
-export const buildWindsorReviewedCloseup = (o) => buildReviewed(o, 'closeup');
-export const buildWindsorReviewedStreet = (o) => buildReviewed(o, 'street');
-export function buildWindsorReviewedDistrict(o) {
-  skyGeometry(o, 'district');
-  for (const [a, b, y] of [
-    [[26, -76], [150, -49], 4],
-    [[130, 69], [29, 48], 4],
-    [[-180, 77], [-140, 55], 0],
-    [[-105, -55], [-242, -29], 0],
-  ]) {
-    const f = lineFrame(grounded(o, 'district', y === 4 ? upperY - 4 : lowerY), a, b),
-      len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    for (let x = 4; x < len - 2; x += 7)
-      for (let k = 0; k < 2; k++) arch(f, x, y + 2 + k * 6, 1.7, 3, 0.1, 2);
-  }
-}
-export function buildWindsorReviewedSkyline(out) {
-  const mapped = Object.fromEntries(
-    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
-      name,
-      (slot, ref, p, n, uv, color) =>
-        out[name](
-          slot,
-          ref,
-          p,
-          n,
-          uv,
-          color.map((v, i) => v * (means[slot]?.[i] ?? 1)),
-        ),
-    ]),
-  );
-  skyGeometry(mapped, 'skyline');
-}
+export const buildWindsorReviewedMaster = layered((o) => buildReviewed(o, 'closeup'), {
+  over: LAYERS,
+});
+export const buildWindsorReviewedCloseup = layered((o) => buildReviewed(o, 'closeup'), {
+  over: LAYERS,
+});
+export const buildWindsorReviewedStreet = layered((o) => buildReviewed(o, 'street'), {
+  over: LAYERS,
+});
+export const buildWindsorReviewedDistrict = layered(
+  function buildWindsorReviewedDistrict(o) {
+    skyGeometry(o, 'district');
+    for (const [a, b, y] of [
+      [[26, -76], [150, -49], 4],
+      [[130, 69], [29, 48], 4],
+      [[-180, 77], [-140, 55], 0],
+      [[-105, -55], [-242, -29], 0],
+    ]) {
+      const f = lineFrame(grounded(o, 'district', y === 4 ? upperY - 4 : lowerY), a, b),
+        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let x = 4; x < len - 2; x += 7)
+        for (let k = 0; k < 2; k++) arch(f, x, y + 2 + k * 6, 1.7, 3, 0.1, 2);
+    }
+  },
+  { over: LAYERS },
+);
+export const buildWindsorReviewedSkyline = layered(
+  function buildWindsorReviewedSkyline(out) {
+    const mapped = Object.fromEntries(
+      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
+        name,
+        (slot, ref, p, n, uv, color) =>
+          out[name](
+            slot,
+            ref,
+            p,
+            n,
+            uv,
+            color.map((v, i) => v * (means[slot]?.[i] ?? 1)),
+          ),
+      ]),
+    );
+    skyGeometry(mapped, 'skyline');
+  },
+  { over: LAYERS },
+);

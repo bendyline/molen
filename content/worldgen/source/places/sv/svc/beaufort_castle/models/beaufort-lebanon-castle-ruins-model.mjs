@@ -16,6 +16,7 @@ import {
 } from '../../../../../structure-catalog/derbent-city-wall-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   ...wallSurfaces,
@@ -155,8 +156,14 @@ function build(output, level, detail) {
   arch(out, site.gate, detail);
   keep(out, detail);
 }
-export const buildSkyline = outward((out) => build(out, 'buildSkyline', 0), { grade: -28 });
-export const buildDistrict = outward((out) => build(out, 'buildDistrict', 1), { grade: -28 });
-export const buildStreet = outward((out) => build(out, 'buildStreet', 2), { grade: -28 });
-export const buildCloseup = outward((out) => build(out, 'buildCloseup', 3), { grade: -28 });
+export const buildSkyline = layered(
+  outward((out) => build(out, 'buildSkyline', 0), { grade: -28 }),
+);
+export const buildDistrict = layered(
+  outward((out) => build(out, 'buildDistrict', 1), { grade: -28 }),
+);
+export const buildStreet = layered(outward((out) => build(out, 'buildStreet', 2), { grade: -28 }));
+export const buildCloseup = layered(
+  outward((out) => build(out, 'buildCloseup', 3), { grade: -28 }),
+);
 export const buildMaster = buildCloseup;

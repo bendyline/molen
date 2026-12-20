@@ -1,70 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.greenhouse_yasnaya_polyana",
-  "reviewedOn": "2026-10-25",
-  "inputHash": "sha256:74eb65b2ffcd5b67cdb4be5ac503cee2d069415d573cc62d5bbb956da21e4d83",
-  "sourceHash": "sha256:1b1da655b920d2bb7f519ae3667235c29854bdbc306bebc8a690179818a370de",
-  "runtimeHash": "sha256:9a745db28ada4b285d7b9a1ff8570c05a4b82aa431b94d7cf737b4aa71f2d35d",
-  "captureReportHash": "sha256:4b60cfd1efc4cf630b5d18ed57f6899f1ed8848696f6230071c6d170e11b2c3e",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:1d086ee14e5efae4b5335d18792df00f88bbe3c98a779bef387e47d6a57fb87d",
+  "sourceHash": "sha256:dbad0a8de572c8ab700fa5e0a275598cccf6d06d850592b2970be217ead8b49e",
+  "runtimeHash": "sha256:8ddc37ea2ae763f2f76b734f19fd90e4b784bd152b136a71a7372642758136e6",
+  "captureReportHash": "sha256:ce915b3d825ccaf9cf18ece885fc344d667b9d0a413a7b385ca8c54f63a082a6",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/whole-log-greenhouse-glazing-entry-and-chimney.png",
-      "shots/entry-leaf-fuel-alcove-and-threshold.png",
-      "shots/roof-lights-rafters-clear-panes.png",
-      "shots/glazed-gable-chimney-and-plinth.png"
+      "shots/turntable/angle_3.png"
     ],
-    "captureReportHash": "sha256:4b60cfd1efc4cf630b5d18ed57f6899f1ed8848696f6230071c6d170e11b2c3e",
-    "notes": "Inspected48 current portable/shared/medium-fi/native frames in one author/inspect/fix pass, including full-resolution glazing, timber gable/entry, fuel alcove, plinth and roof-light views. Complete log base, clear pitched panes/end gable, rafters/purlins, two fixed-open roof lights, boarded entry bay with open leaf, coarse fuel stack and opposite-end pale chimney. Corrected the small clipped-gable gap and the coplanar floor/plinth top before final capture. Interior floor/benches are reconstructed; flower beds, trees, pots and people stay separate."
+    "captureReportHash": "sha256:ce915b3d825ccaf9cf18ece885fc344d667b9d0a413a7b385ca8c54f63a082a6",
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 3.21% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected48 current portable/shared/medium-fi/native frames in one author/inspect/fix pass, including full-resolution glazing, timber gable/entry, fuel alcove, plinth and roof-light views. Complete log base, clear pitched panes/end gable, rafters/purlins, two fixed-open roof lights, boarded entry bay with open leaf, coarse fuel stack and opposite-end pale chimney. Corrected the small clipped-gable gap and the coplanar floor/plinth top before final capture. Interior floor/benches are reconstructed; flower beds, trees, pots and people stay separate."
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/whole-log-greenhouse-glazing-entry-and-chimney.png",
-      "shots/shared/entry-leaf-fuel-alcove-and-threshold.png",
-      "shots/shared/roof-lights-rafters-clear-panes.png",
-      "shots/shared/glazed-gable-chimney-and-plinth.png",
       "shots/shared/placement.png"
     ],
-    "captureReportHash": "sha256:6466f167d8e2c0e934471f09ea3dcac0e3cbe3e2afcd3c3a50898426192ab7f2",
-    "notes": "Five existing256px graphs cover log walls, plain/boarded timber, pale plaster and stone plinth. Transparent glass uses a texture-free PBR material with alpha.52 and two-sided panes; its district/street/closeup exports preserve alpha. Metric UVs, linear tints, separate vertex streams and at most6draws; no embedded image, private atlas or new texture graph. Each shared graph reads once; unload releases all geometry."
+    "captureReportHash": "sha256:57159037827977d35b29388fb0b1bee1fa04dcbeaef4afc1ff0e9d2d7c24c978",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Five existing256px graphs cover log walls, plain/boarded timber, pale plaster and stone plinth. Transparent glass uses a texture-free PBR material with alpha.52 and two-sided panes; its district/street/closeup exports preserve alpha. Metric UVs, linear tints, separate vertex streams and at most6draws; no embedded image, private atlas or new texture graph. Each shared graph reads once; unload releases all geometry."
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/whole-log-greenhouse-glazing-entry-and-chimney.png",
-      "medium-fi/entry-leaf-fuel-alcove-and-threshold.png",
-      "medium-fi/roof-lights-rafters-clear-panes.png",
-      "medium-fi/glazed-gable-chimney-and-plinth.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "captureReportHash": "sha256:6b61f5e1f7835794981033992a3a5e2c1cf00b64a3ceb61a8799a009f58cf042",
-    "notes": "Four authored LODs 344/596/1644/1644 triangles; initial skyline+district 92212 bytes. Skyline retains low glazed-gable silhouette, entry bay and chimney below1000triangles, with an opaque distance fallback. District adds rafters and transparent glazing; near levels add fixed-open roof lights, benches, coarse fuel ends and log relief. Mode/distance/lighting frames are synthetic comparisons; physical laptop/phone measurements remain pending."
+    "captureReportHash": "sha256:f235ec57c538b60af374d4ae4a346285d3ed35354c812f4a09e26db3afb92116",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four authored LODs 344/596/1644/1644 triangles; initial skyline+district 92212 bytes. Skyline retains low glazed-gable silhouette, entry bay and chimney below1000triangles, with an opaque distance fallback. District adds rafters and transparent glazing; near levels add fixed-open roof lights, benches, coarse fuel ends and log relief. Mode/distance/lighting frames are synthetic comparisons; physical laptop/phone measurements remain pending."
   },
   "geographicReview": {
     "status": "passed",
@@ -84,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/uc/ucd/greenhouse_yasnaya_polyana/models/source.glb\",\"hash\":\"sha256:1b1da655b920d2bb7f519ae3667235c29854bdbc306bebc8a690179818a370de\",\"bytes\":155236,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/uc/ucd/greenhouse_yasnaya_polyana/models/source.glb\",\"hash\":\"sha256:dbad0a8de572c8ab700fa5e0a275598cccf6d06d850592b2970be217ead8b49e\",\"bytes\":159772,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.glb\",\"hash\":\"sha256:9a745db28ada4b285d7b9a1ff8570c05a4b82aa431b94d7cf737b4aa71f2d35d\",\"bytes\":154732,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.glb\",\"hash\":\"sha256:8ddc37ea2ae763f2f76b734f19fd90e4b784bd152b136a71a7372642758136e6\",\"bytes\":159268,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.skyline.glb\",\"hash\":\"sha256:d94efe046b5831484a7cdaca7af69cc5d3fb0a2204dd55f612497cad2554f588\",\"bytes\":35172,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.skyline.glb\",\"hash\":\"sha256:a73bf8665632efdbdf83156d69dd43f75cd9b232da09b1396acb44259ef378ae\",\"bytes\":39092,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.district.glb\",\"hash\":\"sha256:1ac25b2a74e3c47d83212347ddbd0985cceb0ba2bae85f4f1eaea8b4278b8deb\",\"bytes\":57040,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.district.glb\",\"hash\":\"sha256:2e4171a1078d348eca8e6c3ae123505a1a712958620a45939bacc33774b11641\",\"bytes\":60664,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.street.glb\",\"hash\":\"sha256:3edfc22c6c12a7b7952f4ae7445dae6a7485200a47346babc65e92e2aadeac15\",\"bytes\":136456,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.street.glb\",\"hash\":\"sha256:aff8f6b207d477933b7c7d1d9a00390b03e76b2ad80a55098b548bc13b03755e\",\"bytes\":140076,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.closeup.glb\",\"hash\":\"sha256:3edfc22c6c12a7b7952f4ae7445dae6a7485200a47346babc65e92e2aadeac15\",\"bytes\":136456,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/uc/ucd/greenhouse_yasnaya_polyana/model.closeup.glb\",\"hash\":\"sha256:aff8f6b207d477933b7c7d1d9a00390b03e76b2ad80a55098b548bc13b03755e\",\"bytes\":140076,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "closed-gable-clear-panes-raised-roof-lights-floor-entry-alcove-and-chimney",

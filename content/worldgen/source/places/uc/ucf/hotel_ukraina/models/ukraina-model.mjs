@@ -11,6 +11,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/signature-tower-expansion-models.mjs';
 import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 const parts = new Map(site.parts.map((p) => [p.id, { ...p, plan: clockwise(p.polygons[0][0]) }]));
@@ -458,7 +459,7 @@ function build(out, level) {
   spire(out, level);
 }
 
-export function buildSkyline(out) {
+export const buildSkyline = layered(function buildSkyline(out) {
   forecourt(out, 0);
   for (const id of [821, 835, 840, 841, 846, 849, 852, 853, 857, 858, 867, 868]) {
     const { plan, height } = part(id);
@@ -486,9 +487,9 @@ export function buildSkyline(out) {
   ].map(([y, r]) => radialRing(y, r, r, 8, [0, 0], Math.PI / 8));
   loft(out, wall, rings, ivory);
   spire(out, 0);
-}
+});
 
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

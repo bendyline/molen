@@ -1,4 +1,5 @@
 /** Original complete Budapest Keleti passenger building with explicit open courts. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   beamPath,
@@ -1592,7 +1593,7 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
   front(o, c);
   mark('complete-classical-arched-west-front-clock-and-steps');
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { grade: -7, maxTriangles: 1000 });
+export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { grade: -7, maxTriangles: 4000 });
+export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { grade: -7, maxTriangles: 16000 });
+export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { grade: -7, maxTriangles: 64000 });

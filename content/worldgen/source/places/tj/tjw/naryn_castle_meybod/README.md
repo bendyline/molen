@@ -14,4 +14,4 @@ The placement uses the original terrain field. The mound section, wall and tower
 
 The model reproduces the visible tower bands, keep massing and curtain damage. Unsighted wall faces and individual openings are approximate, and the exterior asset omits interior remains.
 
-Build: `node content/worldgen/source/places/tj/tjw/naryn_castle_meybod/models/generate-naryn-castle-meybod.mjs`. Add `--check` to verify exact regeneration. 4076 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tjw/naryn_castle_meybod/models/generate-naryn-castle-meybod.mjs`. Add `--check` to verify exact regeneration. 4102 triangles; 3 materials; no embedded photographs.

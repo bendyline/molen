@@ -7,6 +7,7 @@ import {
   openingShape as baseOpeningShape,
   prepareOpening as basePrepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -703,10 +704,10 @@ function build(out, d) {
   for (const p of plans.minarets) minaret(face, p.center, d);
   clock(face, d);
 }
-export const buildHusaynSkyline = (o) => build(o, 0),
-  buildHusaynDistrict = (o) => build(o, 1),
-  buildHusaynStreet = (o) => build(o, 2),
-  buildHusaynCloseup = (o) => build(o, 3);
+export const buildHusaynSkyline = layered((o) => build(o, 0)),
+  buildHusaynDistrict = layered((o) => build(o, 1)),
+  buildHusaynStreet = layered((o) => build(o, 2)),
+  buildHusaynCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const husaynStudy = {
   id: 'imam_husayn_mausoleum',
@@ -717,7 +718,7 @@ export const husaynStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

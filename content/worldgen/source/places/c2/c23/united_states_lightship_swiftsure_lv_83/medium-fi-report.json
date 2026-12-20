@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-    "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71"
+    "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2"
   },
-  "sourceHash": "sha256:507ae4c4911055841362f79b1aabadd4047203f4ace534d7b1edec82f3503954",
-  "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:e1d0db80e4db3c0f849e8a0b6473381fd6aad803f7d922ef3372a2fc586f277b",
+  "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
-      "bytes": 82084,
-      "gzipBytes": 24504,
-      "triangles": 910,
-      "cpuBytes": 76020,
-      "gpuBytes": 76020,
+      "hash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
+      "bytes": 90716,
+      "gzipBytes": 26671,
+      "triangles": 999,
+      "cpuBytes": 84656,
+      "gpuBytes": 84656,
       "errorMeters": 0.88,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5320c8730b30f5441298f296bf4b3e75f94dde5661ca81ec80080c2e47a08be0",
-      "bytes": 239800,
-      "gzipBytes": 72294,
-      "triangles": 2800,
-      "cpuBytes": 233700,
-      "gpuBytes": 233700,
+      "hash": "sha256:798ce633673905293b9f9b824adbb648ecf2c1f158b2f07466369a14c27ce5a6",
+      "bytes": 265916,
+      "gzipBytes": 78680,
+      "triangles": 3101,
+      "cpuBytes": 259808,
+      "gpuBytes": 259808,
       "errorMeters": 0.41,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4f18aa3a1258efc120d52bc2e3999c77fb5df639cbfad6eadaea8d44a02d753b",
-      "bytes": 433856,
-      "gzipBytes": 126260,
-      "triangles": 5418,
-      "cpuBytes": 427752,
-      "gpuBytes": 427752,
+      "hash": "sha256:781397c78b338b579540f49faf114f79d454f6e43dc63ae9dd82f6ca4698e1de",
+      "bytes": 463376,
+      "gzipBytes": 134016,
+      "triangles": 5783,
+      "cpuBytes": 457268,
+      "gpuBytes": 457268,
       "errorMeters": 0.16,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
-      "bytes": 646212,
-      "gzipBytes": 195714,
-      "triangles": 8074,
-      "cpuBytes": 640104,
-      "gpuBytes": 640104,
+      "hash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
+      "bytes": 685992,
+      "gzipBytes": 205845,
+      "triangles": 8565,
+      "cpuBytes": 679880,
+      "gpuBytes": 679880,
       "errorMeters": 0.048,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:41ada0f69d649417e758ddb44e79f15b74c4cb010c1ed2bc39fbc531bbeea032",
+      "hash": "sha256:2f0400cd09f3027593b0840ce69923f689305191f892527e5d57477d4a6eee49",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ffec96ceb7adfe1354c0815fb6a203459f0bd20772246e9a7bb1b9fa9f840bc4",
+      "hash": "sha256:b1f6c9056937bbe4f5709c913318d83394b9d3f0fc3114d3a8ef680a6095532c",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2f7933010a0814d44b711751e2ea6c7f4a2b90d3ee9e90ba8d29bc20f14d3e80",
+      "hash": "sha256:a58fad6e5c6063a1ec0c5b86722835f133714804b7893c47bffcc70459d5e391",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:362b7d2401e50d4dc99cf8f344126f28758cd7996302ad06f047831dae0557e3",
+      "hash": "sha256:2681a1448cb997ef30774353bc0145148b55c3adaf84b04cdc3cef94fd88c132",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:be92a008ad1c6c0ecf97735e90d91de2a75b21e46638eeee5287d9fb1b0d3150",
+      "hash": "sha256:d5bcbdb9bae3af93f704ccba0860bed549c3cb54820937f80b7400ac17416382",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:5320c8730b30f5441298f296bf4b3e75f94dde5661ca81ec80080c2e47a08be0",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:798ce633673905293b9f9b824adbb648ecf2c1f158b2f07466369a14c27ce5a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41810,
+        "triangles": 42111,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:81b694d01ecff2594591158a3b8a10fe56b240eea39b59a4be0ff1596c7ff8d0",
+      "hash": "sha256:f9401eb055cc69f47607193d9dd15263075e9f7d02c358676d3753556e6949c8",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:5320c8730b30f5441298f296bf4b3e75f94dde5661ca81ec80080c2e47a08be0",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:798ce633673905293b9f9b824adbb648ecf2c1f158b2f07466369a14c27ce5a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41810,
+        "triangles": 42111,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:de612fe4b18d1cafe498808c613a5d78abf4a0520b1ac265d44f3776b415c2b9",
+      "hash": "sha256:c6e20334b9dce6a1e63882bf4aa176a5b6f0d717a08e9d521b6d21d0910aa76e",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:5320c8730b30f5441298f296bf4b3e75f94dde5661ca81ec80080c2e47a08be0",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:798ce633673905293b9f9b824adbb648ecf2c1f158b2f07466369a14c27ce5a6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41810,
+        "triangles": 42111,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:82dfe41598e5d4ea8582a1424f00216b2c93f078131b6ae436c1336f2cc95ac6",
+      "hash": "sha256:5cc6e6f8949b2446a8414a9b7d74800f8b4a6d3ec8fa97927077d33af9763e92",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:5320c8730b30f5441298f296bf4b3e75f94dde5661ca81ec80080c2e47a08be0",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:798ce633673905293b9f9b824adbb648ecf2c1f158b2f07466369a14c27ce5a6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41810,
+        "triangles": 42111,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:03d58e75b17803f87a2e17d3a99a3367de4ab99fbb9e3e5a18b7e7e016c8b327",
+      "hash": "sha256:44e047c8e95d555f647777568d95b176daf6c24596a6215c1d61c9d9437965be",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39920,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5480d9ffe0a4059d43df09a5e7c93b8b223a03ee2688bf39754c9aad9521cf68",
+      "hash": "sha256:34eb32bd6298f115fc3b828577caf99f96b958ad47f7dc9101a89b91f3cccc8b",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39920,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a73d9f741c62c3503a018fcacb13a41c2f7835a3bd15e4d0cd0b9bc8d11057f8",
+      "hash": "sha256:846f5586c0718d289da81abc9151bc93d2b189c16545e0c594fc12aeebeb6cfe",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39920,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:52653788dfcc42c0d2283e75fd434d4d8b1d01e4e5a635e079881e60210de938",
+      "hash": "sha256:8633f7057105a799b0eee940fb956a8e5c648e560e3089e51555dffe5f40ebc9",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39920,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:417559d0e0e229d112b00e1e701eb0457084f38cd1b5c09f8ef659a4cf2d2f73",
+      "hash": "sha256:7685ef037a267912af4e6b7ef0dd58875c8ed28a41ab000cb49e2730d066996e",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33680,
+        "triangles": 33769,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bow-hawsepipes-and-pilothouse.png",
-      "hash": "sha256:0ebabd5d430cb354aa15798e1b61975fc4e302733fa2d7d8dde4fd7cc9462771",
+      "hash": "sha256:e55873e4207f80c34deef955b764b420bdb78549d370d2ebc4dd37941d3742f6",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/starboard-name-and-twin-lights.png",
-      "hash": "sha256:1d0711cfc68ea9dee27b324031e88cced17c0c99dfd1a3f33d70e14777198f7f",
+      "hash": "sha256:e2a05c268525921bed6ba99484faa11856f553b48be4731447922a1b2cd3997b",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/after-cabin-and-open-lantern-decks.png",
-      "hash": "sha256:8a9d4438012cb91519355f4a5309eb31c117e9502c01a3dc11d5b84b0dcb00bb",
+      "hash": "sha256:365e569b79c6035c935ba146d8274563221c178fa5caf4a15baf281409d521c3",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/swiftsure-skyline.png",
-      "hash": "sha256:852130a8f0cd216304c40f48fc2e6f8cc41cd6788bb1eb4fa564609f5a23b10a",
+      "hash": "sha256:7898c108da6cd9835322a60d02d0b46fe823539aad2bd260c45d1bde8c103372",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39920,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/swiftsure-district.png",
-      "hash": "sha256:f49aa62332ea0cff9448ad5e91fd82306699d9736b8a3c8ba082dec029fd3012",
+      "hash": "sha256:f590cdc55dd0ff4c1b9a8d96c662f27829a23c141f15ca3ba33f2f11939ddd2b",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:5320c8730b30f5441298f296bf4b3e75f94dde5661ca81ec80080c2e47a08be0",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:798ce633673905293b9f9b824adbb648ecf2c1f158b2f07466369a14c27ce5a6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41810,
+        "triangles": 42111,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/swiftsure-street.png",
-      "hash": "sha256:2df1d62102ea0d4aecbdb7626412c5b62e51bf048308350401080dc5019a8974",
+      "hash": "sha256:dbb1a57d0c7a478466e8139320aec1386fd5f68ecace005656548be1790ab3ec",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:4f18aa3a1258efc120d52bc2e3999c77fb5df639cbfad6eadaea8d44a02d753b",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:781397c78b338b579540f49faf114f79d454f6e43dc63ae9dd82f6ca4698e1de",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44428,
+        "triangles": 44793,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/swiftsure-closeup.png",
-      "hash": "sha256:0460690b5c575298b9c7809bd19f0de5727fa04aa8d7e61decfe031c4dfac1dd",
+      "hash": "sha256:566fded2fa2fddd48bec69e005808d54874518076a94985764ef80f4dd3d2311",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7e45477d56c64bc698717f13a62070c6b106650652311328c8e022bf389fa621",
+      "hash": "sha256:2cabd155e47d3306d3a3186ff391d494ea13b00b174a86f0db3d47ab9bfe2e4f",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:cba17a28de0934a89e9df85635210f6afcbde3a969c7beaacc8ce4ab923520c4",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:a08bee8d4c222cbe0d22d21b966c94356c89efe28548fb78b25532d53fd521e4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39920,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:81b694d01ecff2594591158a3b8a10fe56b240eea39b59a4be0ff1596c7ff8d0",
+      "hash": "sha256:f9401eb055cc69f47607193d9dd15263075e9f7d02c358676d3753556e6949c8",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:5320c8730b30f5441298f296bf4b3e75f94dde5661ca81ec80080c2e47a08be0",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:798ce633673905293b9f9b824adbb648ecf2c1f158b2f07466369a14c27ce5a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41810,
+        "triangles": 42111,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5f0d7b87d44ddbf65443654ccbf8ce1b8877155d66cb2a60e8809026ac69c0e7",
+      "hash": "sha256:256d12007eb6526efdeb3f89dd5d9169b279f0c45c7b7ed8a7c0d01a38a2058e",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:4f18aa3a1258efc120d52bc2e3999c77fb5df639cbfad6eadaea8d44a02d753b",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:781397c78b338b579540f49faf114f79d454f6e43dc63ae9dd82f6ca4698e1de",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44428,
+        "triangles": 44793,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6167837dacd7ac628ba3e62513574a96919b6af4416dcfeed4bd8b157c011a74",
+      "hash": "sha256:943c6cf087e47540ad5e4c4bff504c25cb5473c6f076b5ca65f4f57af72b22f6",
       "state": {
         "assetId": "molen.worldgen.structure.united_states_lightship_swiftsure_lv_83",
-        "runtimeHash": "sha256:24d6609af5d9d5de73e02311eaf14ae72bc5361fef755669bf5484af4fb8bc71",
-        "lodHash": "sha256:be4a71ed096e0372d6cb97c6a4266da07c947a3a5eb06e638162711bd8508c27",
+        "runtimeHash": "sha256:9838a8da5a207b0d158b990b33660124e177bfcbc62af63001dd174e575e3ff2",
+        "lodHash": "sha256:bc06ed6aa529f7d207024583e7f3f5c249d7951c0e26eb3ec4c8f59c08517ef7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47084,
+        "triangles": 47575,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

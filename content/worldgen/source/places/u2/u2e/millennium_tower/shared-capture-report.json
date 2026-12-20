@@ -1,14 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.millennium_tower",
-  "inputHash": "sha256:d218082bd871f3bf86431986f253a7a0e64aceb12cd8081faa812f8f92238948",
+  "inputHash": "sha256:c12c48e30d71a17e82b1e2feac9bd46e8a0e1995df8b90457f7933b1b0212394",
   "sourceHash": "sha256:9b5fe07fede15c7a47aee383c0e988589cfb4da45ba0a2d2cef9076b7ea63307",
   "runtimeHash": "sha256:a75353cc880488718538c9b61d331bf66cb3801377ab22227765b8d3b8a185af",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:6855e79a37513d57cbc576f4ac4fe10a5240498f28407b6f1ac28c39864548d0",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:160a59944d36575f86a57795b8476b04d786b247748c7da35efc4ace559ca685",
   "reflectionMode": "sky-pmrem",
-  "clippingMode": "legacy",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:2c231551968a85c08ee72178d706bcc49bd535dc89ed4022eba1bbeda66d0b57",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_painted": {
@@ -23,7 +25,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:38cd8e33e72be42916635892db015b44392aec037772297e0911b78da4e99f1f",
+      "hash": "sha256:87e8cb4b88dd82630aa68d92f9e57674d48ef2cfb4161fb0e52ab3a0b9e6c9f9",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -42,20 +44,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -72,9 +74,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -82,7 +95,7 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:3f5ce83cae15ee5bdde921d7b98c5583f7d44847e063c6a33a4bfb9712fd4f1d",
+      "hash": "sha256:b89dd7f4ae3775e34935c1f4114a90ab70ccaf7f46448bea0935a7104f6c4589",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -101,20 +114,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -131,9 +144,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -141,7 +165,7 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:7399f49c4e553a3afd770d767472ca6c35b24e373f543bee8c9737316ed0dd18",
+      "hash": "sha256:fe54ff066972f66b4604a4abafc915eaa47d2b7bfeb88fc1650930013c509656",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -160,20 +184,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -190,9 +214,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -200,7 +235,7 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:0cf85b965c21ced65ff23325d4a60fc33da45b0215c182b803771e127b550db4",
+      "hash": "sha256:71112304836a7c589036b390e5aa0a0c34918f5a721821e408f59df82473c808",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -219,20 +254,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -249,9 +284,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -259,7 +305,7 @@
     },
     {
       "path": "shots/shared/front-double-cylinder.png",
-      "hash": "sha256:0c1df74da063d7184aed503435ad7e2b4714c9620e23b60d430235727ec7273b",
+      "hash": "sha256:4fea2f1f2f4a8c4a57398126984df78261c835559642b4eb5cdd9fb7af5ae598",
       "camera": {
         "name": "front-double-cylinder",
         "position": [
@@ -287,20 +333,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -317,9 +363,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -327,7 +384,7 @@
     },
     {
       "path": "shots/shared/curtain-wall-seam.png",
-      "hash": "sha256:660d0dda33407dd53acbc6c062ab1646d9810adc0fd7a6fb14c5ab5fd025e029",
+      "hash": "sha256:fd5013b53fa30e89b474399f2f434962a1de97406948de62d7ceb724255e3564",
       "camera": {
         "name": "curtain-wall-seam",
         "position": [
@@ -355,20 +412,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -385,9 +442,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 5,
         "renderedTriangles": 244526
@@ -395,7 +463,7 @@
     },
     {
       "path": "shots/shared/facade-spandrel-and-fins.png",
-      "hash": "sha256:3508b6f39447514f5fda868d69e060c86f86719d4c979a0618879d655611b35d",
+      "hash": "sha256:57237d74a776ea67011b0e4b1a04a7c788c796db8e87e5d23714d7e6a092ca5c",
       "camera": {
         "name": "facade-spandrel-and-fins",
         "position": [
@@ -423,20 +491,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -453,9 +521,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 5,
         "renderedTriangles": 244526
@@ -463,7 +542,7 @@
     },
     {
       "path": "shots/shared/rear-spine.png",
-      "hash": "sha256:55eb134ce24bb7303c02f8f3374b5921828ed8eb9d7f70902a065316a4653414",
+      "hash": "sha256:2ffe8a05b31691718fbe2e144b9295a221083470c1745bd522ceffbebc4ceb1c",
       "camera": {
         "name": "rear-spine",
         "position": [
@@ -491,20 +570,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -521,9 +600,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -531,7 +621,7 @@
     },
     {
       "path": "shots/shared/stepped-hood.png",
-      "hash": "sha256:ac4076f1912ea70f20c100597070e48227c1b85f3a36b4ac34c1c1c3510fdbfe",
+      "hash": "sha256:a2ac3928c56475ea4304aaa75b8f0ba8b4f3e2ce41f6d2f4274c3bafe53449ab",
       "camera": {
         "name": "stepped-hood",
         "position": [
@@ -559,20 +649,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -589,9 +679,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 8,
         "renderedTriangles": 261976
@@ -599,7 +700,7 @@
     },
     {
       "path": "shots/shared/sloping-glass-crown.png",
-      "hash": "sha256:84ff4d9ed489e7ee1a922a17e6b9205b35e1f9ec0e344aea87408e166c5e109d",
+      "hash": "sha256:b04d90ae24fed6adeac5d89790a592efe82b509e3154ff51f0c304d7c916e7af",
       "camera": {
         "name": "sloping-glass-crown",
         "position": [
@@ -627,20 +728,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -657,9 +758,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 8,
         "renderedTriangles": 261976
@@ -667,7 +779,7 @@
     },
     {
       "path": "shots/shared/paired-antenna.png",
-      "hash": "sha256:27c0ff4157ba67c62d4c1b3f27318c9ebd311e11bc19d078e29a298f8d7b9b7a",
+      "hash": "sha256:1dbee82b5d3d8b1e88a1eafdf715fbdbdf95d15e9e6a55d0079549dfe8d5550e",
       "camera": {
         "name": "paired-antenna",
         "position": [
@@ -695,20 +807,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -725,9 +837,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 6,
         "renderedTriangles": 222616
@@ -735,7 +858,7 @@
     },
     {
       "path": "shots/shared/tower-entry-columns.png",
-      "hash": "sha256:4ce065ef4a47fe76a3d8252d96a085e2649abbe56b1713166a51590d9c1824f0",
+      "hash": "sha256:8892f4f6a0c1ff2ce07fd8ce3f67b98f102fe8c947e8f7b205ffdf590c4d43c7",
       "camera": {
         "name": "tower-entry-columns",
         "position": [
@@ -763,20 +886,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -793,9 +916,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 9,
         "renderedTriangles": 251408
@@ -803,7 +937,7 @@
     },
     {
       "path": "shots/shared/footprint-from-above.png",
-      "hash": "sha256:ef2eed72a74c94622ff6e21bb3784f0400a7ce08d490bd14d4fe9d20eba28956",
+      "hash": "sha256:debc84b94e35b1d59d785f61146395889387923813ef106cdd98d3e4c5164cdd",
       "camera": {
         "name": "footprint-from-above",
         "position": [
@@ -831,20 +965,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -861,9 +995,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -871,7 +1016,7 @@
     },
     {
       "path": "shots/shared/whole-reviewed-millennium.png",
-      "hash": "sha256:9d5fd4848770914818cffe1c6a764120523c24d167e3e463676c634668529cc8",
+      "hash": "sha256:2df01c64ca57d3b3a6440c171ce2dfe33b3d3a83f46a720ff7fd689f8e03c86d",
       "camera": {
         "name": "whole-reviewed-millennium",
         "position": [
@@ -899,20 +1044,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -929,9 +1074,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -939,7 +1095,7 @@
     },
     {
       "path": "shots/shared/signed-plan-and-spine.png",
-      "hash": "sha256:70aa7ac237dd4582006e0afe485e4e9aab9bde42e2a8d5242b98000b96782479",
+      "hash": "sha256:e76171f9218ae6130182e5b0557c78ee4eeea8aeb92dbda1418918975ea42ba5",
       "camera": {
         "name": "signed-plan-and-spine",
         "position": [
@@ -967,20 +1123,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -997,9 +1153,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 12,
         "renderedTriangles": 268858
@@ -1007,7 +1174,7 @@
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:dc20ed284c0a5e20fa7523b7cc096c5aac4d8e2bec9b9bfbd0ef1abc233daa8f",
+      "hash": "sha256:b6b0f43cfaf6e679bd89915061f6b0939da5c2b3427ab60b92f7d36082bd88ab",
       "camera": {
         "name": "placement",
         "placement": true
@@ -1026,20 +1193,20 @@
         "triangles": 30296,
         "bounds": {
           "min": [
-            -23.79560962060708,
+            -23.030263218218078,
             0,
             -20.798853115613493
           ],
           "max": [
             24.033985798908773,
             202,
-            20.528303881431526
+            18.253562808261737
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "938f8fd4-bdf8-438d-bcc3-b30f98197929",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "38e83df6-f696-489e-8acf-8e44ea06a021"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba"
         },
         "loads": [
           "molen.worldgen.structure.millennium_tower"
@@ -1056,9 +1223,20 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_travertine": 1
         },
         "draws": 13,
         "renderedTriangles": 268858

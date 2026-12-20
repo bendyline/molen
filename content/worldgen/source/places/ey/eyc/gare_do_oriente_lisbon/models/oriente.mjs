@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
@@ -143,9 +144,9 @@ function station(out, detail) {
 export function buildMaster(out) {
   station(out, 2);
 }
-export function buildDistrict(out) {
+export const buildDistrict = outward(function buildDistrict(out) {
   station(out, 1);
-}
-export function buildSkyline(out) {
+}, { open: ['windows'], maxTriangles: 4000 });
+export const buildSkyline = outward(function buildSkyline(out) {
   station(out, 0);
-}
+}, { maxTriangles: 1000 });

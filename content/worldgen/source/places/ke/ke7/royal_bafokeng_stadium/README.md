@@ -15,7 +15,7 @@ Specific Royal Bafokeng Stadium: own asymmetric oval envelope/field axis, low un
 
 ## Model and axes
 
-59,201 triangles; 177,603 vertices; 5 material groups; 7,107,548 bytes. Native bounds: -109.460, -3.679, -120.663 to 88.095, 46.369, 117.160. Source hash: `sha256:5b70d5d4db1ca2d831b66eae09ae434613bdfa946e1bd932ff78b84395a04491`.
+59,201 triangles; 177,603 vertices; 5 material groups; 7,107,548 bytes. Native bounds: -109.460, -3.679, -120.663 to 88.095, 46.369, 117.160. Source hash: `sha256:b4d27de5479c3a6d46a9eec9003bca5aed63af76669b7d82431b4511f9622dfa`.
 
 {"x":"east","y":"up","z":"south"}
 

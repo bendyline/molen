@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.neuschwanstein_castle",
-  "sourceHash": "sha256:d70ed386c9739982a3e43b68f16cb31edb67039a96c13edea006dd705cac7080",
-  "runtimeHash": "sha256:9dc9104998d24f000cb3cf4061dcf5df298f96e9f68d16c03dcbade5a2f97d43",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+    "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72"
+  },
+  "sourceHash": "sha256:77ceff8574ae396116b38e412a13c2b858828c44aceae6a0872c7819b6e3f6c1",
+  "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:80c810a91c19ef6beefe1c91caeb5c042e081d43afe82535c7f04cd05288bcef",
-      "bytes": 79260,
-      "gzipBytes": 12866,
-      "triangles": 988,
-      "cpuBytes": 77856,
-      "gpuBytes": 77856,
+      "hash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
+      "bytes": 81292,
+      "gzipBytes": 13433,
+      "triangles": 1000,
+      "cpuBytes": 79872,
+      "gpuBytes": 79872,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:739cddf2e2a49bbbdeaa76e1ef132384ddb1c9b6d379ffd99432374e33172a67",
-      "bytes": 168852,
-      "gzipBytes": 36722,
-      "triangles": 2254,
-      "cpuBytes": 163968,
-      "gpuBytes": 163968,
+      "hash": "sha256:3a26081597d83eff9e0cb8c78adcd0dc5fa4c2d5d0605a5743d060d90da81668",
+      "bytes": 175592,
+      "gzipBytes": 37942,
+      "triangles": 2330,
+      "cpuBytes": 170692,
+      "gpuBytes": 170692,
       "errorMeters": 2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b0ab76d5566c9f5ee12ce3a31e0846e621ada8885a0578f4110a9e95de21fbd8",
-      "bytes": 1172276,
-      "gzipBytes": 250606,
-      "triangles": 15999,
-      "cpuBytes": 1163936,
-      "gpuBytes": 1163936,
+      "hash": "sha256:5a13389245a9936f6d8e2d1916f3c7a4b9aa7fda2a528aee5e0f37319dd20042",
+      "bytes": 1172632,
+      "gzipBytes": 251409,
+      "triangles": 16000,
+      "cpuBytes": 1164264,
+      "gpuBytes": 1164264,
       "errorMeters": 0.6,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b4e93c42c9dce647d77fb473ab89a2900295c908d494837f4a67382e9dc2e1a9",
-      "bytes": 4219876,
-      "gzipBytes": 881375,
-      "triangles": 58313,
-      "cpuBytes": 4210308,
-      "gpuBytes": 4210308,
+      "hash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
+      "bytes": 4680576,
+      "gzipBytes": 980492,
+      "triangles": 64000,
+      "cpuBytes": 4670976,
+      "gpuBytes": 4670976,
       "errorMeters": 0.2,
       "drawCalls": 8
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9bccfd2d0b1fc08121dea475b559e0197a0a0e2b62b788a771318aa0ae570a8f",
+      "hash": "sha256:01a8bf7e5dfaeed00987df7390ff15d27655d5859dd72f0081d00e485fbc2772",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -114,19 +131,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2fc2917ce503c5efba958e9212e3ca034f89b586abe5bdc0476f5b2f537023d9",
+      "hash": "sha256:d287720fb1181c7ce3fe42b33bae3598ee9c2fd0b9f33f82b814fc3310e5e4b1",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -152,19 +192,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8a3e64531acdafe221e6cb72adfefbdb05633dead3b931183c1966e2f38279b3",
+      "hash": "sha256:0d89cf236dcb7b56d93345f3293b8af1c08af79acfb510b3d534b09d0332030f",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -190,19 +253,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b87f81c90d17ae267f9681e3f094d352decf42aa2e4ab8a9cf240314be453483",
+      "hash": "sha256:0399e3a2c69bdf595322f7078bf6a43c76c3353c7cad6171b8d61bfe632ff62e",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -228,19 +314,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d58c44895e2c9f04562e7fe75d007d4078fa5210abf8d646c767364d7913a4b3",
+      "hash": "sha256:c7586f594b9a49997cbccc90739c70eb13a07d9801a93ead34d7242fec656580",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:3a26081597d83eff9e0cb8c78adcd0dc5fa4c2d5d0605a5743d060d90da81668",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 8496,
+        "triangles": 8620,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -266,19 +375,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a482973460d06d2f0602c5e06b80641a2070be43969c88e8cfcf6021ab7f4a1b",
+      "hash": "sha256:c3a2c82896f201a6358a78c230b6f0c205f44f37012c699ba6c922d329cda631",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:3a26081597d83eff9e0cb8c78adcd0dc5fa4c2d5d0605a5743d060d90da81668",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8496,
+        "triangles": 8620,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -304,19 +436,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:021de8e3e099c39cf2c8f0f16ddf5ae2dac0b6c9c7054c7d7eebf34656639195",
+      "hash": "sha256:9cfc4c36754e99d1d36da8437b8ddf7b767b10e3c0c400b65ca8f34fae4f4f1f",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:3a26081597d83eff9e0cb8c78adcd0dc5fa4c2d5d0605a5743d060d90da81668",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 8496,
+        "triangles": 8620,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -342,19 +497,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:60e796d508c425049314fdfe4196059c66bf60ced14f0e89f3678242b9b00153",
+      "hash": "sha256:70c7b3f590d766cf32632d4e53288668212eac284bf4419a89590675f0cb32d0",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:3a26081597d83eff9e0cb8c78adcd0dc5fa4c2d5d0605a5743d060d90da81668",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8496,
+        "triangles": 8620,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -380,19 +558,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6e028a0dc977bbe70474664d51bde0568e89b1e7798a68fc7baf4880657d2761",
+      "hash": "sha256:03ed12760d0c7dc486ebe158a7a95d8261b41e146133f159466cd9f9b5fe8965",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7230,
+        "triangles": 7290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -418,19 +619,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:00a3a1e5bdf59c6c95f53db38ef67ecc6352cb9b296de76c4a02007574297209",
+      "hash": "sha256:bf2fa95f16b96018d4e85f64b14f8f6e92a55b27ec4c32c0da53cd7baf320a9f",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7230,
+        "triangles": 7290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -456,19 +680,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bd9be62ae059ace57fce4aff03a07d0c45787381aea369458956dd03afe9844f",
+      "hash": "sha256:02c135080d2b5ecab4524865452d7d935e132dfe4ca85917c32df869d34f9d2d",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7230,
+        "triangles": 7290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -494,19 +741,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:620486225d5268883d212a82ddb7a08bb2b89416d21157190e12c34c90cf48cc",
+      "hash": "sha256:5ee9dae7eecfeb03c3d2d35326d50cf3675eaf408b7f563c502171613f04e9bf",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7230,
+        "triangles": 7290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -532,19 +802,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:428c23ddfb402843a792854331075461053bdd27c130c60cef75a99ac371567c",
+      "hash": "sha256:62fac9b2921e520c31b4066ef6c6307850e03a68db2ce1d8604cbdb8ffdfd34e",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 990,
+        "triangles": 1050,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -570,19 +863,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/southern-palas-and-bower.png",
-      "hash": "sha256:1e64d1fdd8a90b5ee2b34c97006fe22e26deb228989ddcb133e28dd959bd43b9",
+      "hash": "sha256:72194a8f1b1dd261ce5d2be3d167e22907907fb3d88f6714e00390ae6c52265c",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -608,19 +924,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/northwest-towers.png",
-      "hash": "sha256:7974bba07e6a993ae39db23c0b3af8b238cc99749479cb626c384aa02e3b910f",
+      "hash": "sha256:9c992ced5c7875b79421142d372cfce505535c09db7fbb0d33ccf741a073081c",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -646,19 +985,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palas-court-gable.png",
-      "hash": "sha256:f72c1a6fd98c0264256cdd8419ba5ff5dea23cb7cfa8159f1c8c7ead7083996a",
+      "hash": "sha256:41b214b4c7fcb6792bffdac7e6c5ea182f4d69f2ed0309817e982f2baf24351a",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64427,
+        "triangles": 70154,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -684,19 +1046,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/western-open-galleries.png",
-      "hash": "sha256:d107f4e4c2c87136b6fd0679ac0b4a82e03fd60a8a1cfb36ffaaf61836a42cd2",
+      "hash": "sha256:414f2e1be9ee85891898e7a6e12525e42525d59acf99b58b3005d20f0fcff969",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -722,19 +1107,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/main-stair-crown.png",
-      "hash": "sha256:1f8c0bd5468d7b9e6b5e260e3ac7efb7c6fc09377a69c68f14ffa10f2d0abc19",
+      "hash": "sha256:189d1c57428fbc040650cab7422ca45320ddef561e53d0453ad7bd49d7fc67c0",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -760,19 +1168,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/knights-house-and-square-tower.png",
-      "hash": "sha256:8d1c44225e0ab82bd065b31edb7f6d6589cc68689ec7ae82f1ae876e3e440691",
+      "hash": "sha256:8848ccc7255f19be59dde933607e132069f3495b1d9b924527659870d7dd4d55",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -798,19 +1229,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gatehouse-outer-brick.png",
-      "hash": "sha256:b0fcb6c35ba3fcc9ca0deb74da972322e582b71c0bdf897cefb5e7c611911638",
+      "hash": "sha256:f3c9f2497f918f8c8e0ab2109690532dcbd72fec4b53f72c13004021a003cbbf",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -836,19 +1290,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gatehouse-inner-clock.png",
-      "hash": "sha256:eb7472b901d983063946cb8771dbf68e37cd11cfa94bf75fd251f4e536eab9fc",
+      "hash": "sha256:eea2ef98ae660e0460bc7cb5da3074c21367954221982a775a83ce971dad8a89",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64347,
+        "triangles": 69918,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -874,19 +1351,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/two-courtyards-and-roofs.png",
-      "hash": "sha256:759288b79e958dda704c5c06c22be706467833f83a284bb4086d97b0b05e8466",
+      "hash": "sha256:60353d93d26768cd7dcb14f8cd5214c01caec9dadc44ccea69abdec890d08395",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -912,19 +1412,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-reviewed-neuschwanstein.png",
-      "hash": "sha256:ea60137f2ad48e3a849bfafcca8b1b0fd4b276baef2afba29cc3865a9b333042",
+      "hash": "sha256:88d72dcd2fe5e3fff5e6b0856191f2bbc0d02336e741c7718daca0c72db79c9b",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -950,19 +1473,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/signed-occupied-plan.png",
-      "hash": "sha256:5191c3a9784f073a9d2b1d8a397f43863418cf84dc81ae6160707877235b5711",
+      "hash": "sha256:d23075949d5c6ca1c8bd8fe85529eae2e715c932b010af32d17693ececfede4f",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -988,19 +1534,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-gateway-through.png",
-      "hash": "sha256:dbcf7b19537de49c3e4b44c9876b14914d2627292558e4f7d8caf47d1d258988",
+      "hash": "sha256:6c41ab3c7111f0b9ea861581bfaa750c63e5f7bf2a48422039b8a911766416c4",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1026,19 +1595,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/corrected-north-stair.png",
-      "hash": "sha256:c92627c88491f6452b34760bd9e81909435460d8fc0afd869fcbc32af6720a58",
+      "hash": "sha256:393810e00a4e4d03e909157dd8dfc7af98ac0e8c47506e89823be0fb7d36ed74",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1064,19 +1656,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/corrected-inner-clock.png",
-      "hash": "sha256:0051cb9e40916168f293e21add6313f5e14d9e90e545797d3f6ad6e416e490b7",
+      "hash": "sha256:915858467c8e72abe7f3cdc41eea4a9c172d7de5588d9651c7ea3ac282846b3d",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64347,
+        "triangles": 69918,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1102,19 +1717,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/corrected-seven-metre-court-step.png",
-      "hash": "sha256:9156f73b22c05a964927f5b3888f58189bd87bd99807cac49e508fdc6826e431",
+      "hash": "sha256:f8041003159432ba87d1e9fac7fa9cb036a04be9ee87bfca1d3386aaf8dfc39d",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64347,
+        "triangles": 69918,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1140,19 +1778,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/lower-court-open-vault.png",
-      "hash": "sha256:2efd6b7cd26ad8c59083a38d67be9e6952138f5d53655527813157eb0b5f36f7",
+      "hash": "sha256:81bc9bb36fdc590c2456cfa0931f5ea99dd43c227cf368bafe21f66dc6d0d1dc",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64347,
+        "triangles": 69918,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1178,19 +1839,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-neuschwanstein-skyline.png",
-      "hash": "sha256:99f1c3b43eeb0b9e75ed64914534da03be555ab890721546e77eab6bc563ec7b",
+      "hash": "sha256:6ff33965a77dd23f2c30a1ea056aa5d9ecc7e06f7244835f2831a3e32d7872d2",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7230,
+        "triangles": 7290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1216,19 +1900,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-neuschwanstein-district.png",
-      "hash": "sha256:0e8170ef93ad2f281c1778b254e5d600f83e46286868f76fca2e90ac7d945619",
+      "hash": "sha256:74218a6a71f899ccd8f56400b68164f5512efb406d20fd64c6343441e81fa29f",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:3a26081597d83eff9e0cb8c78adcd0dc5fa4c2d5d0605a5743d060d90da81668",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8496,
+        "triangles": 8620,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1254,19 +1961,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-neuschwanstein-street.png",
-      "hash": "sha256:5d46b46f09a8db3fb58771726d296a6cf7103ab537a950275ab332d60513f42e",
+      "hash": "sha256:b9dd798565b32d0690b4171b44eb52142811944f59f1e662771cd1f12a989f1a",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:5a13389245a9936f6d8e2d1916f3c7a4b9aa7fda2a528aee5e0f37319dd20042",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 22241,
+        "triangles": 22290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1292,19 +2022,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-neuschwanstein-closeup.png",
-      "hash": "sha256:ea60137f2ad48e3a849bfafcca8b1b0fd4b276baef2afba29cc3865a9b333042",
+      "hash": "sha256:88d72dcd2fe5e3fff5e6b0856191f2bbc0d02336e741c7718daca0c72db79c9b",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1330,19 +2083,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f15c3a5d4b31ac0e55a822b8947787d1dc0587b9722c8456b85d9cf5d83c538f",
+      "hash": "sha256:5f6f802d5efb4984eb298f1b93625bd1d59e2e8501a405ba0c2e0c145bfceb5d",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:a62d1c90eb99fdef7f309a8dd17e91f3efff9a0c5cdcc1ea72dbac74c8d00b75",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7230,
+        "triangles": 7290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1368,19 +2144,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a482973460d06d2f0602c5e06b80641a2070be43969c88e8cfcf6021ab7f4a1b",
+      "hash": "sha256:c3a2c82896f201a6358a78c230b6f0c205f44f37012c699ba6c922d329cda631",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:3a26081597d83eff9e0cb8c78adcd0dc5fa4c2d5d0605a5743d060d90da81668",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8496,
+        "triangles": 8620,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1406,19 +2205,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7265240b0ab42973544e427f78ae11db322422a17b83599f0601fe26277956f3",
+      "hash": "sha256:75b5ceceddae422f7be654ff192c43fe2a986a6775e0162932c28b137a7dad45",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:5a13389245a9936f6d8e2d1916f3c7a4b9aa7fda2a528aee5e0f37319dd20042",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 22241,
+        "triangles": 22290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1444,19 +2266,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c2a5c88f54a4151706811eec3f1a12649e34e63c322cc774a1d6d6ddfc73f22b",
+      "hash": "sha256:a64e6c310cdc5caa70c03d5828c29ea9618408a2ebc03c0f9955c452b7f0f950",
       "state": {
+        "assetId": "molen.worldgen.structure.neuschwanstein_castle",
+        "runtimeHash": "sha256:6c7fda06dfed125a661056395dd9909837fb910b6e671222544c78b83489fa72",
+        "lodHash": "sha256:ee757cbc885fb30d93e59dff58f3d6796241e2df7bdec778624a8e5efdd239f4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64555,
+        "triangles": 70290,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1482,7 +2327,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 15,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

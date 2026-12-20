@@ -24,4 +24,4 @@ All photographs/figures/drawings unused. Qualla-first clear PDpre-dam falls/CC0r
 
 Gates use an estimated raised static equipment pose so the full panel/hoist forms are readable; no operating state or hydrological flow is certified. Original upstream and downstream chute floor heights and all frozen dam/foundation/crest/powerhouse parameters remain unchanged. Closed crest deck and local support piers are structural details. Emergency outlet alignment is estimated, including a buried conduit segment through the embankment.
 
-Build: `node content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 5578 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 5612 triangles; 5 materials; no embedded photographs.

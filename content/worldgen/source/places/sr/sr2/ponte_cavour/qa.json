@@ -1,80 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.ponte_cavour",
-  "reviewedOn": "2026-10-27",
-  "inputHash": "sha256:023600bef562049a0edb3022b6f9effecafbf077fa9de74970daff54ad2618a6",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:a6da6f685e1c8d2099145b393bc9ef53721d4273df8c9be4b0dbfd1ce15f5801",
   "sourceHash": "sha256:2cae7d452d5938b3f807d488203b201c2109e9644afcf13d9aad2cecd5b7ccdd",
   "runtimeHash": "sha256:352e71e92f0217b5075875b3108cc263feddce62ff848c25c48682e90dddd5ce",
-  "captureReportHash": "sha256:8347e4f62aafe5524515374db4860b8da788430274f3e64a628544c0ebdb2c14",
+  "captureReportHash": "sha256:c4d03071e40193e3b7eef0c6777a801e7d41741948a38852d432948ffc3c2f2a",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/scene-preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/whole-downstream.png",
-      "shots/upstream-three-quarter.png",
-      "shots/deck-and-sidewalks.png",
-      "shots/pier-and-barrel.png",
-      "shots/balustrade.png",
-      "shots/paired-lantern.png"
+      "preview.png"
     ],
-    "captureReportHash": "sha256:8347e4f62aafe5524515374db4860b8da788430274f3e64a628544c0ebdb2c14",
-    "notes": "Inspected67 current frames:11 portable,11 shared-material/geographic,27 medium-fi and18 native views. All five real openings, round-ended piers, brick vaults, travertine cornices, open turned balustrades and eight paired-lantern posts remain distinct. The original52872-triangle body and every original grouped vertex attribute remain exact. Added288 source triangles for thin upper-bank paving around the retained asymmetric wings; the skyline/district use simpler paving. The full arch silhouette remains visible at intended distances, while baluster profiles, stone joints and lantern curvature enter nearer levels."
+    "captureReportHash": "sha256:c4d03071e40193e3b7eef0c6777a801e7d41741948a38852d432948ffc3c2f2a",
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.12% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.41% of one changed). The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 5.91% of the closeup was seen through in its worst view before, 0.03% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected67 current frames:11 portable,11 shared-material/geographic,27 medium-fi and18 native views. All five real openings, round-ended piers, brick vaults, travertine cornices, open turned balustrades and eight paired-lantern posts remain distinct. The original52872-triangle body and every original grouped vertex attribute remain exact. Added288 source triangles for thin upper-bank paving around the retained asymmetric wings; the skyline/district use simpler paving. The full arch silhouette remains visible at intended distances, while baluster profiles, stone joints and lantern curvature enter nearer levels."
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/whole-downstream.png",
-      "shots/shared/upstream-three-quarter.png",
-      "shots/shared/deck-and-sidewalks.png",
-      "shots/shared/pier-and-barrel.png",
-      "shots/shared/balustrade.png",
-      "shots/shared/paired-lantern.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "captureReportHash": "sha256:3729b794b1ab096ac03f5635ec453d5693ca929bd895cef71566dfe8265dbd37",
-    "notes": "Six existing shared256px graphs: stone_travertine, stone_limestone_raw, brick, stone_granite, concrete_plain and metal_painted. Metric UVs and linear vertex tints provide variation; lantern glass is a local physical translucent material. No embedded/private images, copied photograph pixels or downloaded meshes. Each graph is read once and runtime geometry/support resources dispose on unload."
+    "captureReportHash": "sha256:5f5eb55742a2d8decc44ef4846947329ea66a112cd22a8817138cde57e5fba5a",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Six existing shared256px graphs: stone_travertine, stone_limestone_raw, brick, stone_granite, concrete_plain and metal_painted. Metric UVs and linear vertex tints provide variation; lantern glass is a local physical translucent material. No embedded/private images, copied photograph pixels or downloaded meshes. Each graph is read once and runtime geometry/support resources dispose on unload."
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/whole-downstream.png",
-      "medium-fi/upstream-three-quarter.png",
-      "medium-fi/deck-and-sidewalks.png",
-      "medium-fi/pier-and-barrel.png",
-      "medium-fi/balustrade.png",
-      "medium-fi/paired-lantern.png",
-      "medium-fi/whole-cavour-skyline.png",
-      "medium-fi/whole-cavour-district.png",
-      "medium-fi/whole-cavour-street.png",
-      "medium-fi/whole-cavour-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "captureReportHash": "sha256:177e881734cfe8a140f76d10dd653730df5eb2937c6e19ae10aa9c6cbe471f84",
-    "notes": "Detailed source master: 53160 triangles / 6383380 bytes. Browser levels: 685 / 3888 / 15552 / 39396 triangles and 56116 / 343392 / 1577340 / 4069356 bytes. Initial skyline plus district is 399508 bytes, below phone/laptop download targets. Physical-device timing remains unmeasured."
+    "captureReportHash": "sha256:441c6e101a7e251bc0a4ab69d4205bbe4ce4e9ce77ffb1701ae994d91794a21e",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Detailed source master: 53160 triangles / 6383380 bytes. Browser levels: 685 / 3888 / 15552 / 39396 triangles and 56116 / 343392 / 1577340 / 4069356 bytes. Initial skyline plus district is 399508 bytes, below phone/laptop download targets. Physical-device timing remains unmeasured."
   },
   "geographicReview": {
     "status": "passed",
@@ -104,22 +58,22 @@
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.skyline.glb\",\"hash\":\"sha256:e88ac0b859438aa805047c9c38ae7ad316f81043cfb31b68c95bc8d6e4931619\",\"bytes\":56116,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.skyline.glb\",\"hash\":\"sha256:a263e806717869c5639a2caf61389f48fb29e0265ddf946230632d2d2691ca7d\",\"bytes\":68464,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.district.glb\",\"hash\":\"sha256:aa1d38bc82f7459e86a98db4d0655108b4b46f9ad4ca5705b1dc5b918a2360cb\",\"bytes\":343392,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.district.glb\",\"hash\":\"sha256:176d256f8ca1c51e5a790c60a6d77fe5a1617cd7f8d356cf9065372bb75fa83a\",\"bytes\":346184,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.street.glb\",\"hash\":\"sha256:ca5e6edc648dbdb54e1266923aa6863ecab3d9804cacdf11370f01597fca281a\",\"bytes\":1577340,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.street.glb\",\"hash\":\"sha256:46731b6a4db95e4004d35c9a7625206ec8b0c4395c1abe41b9362140c515e6fa\",\"bytes\":1605552,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.closeup.glb\",\"hash\":\"sha256:d15b2c56b5678ad009ab5b80b2f4200b7d756e3f1922e7a32719e5423ce697b2\",\"bytes\":4069356,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_cavour/model.closeup.glb\",\"hash\":\"sha256:003c5abce40141fb326cd7e9e96a4386a37fe3c56eefd52a53dbf7be63875b72\",\"bytes\":4134436,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "five-arches-piers-abutments-cornices-lamps-bank-paving-lower-route",

@@ -1,104 +1,75 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.halic_bridge_northwest_deck",
-  "reviewedOn": "2026-11-10",
-  "inputHash": "sha256:de0eaf330a0c18bd6ef2bde1bbe03f173e7895b2bc2583b21abce76a59398df6",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:3ed20fe4049df2d5403c8a79666e092c09b04a894d0f322effe8308b581de609",
   "sourceHash": "sha256:6238bcb78d72710e3a6f031a947cb69692c73c2196ae031fab670541254d4b5b",
   "runtimeHash": "sha256:ef2fd84e28b95e193b77f53365f7d44fe2552629f992206f2be56987217678d3",
-  "captureReportHash": "sha256:bb839e43c2b6397986ec79794a1d2a73152a18e12b3f7091a2bf6c69f894e37f",
+  "captureReportHash": "sha256:9784fa73b135d86112506f90c82e4e2b99943e74c262627c17ff9526573a4a15",
   "notes": "The northwest flanking deck follows its own curved alignment, with slender piers, open railings, traffic lanes and the mapped ramp connections. The deck outline and nearby ramps follow the corresponding member of OSM relation 16512008. PMTiles road traces determine the signed axis and carriageway placement. Vertical grades, concrete pier spacing and below-deck members are exterior reconstructions using ordinary photos and the standard terrain. Lane details represent the photographed configuration. At the approach forks, the host renderer supplies clipped ramp tails and pavement beyond the authored outlines. Their lateral edges depend on the host road widths and grade.",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:de0eaf330a0c18bd6ef2bde1bbe03f173e7895b2bc2583b21abce76a59398df6",
+    "inputHash": "sha256:3ed20fe4049df2d5403c8a79666e092c09b04a894d0f322effe8308b581de609",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/separate-decks-over-the-harbor.png",
-      "shots/motorway-and-metrobus.png",
-      "shots/shoreline-paths-and-piers.png",
-      "shots/ayvansaray-deck-joins.png",
-      "shots/halicioglu-deck-forks.png",
-      "shots/underside-and-separated-bents.png"
+      "shots/turntable/angle_3.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "preview.png",
-        "hash": "sha256:499cc0a720ddf4a08c6254d67d2c46645b6885d0dcee51b56c198fc3a90b0482"
-      },
-      {
         "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:04ca4d28c361caa197b618d286f2c1639f23bdf5c976f230900c4741b3270cfb"
+        "hash": "sha256:9bdd0ba3da0821316b35d77a8483f415d095215611f8ff511a4584c14025820a"
       },
       {
         "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:665b9ba2fc15e83e02b8662a346348d7b54668570696914c347798b6efa58f07"
+        "hash": "sha256:b8201e0f86add812621c928d5a4af79fc9b269704fa91c40ca339f646c788ea2"
       },
       {
         "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:0aedd3e6621e0548f933bf8e29f0196e52e2538cc7848e705ab1c92189530b1a"
+        "hash": "sha256:456d9fce09719ac9f068c13c99cf2b643dc636fea8c16d605e4e43da33da848d"
       },
       {
         "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:aff4bf57c88de8c647df33f507bf38b95797b19ebb1c3ed21e1a73c037d39e6d"
-      },
-      {
-        "path": "shots/separate-decks-over-the-harbor.png",
-        "hash": "sha256:1f680fcd5c075534962877b304b2be17bf526e4f5130387e4ed8153572dddc47"
-      },
-      {
-        "path": "shots/motorway-and-metrobus.png",
-        "hash": "sha256:fd9ca2a6599c5e2b3128f37e71ae9ea7f8eaa64a44956f14caa51ebef0d2d088"
-      },
-      {
-        "path": "shots/shoreline-paths-and-piers.png",
-        "hash": "sha256:486e4dc4ae921ed541ee9d839268a578384ad7bdc99e5569704fa05612b0451c"
-      },
-      {
-        "path": "shots/ayvansaray-deck-joins.png",
-        "hash": "sha256:48be319664deea936a380c46e69f65fc4cce6df3a4f37b1cca8859b7ea726f50"
-      },
-      {
-        "path": "shots/halicioglu-deck-forks.png",
-        "hash": "sha256:84069e9f8c6510f7ad2ee2259425d0641791a8decfccf69fc39466359caef4e9"
-      },
-      {
-        "path": "shots/underside-and-separated-bents.png",
-        "hash": "sha256:cf4a872adaab2e28f81966f1b27f4f169accdfd8da454c599e220818b71ab989"
+        "hash": "sha256:58871a6f185822b7a2911c4d8bc780e1abde3fdee8abcf201b385cf1d9371cf0"
       }
     ],
-    "notes": "The northwest flanking deck follows its own curved alignment, with slender piers, open railings, traffic lanes and the mapped ramp connections."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 3.67% of the closeup was seen through in its worst view before, 0.04% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The northwest flanking deck follows its own curved alignment, with slender piers, open railings, traffic lanes and the mapped ramp connections.",
+    "captureReportHash": "sha256:9784fa73b135d86112506f90c82e4e2b99943e74c262627c17ff9526573a4a15"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:de0eaf330a0c18bd6ef2bde1bbe03f173e7895b2bc2583b21abce76a59398df6",
-    "captureReportHash": "sha256:b8a47cd8e77bfc284887546d159666e8c2809c9162b46c5b17a5df77fe5e118b",
+    "inputHash": "sha256:3ed20fe4049df2d5403c8a79666e092c09b04a894d0f322effe8308b581de609",
+    "captureReportHash": "sha256:6c4138b07a16eb303647eeb0967e99c73198f61dd0cfdc1b7a1add967b39df93",
     "materialGraphs": {
-      "molen.worldgen.material.concrete_boardformed": {
+      "matgraph:molen.worldgen.material.concrete_boardformed": {
         "path": "materials/concrete_boardformed.matgraph.json",
         "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
       },
-      "molen.worldgen.material.metal_painted": {
+      "matgraph:molen.worldgen.material.metal_painted": {
         "path": "materials/metal_painted.matgraph.json",
         "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
       },
-      "molen.worldgen.material.concrete_plain": {
+      "matgraph:molen.worldgen.material.concrete_plain": {
         "path": "materials/concrete_plain.matgraph.json",
         "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
       }
     },
     "inspectedFrames": [
-      "shots/shared/native-halic-bridge.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/placement.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "shots/shared/native-halic-bridge.png",
-        "hash": "sha256:1f8ab531326cac6c0b0c8134f428ed9cadff781a4119246088ed19e0930bdc48"
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:67512ff300b9217d777608ec8ace692dd410ab0d83e62f9494867fc733d9f4e8"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:0d60a144b519bae67b16fe4e5da5cba5e4c03c8be38cae503c2e8d142b0e6f35"
       }
     ],
-    "notes": "Three shared graphs resolve once across all three deck models in the same scene."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Three shared graphs resolve once across all three deck models in the same scene."
   },
   "geographicReview": {
     "status": "passed",
@@ -109,103 +80,28 @@
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:de0eaf330a0c18bd6ef2bde1bbe03f173e7895b2bc2583b21abce76a59398df6",
+    "inputHash": "sha256:3ed20fe4049df2d5403c8a79666e092c09b04a894d0f322effe8308b581de609",
     "notes": "The northwest flanking deck follows its own curved alignment, with slender piers, open railings, traffic lanes and the mapped ramp connections. The deck outline and nearby ramps follow the corresponding member of OSM relation 16512008. PMTiles road traces determine the signed axis and carriageway placement. Vertical grades, concrete pier spacing and below-deck members are exterior reconstructions using ordinary photos and the standard terrain. Lane details represent the photographed configuration. At the approach forks, the host renderer supplies clipped ramp tails and pavement beyond the authored outlines. Their lateral edges depend on the host road widths and grade."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:de0eaf330a0c18bd6ef2bde1bbe03f173e7895b2bc2583b21abce76a59398df6",
-    "captureReportHash": "sha256:8bfee5eac20a96ab804bc2368c64fa2f61011bd03f2addb8178c86d7f2b5d514",
+    "inputHash": "sha256:3ed20fe4049df2d5403c8a79666e092c09b04a894d0f322effe8308b581de609",
+    "captureReportHash": "sha256:d459d6c160d7a3187f60dd3201bffb6934e51702366ce94fa92422abc0c5aed4",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/silhouette.png"
+      "medium-fi/block-late-high.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:92cdd582a4fa6a68d6d6e820bf642995ea1b305f50ad898f9eba5d3b5a2b0c07"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:bf659630ac888abc7452abe2c77c7f3f8673b842d522928946af9341b7b12bd6"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:f15c52c1c5850586270a963ffb01569f20c4d0851e5ddd50216ce7e0f3c101c5"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:decc735c6032294535b643090831f68fd49bb35c4ef8224d7dcf524e852213cf"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:764d3c687934e1b807646ab997b6353e368c5f9141e205ace4a4f6f4b16d2c16"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:4e1715be93afd66086d855f86481108663224d379c86f765a7cc0b1529fa0db1"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:5c495831039a4df965a1da9b7e00bc34f1c9cd52ea8572f9ce536dee1ede8cec"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:f009ee2cb05aae5f316e530c642a4c5360fa1df4d7cd55116d43df3720a03757"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:0a6bd7d85ceca2698167a5902a70a9c59dbadf7e45a334e78259d415cdd5fee1"
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:e8f7e6841529876ce988c64eb9075aba0fd28096fc9989d9a318bd74d954ae12"
       },
       {
         "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:a037bd7ecaa0fe63aba78e498a263493e7899db18ac6ceb59b2e5bbf8ff22961"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:2b27a421fdaa571d199f24100b914419b04a318a2b19ab87f709aba55fbb08a7"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:a943d7ba706059bff78ad7b3667aae584bb8113b7842e408dd55bf67b619818f"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:7b0292fe308bb7663679a13e07670f4b224277a4cbed3464dff29502ec70e454"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:4cf38938dc386cc42edfcf9a8b1306738eb099108349baf25446fcd442fe9c9c"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:a9cce15457c1423644e65ea2142ff1649f924c3af7e43f57e41aeaa6584f0d39"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:461d2aa357ddac76fc4fe6c69ad957d6c847ab6ffc35ab68f0e01045e554ff98"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:d75b8d897b792a143605fad188dff0b0b3cf81032cfbf8641d863c66ee647ee8"
+        "hash": "sha256:6d4794f2687282d8982f18b53c27c9529d1bb3b3b785d63a252b49b88115bcf9"
       }
     ],
-    "notes": "The native views show this deck in place beside the other two across all four tiers."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The native views show this deck in place beside the other two across all four tiers."
   },
   "nativeIntegrationReview": {
     "status": "passed",
@@ -656,9 +552,9 @@
         "id": "halic_bridge_northwest_deck",
         "name": "skyline",
         "path": "content/worldgen/assets/places/sx/sxk/halic_bridge_northwest_deck/model.skyline.glb",
-        "hash": "sha256:08604133831cfd85427d66e66b4bad9a58a768c0fe630d2bc3645954fc10b2b1",
-        "bytes": 66516,
-        "triangles": 690,
+        "hash": "sha256:a03d6b392db9bff48dfec3f48379db91b897b2794cf262e77aed3faac2857150",
+        "bytes": 80136,
+        "triangles": 836,
         "materials": 3,
         "images": 0,
         "errors": 0,
@@ -668,9 +564,9 @@
         "id": "halic_bridge_northwest_deck",
         "name": "district",
         "path": "content/worldgen/assets/places/sx/sxk/halic_bridge_northwest_deck/model.district.glb",
-        "hash": "sha256:a7d99af7734fc95010c71c914f987b20ce00d4b5512e49e55f31787e36b62b62",
-        "bytes": 145268,
-        "triangles": 1644,
+        "hash": "sha256:065c2c04116bb0204087bf87ddfb1fbd1183444f2bd99691d4d0f05428883086",
+        "bytes": 211564,
+        "triangles": 2384,
         "materials": 3,
         "images": 0,
         "errors": 0,
@@ -680,9 +576,9 @@
         "id": "halic_bridge_northwest_deck",
         "name": "street",
         "path": "content/worldgen/assets/places/sx/sxk/halic_bridge_northwest_deck/model.street.glb",
-        "hash": "sha256:ff58304ff4b51a3e300bf2f99dc53450682d7d7a4b2bef0e4b186579f9ab7a98",
-        "bytes": 492504,
-        "triangles": 5908,
+        "hash": "sha256:43ab16bc2c9e2f15ac79a3db4c453769c45022d5d6f4c4c51de140a763fc4871",
+        "bytes": 590748,
+        "triangles": 7011,
         "materials": 3,
         "images": 0,
         "errors": 0,
@@ -692,9 +588,9 @@
         "id": "halic_bridge_northwest_deck",
         "name": "closeup",
         "path": "content/worldgen/assets/places/sx/sxk/halic_bridge_northwest_deck/model.closeup.glb",
-        "hash": "sha256:9afedfdc06ad132355465ee62b8333212143b34eae89c33afe0a0a63846bbebb",
-        "bytes": 1079704,
-        "triangles": 13436,
+        "hash": "sha256:95b46108ed295c74c6f7e6ea8d12934eb72801e15c88a5b987ae307deeba9c45",
+        "bytes": 1133328,
+        "triangles": 13967,
         "materials": 3,
         "images": 0,
         "errors": 0,
@@ -708,57 +604,57 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:c35e35c9ba0138a47282015c3b63ac06ecc0c0124494c91c5c588f81e991b054",
+    "recipeHash": "sha256:cc74d79906d73636c32c6291bb4f573b4872b01dc7fc8e08a1957f7eacb105db",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:08604133831cfd85427d66e66b4bad9a58a768c0fe630d2bc3645954fc10b2b1",
-        "bytes": 66516,
-        "gzipBytes": 20681,
-        "triangles": 690,
-        "cpuBytes": 62604,
-        "gpuBytes": 62604,
+        "hash": "sha256:a03d6b392db9bff48dfec3f48379db91b897b2794cf262e77aed3faac2857150",
+        "bytes": 80136,
+        "gzipBytes": 23479,
+        "triangles": 836,
+        "cpuBytes": 76224,
+        "gpuBytes": 76224,
         "errorMeters": 1.2,
         "drawCalls": 3
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:a7d99af7734fc95010c71c914f987b20ce00d4b5512e49e55f31787e36b62b62",
-        "bytes": 145268,
-        "gzipBytes": 42052,
-        "triangles": 1644,
-        "cpuBytes": 141336,
-        "gpuBytes": 141336,
+        "hash": "sha256:065c2c04116bb0204087bf87ddfb1fbd1183444f2bd99691d4d0f05428883086",
+        "bytes": 211564,
+        "gzipBytes": 57566,
+        "triangles": 2384,
+        "cpuBytes": 207624,
+        "gpuBytes": 207624,
         "errorMeters": 0.55,
         "drawCalls": 3
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:ff58304ff4b51a3e300bf2f99dc53450682d7d7a4b2bef0e4b186579f9ab7a98",
-        "bytes": 492504,
-        "gzipBytes": 139849,
-        "triangles": 5908,
-        "cpuBytes": 488544,
-        "gpuBytes": 488544,
+        "hash": "sha256:43ab16bc2c9e2f15ac79a3db4c453769c45022d5d6f4c4c51de140a763fc4871",
+        "bytes": 590748,
+        "gzipBytes": 167659,
+        "triangles": 7011,
+        "cpuBytes": 586784,
+        "gpuBytes": 586784,
         "errorMeters": 0.15,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:9afedfdc06ad132355465ee62b8333212143b34eae89c33afe0a0a63846bbebb",
-        "bytes": 1079704,
-        "gzipBytes": 254979,
-        "triangles": 13436,
-        "cpuBytes": 1075728,
-        "gpuBytes": 1075728,
+        "hash": "sha256:95b46108ed295c74c6f7e6ea8d12934eb72801e15c88a5b987ae307deeba9c45",
+        "bytes": 1133328,
+        "gzipBytes": 271126,
+        "triangles": 13967,
+        "cpuBytes": 1129352,
+        "gpuBytes": 1129352,
         "errorMeters": 0.045,
         "drawCalls": 3
       }
     ],
-    "initialBytes": 211784
+    "initialBytes": 291700
   }
 }

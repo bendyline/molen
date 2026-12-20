@@ -314,6 +314,6 @@ function build(out, step, tolerance, detail) {
 }
 
 export const buildSkyline = outward(out => build(out,18,1.45,false), { grade: -5, maxTriangles: 1000 });
-export const buildDistrict = outward(out => build(out,13,.72,false), { grade: -5 });
+export const buildDistrict = outward(out => build(out,13,.72,false), { grade: -5, maxTriangles: 4000 });
 export const buildStreet = outward(out => build(out,6,.12,true), { grade: -5 });
 export const buildMaster = outward(out => build(out,4.2,0,true), { grade: -5, maxTriangles: 16000 });

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-    "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797"
+    "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b"
   },
-  "sourceHash": "sha256:fa464a5cd0b8d14ce4a8c998cf4cac4c4a21d2ae646f374aea23dcede1476112",
-  "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:035b078bce2e538562ffddfc717a73a0c988f5940726c5884191e14558b96eb3",
+  "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
-      "bytes": 70632,
-      "gzipBytes": 12887,
-      "triangles": 846,
-      "cpuBytes": 63360,
-      "gpuBytes": 63360,
+      "hash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
+      "bytes": 73092,
+      "gzipBytes": 13510,
+      "triangles": 878,
+      "cpuBytes": 65820,
+      "gpuBytes": 65820,
       "errorMeters": 0.57,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
-      "bytes": 301564,
-      "gzipBytes": 45548,
-      "triangles": 3862,
-      "cpuBytes": 294216,
-      "gpuBytes": 294216,
+      "hash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
+      "bytes": 307780,
+      "gzipBytes": 47840,
+      "triangles": 3944,
+      "cpuBytes": 300432,
+      "gpuBytes": 300432,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d4365f69c4fa18f9a28cc16fbe01b715453485d681066e1cefd9c1678ad6b6a2",
-      "bytes": 556308,
-      "gzipBytes": 86340,
-      "triangles": 7150,
-      "cpuBytes": 548952,
-      "gpuBytes": 548952,
+      "hash": "sha256:7b915ffc866d5c48fa561bdf2e7678180f39175bc80e0a8504d26fd18851c889",
+      "bytes": 562524,
+      "gzipBytes": 89364,
+      "triangles": 7232,
+      "cpuBytes": 555168,
+      "gpuBytes": 555168,
       "errorMeters": 0.13,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
-      "bytes": 638100,
-      "gzipBytes": 101010,
-      "triangles": 8254,
-      "cpuBytes": 630744,
-      "gpuBytes": 630744,
+      "hash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
+      "bytes": 644320,
+      "gzipBytes": 103578,
+      "triangles": 8336,
+      "cpuBytes": 636960,
+      "gpuBytes": 636960,
       "errorMeters": 0.055,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4a0556d9a4571a6c7df99cda7c4d63933b2425b33407c6b4d80194a689e0e2f8",
+      "hash": "sha256:3441e8fec29e55e2d140bd896d408dfb4eec0dcb1168ca5ac4ed904aedd38728",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:77321a50e47efcc588eb79e91441f8a342070ff8bb151515ee28f65263a9d61e",
+      "hash": "sha256:93d0457d61a2830b144e10353eecda7098024b23c5dacf85b20eb8a8c4e8b860",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c008e811cbee811a0b66074df39264cccd31fc36352460c1d40b43966b2468ef",
+      "hash": "sha256:8072a5a6f4b9f81c20d670efa2a215d36c9bb4fa9bfcbfef8faaaa6238246d8a",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7bbfd14890003d5adc6f1db9b3a434f3d736efd0fd8e820c146d2bc440b0957a",
+      "hash": "sha256:ef4869ea619ed85dcb971ed52228ff6be82d40983a8b25a0f37834a4c69dfc75",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c8717280df2587697eeddca00f547bc5409dc1be281b75bb1dfca9e812d0d9a4",
+      "hash": "sha256:69490649d66f12ac5be7dac30be73ecbd5df2b2facca46e19468b431efcc1f16",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42872,
+        "triangles": 42954,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:47e460535e138725e1a051f5919b5cfefb8833025fac2ca05392263f747d040e",
+      "hash": "sha256:fc5009eea835f0f6865910c52064e2354441f27ff02a317372c87250a4949785",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42872,
+        "triangles": 42954,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bb8c092bb97c4c53411d5329f8ba742c09a4cdcb17a5c49ffaf74af586bc9b20",
+      "hash": "sha256:2bba60b5c2634886ef9e217f0c2c80809dc6ce4c08be187208c00f0642bc48e9",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42872,
+        "triangles": 42954,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:bb9c980a59210b3be95f81b607eed40b842d4a0fc2db822e991d75985ee06ebe",
+      "hash": "sha256:e96beeab0a54e72e0cef60daba265af60bca491a2d1e5f4a4c884b283ed0ae4f",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42872,
+        "triangles": 42954,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9566644e283c354150a2fcbb08ab71312e4ff982b1ba72dbdb1723330305d340",
+      "hash": "sha256:03d1fc7cccf0a21006c34f7650842e137f501e8642e44a152818519bc5bfcd28",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 39888,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:23f1fff5363509ea1d75a68b31fd8137a5ce639a736e6f069b13a882c114279e",
+      "hash": "sha256:e28a3526271ffc194014b1086d119e0c6b815b0e1fe36ec80370300b6daf8d3d",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 39888,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cca6698bf6c55f26c2962c472f23f80f5f4d7e683de8f7b080b99f3e788a793a",
+      "hash": "sha256:085d84873adbcfbdbc5ec9c7be3872470046b4a6446f67cb4f44acfdb23a4246",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 39888,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3227ffdb98875f2912e9c9ac5f4a6059fa7a9361821e2765baab4e84eb52a352",
+      "hash": "sha256:a506d6853d1ffcd8eed8fcb4607d7c734c9719b1a4952a47044ca144bcf8b419",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 39888,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b895bea5dd139276ef1d2c2d78e0276eb4d17f8178829677c36e4a1639d7dc5c",
+      "hash": "sha256:5e3d9760265c50c4c63c69254aafdb632a9ca6ab1bd0f9503b766d01874a006a",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33616,
+        "triangles": 33648,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/albert-street-front.png",
-      "hash": "sha256:cb208d82ac52b3aaea58a8e9d43f6f00c80d3cd2702fab24e171f67e8b36eda6",
+      "hash": "sha256:d02d276d90d91a17e1a08439a56f410d25c59a9de5e186de03804ee404210a61",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/foyer-and-terrace.png",
-      "hash": "sha256:0fec45ce8e73907f2caa786ac330ba8fc783e6baae7e2cd858b358fb3fef58d5",
+      "hash": "sha256:43ad2b0c85a022c3629f21d44056921e560ffe7cc44e141f132f995404ac1cce",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-shutters.png",
-      "hash": "sha256:7617852be284b8366e0e19e13a4628aef3ec2da20b7fc3ad04051fbaf3cc1bfc",
+      "hash": "sha256:828f373116d4edbad8f031ec193b410ce3f5a74dedaa47f619329df6e9c05258",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/albert-street-skyline.png",
-      "hash": "sha256:7121a7d594ca4ee2b76ebcfbfe195794a6358046694cb0f7188c5a89ac88c042",
+      "hash": "sha256:65bdf49b991ca26ff0eb7cd5f85cbb59672de790812d8cb51cac19785718afb7",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 39888,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/albert-street-district.png",
-      "hash": "sha256:f7615f2f4e1d5c9d9ba24658ca5abce5ba1fad26d672e0bf3310ecf1f605f00d",
+      "hash": "sha256:a857b8483e05b678983d1b1e82b0151689a035c1d68e3d18e980ea4def44e0ac",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42872,
+        "triangles": 42954,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/albert-street-street.png",
-      "hash": "sha256:e32302550f82a2ee369c83c17facc8e0184ee5bcc1863a6e7a00be90a64bae2f",
+      "hash": "sha256:2e0368ce56d1a649d3c4f9bd911e4deaa1507c58abc818b7d5d6e384bb712849",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:d4365f69c4fa18f9a28cc16fbe01b715453485d681066e1cefd9c1678ad6b6a2",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:7b915ffc866d5c48fa561bdf2e7678180f39175bc80e0a8504d26fd18851c889",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46160,
+        "triangles": 46242,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/albert-street-closeup.png",
-      "hash": "sha256:2041662c363be91f509a3e4317bad4a3950e90dcd846a52e97f3b502a931f1b6",
+      "hash": "sha256:bea8926fa43d8924102f76e45afaa2767b91931f3c25279a489e22a74fc1eff3",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:936c35a9b7bd1dadb31c4e89505d5e7c4095a4604156e1ada4797878992960c9",
+      "hash": "sha256:29b2ff4de84a7ec61040ec7fb3bab95df4a3b76eec9d39a6bb2c67c4daf77a7d",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 39888,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:47e460535e138725e1a051f5919b5cfefb8833025fac2ca05392263f747d040e",
+      "hash": "sha256:fc5009eea835f0f6865910c52064e2354441f27ff02a317372c87250a4949785",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42872,
+        "triangles": 42954,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4572c22a1ca16204a36e57476ae4b50b65c1c62b8a2aaa94a46a5658bc332c64",
+      "hash": "sha256:756c82be7e87048da49bae9a7e5ef9a5cad4b469a237a9cd2ce1952df65de4cc",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:d4365f69c4fa18f9a28cc16fbe01b715453485d681066e1cefd9c1678ad6b6a2",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:7b915ffc866d5c48fa561bdf2e7678180f39175bc80e0a8504d26fd18851c889",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46160,
+        "triangles": 46242,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d743bfd2312ce776e67152ceb156af79c3ee4718acdaad886af5ee435522ae8e",
+      "hash": "sha256:c9882dce841ccdd8d9fea453efb68dec3c2cb785bc35cf3f02dc4a3ef220a791",
       "state": {
         "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
-        "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-        "lodHash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
+        "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
+        "lodHash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47264,
+        "triangles": 47346,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,4 +1,5 @@
 /** ernst_happel_stadion: Ernst-Happel annular roof, collar truss, concrete frame and blue track. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -91,10 +92,10 @@ function build(out, detail) {
   };
   buildHappelStadium(emit, detail, r, sampleHappelTerrain);
 }
-export const buildHappelSkyline = (o) => build(o, 0),
-  buildHappelDistrict = (o) => build(o, 1),
-  buildHappelStreet = (o) => build(o, 2),
-  buildHappelCloseup = (o) => build(o, 3);
+export const buildHappelSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildHappelDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildHappelStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
+  buildHappelCloseup = outward((o) => build(o, 3), { maxTriangles: 64000 });
 export const happelStudy = {
   id: 'ernst_happel_stadion',
   key: 'ernst_happel_stadion',

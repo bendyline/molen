@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildBeaumarisRuntime } from './beaumaris-castle-model.mjs';
+import { layered } from './layered-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -61,8 +62,8 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildBeaumarisReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildBeaumarisReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildBeaumarisReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildBeaumarisReviewedStreet = (o) => reviewed(o, 'street');
-export const buildBeaumarisReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildBeaumarisReviewedMaster = layered((o) => reviewed(o, 'closeup'));
+export const buildBeaumarisReviewedSkyline = layered((o) => reviewed(o, 'skyline'));
+export const buildBeaumarisReviewedDistrict = layered((o) => reviewed(o, 'district'));
+export const buildBeaumarisReviewedStreet = layered((o) => reviewed(o, 'street'));
+export const buildBeaumarisReviewedCloseup = layered((o) => reviewed(o, 'closeup'));

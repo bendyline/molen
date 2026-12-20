@@ -21,7 +21,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-66,872 triangles; 152,044 vertices; 5 material groups; 6,279,180 bytes. Native bounds: -15.500, 0.000, -23.857 to 15.500, 100.000, 23.857. Source hash: `sha256:a8bd2e706dd9dd4c942f9a0c9b99e710ee1397cec340eaf54bbdbe6cad57980f`.
+67,938 triangles; 154,256 vertices; 5 material groups; 6,371,604 bytes. Native bounds: -15.500, 0.000, -23.857 to 15.500, 100.000, 23.857. Source hash: `sha256:a8345f169d098dc17f91a58c6ec5ec4cc4fb79baf9272f5fb628be53321881d6`.
 
 {"up":"+Y","longitudinal":"+Z toward Hipólito Yrigoyen","front":"Native-Z toward Avenida de Mayo north of the model; native+Z toward Hipólito Yrigoyen.","origin":"Approximate PMTiles named-place center at terrain contact; exact cadastral parcel remains unverified."}
 

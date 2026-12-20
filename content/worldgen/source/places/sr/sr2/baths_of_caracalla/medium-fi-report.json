@@ -1,14 +1,43 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.baths_of_caracalla",
-  "inputHash": "sha256:209c16c02ffaa3bf0c6f4b1577672ce5e7983761ab74d111df1a4a8ea67163ec",
-  "sourceHash": "sha256:ea4a9866367261dce8f50892cd24101d6bfebecb85519d4f9f92d0e156cd587a",
-  "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.baths_of_caracalla",
-    "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699"
+    "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b"
   },
+  "sourceHash": "sha256:4dac83ee20f1d5baab192ab7bd580fbec87705bea6a8ac6750812af6ec2f8e6f",
+  "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
@@ -25,839 +54,1029 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:43b508c4c0d90679212f38081390f8814a6bb9bdde2d141953ddf49d258a3ad4",
-      "bytes": 369004,
-      "gzipBytes": 127901,
+      "hash": "sha256:ecba302d7512338402105eaa32e9e1569d18d7e42532d06da06cb03eb10a9de0",
+      "bytes": 369108,
+      "gzipBytes": 128110,
       "triangles": 4000,
-      "cpuBytes": 364020,
-      "gpuBytes": 364020,
+      "cpuBytes": 364128,
+      "gpuBytes": 364128,
       "errorMeters": 0.72,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:23fb4ffd9c3464ece3b3fb0336dc8215b3ad001ed7e23689e305756234c4da5f",
-      "bytes": 1120904,
-      "gzipBytes": 409437,
-      "triangles": 11742,
-      "cpuBytes": 1115856,
-      "gpuBytes": 1115856,
+      "hash": "sha256:1be9f0cb8596b68938943a94fbcd154634632e4fc3636dd06082e02af717228b",
+      "bytes": 1122344,
+      "gzipBytes": 410507,
+      "triangles": 11754,
+      "cpuBytes": 1117296,
+      "gpuBytes": 1117296,
       "errorMeters": 0.28,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b14de92c2e6e0e135457462855d8d0ac5114154e6790924cfa4f2e3609e37e1c",
-      "bytes": 1892448,
-      "gzipBytes": 721304,
-      "triangles": 19958,
-      "cpuBytes": 1887384,
-      "gpuBytes": 1887384,
+      "hash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+      "bytes": 1894724,
+      "gzipBytes": 722967,
+      "triangles": 19978,
+      "cpuBytes": 1889664,
+      "gpuBytes": 1889664,
       "errorMeters": 0.1,
       "drawCalls": 4
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:74d0a8891523e25c02650737b1140a6cc198214c5f040e5caee9850beff679bc"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:0c85cbb77e680ae938ebfa65823c8061310d0a173522c9bab11697251e174824"
+    }
   },
-  "fixtureHash": "sha256:ef4c6a372e7f70eaad37654adda83d3c5506f4ff72ba80b15f1bc73b72e6d3f9",
+  "focus": {
+    "center": [
+      7,
+      8,
+      -60
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f16f84f17d444c3aad7100db32b33af666fc494850db948fcc88127cf21f0105",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          34,
-          172,
-          206
-        ],
-        "lookAt": [
-          7,
-          4,
-          -61
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
-        "level": "skyline",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 439798,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dd0cea6eddfd5497e1d6b1a691ea80e000b484b27615e21434e55c0351d7a184",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          48,
-          194,
-          246
-        ],
-        "lookAt": [
-          7,
-          4,
-          -61
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 439798,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:729950f2c53c32aa97cb25dc4d0e18448d4c0effa60ca3a992a71232ed4c0302",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          48,
-          194,
-          246
-        ],
-        "lookAt": [
-          7,
-          4,
-          -61
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 439798,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6af017fe2da7c72facfff24566b227a26ed617f3c419c3c51940bb326be5dbee",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          48,
-          194,
-          246
-        ],
-        "lookAt": [
-          7,
-          4,
-          -61
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 439798,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e0d49ca6b6ead2ce731991b4edb20582879ff0741832c52bce3655a4a8d3012f",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          48,
-          194,
-          246
-        ],
-        "lookAt": [
-          7,
-          4,
-          -61
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 439798,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e7e6ecd75c1fabc9204c04c305bd32ec04638e2dda20c48fa0ae37f7a88ecd3c",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          34,
-          172,
-          206
-        ],
-        "lookAt": [
-          7,
-          4,
-          -61
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:43b508c4c0d90679212f38081390f8814a6bb9bdde2d141953ddf49d258a3ad4",
-        "level": "district",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 442885,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d471aa07441fb76ab4e2425acf5d074f355be0f6869b8029312d25017bbaa27a",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          30,
-          107,
-          83
-        ],
-        "lookAt": [
-          8,
-          9,
-          -62
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:43b508c4c0d90679212f38081390f8814a6bb9bdde2d141953ddf49d258a3ad4",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 442885,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:57421c255740af7a0aabbadf012175faf6645bf476d92713c78c369cde3bc292",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          30,
-          107,
-          83
-        ],
-        "lookAt": [
-          8,
-          9,
-          -62
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:43b508c4c0d90679212f38081390f8814a6bb9bdde2d141953ddf49d258a3ad4",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 442885,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7060891ae7203f4ebb66ee4672a1caf86cfdf0b0dd8089b5eb8f68ac4d7cbcd7",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          30,
-          107,
-          83
-        ],
-        "lookAt": [
-          8,
-          9,
-          -62
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:43b508c4c0d90679212f38081390f8814a6bb9bdde2d141953ddf49d258a3ad4",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 442885,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1ed1f533edd74f864763952a1384d971bdad5c6d8b28f8f227f4371494c6a4d4",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          30,
-          107,
-          83
-        ],
-        "lookAt": [
-          8,
-          9,
-          -62
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:43b508c4c0d90679212f38081390f8814a6bb9bdde2d141953ddf49d258a3ad4",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 442885,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:2e4c4aa2ace8231f6f4bb41f727c1a346a829250387a018479aa699ba4822efb",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          34,
-          172,
-          206
-        ],
-        "lookAt": [
-          7,
-          4,
-          -61
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:23fb4ffd9c3464ece3b3fb0336dc8215b3ad001ed7e23689e305756234c4da5f",
-        "level": "street",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 450627,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:149db1556e3f059380af5069d9e3bbde6ac53293ea49860286e07961c018b495",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          28,
-          7,
-          -67
-        ],
-        "lookAt": [
-          -34,
-          12,
-          -78
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:14890451168153dc54bacc6053f9735ba84cb8771083ec5da78ac2e0915ee663",
       "state": {
         "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:23fb4ffd9c3464ece3b3fb0336dc8215b3ad001ed7e23689e305756234c4da5f",
-        "level": "street",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 450661,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          55,
+          34,
+          23
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bfdc5416e94e837e09ec2d421e21528a0ba4e5cb8bfca5fb72b58ab3e34f3448",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          28,
-          7,
-          -67
-        ],
-        "lookAt": [
-          -34,
-          12,
-          -78
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:b54f1d9332cbc085e893f2aee9d9c2b6e2be7e00ccdb8d40b65e789de59963a7",
       "state": {
         "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:23fb4ffd9c3464ece3b3fb0336dc8215b3ad001ed7e23689e305756234c4da5f",
-        "level": "street",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 450661,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          55,
+          34,
+          23
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8c7b194d89b2b8f0310190b958e564cd6fe741206298e96473ff68cea90a37f6",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          28,
-          7,
-          -67
-        ],
-        "lookAt": [
-          -34,
-          12,
-          -78
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:2bd5f5e3f09b959d188ab9eab2013a90577527a2dfc829771f088704bd4c7cb2",
       "state": {
         "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:23fb4ffd9c3464ece3b3fb0336dc8215b3ad001ed7e23689e305756234c4da5f",
-        "level": "street",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 450661,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          55,
+          34,
+          23
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e029e8ad389c0161522a604a55744d7ece671219b6a43c319a5c4c53f9d38c10",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          28,
-          7,
-          -67
-        ],
-        "lookAt": [
-          -34,
-          12,
-          -78
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:7eaa650da0b84775f53953990c1c88834b8a59e16512df22c71df6bd75413111",
       "state": {
         "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:23fb4ffd9c3464ece3b3fb0336dc8215b3ad001ed7e23689e305756234c4da5f",
-        "level": "street",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 450661,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          55,
+          34,
+          23
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4e440a9b976b61f18284e6ab7afd4d42fb4043a449219a11d583f88ba6041ba2",
-      "camera": {
-        "name": "main-transition-closeup",
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:1f4aa704da45d58b446c3734ebebb8c78c66d924a8f398f853865738ab7b55d8",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:ecba302d7512338402105eaa32e9e1569d18d7e42532d06da06cb03eb10a9de0",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 123530,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
         "position": [
-          34,
-          172,
-          206
+          104,
+          70,
+          108
         ],
         "lookAt": [
           7,
-          4,
-          -61
+          19,
+          -60
         ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:1c7f208e50ec04e3067903691b3b175c22a67af43ac2290cac0f69ccfe2e9231",
       "state": {
         "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:b14de92c2e6e0e135457462855d8d0ac5114154e6790924cfa4f2e3609e37e1c",
-        "level": "closeup",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 458843,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:ecba302d7512338402105eaa32e9e1569d18d7e42532d06da06cb03eb10a9de0",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 123530,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          104,
+          70,
+          108
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:d7abd01498ee64fe0f8d2a4e7f0adbeb1741fcd4d8cd7320c3cbe4ac851eb1c1",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:ecba302d7512338402105eaa32e9e1569d18d7e42532d06da06cb03eb10a9de0",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 123530,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          70,
+          108
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:05546c07a5af92a9e29cfaab67aedb04a35620184caf942545f4964cc24a052d",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:ecba302d7512338402105eaa32e9e1569d18d7e42532d06da06cb03eb10a9de0",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 123530,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          70,
+          108
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:7c16239c8e9f8120ada660ed2920c320d4d11b201cbe5800b7514f3ec0fd7b8c",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 120443,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          201,
+          108,
+          276
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:5beb14302847c305a3174f43b7f8aef345d125280bd760353d8d330bf08397ac",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 120443,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          201,
+          108,
+          276
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:f173243a7dc7c5f846091eda1b3d01f673ef4d87d24f28beee569b84b8bfdfaf",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 120443,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          201,
+          108,
+          276
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:8eaa6239b67074242a6d5e23e1b7855ec1629c88bbc7f0f8392eecc57d6a23c8",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 120443,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          201,
+          108,
+          276
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7f4ad6c395eca5c7dd94e48f59cad49344e5d4cd5b137f9d424fc3fd153c8b89",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:a1fc694fb89933cbf23591d92f44ff94fe268ecaf3be6c6aae4e948369ba167c",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 114203,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          201,
+          108,
+          276
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/bath-block-from-caldarium.png",
+      "hash": "sha256:6279b0aaa2b13669169bf1df8de917062e8af9aa062aa523d1bc4c3fabe0ef5c",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          30,
+          107,
+          83
+        ],
+        "lookAt": [
+          8,
+          9,
+          -62
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/open-frigidarium.png",
+      "hash": "sha256:b9d9379dccc3e8e934ac32f8379fd07dd7ba00d7615d67c977a7d4969a02f4cd",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          4,
+          2.3,
+          -68
+        ],
+        "lookAt": [
+          -41,
+          12,
+          -78
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/natatio-recesses.png",
+      "hash": "sha256:2402747b433028fe36f7d60a7b4cc8c1f5d2760ab3130fc5f118326c9facbaa2",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          32,
+          16,
+          -92
+        ],
+        "lookAt": [
+          -10,
+          10,
+          -128
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/western-palaestra.png",
+      "hash": "sha256:f990d5d40601352e8fbd83ad88ffc27c71ab86cbe46580f1ee6d23f104607db6",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          -93,
+          23,
+          -50
+        ],
+        "lookAt": [
+          -62,
+          10,
+          -85
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/eastern-court-arcades.png",
+      "hash": "sha256:5ebcddda648ef5457d3926bad3431f33570727613c1d61d1ea51ab27795ce009",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          96,
+          32,
+          -74
+        ],
+        "lookAt": [
+          57,
+          10,
+          -72
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/detached-caldarium-masonry.png",
+      "hash": "sha256:2a410225c70edfe917a810d5e8dc12e458d960cb03778f5708500eea93bb81c9",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          33,
+          18,
+          31
+        ],
+        "lookAt": [
+          9,
+          5,
+          -6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/baths_of_caracalla-skyline.png",
+      "hash": "sha256:78492004d67fddfaf472e9ca20e82fed2c040841894f362ff3ba82a531d7c29d",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 120443,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
         "position": [
           34,
           172,
@@ -868,37 +1087,378 @@
           4,
           -61
         ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
         ],
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/baths_of_caracalla-district.png",
+      "hash": "sha256:6e9c82d5483d6dc2dd1d6797c802270bc6a963abeae45bcb216a539856b3b6f5",
       "state": {
         "assetId": "molen.worldgen.structure.baths_of_caracalla",
-        "runtimeHash": "sha256:a058d761dd9d8a1360b53ff0875ee398e892a84a0d6c4021d9c76afa939c3699",
-        "lodHash": "sha256:b14de92c2e6e0e135457462855d8d0ac5114154e6790924cfa4f2e3609e37e1c",
-        "level": "closeup",
-        "placementId": "baths.of.caracalla",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 458843,
-        "visibleMemberDraws": {
-          "baths.of.caracalla": 4
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:ecba302d7512338402105eaa32e9e1569d18d7e42532d06da06cb03eb10a9de0",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 123530,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          34,
+          172,
+          206
+        ],
+        "lookAt": [
+          7,
+          4,
+          -61
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/baths_of_caracalla-street.png",
+      "hash": "sha256:21c05d0f5e552d4717b8ee3f997b5448c0b1a7de70ebc72a63a6788c9791f395",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:1be9f0cb8596b68938943a94fbcd154634632e4fc3636dd06082e02af717228b",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 131284,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          34,
+          172,
+          206
+        ],
+        "lookAt": [
+          7,
+          4,
+          -61
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/baths_of_caracalla-closeup.png",
+      "hash": "sha256:a4a6a60a511280e42a8c14a627343333c4632393ccec07e38c00d82757d89b8e",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          34,
+          172,
+          206
+        ],
+        "lookAt": [
+          7,
+          4,
+          -61
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:7b7d90465690c6a8ff21c87e6be9c7dc93593b40f02f4237ffe785ad290ef8ed",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:5a30274bf5f2b78551372006986c214f4274ab6b433e4fddb66a55866a9015b0",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 120443,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          70,
+          108
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:1c7f208e50ec04e3067903691b3b175c22a67af43ac2290cac0f69ccfe2e9231",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:ecba302d7512338402105eaa32e9e1569d18d7e42532d06da06cb03eb10a9de0",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 123530,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          70,
+          108
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:6ff1fb46a276ff0940084ef8aa69ebae041a7fd1717c906bd23e2fbe819adc5c",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:1be9f0cb8596b68938943a94fbcd154634632e4fc3636dd06082e02af717228b",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 131284,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          70,
+          108
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:7d8487b4d1b8c12529880096a83e686283a0291822c7dad1c988b9c1524d641b",
+      "state": {
+        "assetId": "molen.worldgen.structure.baths_of_caracalla",
+        "runtimeHash": "sha256:a012d196c7f131d327c9615ee208f556e4ac01f79d869b3dd67130c248c4f17b",
+        "lodHash": "sha256:17223d24437aec886883d03fd1cc17bd117e4ccaf6c1c19864970e85c332b21d",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139508,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr2/baths_of_caracalla/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          70,
+          108
+        ],
+        "lookAt": [
+          7,
+          19,
+          -60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.earth_rammed": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          7,
+          8,
+          -60
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The two open courts, tall arched frigidarium, natatio and detached south ruins retain their recognizable massing through all four detail levels. Street and close-up add brick arch rings, broken crown masonry and exposed wall cores."
+  "errors": []
 }

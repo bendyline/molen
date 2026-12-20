@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.mateus_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.mateus_palace",
-    "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c"
+    "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f"
   },
-  "sourceHash": "sha256:07e3fa590cf814d2bd979c40325b75aeb6ef762a4a11c34434ffc12ea42b0f9d",
-  "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:9f032dc7f268b6019a2df0e72987234b5f58ae3dd4009c28364bd85398276792",
+  "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
-      "bytes": 78384,
-      "gzipBytes": 19994,
-      "triangles": 939,
-      "cpuBytes": 73424,
-      "gpuBytes": 73424,
+      "hash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
+      "bytes": 81856,
+      "gzipBytes": 21201,
+      "triangles": 1000,
+      "cpuBytes": 76888,
+      "gpuBytes": 76888,
       "errorMeters": 1.12,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8afe461af562c8477ad7d36709811e2949de31f14f91eaa97a41be07df309b26",
-      "bytes": 315132,
-      "gzipBytes": 78334,
-      "triangles": 3998,
-      "cpuBytes": 310156,
-      "gpuBytes": 310156,
+      "hash": "sha256:35c3499a1b237bf0a90dc6381020f3540d219c8d2039288ca9de83e02404106d",
+      "bytes": 314504,
+      "gzipBytes": 81464,
+      "triangles": 4000,
+      "cpuBytes": 309520,
+      "gpuBytes": 309520,
       "errorMeters": 0.44,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6247ef0d356b196eb131abacf75639e3372f638622a0ad4e5fac746eff1a2b69",
-      "bytes": 967392,
-      "gzipBytes": 225303,
-      "triangles": 12501,
-      "cpuBytes": 962408,
-      "gpuBytes": 962408,
+      "hash": "sha256:8f4a7abaead5dd0596366a911dcc881c82a0b096fbebf9caea9bec22a7070c44",
+      "bytes": 1173704,
+      "gzipBytes": 280322,
+      "triangles": 15209,
+      "cpuBytes": 1168700,
+      "gpuBytes": 1168700,
       "errorMeters": 0.135,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
-      "bytes": 1401572,
-      "gzipBytes": 327811,
-      "triangles": 18009,
-      "cpuBytes": 1396568,
-      "gpuBytes": 1396568,
+      "hash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
+      "bytes": 1647588,
+      "gzipBytes": 394443,
+      "triangles": 21223,
+      "cpuBytes": 1642580,
+      "gpuBytes": 1642580,
       "errorMeters": 0.031,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:50037670b90e3eaa66c00a2237d0da704fab58a3b124d7b8fb0bb287e6f9c084",
+      "hash": "sha256:edf3e82829503a82d9bf80a143077018285a6c07153a4aba0480afdedfc062b8",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0e52afd6e35085dadaba4d2a89411e4fc8807640b61568a55d7072e3cdc18ace",
+      "hash": "sha256:8bd3912356affdd2b6761239d2b62bb5b1651f099c3e644b6253368cf27dfd0c",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5b6aa9a2ef948c405d18f6ef2ab83242b116359730dd05021214515584a25ecc",
+      "hash": "sha256:047748e788c2a81cf0091dc7ebfaaa7de28015f24e3a03c550106e9a74bd0aaa",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b8ac7500f28a71dffcd36d2a53053280a0df4c1f4814596f01a3ef36e547b039",
+      "hash": "sha256:16763c8e95248beefe4c1cc025e69b1ffb8b4430a765827f51e5f92481e2f5e1",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9b4209e5ba65a37a09f712d54777b796de64b868c960849087111088cadd2e75",
+      "hash": "sha256:f0227c28b01996397c3614cc1ed7a144fb55b8d28fb644d12c1a459972adb105",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8afe461af562c8477ad7d36709811e2949de31f14f91eaa97a41be07df309b26",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:35c3499a1b237bf0a90dc6381020f3540d219c8d2039288ca9de83e02404106d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 28672,
+        "triangles": 28674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ca38c3004fdf4a2d6eb1f75897168b6ead8f54aa7ef52152a927d1cb5814e241",
+      "hash": "sha256:0a0e7048458a53703d9c289e0ca6160fc5f9cdec69089fd9166c2641cd69a3f7",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8afe461af562c8477ad7d36709811e2949de31f14f91eaa97a41be07df309b26",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:35c3499a1b237bf0a90dc6381020f3540d219c8d2039288ca9de83e02404106d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28672,
+        "triangles": 28674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d153a54c56b487ec723f584585c5b16930545b5ef3806f1347f95f2e61676184",
+      "hash": "sha256:5afb1a07e4e16f6d3d47e61cf9e325bbaf31ce63aeba0b9f04837e9ec737d1ee",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8afe461af562c8477ad7d36709811e2949de31f14f91eaa97a41be07df309b26",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:35c3499a1b237bf0a90dc6381020f3540d219c8d2039288ca9de83e02404106d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 28672,
+        "triangles": 28674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a1a19385bc8556c760ceed5a566a03fb9d2a3c439d1dde97588f116c7c6b3272",
+      "hash": "sha256:7424fd0c494b04880c049d55dd426730a3c32a93b7d96dfef3b79b419c3a398f",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8afe461af562c8477ad7d36709811e2949de31f14f91eaa97a41be07df309b26",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:35c3499a1b237bf0a90dc6381020f3540d219c8d2039288ca9de83e02404106d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28672,
+        "triangles": 28674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:81d1704fdca9e2eb57109fc653b30402bd5346662225e783d055a43e66a2686e",
+      "hash": "sha256:3ee794eabbb764c9df8c920c952ffa10e9bac8f07d9d1631beafa3c95f61f190",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 25613,
+        "triangles": 25674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:36816b6822b089cf11393e1e531162e9e4b769d0605773388b62544757de8a61",
+      "hash": "sha256:a15b5b7f1d53683831e7539093fa85a02be176cd84b131c0e2486bee8d85eb47",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 25613,
+        "triangles": 25674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4db30625b0950e1d9730491aed67083e0e1cb1724d4844a6d0746e033b9d70f7",
+      "hash": "sha256:cfba15ec23b61efa3f76ee9a2bde106130f5bb7e0641cff147ba31a7110dde60",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 25613,
+        "triangles": 25674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:21f534e6ca0a418be3e35b68f58c61faa85c836d2123672211209340ca9b1aaf",
+      "hash": "sha256:41deb12ae03552dd9c0966efe4051a5a2860030e161935dae72395d1bc28c984",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 25613,
+        "triangles": 25674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d3126f9ce838092ac76ee2ed8fd8fce45f67ffa9632bf27ad74f519730452d7d",
+      "hash": "sha256:475b85250d6a13179c525f7ca166124ab218d54c2ecb321c4bd3bd241c94a2a4",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 19373,
+        "triangles": 19434,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-palace-front.png",
-      "hash": "sha256:3b48904902ac85f9998546d2b317c93597d77190812154174033bebf96db7560",
+      "hash": "sha256:3c5d88820c89c2c05bcb77780d9bc275f156c1c8a99391c35adefb9d32e8ebe2",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/return-stairs-and-crest.png",
-      "hash": "sha256:9c0866feeca7d40666dc6485f360f62605d50cc86345bbbaecdf087db04bfa9b",
+      "hash": "sha256:a36eb3ccca0401d8acbebceec4f9f2fe4a9d69a8c30c7708f24d4d30c4b60a27",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chapel-and-garden.png",
-      "hash": "sha256:baeafc50a3b9ab52ae06f6e2c01f20a98319cf5eab4124350edfac84a48514ac",
+      "hash": "sha256:e594a6479a4086c6fc7d96abd03226adfb3c525baf2ee6155f45e22fbcd7f02e",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mateus-palace-skyline.png",
-      "hash": "sha256:1f2d7360e2f346a2535cda12ebb5a3f9fa6d03866ce6b9bed9484826ecfbd0c9",
+      "hash": "sha256:b6f1ea67c58a55fc980216302eb4c752d49a66fa61125e099829ee2b0a02ba8f",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 25613,
+        "triangles": 25674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mateus-palace-district.png",
-      "hash": "sha256:affb2be3e617572245102cecf4f6369cca308d8fe9c8300589b64d2eb60e1777",
+      "hash": "sha256:c92f8bc09d1f0d91cd93319e13336de5ec809618b788f6a0534134980bd40281",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8afe461af562c8477ad7d36709811e2949de31f14f91eaa97a41be07df309b26",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:35c3499a1b237bf0a90dc6381020f3540d219c8d2039288ca9de83e02404106d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28672,
+        "triangles": 28674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mateus-palace-street.png",
-      "hash": "sha256:7ea25b656615746829202c68bada3cb56752f4b888bbeebb601c8006b986a4c5",
+      "hash": "sha256:747b099805e2dfec5ae6a537411306da2e4343e3315aa67f748f548eab79fd95",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:6247ef0d356b196eb131abacf75639e3372f638622a0ad4e5fac746eff1a2b69",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:8f4a7abaead5dd0596366a911dcc881c82a0b096fbebf9caea9bec22a7070c44",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 37175,
+        "triangles": 39883,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mateus-palace-closeup.png",
-      "hash": "sha256:3b48904902ac85f9998546d2b317c93597d77190812154174033bebf96db7560",
+      "hash": "sha256:3c5d88820c89c2c05bcb77780d9bc275f156c1c8a99391c35adefb9d32e8ebe2",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7b00c75f0854f9e3dc3b900f4080a10f0ea29da3c6870c33b3c056857c5770e1",
+      "hash": "sha256:6e25acabddef4e2137b6007f20e31e79cfab54ea4fb8c70a1c8df4b55ba5035e",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:e77fc8e6285fd58319f72c1b9228f5f08994174b87c1d293c27c629c91469db7",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:290f502a786310477dd33d426abc56358ab0042bd8687f875d5a207864401e58",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 25613,
+        "triangles": 25674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ca38c3004fdf4a2d6eb1f75897168b6ead8f54aa7ef52152a927d1cb5814e241",
+      "hash": "sha256:0a0e7048458a53703d9c289e0ca6160fc5f9cdec69089fd9166c2641cd69a3f7",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8afe461af562c8477ad7d36709811e2949de31f14f91eaa97a41be07df309b26",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:35c3499a1b237bf0a90dc6381020f3540d219c8d2039288ca9de83e02404106d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28672,
+        "triangles": 28674,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f0c5b7e6ccbb3ac65f7c940dac1c9c97d39ef8e16e797488998142fc93b0da89",
+      "hash": "sha256:e690d7be70a64699b36d6556cc34b0038b27827624347a115157c0e475ead8d7",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:6247ef0d356b196eb131abacf75639e3372f638622a0ad4e5fac746eff1a2b69",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:8f4a7abaead5dd0596366a911dcc881c82a0b096fbebf9caea9bec22a7070c44",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 37175,
+        "triangles": 39883,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c799a439edfa841dd1cf01e6395eef229f023cb9601d710aa2b4b3324b46ca27",
+      "hash": "sha256:554ece764e804465485342c15993bd2b8ddac9cb2e948ffbe1047c5a3683eed4",
       "state": {
         "assetId": "molen.worldgen.structure.mateus_palace",
-        "runtimeHash": "sha256:52cf0dce0c3f740b624876e5986905ff9a370515aca072646d087949c985d90c",
-        "lodHash": "sha256:8701f5ce41f9730280939ca8e62498a9ac3f82949bcbe4a3a221e0924c47f62b",
+        "runtimeHash": "sha256:63133406b1a4732e4b5e5ea36130862f7287ecda62e857417b6e546664c2ca7f",
+        "lodHash": "sha256:46704db5e7a35b138d1d5a9673c0bc1379bb63e1e9934562983e8ee911a0bcee",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42683,
+        "triangles": 45897,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez6/mateus_palace/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

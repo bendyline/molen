@@ -9,6 +9,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
   extrude,
@@ -772,12 +773,12 @@ await emitPlaceMaster({
   brief:
     "Minoru Yamasaki's 1962 United States Science Pavilion: six brilliant-white precast concrete buildings in a U around a courtyard of two-level reflecting pools with petalled fountains, their walls screens of 5 ft ribbed panels with pointed 'space gothic' lancet arches and rib tips above the parapets (open arcades on the courtyard porches); five 100 ft open-ribbed lattice arch towers stand offset on the two-level entry walkways over the upper pool; the 1996 Discovery Labs, the 1998 IMAX dome and the glass Ackerley gallery close the north corners.",
   surfaces,
-  build(out) {
+  build: layered((out) => {
     const all = pavilion(out);
     additions(out, all);
     courtyard(out);
     entry(out);
-  },
+  }),
   dimensions: [
     {
       fact: 'Plan: the mapped OSM building 35184767044735 (way 394955903) and its parts 35184767044715, -719, -714, -730, -722, -731 (the six 1962 buildings), -708, -726, -710, -709 (1990s additions)',

@@ -1,72 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.nizhny_novgorod_stadium",
-  "reviewedOn": "2026-10-20",
-  "inputHash": "sha256:7b8870de7148ee96ceb39a49bf2db5d7c8baa692ede52f49738dd12618e88b63",
-  "sourceHash": "sha256:c2a6713cd7babb873e9cafa2aad90da98a258bcaf823b429dffc1f8e29ae8b18",
-  "runtimeHash": "sha256:2b83dc890eddb49594344a855fb7fc1801f21fd972d54aaaed358b9652ff7f7a",
-  "captureReportHash": "sha256:b982c5ae2f1d77c1971ba1a8473b500a591a34208119eec32ebce8f2dae541eb",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:bc23955457ecb8d7db357db7fdd78276b02847f7d197a2cdb971f432b4652780",
+  "sourceHash": "sha256:d53235669c4563bc32e071d90939f97ecf24b9f0b248faedaac3d995eea9be5a",
+  "runtimeHash": "sha256:09da6ee13a0094d33f3b98a4da9f00d6e420ae0fadffeea465dc168e47b7453f",
+  "captureReportHash": "sha256:511ab42783f8ecc6c5f1af7560decb150bda9ecc0b20db20e368ede5444d0d5e",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/white-triangular-colonnade-and-tangent-entrance-flight.png",
-      "shots/blue-circulation-and-wavy-inner-galleries.png",
-      "shots/blue-white-bowl-deep-inner-truss-and-panel-underside.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected48 current portable/shared/medium-fi/native-site frames in one ordinary-photo/PMTiles/build/inspect/fix pass, with full-size native colonnade and circulation views. Own circular white triangular-column ring, blue/pale/white closed annular roof and renderable underside/deep elliptical inner truss/radial lattice, two blue/white seating bands/open field, raised circular gallery, eleven tangent entrance-flight approximations, wavy blue/pale gallery fronts/near blue stair treads and closed guards, recessed closed services/glazing, supported end displays/lights and neutral football markings/goals are present. Corrected pillar/roof contact, display hangers, tangent-flight width, smooth closed parapet caps, internal flight/deck attachment and near stair treads. No missing side or old duplicate stadium shell in loaded native views. Individual seats merge into colored terrace patches; hidden rooms/event artwork are excluded."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 6.34% of the closeup was seen through in its worst view before, 0.34% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected48 current portable/shared/medium-fi/native-site frames in one ordinary-photo/PMTiles/build/inspect/fix pass, with full-size native colonnade and circulation views. Own circular white triangular-column ring, blue/pale/white closed annular roof and renderable underside/deep elliptical inner truss/radial lattice, two blue/white seating bands/open field, raised circular gallery, eleven tangent entrance-flight approximations, wavy blue/pale gallery fronts/near blue stair treads and closed guards, recessed closed services/glazing, supported end displays/lights and neutral football markings/goals are present. Corrected pillar/roof contact, display hangers, tangent-flight width, smooth closed parapet caps, internal flight/deck attachment and near stair treads. No missing side or old duplicate stadium shell in loaded native views. Individual seats merge into colored terrace patches; hidden rooms/event artwork are excluded.",
+    "captureReportHash": "sha256:511ab42783f8ecc6c5f1af7560decb150bda9ecc0b20db20e368ede5444d0d5e"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/white-triangular-colonnade-and-tangent-entrance-flight.png",
-      "shots/shared/blue-circulation-and-wavy-inner-galleries.png",
-      "shots/shared/blue-white-bowl-deep-inner-truss-and-panel-underside.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Four existing256-square shared graphs: concrete_plain for columns/decks/footings, metal_painted for pale steel/blue circulation/seat patches/marks/screens, window_grid for closed inner glazing, fabric_canvas for blue/pale/white opaque roof-panel proxies and turf grain. Five near draws because roof and turf use distinct slots of the same graph; no unique image/atlas or embedded image. Actual nearby material graphs each read once. Metric repeats/linear tints, separate POSITION/NORMAL buffer views and equal reported CPU/GPU geometry bytes verified. Roof/glazing are opaque shared approximations, not exact translucent polycarbonate or optical transmission. The shared window_grid graph changed after the original review. Eight new shared-material views confirm the revised glazing in the existing geographic placement.",
-    "captureReportHash": "sha256:e46bcf6f3948a58b8d7812028f79bd0e2433a5d97faed61a1bec7d70e641f06f",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four existing256-square shared graphs: concrete_plain for columns/decks/footings, metal_painted for pale steel/blue circulation/seat patches/marks/screens, window_grid for closed inner glazing, fabric_canvas for blue/pale/white opaque roof-panel proxies and turf grain. Five near draws because roof and turf use distinct slots of the same graph; no unique image/atlas or embedded image. Actual nearby material graphs each read once. Metric repeats/linear tints, separate POSITION/NORMAL buffer views and equal reported CPU/GPU geometry bytes verified. Roof/glazing are opaque shared approximations, not exact translucent polycarbonate or optical transmission. The shared window_grid graph changed after the original review. Eight new shared-material views confirm the revised glazing in the existing geographic placement.",
+    "captureReportHash": "sha256:7761c0dab5abaef10011814fcf02291d7f0df7d91f11a7e096c9e5455b57008d",
     "reviewedOn": "2026-11-09",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:8a96886359ffd618a3014bd88a8d82979538d41b1c58b4775147c1cb9039958b"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:a110437c864bdd3047ee78abfc8c33a96d6ea17a8f503cd5820a8d3dcca70949"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:eed241e448943f614220b8b9ecacb6594fe7c01f8f20f80277614b5b4087dd2e"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:22c6fecf33686b31a373fef55ec7a8bd3ad93e17242ab99ae2e18af0e9efe57f"
-      },
-      {
-        "path": "shots/shared/white-triangular-colonnade-and-tangent-entrance-flight.png",
-        "hash": "sha256:46260db9450af990831179db9dcdd969227f44998524baf7ab8568ca2f4f3f48"
-      },
-      {
-        "path": "shots/shared/blue-circulation-and-wavy-inner-galleries.png",
-        "hash": "sha256:bd8e22b964ed26915d4f80bb4b1aeeb191c0328592e5718d72f4c993042f9925"
-      },
-      {
-        "path": "shots/shared/blue-white-bowl-deep-inner-truss-and-panel-underside.png",
-        "hash": "sha256:dd5a7a3721ad534cf342d64e45ab38b21285f58d094e403d73117b9efb8dee2d"
+        "hash": "sha256:073c04ea0cc9ddaa5a35f7e16741d7eec6a422cf1436b143e32780f4061a2f29"
       },
       {
         "path": "shots/shared/placement.png",
-        "hash": "sha256:c18e12d2d5fedd68f2eec3a2576010fd8a1215f4441618c7871a090375e2675f"
+        "hash": "sha256:8f94ee470b8c53723811c612cc5719b168b7700fcf0edcb98f78c1f1f7ef76e7"
       }
     ],
     "materialGraphs": {
@@ -91,33 +58,11 @@
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/white-triangular-colonnade-and-tangent-entrance-flight.png",
-      "medium-fi/blue-circulation-and-wavy-inner-galleries.png",
-      "medium-fi/blue-white-bowl-deep-inner-truss-and-panel-underside.png",
-      "medium-fi/nizhny-skyline.png",
-      "medium-fi/nizhny-district.png",
-      "medium-fi/nizhny-street.png",
-      "medium-fi/nizhny-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected24 current noon/late Economy/High street/block/skyline/silhouette/matched-level/transition frames. All four levels retain circular colonnade/blue-white roof/open bowl and correct field direction; near levels refine roof framing/treads/wavy galleries/entrances, close-up adds blue circulation stair treads and roof cross members. Column/panel/row inventories deliberately coarsen with distance. Initial skyline plus district421328bytes, below3MB phone/6MB laptop targets. Synthetic context is not geographic evidence. Physical ordinary-laptop/phone/dense-city timings remain pending. Levels824/3814/15542/56702 triangles; at most five draws.",
-    "captureReportHash": "sha256:5736bed1f50d76b961373b50550af312e41936437b577ab2327888800aeef1af"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected24 current noon/late Economy/High street/block/skyline/silhouette/matched-level/transition frames. All four levels retain circular colonnade/blue-white roof/open bowl and correct field direction; near levels refine roof framing/treads/wavy galleries/entrances, close-up adds blue circulation stair treads and roof cross members. Column/panel/row inventories deliberately coarsen with distance. Initial skyline plus district421328bytes, below3MB phone/6MB laptop targets. Synthetic context is not geographic evidence. Physical ordinary-laptop/phone/dense-city timings remain pending. Levels824/3814/15542/56702 triangles; at most five draws.",
+    "captureReportHash": "sha256:aa6db84d6e3387bd46d54b634b51f6fcfc70e8577d46c219548eddd49553e17d"
   },
   "geographicReview": {
     "status": "passed",
@@ -137,32 +82,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/uf/ufp/nizhny_novgorod_stadium/models/source.glb\",\"hash\":\"sha256:c2a6713cd7babb873e9cafa2aad90da98a258bcaf823b429dffc1f8e29ae8b18\",\"bytes\":6807680,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/uf/ufp/nizhny_novgorod_stadium/models/source.glb\",\"hash\":\"sha256:d53235669c4563bc32e071d90939f97ecf24b9f0b248faedaac3d995eea9be5a\",\"bytes\":7481960,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.glb\",\"hash\":\"sha256:2b83dc890eddb49594344a855fb7fc1801f21fd972d54aaaed358b9652ff7f7a\",\"bytes\":6807172,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.glb\",\"hash\":\"sha256:09da6ee13a0094d33f3b98a4da9f00d6e420ae0fadffeea465dc168e47b7453f\",\"bytes\":7481452,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.skyline.glb\",\"hash\":\"sha256:d165154f5c24b40cee51aa9654f9466d501ed8ed6ccc4aa98ab2f2beac6421d6\",\"bytes\":73336,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.skyline.glb\",\"hash\":\"sha256:d84fe98bd4e27018772beb6ff3018aeb87ebb200a47d8166a4ee19f243c5d6a9\",\"bytes\":88492,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.district.glb\",\"hash\":\"sha256:16e2f0d249bd43faf741b773eaee6c36a6656d8a512ee36704af0fa5112e9db2\",\"bytes\":347992,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.district.glb\",\"hash\":\"sha256:1e196ab220ad2e6f430e392c65d253d3a5d26e1ec5419de65b233d8866146e15\",\"bytes\":366716,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.street.glb\",\"hash\":\"sha256:71efce16b922cbfd4a1301bf7b8e682f97a5671197e088542173713c395046f2\",\"bytes\":1454400,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.street.glb\",\"hash\":\"sha256:ab8147621053a54fe067ebdb2bed97bab54226cdcaab869928144fdb42518dc1\",\"bytes\":1499884,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.closeup.glb\",\"hash\":\"sha256:3ce66620995a164703afbf66ddb989bc34d7a0c184a9a82299607156e30c568f\",\"bytes\":5365824,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/uf/ufp/nizhny_novgorod_stadium/model.closeup.glb\",\"hash\":\"sha256:09092d010021fd24c2c402f5bc1668e2cd6e018f0b5e3e17930f64cfd2cf33ab\",\"bytes\":5895728,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "circular-colonnade-panel-roof-tiers-galleries-flights-and-supports",

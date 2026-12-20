@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.cfao_building_albreda",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.cfao_building_albreda",
-    "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30"
+    "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0"
   },
-  "sourceHash": "sha256:cca5e0321b596b8b15f05fe8c5841674c7a88ba3120b9fedd73690e9183d336e",
-  "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:292078515df7f8453bb8cd693f694c8ca3a96107dba3f6fbcd5a98075e3a937b",
+  "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:676e42699bff0f4cc3a7bd2f2b793e37431475eaefa633e8e4b3c4ca19a5d1e9",
-      "bytes": 43220,
-      "gzipBytes": 11749,
-      "triangles": 477,
-      "cpuBytes": 35840,
-      "gpuBytes": 35840,
+      "hash": "sha256:c3bdbae5ec42b300af6f78814203f86c1b8a8cf2fbdc4deaa2a886e7f594282b",
+      "bytes": 53932,
+      "gzipBytes": 13801,
+      "triangles": 612,
+      "cpuBytes": 46552,
+      "gpuBytes": 46552,
       "errorMeters": 0.62,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:73e335fec4f0ff8b466a2983b074dbc79094dc94016832fb143f9efd6db59a83",
-      "bytes": 167544,
-      "gzipBytes": 42368,
-      "triangles": 2113,
-      "cpuBytes": 160100,
-      "gpuBytes": 160100,
+      "hash": "sha256:e4b33a62ce5cbd6649ac52c1f2cacff4b7711396cdb43d2d16f5eba383f0902f",
+      "bytes": 197292,
+      "gzipBytes": 47521,
+      "triangles": 2492,
+      "cpuBytes": 189844,
+      "gpuBytes": 189844,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e10cdd89316901e44af360db6aa1b55245b5c674b8112f6cc9876a2331c6335a",
-      "bytes": 255728,
-      "gzipBytes": 70243,
-      "triangles": 3344,
-      "cpuBytes": 248272,
-      "gpuBytes": 248272,
+      "hash": "sha256:fe241e78a4542fe9a4e669ea4a6ca2dfc59f4eaa162590a690657328604228d9",
+      "bytes": 295768,
+      "gzipBytes": 77790,
+      "triangles": 3855,
+      "cpuBytes": 288312,
+      "gpuBytes": 288312,
       "errorMeters": 0.071,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
-      "bytes": 274028,
-      "gzipBytes": 76584,
-      "triangles": 3628,
-      "cpuBytes": 266572,
-      "gpuBytes": 266572,
+      "hash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
+      "bytes": 316100,
+      "gzipBytes": 84469,
+      "triangles": 4165,
+      "cpuBytes": 308640,
+      "gpuBytes": 308640,
       "errorMeters": 0.024,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:00cecf8bb70637110dee5e815944ac1a5548c06aa124c238350b3115a237f1af",
+      "hash": "sha256:94122e5f00b954d321560b8b04bdfd2ae63e929a73a63786b3ff2381de74b074",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -172,17 +179,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:258772eb38ed4f29cef702efac44047d562af4cf15cdae2b90ed23dde5047642",
+      "hash": "sha256:c66d48c39e4e4ffc65b144ce3c8dd4d9042b48e9fe9769c3c28605e32dab3a53",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -228,7 +235,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -236,17 +243,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:79c0e0c1d843f1bfa2932cbe2a1416d0224743726a91b2a1673fa42361aa5414",
+      "hash": "sha256:aef93ed1b69b8aa7d05623d7685fba9e6958ed8516d543db15b60e2ee927deba",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -292,7 +299,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -300,17 +307,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:dc68a207a532aad54224478cc9265d86df968725199d9ee47108836797908208",
+      "hash": "sha256:ec90c0a7632aa503bc2b5c82456bc69cc954cb70437ea25a8f4cde5772f7902a",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -356,7 +363,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -364,17 +371,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d72f2515606702c33f510a6bb82756482ddd7fe4af55702137eb6708b223329a",
+      "hash": "sha256:4f7bcdb2b28c77c5e4d247c1cf9cd3c1c985b4d86accd952e188c08e9c408a16",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:73e335fec4f0ff8b466a2983b074dbc79094dc94016832fb143f9efd6db59a83",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:e4b33a62ce5cbd6649ac52c1f2cacff4b7711396cdb43d2d16f5eba383f0902f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 29165,
+        "triangles": 30541,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -420,7 +427,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -428,17 +435,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1f7ec5c24bcd5f04cd1e0b10d55e0274f2c89405b29ea81cc0cfd4d907c9e6fe",
+      "hash": "sha256:b9e4f18200b01afc9e6fd2fe9163af71b7d53c0325de9d8bd058e6382d50ee38",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:73e335fec4f0ff8b466a2983b074dbc79094dc94016832fb143f9efd6db59a83",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:e4b33a62ce5cbd6649ac52c1f2cacff4b7711396cdb43d2d16f5eba383f0902f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 29165,
+        "triangles": 30541,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -484,7 +491,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -492,17 +499,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:285da7576f6f8896499e3edf4225056451a66e7c4c530c2628ed1694a6c3cb29",
+      "hash": "sha256:df4c735bcd64c081923e0da279d4533c00486717932d7d6e0647755262429fd7",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:73e335fec4f0ff8b466a2983b074dbc79094dc94016832fb143f9efd6db59a83",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:e4b33a62ce5cbd6649ac52c1f2cacff4b7711396cdb43d2d16f5eba383f0902f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 29165,
+        "triangles": 30541,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -548,7 +555,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -556,17 +563,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:94b3620088c922b5c365e3636169b8c9e58c75e1dc5b98af88ea093755ee9569",
+      "hash": "sha256:1c0e121344bb978782dc32cc4139d81711545c96f1a30001eb9188e11fe852d5",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:73e335fec4f0ff8b466a2983b074dbc79094dc94016832fb143f9efd6db59a83",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:e4b33a62ce5cbd6649ac52c1f2cacff4b7711396cdb43d2d16f5eba383f0902f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 29165,
+        "triangles": 30541,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -612,7 +619,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -620,17 +627,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:142b5bf6e15d4035a99a8830b258e2ee7e31a56c8c625a62949598fbc3687f08",
+      "hash": "sha256:4adfb2c6cf53f3c8f6f345db931cf123c1469e643de0c2d8464a199d994d7063",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:676e42699bff0f4cc3a7bd2f2b793e37431475eaefa633e8e4b3c4ca19a5d1e9",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:c3bdbae5ec42b300af6f78814203f86c1b8a8cf2fbdc4deaa2a886e7f594282b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 27529,
+        "triangles": 28661,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -676,7 +683,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -684,17 +691,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9a3039a616fdc5fff528b83ed225d3049863cee310532ecb14282af9526f8d3d",
+      "hash": "sha256:9f8013e6a4b28a770de67f48658b649a6d2852551f2320fd94f37ebe0b7d3ae3",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:676e42699bff0f4cc3a7bd2f2b793e37431475eaefa633e8e4b3c4ca19a5d1e9",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:c3bdbae5ec42b300af6f78814203f86c1b8a8cf2fbdc4deaa2a886e7f594282b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27529,
+        "triangles": 28661,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -740,7 +747,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -748,17 +755,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:abefdffd5aecb749a5b75601eba99b10850bd9e0865b293cc36eb396cdcd3212",
+      "hash": "sha256:b8281fd1502a9038724a003d8ec13fa08b22978b770d53a0c1b30f75c971714a",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:676e42699bff0f4cc3a7bd2f2b793e37431475eaefa633e8e4b3c4ca19a5d1e9",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:c3bdbae5ec42b300af6f78814203f86c1b8a8cf2fbdc4deaa2a886e7f594282b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 27529,
+        "triangles": 28661,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -804,7 +811,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -812,17 +819,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6dca3d2e3317ec55bae2461444fe46596b527312c08fc2a6ec06390a5746285e",
+      "hash": "sha256:66aa089dd8b448fb5cde530229a5582d80ed6d3aedbc7378643787f636f1f0b5",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:676e42699bff0f4cc3a7bd2f2b793e37431475eaefa633e8e4b3c4ca19a5d1e9",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:c3bdbae5ec42b300af6f78814203f86c1b8a8cf2fbdc4deaa2a886e7f594282b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27529,
+        "triangles": 28661,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -868,7 +875,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -876,17 +883,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8847cb8f126532e8fde743b6bb6d84c6846d569568877c72a26332410fcf77d0",
+      "hash": "sha256:f64ddf3790ff31cea3ce4f2ec2e7aacd372faffabe9ceeb426a55e22e5bbc0e4",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:676e42699bff0f4cc3a7bd2f2b793e37431475eaefa633e8e4b3c4ca19a5d1e9",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:c3bdbae5ec42b300af6f78814203f86c1b8a8cf2fbdc4deaa2a886e7f594282b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 21289,
+        "triangles": 22421,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -932,7 +939,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -940,17 +947,17 @@
     },
     {
       "path": "medium-fi/restored-riverside.png",
-      "hash": "sha256:85b2211ec29258a62644a1ea76f6c5f01dc85eb3d49668c055a3e170ae6322b7",
+      "hash": "sha256:8b90041ebaceb5f3790976acb6a52c89130bdccc9004ad93a2d52ba1afcd151a",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -996,7 +1003,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1004,17 +1011,17 @@
     },
     {
       "path": "medium-fi/river-arcade.png",
-      "hash": "sha256:82d0ffce15c518569caf1cf2434bc536b8e2a174e10ee55c886dded9804f6609",
+      "hash": "sha256:551e69c4213227b4d4c2ec819071f3cc496a8cf9d9ec64e67b5aa62d5936ae39",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1060,7 +1067,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1068,17 +1075,17 @@
     },
     {
       "path": "medium-fi/buttresses-and-wing.png",
-      "hash": "sha256:dd62cb22d540cd3c2d2f11edd0eccbc8895c9d3a44d7853f558680f4e6e1eb4d",
+      "hash": "sha256:f640583a715e4f86428a9dbb5c1aade6e1c3cc1b4d586fd20f006561691e9abf",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1132,17 +1139,17 @@
     },
     {
       "path": "medium-fi/under-arcade.png",
-      "hash": "sha256:e23276951d09caacc49c6870e2be7a80626de0d580cb3c3323c9c83e206bd1a5",
+      "hash": "sha256:b3013eb95c41cba071899a5ed5718c8a2d8eb641945da1da1779b2703464f156",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1188,7 +1195,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1196,17 +1203,17 @@
     },
     {
       "path": "medium-fi/restored-hip-roofs.png",
-      "hash": "sha256:ebdb0952837d886a4c0c694513d28c7de1c4bc35050761c7741d221f782c66c0",
+      "hash": "sha256:fd682f90c86473cb7bec830db5343860ab5f9ac1325d9a0f863105844f4dba89",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30672,
+        "drawCalls": 14,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1252,7 +1259,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1260,17 +1267,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:49325fa248a98de9315b88a724692658657b12f0ceb6f9c9f40c867ace4114a7",
+      "hash": "sha256:cc9e67e3a7988a00d521532ef112671c497cd0512456d1e89571f0353ed9cd76",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:676e42699bff0f4cc3a7bd2f2b793e37431475eaefa633e8e4b3c4ca19a5d1e9",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:c3bdbae5ec42b300af6f78814203f86c1b8a8cf2fbdc4deaa2a886e7f594282b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27529,
+        "triangles": 28661,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1324,17 +1331,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1f7ec5c24bcd5f04cd1e0b10d55e0274f2c89405b29ea81cc0cfd4d907c9e6fe",
+      "hash": "sha256:b9e4f18200b01afc9e6fd2fe9163af71b7d53c0325de9d8bd058e6382d50ee38",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:73e335fec4f0ff8b466a2983b074dbc79094dc94016832fb143f9efd6db59a83",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:e4b33a62ce5cbd6649ac52c1f2cacff4b7711396cdb43d2d16f5eba383f0902f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 29165,
+        "triangles": 30541,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1380,7 +1387,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1388,17 +1395,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4ce2edc8203e038eaa2a87b7d7cfec0ad67e1cde41e3ffa222cba3e42a7142f6",
+      "hash": "sha256:71f805586b08ad6533d3c809c37bc8b6eb9b1f9ebd8d64904459954735c29d40",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:e10cdd89316901e44af360db6aa1b55245b5c674b8112f6cc9876a2331c6335a",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:fe241e78a4542fe9a4e669ea4a6ca2dfc59f4eaa162590a690657328604228d9",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 30396,
+        "triangles": 31904,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1444,7 +1451,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1452,17 +1459,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5239eac765bbf162ddf7b973d2c4fde12c8e79b8922a1c7628d07cf671d08929",
+      "hash": "sha256:5d4657556d4314e22705cc8bd05a7c412f5243cf374b69c7b95141b25c91f4f7",
       "state": {
         "assetId": "molen.worldgen.structure.cfao_building_albreda",
-        "runtimeHash": "sha256:1eab658ae70a7c5cdb6d39bd6a4ec5baad887344cac87b9dba74605c8b8b8b30",
-        "lodHash": "sha256:16f21b9f4bfe011e9522f659fa28d6cf84437744717091741b8bd8e7dba03dd8",
+        "runtimeHash": "sha256:99eba959084f7259bea008de1e421fa81f29a48b7283c348a06e80c1712000c0",
+        "lodHash": "sha256:4907d92168ff8b8a93135f212aeba6c056c5032dd9770af186e5bc40d826ce13",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 30680,
+        "triangles": 32214,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ed/edk/cfao_building_albreda/terrain-review.terrain.json",
@@ -1508,7 +1515,7 @@
           "holes": 0,
           "triangles": 39,
           "shorelineCutouts": true,
-          "bankTriangles": 8
+          "bankTriangles": 1072
         },
         "cameraYaw": 0,
         "reflections": "none"

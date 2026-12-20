@@ -2,7 +2,11 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildSomanathapuraTemple } from './somanathapura-temple-model.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/td/tdn/chennakesava_temple_at_somanathapura_mysore/',
@@ -77,10 +81,10 @@ function build(out, detail) {
   };
   buildSomanathapuraTemple(emit, detail, r, sampleSomanathapuraTerrain);
 }
-export const buildSomanathapuraSkyline = (o) => build(o, 0),
-  buildSomanathapuraDistrict = (o) => build(o, 1),
-  buildSomanathapuraStreet = (o) => build(o, 2),
-  buildSomanathapuraCloseup = (o) => build(o, 3);
+export const buildSomanathapuraSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildSomanathapuraDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildSomanathapuraStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildSomanathapuraCloseup = layered((o) => build(o, 3), { over: LAYERS });
 export const somanathapuraStudy = {
   id: 'chennakesava_temple_at_somanathapura_mysore',
   key: 'chennakesava_temple_at_somanathapura_mysore',
@@ -90,7 +94,7 @@ export const somanathapuraStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: layered((o) => build(o, 3), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-    "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e"
+    "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608"
   },
-  "sourceHash": "sha256:a776830948becb33848df6939a24847d8cf1a7071d25f545b9f5f99bf6472ebe",
-  "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:c73e31167c8c767b1ed2a63f45d110449379cb3d6c55c3f663816fc9de615376",
+  "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+      "hash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
       "bytes": 30140,
-      "gzipBytes": 8606,
+      "gzipBytes": 8631,
       "triangles": 326,
       "cpuBytes": 25068,
       "gpuBytes": 25068,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:037004a63f393cc64a5491b07bfe81580b7c4a6c38272e032e3013accd1be5df",
+      "hash": "sha256:3e9e79e2555a204de7540ab88ff261945895a5fd642694d636400bd89ec409e6",
       "bytes": 46772,
-      "gzipBytes": 12674,
+      "gzipBytes": 12698,
       "triangles": 524,
       "cpuBytes": 40512,
       "gpuBytes": 40512,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:06db88879bf9ad39e4d71ff298601952098fb840c2a1099e42f79efbc82e4b5a",
+      "hash": "sha256:0d8cb1c75e9610ff1a911355bec480e73e26438b1170c022957489ffe1ad590f",
       "bytes": 51144,
-      "gzipBytes": 13777,
+      "gzipBytes": 13804,
       "triangles": 580,
       "cpuBytes": 44880,
       "gpuBytes": 44880,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+      "hash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
       "bytes": 58164,
-      "gzipBytes": 15224,
+      "gzipBytes": 15251,
       "triangles": 670,
       "cpuBytes": 51900,
       "gpuBytes": 51900,
@@ -104,11 +111,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2fc4613af4c06881da2e3a2029a19d762746aee84b82ea03384bf33176e5ce2f",
+      "hash": "sha256:db6145db50564582e70f8b63de250feaa428a48059333a4a55b6c46efbd65c53",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -151,16 +158,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0235dbb7a147bafe0eebe35dc97b72f0edeabd05953f139430868f1bc335ef96",
+      "hash": "sha256:6c53698abe0d93416eedfd7d6e0a829cd84791ede285bb046966269532a97655",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -203,16 +210,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ec8606a27931a8591a5cbc3c602ef5bcf0f2387c46a7747b360998b3838ae142",
+      "hash": "sha256:80eb04f2aa05363d4e21355c06125c9331564b8feabc453d764d82da9b6c70f8",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -255,16 +262,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6df57292cfd7009f75b577d57983bfc69c0dbc0c86c1acf066c474d6ae427392",
+      "hash": "sha256:f6bdca6d6bd0b7df126a370978f08a57c2352bd9668f1ac9a63cf545c68ef980",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -307,16 +314,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f34f95f8bc503be9396ab4e69f6851d5f0c241ccc12ff41c203cb9a99ed270f8",
+      "hash": "sha256:eaf46efa6abdb81059d5bf9dc756f1301d2751313247456462c3719cb4ef152c",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:037004a63f393cc64a5491b07bfe81580b7c4a6c38272e032e3013accd1be5df",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:3e9e79e2555a204de7540ab88ff261945895a5fd642694d636400bd89ec409e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -359,16 +366,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0bb76a947e924ef75f6835c23c29f0d1ac27b930c1d7bb6783d482831ed0ebda",
+      "hash": "sha256:dfadb77c5fe8c7005b8d256a1fb95d4245376d2f1d06b965a58959a9db8f2135",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:037004a63f393cc64a5491b07bfe81580b7c4a6c38272e032e3013accd1be5df",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:3e9e79e2555a204de7540ab88ff261945895a5fd642694d636400bd89ec409e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -411,16 +418,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5c9876eda4b1eeb61aaac4f27e98e7ca1413a41156aecd2ca1c73f12a7afd56d",
+      "hash": "sha256:1c1f345022889d8343d3b02cc56de143880c1050b96859d993fe1a99cff38e0b",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:037004a63f393cc64a5491b07bfe81580b7c4a6c38272e032e3013accd1be5df",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:3e9e79e2555a204de7540ab88ff261945895a5fd642694d636400bd89ec409e6",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -463,16 +470,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b3f4f19c5c7d39879a585268d0dab0b6cd4358100b56e4c8cace0caa841f9001",
+      "hash": "sha256:68118c6d4fe385a6e1f5f4b0c4c18677c157e33fa354779f74d63cb03050b23a",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:037004a63f393cc64a5491b07bfe81580b7c4a6c38272e032e3013accd1be5df",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:3e9e79e2555a204de7540ab88ff261945895a5fd642694d636400bd89ec409e6",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -515,16 +522,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9d95259ed38a82aeaf018438ebb6d59bc78e881f363b131aac62fed166fa395a",
+      "hash": "sha256:80f8a36842483f7c85842aec79c8cd8c803660a893a2e57b09883f8749efcb46",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -567,16 +574,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:63e11c067d2b707be49bb533c4e4b395ddba4b5c897266d75818b62d14f0bff7",
+      "hash": "sha256:0e53104d7564515a41f3b14f4290b4bbc929179fdf8d172d38f15d58e3c4e716",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -619,16 +626,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:68036bbc30ae6ad658209652ef713fd75bf1e805348d87f43a1289f95789c234",
+      "hash": "sha256:03d2bf7b6ac6c8cbdbff7ec6b427f61638bc5ab5f92e22c1bd105529244af9d8",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -671,16 +678,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c5475c8efc4009f6184e673ae47745f5c282110fffc236e0b0264698077104ea",
+      "hash": "sha256:86a63d9855b3c10cffa0c8e3ff0085978d1299867f95cdb239a6b5e5faca7b4f",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -723,16 +730,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:108fbc43018903f52edf594803d1a6c58b7a74572f4722419e33152dca339961",
+      "hash": "sha256:1570e5f2ab5ea3548dacb1c3ed4cf2d5a7b8a119686235714f194cf05e087206",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -775,16 +782,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/avenue-du-musee-concrete-terraces.png",
-      "hash": "sha256:4af90a80f5879e1797278f61f70b6a21777a7b90f9ca0476c8355287a3175b51",
+      "hash": "sha256:a3f22cb2483461f8e66860721b11b4cb7b72c11f0017ba185a4c261e27d49e6f",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -827,16 +834,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-hornstein-party-wall.png",
-      "hash": "sha256:bbc6ece37a51403a7cb7aab04e2ff3b97f243bf18590a2fe6df3ba94c420f05d",
+      "hash": "sha256:8e5aa28cb2b1fd7e0ebe14f382cc3253edc5b458ef8fd8e3cfa72bc43029579a",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -879,16 +886,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/montreal-museum-stewart-pavilion-skyline.png",
-      "hash": "sha256:9d2b480b52678d4a085d34521890ebb43a694171651b7c4a193e3f6fd2d5f473",
+      "hash": "sha256:5ddd4060ff58ded489ac0887b9b001580c1ab425b4ca540b1adb25c3c1747481",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -931,16 +938,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/montreal-museum-stewart-pavilion-district.png",
-      "hash": "sha256:7d008fbc1538245c8dee70a75f5cff2c380cbdcd51b10be0f2113b02b8fc5f6b",
+      "hash": "sha256:aebba023ac2fddd6d7c8424e3d3632a7dd6c49c2ef5723865a98b0c74503d7e6",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:037004a63f393cc64a5491b07bfe81580b7c4a6c38272e032e3013accd1be5df",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:3e9e79e2555a204de7540ab88ff261945895a5fd642694d636400bd89ec409e6",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -983,16 +990,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/montreal-museum-stewart-pavilion-street.png",
-      "hash": "sha256:bdba5e92a3542725ada4d9d67de606124add4285b5e1d1ea43726b26c772bedc",
+      "hash": "sha256:cd10f4c0c2a3bff8f46fabd15aa7b3aaf677a38a97be7308b48816d82ec098ad",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:06db88879bf9ad39e4d71ff298601952098fb840c2a1099e42f79efbc82e4b5a",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:0d8cb1c75e9610ff1a911355bec480e73e26438b1170c022957489ffe1ad590f",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1035,16 +1042,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/montreal-museum-stewart-pavilion-closeup.png",
-      "hash": "sha256:8a09b584d1f3a8cfbee0bf54a7eb796713602e31e9908242fbcca03e12339516",
+      "hash": "sha256:666fbc3da29ba08fc961b8f41cf53ae760c6b6baa4e4324389ab3248d7d36f66",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1087,16 +1094,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bc5fd8736a6cf0b6c7e5bbe88680b8aebf0de0eddea5cbcfa25c7539bbf8c0b3",
+      "hash": "sha256:2c965031aac813424c2239c792d0972895107415455bb6618178c25e90eff983",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:4db888ea4ef6cef7dc453edeb1bdda7580a18355c709ead3a8beb57191ccaeb8",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:06b9805c0e44fe121e7290342f37ad6bfa56862dc69d7633efffa6738659da68",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1139,16 +1146,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0bb76a947e924ef75f6835c23c29f0d1ac27b930c1d7bb6783d482831ed0ebda",
+      "hash": "sha256:dfadb77c5fe8c7005b8d256a1fb95d4245376d2f1d06b965a58959a9db8f2135",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:037004a63f393cc64a5491b07bfe81580b7c4a6c38272e032e3013accd1be5df",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:3e9e79e2555a204de7540ab88ff261945895a5fd642694d636400bd89ec409e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1191,16 +1198,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e75ca3a4893acfa9d6ab5135211e131d4e78846d685cb01e9656ad5928dfc2df",
+      "hash": "sha256:b33b2426e6769392a3585c915fe49b371670e59d0998bb3346f6968f5f7fcd39",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:06db88879bf9ad39e4d71ff298601952098fb840c2a1099e42f79efbc82e4b5a",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:0d8cb1c75e9610ff1a911355bec480e73e26438b1170c022957489ffe1ad590f",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1243,16 +1250,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f1519f55e535d775d92a1ef5158de845e6fd5dca06cb4c0d71ba2c21fa6dc651",
+      "hash": "sha256:a065c511b73f5e41f4835e938c81060468f44f3f5f2ebe8f9d2f62514477c1c0",
       "state": {
         "assetId": "molen.worldgen.structure.montreal_museum_stewart_pavilion",
-        "runtimeHash": "sha256:274129b6dac183e10af53a16d3ec88505eef77047744d1a4c8ff4289e6983f0e",
-        "lodHash": "sha256:c8c902a6392d7e7d4c3dc7022d4dbb365a6784f9d1729ecf1b987117fa6f6432",
+        "runtimeHash": "sha256:8d2acda40865ba85990920734a017488e48a6dd18ae5124d3c90a50ba97ce608",
+        "lodHash": "sha256:7229818686877b8b5ce30f31e45bce6dec5ceae8729ec5a5455e51ae609b8afb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1295,7 +1302,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.8,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

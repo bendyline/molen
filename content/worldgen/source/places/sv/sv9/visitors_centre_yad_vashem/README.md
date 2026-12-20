@@ -16,7 +16,7 @@ The square Visitors Centre retains its six-bay pale concrete frame, deep colonna
 
 ## Model and axes
 
-4,432 triangles; 13,126 vertices; 6 material groups; 529,612 bytes. Native bounds: -19.661, -5.280, -19.682 to 25.394, 9.425, 20.924. Source hash: `sha256:1cdcc717c5e21bd48ef4f5aed5582b469658685753d4cfecf3a81e228dc20250`.
+4,436 triangles; 13,134 vertices; 6 material groups; 529,948 bytes. Native bounds: -19.661, -5.280, -19.682 to 25.394, 9.425, 20.924. Source hash: `sha256:e80b3e6d530c653e692bcc9a713f8904fd0d86640ef2b8d90c9b3b74c2979859`.
 
 {"x":"east","y":"up","z":"south"}
 

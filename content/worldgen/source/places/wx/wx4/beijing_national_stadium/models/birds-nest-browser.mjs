@@ -1,4 +1,5 @@
 /** Individual Bird's Nest browser geometry. The detailed source master is unchanged. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   cross,
   loft,
@@ -498,7 +499,7 @@ export function buildBirdsNestBrowser(o, level = 'skyline') {
   roof(o, S);
   stairs(o, S);
 }
-export const buildBirdsNestSkyline = (o) => buildBirdsNestBrowser(o, 'skyline');
-export const buildBirdsNestDistrict = (o) => buildBirdsNestBrowser(o, 'district');
-export const buildBirdsNestStreet = (o) => buildBirdsNestBrowser(o, 'street');
-export const buildBirdsNestCloseup = (o) => buildBirdsNestBrowser(o, 'closeup');
+export const buildBirdsNestSkyline = outward((o) => buildBirdsNestBrowser(o, 'skyline'), { grade: -6, maxTriangles: 1000 });
+export const buildBirdsNestDistrict = outward((o) => buildBirdsNestBrowser(o, 'district'), { grade: -6, maxTriangles: 4000 });
+export const buildBirdsNestStreet = outward((o) => buildBirdsNestBrowser(o, 'street'), { grade: -6, maxTriangles: 16000, dropUnseen: true, bowl: true });
+export const buildBirdsNestCloseup = outward((o) => buildBirdsNestBrowser(o, 'closeup'), { grade: -6, maxTriangles: 64000, dropUnseen: true, bowl: true });

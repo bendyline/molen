@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.st_marks_basilica",
-  "sourceHash": "sha256:7497f13097fcf40e095cd300252587eb644bbe6b89e4786a433dce0f343292bc",
-  "runtimeHash": "sha256:40da4a8d6601a6fd14d177932fceafa336887cbee269b2e76bdd53819288d70d",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.st_marks_basilica",
+    "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5"
+  },
+  "sourceHash": "sha256:9c157a91ad463570ee836291d1c809341e1c962964e47edbe03084a389a4656e",
+  "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 9870,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7f0b0e660528f9c542651159d71f3a78addfe2d89283055162512281f3d51eeb",
-      "bytes": 102904,
-      "gzipBytes": 18281,
-      "triangles": 984,
-      "cpuBytes": 101484,
-      "gpuBytes": 101484,
+      "hash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
+      "bytes": 104476,
+      "gzipBytes": 18570,
+      "triangles": 1000,
+      "cpuBytes": 103056,
+      "gpuBytes": 103056,
       "errorMeters": 1.7,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:44a84ee5a64a2ff32f52ad7d5011421f6c3fdd6cef8de3b8e0bad279689b26b2",
-      "bytes": 373312,
-      "gzipBytes": 103977,
-      "triangles": 3984,
-      "cpuBytes": 363788,
-      "gpuBytes": 363788,
+      "hash": "sha256:b3a88e63b93a758cebc136c30517d62693035b81243fe5ba4fbe44e3d5ab9bb6",
+      "bytes": 376324,
+      "gzipBytes": 105722,
+      "triangles": 4000,
+      "cpuBytes": 366800,
+      "gpuBytes": 366800,
       "errorMeters": 1.4,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3b3209e78686ad980286502868af48752f0286b43297c3a3402ea7eff4c4c817",
-      "bytes": 1505408,
-      "gzipBytes": 427255,
-      "triangles": 15350,
-      "cpuBytes": 1495820,
-      "gpuBytes": 1495820,
+      "hash": "sha256:d72f0616e03681139e471aacbe5b726a7a4721f77b816a6bc70487ff28366511",
+      "bytes": 1565400,
+      "gzipBytes": 445863,
+      "triangles": 16000,
+      "cpuBytes": 1555808,
+      "gpuBytes": 1555808,
       "errorMeters": 0.15,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b21bc56459bd634a7be9f5b50fe19dd75eefee8033003c8653afbdb84c797f57",
-      "bytes": 1661128,
-      "gzipBytes": 490630,
-      "triangles": 16817,
-      "cpuBytes": 1651540,
-      "gpuBytes": 1651540,
+      "hash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
+      "bytes": 2002208,
+      "gzipBytes": 593561,
+      "triangles": 20339,
+      "cpuBytes": 1992600,
+      "gpuBytes": 1992600,
       "errorMeters": 0.06,
       "drawCalls": 8
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3b4068b061efed3c25d73a6f8fe6d67c4c400b564b8416650b79c500bc1bf6c1",
+      "hash": "sha256:29f6b1761798f1d4224b69ed78bcb9c69616860499194f286c6ef4b5a057cf62",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -124,19 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b67a55324dc323c448f775ce155d82f14628b412b14b28aed1c783ef0a8d341a",
+      "hash": "sha256:24ac4e63a6ad35329a64ebd378ef575690ad08cff8eb195d3ed314a4c013083c",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -163,19 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d6ec8841a38ac121fbf3d7718002b3a1ba8b782e797e3cefebb8b72206646a82",
+      "hash": "sha256:191c9b0f9ed8d71dedde697e9878208c2b88908324740d0cfcf3f004f8ca5518",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -202,19 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a247a7de5c4795db80abb702e965a6dc21f9157d412fab22e9d599049221ff1a",
+      "hash": "sha256:2e06710f976bf1dddd32d36099aeb5a49ace940bbb180a5fcfab9e4447a44556",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -241,19 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:90fa7676dfd4c3751d01e73e8e07f167939fb3947fa7c20804a0e4adae95f35e",
+      "hash": "sha256:6e159dd1df5706a2d4c68bdc8797497124fc4d07f1a62792e714b7aecd069b3f",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:b3a88e63b93a758cebc136c30517d62693035b81243fe5ba4fbe44e3d5ab9bb6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34656,
+        "triangles": 34672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -280,19 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ce3191cc7b9414444621f56e631543f91480f7d2929be520502a5b98eaf6cdfe",
+      "hash": "sha256:d4d6a6472e43cb6105389cf2c32a291dd456d2fb895bbed9cdae65b05a052c7e",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:b3a88e63b93a758cebc136c30517d62693035b81243fe5ba4fbe44e3d5ab9bb6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34656,
+        "triangles": 34672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -319,19 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a4dbc1820dcd1ee0822916afb553b5e2b64defee5f5766825c5118b603968452",
+      "hash": "sha256:abfd670a3b0e58ad455e81ec679a889c761ead51ce1a9f486951e65edf449807",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:b3a88e63b93a758cebc136c30517d62693035b81243fe5ba4fbe44e3d5ab9bb6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34656,
+        "triangles": 34672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -358,19 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:45bf937890ad12f2708edb11061d96a276d64c54486a609407c66dce9ea4ce0c",
+      "hash": "sha256:b8c4acd5588dcffb8fa097843a209308f128382ebff08a6d8a20d878e52d78fb",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:b3a88e63b93a758cebc136c30517d62693035b81243fe5ba4fbe44e3d5ab9bb6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34656,
+        "triangles": 34672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -397,19 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:248224dd45168a4ac6bb1dcf6daa675a4fc812a1c0d5629065a4047ff55f9611",
+      "hash": "sha256:1e16b4d3ec9de57a6f474b917939126bef9bfb777538c561044f8a46b257e3f5",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31656,
+        "triangles": 31672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -436,19 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d0944721b76483e69ded350eb95278e8a5eba71adadf86ef4f4888c0e29b9b21",
+      "hash": "sha256:f0a76991d85e155128779d4d3d52392e7cf200dc2ee432380fd603f4f748c7ae",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31656,
+        "triangles": 31672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -475,19 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d7e73c5e810cf2348c96fc3af4cc33e918c9eabbe9adb04d89bac8fc29a25aab",
+      "hash": "sha256:99f47e35f5112977a74166b79f0015740b9ab986e858ceeec17546578d17cabb",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31656,
+        "triangles": 31672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -514,19 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c3b87783aaa4f2004b3937c5eea31a7e89a4dabd015a8d5f7712489258a73cd9",
+      "hash": "sha256:de231cad60e73b267957b32fd33e047c0da3058f9f53d6c4b0a3471a146a56cb",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31656,
+        "triangles": 31672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -553,19 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8f313158ff2e2cc56f33212613214df76f12c385529d2a127bb29b6b14111ff4",
+      "hash": "sha256:91883062d6a27e2412844a11d1fbf25b1683f14b0d05268cb7c9f698e47a6156",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21786,
+        "triangles": 21802,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -592,19 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-five-arches-and-balcony.png",
-      "hash": "sha256:b90d4dd2c24abe5841b3ca55d62412e484e1d104027cb3089a134d171cc0aa5a",
+      "hash": "sha256:1b30a45b5404cd1aef5c69d3725be56f8b54fde87020e467fbe41b510df07d6a",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -631,19 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-and-cross-domes.png",
-      "hash": "sha256:b9f8a69e17abb227d6c2682205ad7f5148a2129c2642ae24f3c37feb4f32f34a",
+      "hash": "sha256:3f1f433c7700aed95416683f493af74c9bd89061a0c843791477b881d957831c",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -670,19 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-gold-panels-and-horses.png",
-      "hash": "sha256:970d6240f3fc44e92da38b399b6049c1ea280c4a36db63bdc2949e286604e5dc",
+      "hash": "sha256:0d4d89e9105f271a9dff9d2dfb13b52897e9ee2d0d6f92ed7605190e4f572bae",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -709,19 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-roofs-and-annexes.png",
-      "hash": "sha256:acfb0ce0169d3b156993003a670edcf9bb7078d7ebe729e4c523da551b461f60",
+      "hash": "sha256:fcad5c104ed42d57abc9c0798c88ff34a4faa31e7e8101da9e6d249fe1dc02c8",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -748,19 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-apse-and-dome.png",
-      "hash": "sha256:4c0bc54f1790dc85952b3edacb001cce63955ee7f99af54bb610c0b2b17ca3d9",
+      "hash": "sha256:59ab67767e05bb74e2908edfb99a69473fc691a619af229f653012aa6171ca6e",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -787,19 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-ranges-and-lead-roof.png",
-      "hash": "sha256:9e8757cda164a7c5377c06bcd25bc9500e6a062decd483fb34864a3e7cedd386",
+      "hash": "sha256:1c1eacc4c2e75c7984fcac1f1a190aefa79a20e4c27ab3bf4e41e979c906e525",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -826,19 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-marks-skyline.png",
-      "hash": "sha256:76293f9ac16800ec97581f6d34ca2ac87066ec1f2d0281f4a926c4a34ebeae92",
+      "hash": "sha256:99042473ce6a51fdcb18db696dccc594e7e33dac91639fa046dbd37bfc011fec",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31656,
+        "triangles": 31672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -865,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-marks-district.png",
-      "hash": "sha256:113ff2e2cfe56fd39f19793844b16f2206134f8b6ff423357287f94fa1344d37",
+      "hash": "sha256:03226d16ae53f9140c4e2493fba07a7bf1e27ca605e38fd763431158121bbd8c",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:b3a88e63b93a758cebc136c30517d62693035b81243fe5ba4fbe44e3d5ab9bb6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34656,
+        "triangles": 34672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -904,19 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-marks-street.png",
-      "hash": "sha256:01ee786f3220cc5c650faff29f1a7a435bf9a30052b475e0d49d074b91235ef7",
+      "hash": "sha256:c0bb898637436009c3c0a9348cd2f33f9d4c9b58c57748122097eea61a2932c1",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d72f0616e03681139e471aacbe5b726a7a4721f77b816a6bc70487ff28366511",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46022,
+        "triangles": 46672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -943,19 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-marks-closeup.png",
-      "hash": "sha256:174de11daa41b2761e04700bcfc4a910f548fb9ceebd59462fc92b8297905618",
+      "hash": "sha256:1194d65c7334bddb6c491146945506b0b62cb0515e97b13bebd5c89632b4ff63",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -982,19 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1ca52e54a63c9c9cd021107796c479c8563fb72eb532b3e3788a668296953392",
+      "hash": "sha256:4d01dcb8b451547543083c24c939ceb76d6436c795622f6e028d34e042328eb2",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:ce61f55b48650c859113e23cea9e6fe4fa591e3452240bcca58310d0c251927a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31656,
+        "triangles": 31672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -1021,19 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ce3191cc7b9414444621f56e631543f91480f7d2929be520502a5b98eaf6cdfe",
+      "hash": "sha256:d4d6a6472e43cb6105389cf2c32a291dd456d2fb895bbed9cdae65b05a052c7e",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:b3a88e63b93a758cebc136c30517d62693035b81243fe5ba4fbe44e3d5ab9bb6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34656,
+        "triangles": 34672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -1060,19 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4ef80c556ba84a3107f26f7c163893af88ef26dbb39598fb1d7c7f936bcda525",
+      "hash": "sha256:12b0dc8c32c869747b745f9913b6169de9a7201e15e976ac979ba3bbc85b2597",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d72f0616e03681139e471aacbe5b726a7a4721f77b816a6bc70487ff28366511",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46022,
+        "triangles": 46672,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -1099,19 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3a74e239ae8cf2c7619f4d1e521add3a8ab2170a25590b0062dad8ee142dd185",
+      "hash": "sha256:4da79c7ce19fb95af737fc9f2f9d2a9802bf60b94ec681b739518db163d149f3",
       "state": {
+        "assetId": "molen.worldgen.structure.st_marks_basilica",
+        "runtimeHash": "sha256:cc69438066d23384e9146920cdcb38375c0a1a56ddcfa8c5042ab0c5d293f6a5",
+        "lodHash": "sha256:d496859e291c7f936c39d7012aad9b7737c65b58bc05639fd69f344dcbeb6bad",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47489,
+        "triangles": 51011,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/st_marks_basilica/terrain-review.terrain.json",
@@ -1138,7 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0796,
+          24.2497,
+          4.9193
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

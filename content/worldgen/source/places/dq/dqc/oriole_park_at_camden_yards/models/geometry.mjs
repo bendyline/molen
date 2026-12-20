@@ -384,5 +384,5 @@ function build(out, detail) {
   warehouse(out, detail);
 }
 export const buildModel = outward((out) => build(out, 'master'));
-export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildDistrict = outward((out) => build(out, 'district'), { maxTriangles: 4000 });
 export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

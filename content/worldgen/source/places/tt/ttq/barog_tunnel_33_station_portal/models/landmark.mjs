@@ -36,7 +36,6 @@ const shadow = rgb('28282c'),
 const {
   xs,
   zs,
-  grade,
   frame: { origin, along, across },
 } = plan;
 const front = 0,
@@ -46,8 +45,38 @@ const front = 0,
   archRise = 2.11,
   tunnelLength = 9.83;
 const width = 4.83,
+  RING_DEPTH = 0.55,
   yFloor = -0.068;
 const mix = (a, b, t) => a + (b - a) * t;
+/**
+ * The World's own ground round the portal, meters over its ground at the threshold, by the distance
+ * across (columns) and into the hill (rows). It is drawn from coarser elevation than the plan's
+ * grade, which stood up to 2.5 m over it along the uphill side.
+ */
+const ground = {
+  across: [-5.82, -2.48, 2.48, 6.95],
+  inward: [-6.25, 0, 4.95, 9.83, 12.5, 15.25],
+  heights: [
+    [1.85, 1.12, 0.31, -0.18],
+    [1.38, 0.53, -0.45, -1.04],
+    [0.63, -0.31, -1.43, -2.02],
+    [-0.53, -1.58, -2.68, -3],
+    [-1.44, -2.59, -3.38, -3.56],
+    [-2.58, -3.83, -4.39, -4.35],
+  ],
+};
+/** How far out and down the hillside goes on past the patch, under the ground it joins. */
+const bank = { out: 4, down: 3.4 };
+const between = (list, v) => {
+  const i = Math.max(0, Math.min(list.length - 2, list.filter((a) => a <= v).length - 1));
+  return [i, (v - list[i]) / (list[i + 1] - list[i])];
+};
+const raw = (x, z) => {
+  const [i, u] = between(ground.across, x),
+    [j, v] = between(ground.inward, z);
+  const [a, b] = [ground.heights[j], ground.heights[j + 1]];
+  return mix(mix(a[i], a[i + 1], u), mix(b[i], b[i + 1], u), v);
+};
 const clamped = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => {
   const t = clamped(x);
@@ -122,25 +151,31 @@ function hatch(out, slot, F, u, v, y, h, d, color) {
   quad4(out, slot, F.P(u, y, d), F.P(v, y, d), F.P(v, h, d), F.P(u, h, d), color);
 }
 
-function gradedTerrain(x, z, raw, behind) {
+function gradedTerrain(x, z, behind) {
+  const natural = raw(x, z);
   const edgeX = Math.min(x - xs[0], xs.at(-1) - x);
   const side = smooth(edgeX / 2.94);
   if (!behind) {
     const fore = smooth((z - zs[0]) / 2.15) * side;
     const approach = bedY(z) + smooth((Math.abs(x) - 2.09) / 3.2) * (0.29 + 0.31 * smooth(-x / 3));
-    return mix(raw, approach, fore);
+    return mix(natural, approach, fore);
   }
   const near = 1 - smooth((z - 9.83) / (zs.at(-1) - 9.83));
   const crest = 6.19 - 0.195 * z + 0.14 * Math.sin(x * 0.56 + z * 0.93);
   const min = 4.34 - 0.023 * z;
-  return raw + side * near * Math.max(Math.max(min, crest) - raw, 0);
+  return natural + side * near * Math.max(Math.max(min, crest) - natural, 0);
 }
 function patch(out, detail, behind) {
+  // The row over the bore's end stays at every level: without it the bore came out of the hill.
   const selected = (list) =>
-    list.map((_, i) => i).filter((i) => detail > 1 || i % 2 === 0 || i === list.length - 1);
+    list
+      .map((_, i) => i)
+      .filter(
+        (i) => detail > 1 || i % 2 === 0 || i === list.length - 1 || list[i] === tunnelLength,
+      );
   const U = selected(xs),
     Z = selected(zs).filter((i) => (behind ? i >= 4 : i <= 4));
-  const p = (i, j) => P(xs[i], zs[j], gradedTerrain(xs[i], zs[j], grade[j][i], behind));
+  const p = (i, j) => P(xs[i], zs[j], gradedTerrain(xs[i], zs[j], behind));
   for (let j = 1; j < Z.length; j++)
     for (let i = 1; i < U.length; i++) {
       const u = U[i - 1],
@@ -163,6 +198,14 @@ function patch(out, detail, behind) {
       tri(out, corridor ? 'bed' : 'soil', a, c, b, col);
       tri(out, corridor ? 'bed' : 'soil', a, d, c, col);
     }
+  // The hillside goes on past the patch on every side, down into the ground round it.
+  const foot = (i, j) => {
+    const x = i === 0 ? -1 : i === xs.length - 1 ? 1 : 0,
+      z = j === 0 ? -1 : j === zs.length - 1 ? 1 : 0;
+    const [a, y, b] = p(i, j),
+      [c, d] = G(x * bank.out, z * bank.out);
+    return [a + c - origin[0], y - bank.down, b + d - origin[1]];
+  };
   const border = [
     [U.map((i) => [i, Z[0]]), !behind],
     [U.map((i) => [i, Z.at(-1)]).reverse(), behind],
@@ -173,9 +216,11 @@ function patch(out, detail, behind) {
     if (!draw) continue;
     for (let i = 1; i < path.length; i++) {
       const a = p(...path[i - 1]),
-        b = p(...path[i]);
-      const s = ([x, y, z]) => [x, y - 1.16, z];
-      quad4(out, 'rock', a, b, s(b), s(a), tint(stone, 0.9));
+        b = p(...path[i]),
+        c = foot(...path[i]),
+        d = foot(...path[i - 1]);
+      tri(out, 'soil', a, b, c, tint(soil, 0.9 + 0.08 * shade(i, 3)));
+      tri(out, 'soil', a, c, d, tint(soil, 0.9 + 0.08 * shade(i, 5)));
     }
   }
 }
@@ -188,12 +233,14 @@ function vault(out, detail) {
   for (let j = 1; j < length.length; j++) {
     const a = length[j - 1],
       b = length[j];
-    const shell = (z) => profile.map(([u, y]) => P(u, z, y + grade(z)));
-    const L = shell(a),
-      R = shell(b);
+    const shell = (z, fall = grade(z)) => profile.map(([u, y]) => P(u, z, y + fall));
+    // The ring's white stones line the first stretch, so the bore's own lining starts behind them.
+    const L = j === 1 ? shell(RING_DEPTH, 0) : shell(a),
+      R = shell(b),
+      floor = shell(a);
     const c = tint(shadow, 0.74 + (1 - j / length.length) * 0.22);
     crossStrip(out, 'rock', R, L, c);
-    quad4(out, 'bed', L[0], R[0], R.at(-1), L.at(-1), tint(gravel, 0.53 - 0.045 * j));
+    quad4(out, 'bed', floor[0], R[0], R.at(-1), floor.at(-1), tint(gravel, 0.53 - 0.045 * j));
     if (detail > 1 && j > 1) {
       const rib = profile.map(([u, y]) => P(u * 0.994, a - 0.027, y + grade(a) - 0.025));
       const back = profile.map(([u, y]) => P(u * 0.994, a + 0.06, y + grade(a) - 0.025));
@@ -213,13 +260,12 @@ function vault(out, detail) {
 }
 
 function shoulders(out, detail) {
-  const row = zs.indexOf(0),
-    n =
+  const n =
       detail > 1
         ? xs.map((_, i) => i)
         : xs.map((_, i) => i).filter((i) => i % 2 === 0 || i === xs.length - 1);
-  const below = (i) => gradedTerrain(xs[i], 0, grade[row][i], false);
-  const cap = (i) => gradedTerrain(xs[i], 0, grade[row][i], true);
+  const below = (i) => gradedTerrain(xs[i], 0, false);
+  const cap = (i) => gradedTerrain(xs[i], 0, true);
   for (let c = 1; c < n.length; c++) {
     const i = n[c - 1],
       j = n[c],
@@ -232,10 +278,10 @@ function shoulders(out, detail) {
       quad4(
         out,
         'rock',
-        P(v, 0.29, below(j) - 0.1),
-        P(u, 0.29, below(i) - 0.1),
-        P(u, 0.29, hi),
-        P(v, 0.29, hi2),
+        P(v, 0, below(j) - 0.1),
+        P(u, 0, below(i) - 0.1),
+        P(u, 0, hi),
+        P(v, 0, hi2),
         tint(stone, 0.86 + 0.19 * shade(c)),
       );
     }
@@ -301,7 +347,7 @@ function masonry(out, detail) {
   }
   const profile = (q, d) => q.map(([u, y]) => F.P(u, y, d));
   crossStrip(out, 'trim', profile(outer, 0.031), profile(inner, 0.031), chalk);
-  crossStrip(out, 'trim', profile(inner, 0.031), profile(inner, -0.55), tint(chalk, 0.75));
+  crossStrip(out, 'trim', profile(inner, 0.031), profile(inner, -RING_DEPTH), tint(chalk, 0.75));
   if (detail > 0) {
     for (let i = 1; i < n + 2; i++) {
       if (detail === 1 && i % 2) continue;

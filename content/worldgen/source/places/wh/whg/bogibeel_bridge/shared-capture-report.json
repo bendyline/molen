@@ -1,35 +1,381 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.bogibeel_bridge",
-  "inputHash": "sha256:26688c9070188c9a31d72de0957d4dc60a12192176d2e44dfe524aee4971cdb9",
-  "sourceHash": "sha256:b0ad721a78aaa19ca8ee088037a8a8a2c52cf9314686ac5860009d3bd6728764",
-  "runtimeHash": "sha256:ed26d3c40272b8409339a0fcd2f478c1fcdcc9171752dc35b59e7932c127de1f",
-  "fixtureHash": "sha256:0d146cb75e1af71fa6c32676d2b9f8352350c01a3feaa8f4cc86416d11c7f07a",
+  "inputHash": "sha256:0c9daa0e590db2d11ad238e06bab1bf2acd4a8ef2ead51e444e638985a856943",
+  "sourceHash": "sha256:974e5422d180d940b5131a084b726fcf608f01de4d40a2d743bd102928158c25",
+  "runtimeHash": "sha256:ec20d31ca7589619b58af6360779663ed43a10f2b0b2f37941a59bde74ebd6a4",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:33d2fe55cc2bb0c9b496d517d95e4d9213f680e4cf4244771195f1d3ecc310b7",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:e37ffd347bffd9336ed483802ae0542377d003911c02deb4dd40db837e8c3221",
   "materialGraphs": {
-    "molen.worldgen.material.concrete_plain": {
+    "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "molen.worldgen.material.gravel": {
+    "matgraph:molen.worldgen.material.gravel": {
       "path": "materials/gravel.matgraph.json",
       "hash": "sha256:0783a09d97d73a088d929b62693d03bfb218162391774a0c0e19dd37556fe1ec"
     },
-    "molen.worldgen.material.wood_plain": {
+    "matgraph:molen.worldgen.material.wood_plain": {
       "path": "materials/wood_plain.matgraph.json",
       "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
     }
   },
   "frames": [
     {
-      "path": "shots/shared/native-bogibeel-bridge.png",
-      "hash": "sha256:61d924a6d217b09734dc00b7d1038c267809503a06074d355b6194a5c86a749c",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:1d77403f526b0bc19eaee1d21bd9068d92cff905377ef9625122a72385e59c4d",
       "camera": {
-        "name": "detail-trusses-and-paired-piers",
+        "name": "angle-0",
+        "angle": 0.6
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:0fa8209c320b08f019017fa88233bde865b59315e9c89ab276167bb8f807372b",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:196d054bee2fcb679ff1737ce8b3ebcff91ce455543bfa6ae84b2f944f3c6dc0",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:e76a3c3bb58fd6fbc3f5ef7122cd6bf74c025dbe45c66131d8d264d8e7c27549",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/trusses-and-paired-piers.png",
+      "hash": "sha256:69ca5259b47566f59239420cda88038d62bfd9b2d830a1ec0dcf432178a3f256",
+      "camera": {
+        "name": "trusses-and-paired-piers",
         "position": [
           -1460,
           16,
@@ -40,27 +386,656 @@
           7,
           0
         ],
-        "fov": 53,
-        "detail": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
+        "fov": 53
       },
       "state": {
-        "mode": "native-geographic-standard-terrain",
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
         "placementId": "bogibeel.bridge",
-        "visibleDraws": 5
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/rail-deck-and-cross-frames.png",
+      "hash": "sha256:33e15560dec2c9180407963efcf552058b0eb92ec8f0e2009e80035ff2052809",
+      "camera": {
+        "name": "rail-deck-and-cross-frames",
+        "position": [
+          -935,
+          7,
+          30
+        ],
+        "lookAt": [
+          -890,
+          10,
+          0
+        ],
+        "fov": 54
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/highway-and-barriers.png",
+      "hash": "sha256:dfda2210d0fafd09459a3c1da38bdf70906a3e81ee36d7d26cc7ca5c2fadb823",
+      "camera": {
+        "name": "highway-and-barriers",
+        "position": [
+          586,
+          21,
+          3
+        ],
+        "lookAt": [
+          715,
+          18,
+          -0.5
+        ],
+        "fov": 56
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/north-bank-transition.png",
+      "hash": "sha256:7f58590c74562607fdf8006a99a7fb0affa5fc194fd3c49c8d8660216919db1d",
+      "camera": {
+        "name": "north-bank-transition",
+        "position": [
+          -2537,
+          34,
+          108
+        ],
+        "lookAt": [
+          -2431,
+          7,
+          0
+        ],
+        "fov": 58
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/south-bank-transition.png",
+      "hash": "sha256:d1c6df75430b8e4109d5f18e029f502980775a66534a8dc32fe7af1ba9ffbe52",
+      "camera": {
+        "name": "south-bank-transition",
+        "position": [
+          2515,
+          32,
+          104
+        ],
+        "lookAt": [
+          2420,
+          8,
+          0
+        ],
+        "fov": 57
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/opposite-river-elevation.png",
+      "hash": "sha256:442bbdd13f5623f50f234ae7ebd1aabe8f7f411e0f07c15af06f0d36b13dedbd",
+      "camera": {
+        "name": "opposite-river-elevation",
+        "position": [
+          1511,
+          26,
+          -192
+        ],
+        "lookAt": [
+          1680,
+          9,
+          0
+        ],
+        "fov": 54
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 74202
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:4a5d4e20baa3d74e2f8d2b32cf9a3d7393df8d3284819f60d91cfa148a007a3d",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.bogibeel_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "bogibeel.bridge",
+        "position": [
+          -2021.4606052823365,
+          0,
+          -2025.6798516334966
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 74200,
+        "bounds": {
+          "min": [
+            -1825.563266415149,
+            87.58529663085938,
+            -2013.0892382683232
+          ],
+          "max": [
+            1841.2039454989135,
+            125.7375717163086,
+            2020.6233710227534
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1825.5632683302988,
+            87.58530044555664,
+            -2013.0892379445352
+          ],
+          "max": [
+            1841.2038449441416,
+            125.7375717163086,
+            2020.6234747022345
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "e3a3f3bb-cf9c-4121-a867-d3723db888ba",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bbad6396-760c-4c48-9cc3-266839b4c732",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ab671fbf-ea3d-44bf-a3de-a32942b51f65",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c0ddb212-a573-43bc-aa71-61c9aea571de"
+        },
+        "loads": [
+          "molen.worldgen.structure.bogibeel_bridge"
+        ],
+        "selectionBounds": [
+          94.74004281389504,
+          27.389920146034218,
+          94.78111146535218,
+          27.42637883711044
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "bogibeel.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 74202
       }
     }
   ],
   "eviction": {
     "disposed": true,
     "liveModelGeometries": 0,
-    "groundRestored": true,
-    "waterRestored": true
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": false,
+    "unchanged": true
   },
   "errors": [],
-  "notes": "Shared plain concrete, painted metal, gravel and wood each resolve once per detail level."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

@@ -1,6 +1,7 @@
 /** Shun Hing Square: preserved twin-cylinder identity with complete apartment/shopping complex. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import {
   face,
@@ -496,45 +497,55 @@ function build(out, level) {
       beam(out, 'metal', [-8.5, y, z], [8.5, y, z], 0.13, 0.16, [0.34, 0.42, 0.38]);
   annex(out, c);
 }
-export const buildShunHingReviewedMaster = outward(function buildShunHingReviewedMaster(out) {
-  build(out, 'source');
-});
-export const buildShunHingCloseup = outward(function buildShunHingCloseup(out) {
-  build(out, 'closeup');
-});
-export const buildShunHingStreet = outward(
-  function buildShunHingStreet(out) {
-    build(out, 'street');
-  },
-  { maxTriangles: 16000 },
+export const buildShunHingReviewedMaster = layered(
+  outward(function buildShunHingReviewedMaster(out) {
+    build(out, 'source');
+  }),
 );
-export const buildShunHingDistrict = outward(
-  function buildShunHingDistrict(out) {
-    build(out, 'district');
-  },
-  { maxTriangles: 4000 },
+export const buildShunHingCloseup = layered(
+  outward(function buildShunHingCloseup(out) {
+    build(out, 'closeup');
+  }),
 );
-export const buildShunHingSkyline = outward(
-  function buildShunHingSkyline(out) {
-    const wrapped = {};
-    for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
-      wrapped[method] = (component, _ref, p, n, uv, color) => {
-        const graph = {
-            stone: 'stone_granite',
-            cladding: 'concrete_plain',
-            metal: 'metal_painted',
-          }[component],
-          mean = scope.sourceFacts.surfaceMeans[graph];
-        out[method](
-          'glass',
-          'palette:#ffffff',
-          p,
-          n,
-          uv,
-          mean ? color.map((v, i) => v * mean[i]) : color,
-        );
-      };
-    build(wrapped, 'skyline');
-  },
-  { maxTriangles: 1000 },
+export const buildShunHingStreet = layered(
+  outward(
+    function buildShunHingStreet(out) {
+      build(out, 'street');
+    },
+    { maxTriangles: 16000 },
+  ),
+);
+export const buildShunHingDistrict = layered(
+  outward(
+    function buildShunHingDistrict(out) {
+      build(out, 'district');
+    },
+    { maxTriangles: 4000 },
+  ),
+);
+export const buildShunHingSkyline = layered(
+  outward(
+    function buildShunHingSkyline(out) {
+      const wrapped = {};
+      for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
+        wrapped[method] = (component, _ref, p, n, uv, color) => {
+          const graph = {
+              stone: 'stone_granite',
+              cladding: 'concrete_plain',
+              metal: 'metal_painted',
+            }[component],
+            mean = scope.sourceFacts.surfaceMeans[graph];
+          out[method](
+            'glass',
+            'palette:#ffffff',
+            p,
+            n,
+            uv,
+            mean ? color.map((v, i) => v * mean[i]) : color,
+          );
+        };
+      build(wrapped, 'skyline');
+    },
+    { maxTriangles: 1000 },
+  ),
 );

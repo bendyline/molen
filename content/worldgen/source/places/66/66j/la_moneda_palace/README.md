@@ -16,4 +16,4 @@ Body/cornice/parapet/finial sections, low hidden hipped roof ridges/materials, f
 
 Original400m/16641-value independent urban field/two raw tiles/PNG frozen before floor/geometry, unchanged. Floor+.05 independent; building/urban source artifacts may disagree with threshold/court/foundation levels. Default isolated/shared-flat appearance and separate unchanged source-field evidence; exact host contact unverified/replacementfalse. No terrain fitting/flattening/reacquisition, full-plaza floor, independent monuments/61mflagpole/underground cultural center/city/trees/events/people/text.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=la_moneda_palace`. Add `--check` to verify exact regeneration. 59815 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=la_moneda_palace`. Add `--check` to verify exact regeneration. 59830 triangles; 6 materials; no embedded photographs.

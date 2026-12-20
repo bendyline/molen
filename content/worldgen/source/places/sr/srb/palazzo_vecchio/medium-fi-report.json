@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.palazzo_vecchio",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.palazzo_vecchio",
-    "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a"
+    "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19"
   },
-  "sourceHash": "sha256:1c51423c5b1cf9806ac0dd514a03171c5d1c2eb9f6ef8b24e6762706c4fd70af",
-  "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:9fbcd383c5f87d1f49a70e1de1dbb84f50be35a1df72ff67bdb27d90052c4304",
+  "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
-      "bytes": 77300,
-      "gzipBytes": 20172,
-      "triangles": 824,
-      "cpuBytes": 75864,
-      "gpuBytes": 75864,
+      "hash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
+      "bytes": 80776,
+      "gzipBytes": 20934,
+      "triangles": 863,
+      "cpuBytes": 79340,
+      "gpuBytes": 79340,
       "errorMeters": 5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f",
-      "bytes": 166316,
-      "gzipBytes": 46772,
-      "triangles": 1739,
-      "cpuBytes": 160016,
-      "gpuBytes": 160016,
+      "hash": "sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0",
+      "bytes": 169848,
+      "gzipBytes": 47742,
+      "triangles": 1781,
+      "cpuBytes": 163548,
+      "gpuBytes": 163548,
       "errorMeters": 3,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0ff758c46c40583ff916b8e6da3567d607c6bec97351569970a2f993b3073b4d",
-      "bytes": 498732,
-      "gzipBytes": 129110,
-      "triangles": 5434,
-      "cpuBytes": 492400,
-      "gpuBytes": 492400,
+      "hash": "sha256:49888424a85ef32e77662f0b6cfa4f65f5ecdfc0c4bf532a6bc4eb7105f0f69b",
+      "bytes": 502788,
+      "gzipBytes": 130349,
+      "triangles": 5486,
+      "cpuBytes": 496456,
+      "gpuBytes": 496456,
       "errorMeters": 0.15,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
-      "bytes": 772164,
-      "gzipBytes": 204006,
-      "triangles": 8110,
-      "cpuBytes": 765820,
-      "gpuBytes": 765820,
+      "hash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
+      "bytes": 776220,
+      "gzipBytes": 205556,
+      "triangles": 8162,
+      "cpuBytes": 769876,
+      "gpuBytes": 769876,
       "errorMeters": 0.05,
       "drawCalls": 5
     }
@@ -86,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9eb9aa31514483f3287ff4e507801d08dc32a405c69a6dadf9f7fe5050217bd8",
+      "hash": "sha256:0c597683eb7f8d5d3dec9581455bf1d3f45a77c5247535f01cecf95cd86ee2aa",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -121,14 +130,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -138,17 +155,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:099e99b1deec570993d768e18fe237f7f85fdc303e073626950db485623bac96",
+      "hash": "sha256:41357f733a012c839763652786eca836a9c479a5426b0cb3001cacfb2252d66a",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -173,14 +190,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -190,17 +215,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9200da6959173279d341f8926e76e7421f9565f5c58916c24f4f42155fa22fe6",
+      "hash": "sha256:f41b6a4a10117890a92d9bc86fd3809b9984c7e697c4315c1972d516ad6528ba",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -225,14 +250,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -242,17 +275,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:14fe7bdab8b1ab5f41cbfe398372d9f94ea87731b3b4eb09b1ef1485b6509fba",
+      "hash": "sha256:1c14b6dc84d0b24dae447d4ee987ea9778d8eb8dc243b65114a8ab3f9306a3d5",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -277,14 +310,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -294,17 +335,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a6615a5770feae748f7aa04d82def71160bd7d4ecbb01ea3d2ba908439c6070b",
+      "hash": "sha256:d889d3c16269461de0e36d897f2187e516b5a622246dcba0dd838a1f84db8f28",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7446,
+        "triangles": 7599,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -329,14 +370,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -346,17 +395,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3af42e4984b9deb92f73ce9759401219b24f919b800010fdd8d439a292a273aa",
+      "hash": "sha256:bef0bb66d3474696322de44893beb93ceaee0c74de43ea76e065557c5f773646",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7446,
+        "triangles": 7599,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -381,14 +430,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -398,17 +455,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5847c4bc71c6a0ac2028d0b8ecddffa6373805aa52ae5a9783ba76714420dfda",
+      "hash": "sha256:13157b562862f13b5c121097cfbdf207e7500ddd63ee6ab9834e532ddc8f86ce",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7446,
+        "triangles": 7599,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -433,14 +490,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -450,17 +515,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3bc10ee19e190fc80b31ae874abfb35f20a7d9c246154520e434d49debf67e17",
+      "hash": "sha256:650db3f386953889f6a617de4d87436fedd9f9a4194edf02be54239492a2e28c",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7446,
+        "triangles": 7599,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -485,14 +550,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -502,17 +575,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:37c9b96bf2706721f38e66e94d3afa2553cce3d2217f05309e0bc78c587a7a0a",
+      "hash": "sha256:aa976a6368caa1af4073a33ad2d2daeb44d18dea2ec8ed20b3e54712f1a519d4",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6531,
+        "triangles": 6681,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -537,14 +610,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -554,17 +635,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f1a77ff9bee15138c591f5783ecc7716dd8a1a8b7831ff5ac140558ad0153f74",
+      "hash": "sha256:41c264ef6bb5a7eb1ee772469cac3c34806a6646da06dbed238209feb0f0e571",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6531,
+        "triangles": 6681,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -589,14 +670,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -606,17 +695,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9d6f4726c795c91632b496a7d63916e2b739c855c2c1d6b993d68e59c690600c",
+      "hash": "sha256:d5c02abf447601f3953547dc29005136e468181c8539c68bced2bd63edcb2a7d",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6531,
+        "triangles": 6681,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -641,14 +730,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -658,17 +755,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6887d29557923e9bf2c2fb723bd70dcbbebaf7e2e846412b0b46159ca84f1fb8",
+      "hash": "sha256:91705e72996f1de11904f3c5650621521f6f731d7718b14d6490933aadf46d84",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6531,
+        "triangles": 6681,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -693,14 +790,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -710,17 +815,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a69331214e171a785f6cd7d572a4ed4875de445d38f0dc0466635d42442e4010",
+      "hash": "sha256:e58ef1ee37f1a88a581c49629530d1049d753d0c62fd075380bd5e94fb4bb4ad",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 835,
+        "triangles": 985,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -745,14 +850,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -762,17 +875,17 @@
     },
     {
       "path": "medium-fi/piazza-facade-paired-windows-and-clock-tower.png",
-      "hash": "sha256:f93d6b89af468f4945280e6fc7cbf4289a29b5ff24ce0c3dff9c2765650d3bbe",
+      "hash": "sha256:4b36380f676a03b4b1de657875ba529389ae5406901815c14980584f668b2966",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -797,14 +910,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -814,17 +935,17 @@
     },
     {
       "path": "medium-fi/front-portal-recess-soffit-and-threshold.png",
-      "hash": "sha256:0021783eda010f47d735912b547a2fa7e7f2d0ae6bc326d896addc06e22bda06",
+      "hash": "sha256:afee1d47f708f3489580768f7ddbb475ede44e75444f821de5a5dd1da1928d28",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -849,14 +970,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -866,17 +995,17 @@
     },
     {
       "path": "medium-fi/open-arnolfo-belfry-corbelled-terrace-and-crown.png",
-      "hash": "sha256:c56e92349ed58277c3b6e90b65b5b4bfd7814d26323fff9ad3f2d6e4b6e40820",
+      "hash": "sha256:2a93c7a5fb57624e8bf998761b42d0ac0edf895bdad9afa6a0362132fa541257",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -901,14 +1030,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -918,17 +1055,17 @@
     },
     {
       "path": "medium-fi/connected-roofscape-and-four-courtyard-openings.png",
-      "hash": "sha256:83ead3ba8aa0c6bf72a3f5efbfc43b33c37a2249d1d62b4d5817dff34989ce72",
+      "hash": "sha256:414b7ee8ec2e8fcb882c04181dfc48d6b5942f67389763a805671ca8fee690a8",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -953,14 +1090,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -970,17 +1115,17 @@
     },
     {
       "path": "medium-fi/vecchio-skyline.png",
-      "hash": "sha256:c0a241f9c6554544453afd12b385575a96cf4cbe299cccc353579e24ba7a9b2b",
+      "hash": "sha256:350109d2057497ec3812555396fc9a972fa04f36c7768533ed02b422e9bb30cc",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6531,
+        "triangles": 6681,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1005,14 +1150,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -1022,17 +1175,17 @@
     },
     {
       "path": "medium-fi/vecchio-district.png",
-      "hash": "sha256:e29a1a5879ba11997d4d18fb07bfb4367c6e52c3d08fe25162f7c3396ab8d220",
+      "hash": "sha256:ce670d4a678cb52683b74dbc3d76f46f18d37ec84191029fdbd037885f17df1b",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7446,
+        "triangles": 7599,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1057,14 +1210,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -1074,17 +1235,17 @@
     },
     {
       "path": "medium-fi/vecchio-street.png",
-      "hash": "sha256:19c23b9a009db1b952098c1fdf4c997f3ebcbf48f9fb8e928be9b41dc897e038",
+      "hash": "sha256:7993149007a48b1b84831d99b89d8662859a55fcf52c1a4839cd832606cb8ea1",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:0ff758c46c40583ff916b8e6da3567d607c6bec97351569970a2f993b3073b4d",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:49888424a85ef32e77662f0b6cfa4f65f5ecdfc0c4bf532a6bc4eb7105f0f69b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 11141,
+        "triangles": 11304,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1109,14 +1270,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -1126,17 +1295,17 @@
     },
     {
       "path": "medium-fi/vecchio-closeup.png",
-      "hash": "sha256:2ca07522ff16dcbc4b4d6bea0d9b5b1878adddaed295be4f922d925721afca5e",
+      "hash": "sha256:f1735e3cde609c1be4b8bd51dcc106c527b81155491cb5ab9232c6beb48d9720",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1161,14 +1330,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -1178,17 +1355,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ce1effea20aa0014c1ebe06973f5b799ffb1ff964c53c969ef6fade2d1c16a46",
+      "hash": "sha256:fc962da6a1ea39f9eb627cf737590cbfd9e014de6e6b4c86c3a3531d6654b596",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6531,
+        "triangles": 6681,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1213,14 +1390,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -1230,17 +1415,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3af42e4984b9deb92f73ce9759401219b24f919b800010fdd8d439a292a273aa",
+      "hash": "sha256:bef0bb66d3474696322de44893beb93ceaee0c74de43ea76e065557c5f773646",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7446,
+        "triangles": 7599,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1265,14 +1450,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -1282,17 +1475,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4a12454ef55ef60d10d060439ea63cd83e798e913ccc543eca07639b931b4804",
+      "hash": "sha256:0515a2212e803f4c54a70d5df45b5f910d0ae743eab31fd97b03681dc58f77ee",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:0ff758c46c40583ff916b8e6da3567d607c6bec97351569970a2f993b3073b4d",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:49888424a85ef32e77662f0b6cfa4f65f5ecdfc0c4bf532a6bc4eb7105f0f69b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 11141,
+        "triangles": 11304,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1317,14 +1510,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,
@@ -1334,17 +1535,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4b07b78eb6eae4d29801aca366aa607f1f9ee5f3ea10fc2b25cb505bb66f240a",
+      "hash": "sha256:2457b5847ec1e735bdc16901a5d03c34dbc7eea7d29f22d15823e5a23a4330aa",
       "state": {
         "assetId": "molen.worldgen.structure.palazzo_vecchio",
-        "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-        "lodHash": "sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac",
+        "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+        "lodHash": "sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13817,
+        "triangles": 13980,
         "groundY": 0.2,
         "terrainFixture": null,
         "position": [
@@ -1369,14 +1570,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 3,
-          "outlines": 1,
+          "points": 96,
+          "outlines": 32,
           "surfaces": 1,
           "coverage": {
-            "probes": 6,
+            "probes": 143,
             "covered": 0
           },
           "active": true,

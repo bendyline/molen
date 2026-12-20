@@ -17,7 +17,7 @@ Four existing shared256² sandstone,marble,plain wood and bronze graphs;six merg
 
 ## Model and axes
 
-43,220 triangles; 129,660 vertices; 6 material groups; 5,190,176 bytes. Native bounds: -61.866, -9.957, -85.373 to 97.782, 40.921, 97.289. Source hash: `sha256:a2c99cc86e94d49f1882aa0aa24791e6cfca2ba3eb9963cc5044820ed901fda9`.
+43,920 triangles; 131,760 vertices; 6 material groups; 5,274,176 bytes. Native bounds: -61.866, -9.957, -85.373 to 97.782, 40.921, 97.289. Source hash: `sha256:eaf087bd877c98590068ed51ae16576fc8da99fbaecdd22ce4ea21de16dfd1e6`.
 
 {"x":"east main gate/opposite west prayer hall","y":"up","z":"south side gate"}
 

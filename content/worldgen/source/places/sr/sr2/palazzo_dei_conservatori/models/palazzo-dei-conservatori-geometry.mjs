@@ -160,6 +160,36 @@ export function buildConservatori(face, detail, r) {
       );
     }
   };
+  // The walls under a pitched roof go up to its slopes, which the plan's edges cut above the eaves.
+  const gables = (ring, inward, y, axis, mid, h) => {
+    const turn = ring.reduce((sum, a, i) => {
+      const b = ring[(i + 1) % ring.length];
+      return sum + a[0] * b[1] - b[0] * a[1];
+    }, 0);
+    const sign = Math.sign(turn) * (inward ? -1 : 1);
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % ring.length],
+        t = (mid - a[axis]) / (b[axis] - a[axis]);
+      const stops = t > 1e-4 && t < 1 - 1e-4 ? [a, a.map((v, k) => v + (b[k] - v) * t), b] : [a, b];
+      for (let j = 1; j < stops.length; j++) {
+        const [p, q] = [stops[j - 1], stops[j]];
+        if (Math.max(h(p), h(q)) - y < 0.02) continue;
+        const foot = [
+            [p[0], y, p[1]],
+            [q[0], y, q[1]],
+          ],
+          head = [
+            [q[0], h(q), q[1]],
+            [p[0], h(p), p[1]],
+          ];
+        for (const triangle of [
+          [...foot, head[0]],
+          [foot[0], ...head],
+        ])
+          f('wall', triangle, [(q[1] - p[1]) * sign, 0, (p[0] - q[0]) * sign]);
+      }
+    }
+  };
   const roof = (polygons, y, rise, role = 'roof') => {
     for (const p of polygons) {
       const xs = p.outline.map((p) => p[0]),
@@ -173,6 +203,8 @@ export function buildConservatori(face, detail, r) {
         hi = axis ? z1 : x1,
         mid = (lo + hi) / 2;
       const h = (q) => y + rise * Math.max(0, 1 - Math.abs(q[axis] - mid) / ((hi - lo) / 2));
+      gables(p.outline, false, y, axis, mid, h);
+      for (const hole of p.holes) gables(hole, true, y, axis, mid, h);
       for (const [a, b] of [
         [lo, mid],
         [mid, hi],

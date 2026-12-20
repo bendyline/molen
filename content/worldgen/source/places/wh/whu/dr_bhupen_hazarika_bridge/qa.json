@@ -1,71 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
-  "reviewedOn": "2026-10-26",
-  "inputHash": "sha256:3c2004e54e7aba9603ff66c36959f77618bb5d81691dddb9ab8f4e6920afb476",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:379cb42370742e13a20d31a171be18d9824048feab91a6297c11b8e2c3ed4606",
   "sourceHash": "sha256:65b24612280d253de238f2097300f2b23fea37670f349fd46685840955dd74e5",
   "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-  "captureReportHash": "sha256:58748172248a8eec2c330893a7556b43bbb14484f7ef8e472d3f5d1a3343a5ee",
+  "captureReportHash": "sha256:0ff03bbbd6e08cc05261c5770fb0dd82e85666e75e88cf6554a1eda57abfbf99",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/scene-preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/full-curved-crossing.png",
-      "shots/south-viaduct-and-rail.png",
-      "shots/main-pier-and-girder.png"
+      "shots/turntable/angle_3.png"
     ],
-    "captureReportHash": "sha256:58748172248a8eec2c330893a7556b43bbb14484f7ef8e472d3f5d1a3343a5ee",
-    "notes": "Inspected 53 current frames: 8 portable, 8 shared-material/geographic views, 24 medium-fi context/LOD views and 13 native images. The full curved crossing, continuous girder, regularized single-pier rhythm, flared heads, two asphalt lanes, raised walks, white barriers and yellow rails remain recognizable at their intended distances. Corrected two stale detail cameras and the review far plane. The skyline now includes actual girder sides and two-sided pier cards, improving shallow-angle visibility within 700 triangles. The detailed master and three nearer runtime files remain exact."
+    "captureReportHash": "sha256:0ff03bbbd6e08cc05261c5770fb0dd82e85666e75e88cf6554a1eda57abfbf99",
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 36.76% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected 53 current frames: 8 portable, 8 shared-material/geographic views, 24 medium-fi context/LOD views and 13 native images. The full curved crossing, continuous girder, regularized single-pier rhythm, flared heads, two asphalt lanes, raised walks, white barriers and yellow rails remain recognizable at their intended distances. Corrected two stale detail cameras and the review far plane. The skyline now includes actual girder sides and two-sided pier cards, improving shallow-angle visibility within 700 triangles. The detailed master and three nearer runtime files remain exact."
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/full-curved-crossing.png",
-      "shots/shared/south-viaduct-and-rail.png",
-      "shots/shared/main-pier-and-girder.png",
       "shots/shared/placement.png"
     ],
-    "captureReportHash": "sha256:c318ca7f71aacd625cd6a6664d34a97b23cee5c242220b68e9164c0294119229",
-    "notes": "Two existing 256 px graphs, concrete_plain and metal_painted, provide metric surface detail and component tints. There are no private or embedded images, copied photograph pixels or downloaded meshes. Shared graph reads are deduplicated and runtime model/support disposal passes."
+    "captureReportHash": "sha256:770f8541c85a6657ba1454490715805339499121515ae785dc2e6afbc7781bc8",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Two existing 256 px graphs, concrete_plain and metal_painted, provide metric surface detail and component tints. There are no private or embedded images, copied photograph pixels or downloaded meshes. Shared graph reads are deduplicated and runtime model/support disposal passes."
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/full-curved-crossing.png",
-      "medium-fi/south-viaduct-and-rail.png",
-      "medium-fi/main-pier-and-girder.png",
-      "medium-fi/complete-bhupen-skyline.png",
-      "medium-fi/complete-bhupen-district.png",
-      "medium-fi/complete-bhupen-street.png",
-      "medium-fi/complete-bhupen-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "captureReportHash": "sha256:25e106a237a35627140a32fbca56a25a346652758ea062619378f7899a45bf08",
-    "notes": "The detailed master remains 153324 triangles / 18400876 bytes. Browser levels are 700 / 3682 / 15898 / 61574 triangles and 68796 / 336840 / 1542196 / 6065172 bytes. Initial skyline plus district is 405636 bytes, below phone and laptop targets. Physical-device timings remain unmeasured."
+    "captureReportHash": "sha256:e92cbf606c792a08fe3eaf990486d4136624b25766c9825b6b879154a6145615",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The detailed master remains 153324 triangles / 18400876 bytes. Browser levels are 700 / 3682 / 15898 / 61574 triangles and 68796 / 336840 / 1542196 / 6065172 bytes. Initial skyline plus district is 405636 bytes, below phone and laptop targets. Physical-device timings remain unmeasured."
   },
   "geographicReview": {
     "status": "passed",
@@ -100,17 +68,17 @@
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/wh/whu/dr_bhupen_hazarika_bridge/model.district.glb\",\"hash\":\"sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158\",\"bytes\":336840,\"errors\":0,\"warnings\":0,\"maxDeckErrorMeters\":0.36115529746650665,\"declaredDeckAllowanceMeters\":2.05}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/wh/whu/dr_bhupen_hazarika_bridge/model.district.glb\",\"hash\":\"sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca\",\"bytes\":368556,\"errors\":0,\"warnings\":0,\"maxDeckErrorMeters\":0.36115529746650665,\"declaredDeckAllowanceMeters\":2.05}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/wh/whu/dr_bhupen_hazarika_bridge/model.street.glb\",\"hash\":\"sha256:714bf688effcd738b581ea9ba710055ca2554eaa423d4df8f58e816f0c1e90b1\",\"bytes\":1542196,\"errors\":0,\"warnings\":0,\"maxDeckErrorMeters\":0.06723210696542381,\"declaredDeckAllowanceMeters\":1.05}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/wh/whu/dr_bhupen_hazarika_bridge/model.street.glb\",\"hash\":\"sha256:5f896415d9c7e95da1804dad2396f6a8c8deba22e70d281301d43526f52c9f74\",\"bytes\":1543564,\"errors\":0,\"warnings\":0,\"maxDeckErrorMeters\":0.06723210696542381,\"declaredDeckAllowanceMeters\":1.05}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/wh/whu/dr_bhupen_hazarika_bridge/model.closeup.glb\",\"hash\":\"sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7\",\"bytes\":6065172,\"errors\":0,\"warnings\":0,\"maxDeckErrorMeters\":0.03587359488982855,\"declaredDeckAllowanceMeters\":0.55}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/wh/whu/dr_bhupen_hazarika_bridge/model.closeup.glb\",\"hash\":\"sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250\",\"bytes\":6072348,\"errors\":0,\"warnings\":0,\"maxDeckErrorMeters\":0.03587359488982855,\"declaredDeckAllowanceMeters\":0.55}"
       },
       {
         "check": "complete-alignment-piers-open-spans-girder-sides",

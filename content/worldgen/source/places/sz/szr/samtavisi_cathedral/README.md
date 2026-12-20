@@ -16,7 +16,7 @@ Five existing cached256-square ashlar,limestone,flat tile,standing-seam metal an
 
 ## Model and axes
 
-8,724 triangles; 26,172 vertices; 7 material groups; 1,050,972 bytes. Native bounds: -14.815, -1.041, -9.966 to 13.627, 32.000, 11.197. Source hash: `sha256:1cb7f3455249dcf19d432700ef6654f480bc1e46d2de3a4db8715dc408f8e248`.
+8,820 triangles; 26,460 vertices; 7 material groups; 1,062,492 bytes. Native bounds: -14.815, -1.041, -9.966 to 13.627, 32.000, 11.197. Source hash: `sha256:33975c1da826ea7aa60af55506232729c4c04378548e89fcc46f2ff45d1d68cd`.
 
 {"x":"east toward decorated cross facade","y":"up","z":"south toward narrow transverse gable and western-side door"}
 

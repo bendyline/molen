@@ -10,6 +10,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -463,10 +464,10 @@ function buildLevel(out, lod) {
   roofedConnections(out, lod);
   for (let i = 0; i < roofs.length; i++) tiledRoof(out, roofs[i], lod, i === 1);
 }
-export const nanHuaSkyline = (out) => buildLevel(out, 0);
-export const nanHuaDistrict = (out) => buildLevel(out, 1);
-export const nanHuaStreet = (out) => buildLevel(out, 2);
-export const nanHuaCloseup = (out) => buildLevel(out, 3);
+export const nanHuaSkyline = layered((out) => buildLevel(out, 0));
+export const nanHuaDistrict = layered((out) => buildLevel(out, 1));
+export const nanHuaStreet = layered((out) => buildLevel(out, 2));
+export const nanHuaCloseup = layered((out) => buildLevel(out, 3));
 
 const recipe = 'nan-hua-shrine-model.mjs',
   camera = [52, 29, 94],

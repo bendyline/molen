@@ -16,7 +16,7 @@ The Holocaust History Museum preserves its triangular concrete spine, photograph
 
 ## Model and axes
 
-5,574 triangles; 15,258 vertices; 5 material groups; 619,600 bytes. Native bounds: -92.131, -10.540, -67.767 to 97.792, 14.379, 61.321. Source hash: `sha256:f1e3aad574bfa7ad733bcf912591f444a0713088ecd64a4d911519181dc48efb`.
+5,590 triangles; 15,302 vertices; 5 material groups; 621,376 bytes. Native bounds: -92.131, -10.540, -67.767 to 97.792, 14.379, 61.321. Source hash: `sha256:65c5485db03462ab6e058c99a7e24de80ba7fa9ca547da11230dd254602cf150`.
 
 {"x":"east","y":"up","z":"south"}
 

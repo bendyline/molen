@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.telekom_tower",
-  "sourceHash": "sha256:2aae42bedae507f38567b6aaa66306341b15960054b8e50d6f831fddda429676",
-  "runtimeHash": "sha256:19b4c73d2c24b9e4a68918fc074864777bb3f1dfc49e143aa6e66a752f732e53",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.telekom_tower",
+    "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27"
+  },
+  "sourceHash": "sha256:3bb208c542d19d43ee7b5c46ea7623d5a040081f223224094666497c6a0bf4bf",
+  "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0ef991c27df5f343be0104e3ce8380b6b2e62d4421a95fe5949f9ef7efd60377",
-      "bytes": 86228,
-      "gzipBytes": 18258,
-      "triangles": 878,
-      "cpuBytes": 84828,
-      "gpuBytes": 84828,
+      "hash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
+      "bytes": 91244,
+      "gzipBytes": 18873,
+      "triangles": 922,
+      "cpuBytes": 89844,
+      "gpuBytes": 89844,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:20787093b524044f3b602394a34e991aafb74d6539b74c3af22cce9263cca5ab",
-      "bytes": 317360,
-      "gzipBytes": 93975,
-      "triangles": 3658,
-      "cpuBytes": 312432,
-      "gpuBytes": 312432,
+      "hash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
+      "bytes": 345392,
+      "gzipBytes": 103176,
+      "triangles": 3979,
+      "cpuBytes": 340460,
+      "gpuBytes": 340460,
       "errorMeters": 2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:16aec22786947d45aef5a25e57b1ec0947467350717bd640e4f01dc9182e969b",
-      "bytes": 1434436,
-      "gzipBytes": 503573,
-      "triangles": 14750,
-      "cpuBytes": 1429464,
-      "gpuBytes": 1429464,
+      "hash": "sha256:50c39eefe29ca5ada73461e1a40185d54fa8910332802b07c3d104a0ffbb7220",
+      "bytes": 1562472,
+      "gzipBytes": 559787,
+      "triangles": 16000,
+      "cpuBytes": 1557492,
+      "gpuBytes": 1557492,
       "errorMeters": 1,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6c6751e56d2a83bb572f6d06640610bc87c2d9af465a4ba2ce6bcd989b1730f5",
-      "bytes": 6850480,
-      "gzipBytes": 2588443,
-      "triangles": 62786,
-      "cpuBytes": 6845484,
-      "gpuBytes": 6845484,
+      "hash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
+      "bytes": 6964912,
+      "gzipBytes": 2651077,
+      "triangles": 64000,
+      "cpuBytes": 6959916,
+      "gpuBytes": 6959916,
       "errorMeters": 0.15,
       "drawCalls": 4
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ac40434ed37ddb3e5012c70d1f10d23f15f3da549fb4ec79b322da6acbb06e79",
+      "hash": "sha256:c6509325f4c9a65229908f30cf87ca2bfa48df37f045750d3b8ea94e61d0a13b",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -110,19 +127,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:909e1a5fd043ced8d2336f821c9df3a55c6d97c27f01583732f30acd2cb31481",
+      "hash": "sha256:19bccc1c952e602cae488d129b09d5a48cbbe0bd0b72cddcb2655030b1d6a62d",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -144,19 +173,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d6c95600a9dc6cbfb5ee84a6aa9069428d7b5137f0fbee0e1b2c70982730ecfe",
+      "hash": "sha256:c7119279ed080cb7391ed8dad189c4ade8fc47bf2951129b37aa142c5c59b071",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -178,19 +219,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0b5f3d7ec7adfdaccd74bb8903a9537bbaf5499cbffe893b5c3bffd4d1f791d2",
+      "hash": "sha256:f6663bcead710b9f7ac4eadbc0c5b45229d38f508607a387e3df5ba9dd234780",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -212,19 +265,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7c70ebcc26c647a747b16200486d79d332bb55381f66588ab90226e29df94b48",
+      "hash": "sha256:81d0627ef6deaf60f42c7e17c5c40bfb5122362a9ff5f47a4565a2699323c724",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9904,
+        "triangles": 10225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -246,19 +311,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:50768dbf82786f97b2c017e0b2fe2214e6763c2fe8225a4e775754fab45cce88",
+      "hash": "sha256:cd476391094c3058806574a80cd98a6d0ebbdfa0220d7e5162b0ce6629280352",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9904,
+        "triangles": 10225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -280,19 +357,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8583ec171d17d6e1a90fe8373a4bb44510564a9e2c6e7a0eb41410597d3be380",
+      "hash": "sha256:4799543af8430000570985d5be6dd5e1b7afcb5f96343700b8bbdaf788972e04",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9904,
+        "triangles": 10225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -314,19 +403,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:eed7c57a7016f0214d0af3dff5ea09b3c4b3a0a16973391a332f494dcfd29c0c",
+      "hash": "sha256:51300414bf707bd9e0554ce847026f9e2a9b5528ebade4eb912b1a537e78a956",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9904,
+        "triangles": 10225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -348,19 +449,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c918bbb5592f6d570f6a7857568e9b9a3ec9aba9a77e78daa981f5559defaafe",
+      "hash": "sha256:80a757276670c0ce786a34531d3f5fb14457132e3aa647b0a7a7829a369f8110",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7120,
+        "triangles": 7164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -382,19 +495,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3bed21807f27be7d0b4b1fb4e2979ef7ca13c10cb6fb5b67b939fed556788da2",
+      "hash": "sha256:f4ef6345c4f7315a07ba763f10661d0560ab61706e57c01d5b272fdaac7a6f16",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7120,
+        "triangles": 7164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -416,19 +541,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d22b68317d4ca97144fd8bf31eca1db9f457c6ea60a9cb58962213a97889b619",
+      "hash": "sha256:7eb5be414f23a530b466afdf7874082fbf865e31a31b83f6c3812f7988cc8ccd",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7120,
+        "triangles": 7164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -450,19 +587,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c87a7848b3ea7cca72787e68ccc05328907691aca3edc8e131cf237488db8b70",
+      "hash": "sha256:e345bf7fabeba0dc7522016f3befe060b129618926af7dbecf37498b16a7405f",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7120,
+        "triangles": 7164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -484,19 +633,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:979eb46a628dbfb9616179a203249b33cdcde63f3c2792a10a0fea5e7c175d8a",
+      "hash": "sha256:160d2404bbbfb76fea44201948ef73a3baeb8f6cdcc5c52920780ec74195223f",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 880,
+        "triangles": 924,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -518,19 +679,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposed-curved-wings.png",
-      "hash": "sha256:74a6667f2fb1ea7b9ece0e8cfba8478370558418af673506a5fa66c292e8782a",
+      "hash": "sha256:049350429caf745f89f40a16b042c994fc4ac0ed74d52f8f28d29e2f5beb681a",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -552,19 +725,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-sky-gardens.png",
-      "hash": "sha256:e83cf5f9c75e28687641dbbb171b8d21025c9c50d6a2f2654253e775ca3aa876",
+      "hash": "sha256:a1965475c5cdced5b0ff2990816f4b87e6a7707c00704bf138beb60d76ca252e",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 69024,
+        "triangles": 70238,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -586,19 +771,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bowstring-garden-truss.png",
-      "hash": "sha256:8bd199781401158783c83712816a587e7c2d284c5f384007472f0129ce1d8c54",
+      "hash": "sha256:8904d184ee6788e804c9a22a4f7397dee5a9f68aa448fe439fac187273fcea4e",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 69024,
+        "triangles": 70238,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -620,19 +817,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ribbon-sunshades.png",
-      "hash": "sha256:a357f4c133de9fe9a2b98583ef6bf37cb11018d9ef8b8c39fb178609a680651a",
+      "hash": "sha256:a1ed283a9f0363096590f4ea92ee2f37c3a86d7bb3b445a928f037fd17033a83",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 69024,
+        "triangles": 70238,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -654,19 +863,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/helipad-bowl.png",
-      "hash": "sha256:4df1e222fcaef2cdaa4c421bf282f27422fef2154ee1793133f47356920f327f",
+      "hash": "sha256:8d3f01b8210d20eb13fe092c36f190f2f6ce33b50be14f60d6ef8c2abd532b3a",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 62784,
+        "triangles": 63998,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -688,19 +909,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/helipad-open-grating.png",
-      "hash": "sha256:1e12d39ae258bab04e877619d2ec4ff2bea9e0c2793ba247744d19edad1acd67",
+      "hash": "sha256:ac498193bebc1fedf84ff79d6fd8e46e95456fe6dcafb4286021f82184cd9981",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 69024,
+        "triangles": 70238,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -722,19 +955,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/antenna-sail.png",
-      "hash": "sha256:11e49dacf739a96484b6e09adf25ca47837dc430e1c30134ac1b69501fde39f2",
+      "hash": "sha256:c9ff1fe07e8130bb03e9c6cc7f7509eb3fbb27f9db39439e8bb378b210c69d4d",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 62784,
+        "triangles": 63998,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -756,19 +1001,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tall-wing-taper.png",
-      "hash": "sha256:57a1b61c0eda5dfe30f33b54d42ae2a7c075166988c0f8c92ac7c3ea4df7e7ac",
+      "hash": "sha256:bb09f7fead0959d1c2c2c04c04cfa11f75c2a5d5c7cff9a93e6840c8c13785e3",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 62784,
+        "triangles": 63998,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -790,19 +1047,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/planted-terrace.png",
-      "hash": "sha256:cb12c0a0276a5dbf7eb02a548a0441ad735c72147642c3f6520674babee8b16f",
+      "hash": "sha256:b2506039c49a5ba6682558859123523810ae59ae67589ca14fdbd9a5c35e44af",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 69024,
+        "triangles": 70238,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -824,19 +1093,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ground-entrance.png",
-      "hash": "sha256:f59cf2d55839fd1bed8995c4b82ed9d9de8d3ca70813822f62a8d54b25f951c1",
+      "hash": "sha256:e20449a18ebb3c27a171d3d563f498f1cacb2b1c050febc48f5edf2d208d0f2c",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -858,19 +1139,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-bamboo-silhouette.png",
-      "hash": "sha256:8ba64d6a2975a3b8cd9c37bec70a1eea68d0f4cb0e33f7a1e12caa32aaccec25",
+      "hash": "sha256:d88a5a43e96183f2f597ce728ea2f107c7374263a4994190f155437547cf2b29",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -892,19 +1185,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-reviewed-telekom.png",
-      "hash": "sha256:83a7b6acc32d67a383076fb25d6f93ba94979684ddc0c45814635a59e5c242d1",
+      "hash": "sha256:b23c8191e298100668f4d76017f52dc09f6890c77019a57a8d6bba632bb88588",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -926,19 +1231,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-telekom-skyline.png",
-      "hash": "sha256:6da7406cc056bd19f0ebb3d461000c4cc3cba3eef2e9c7ee8622ad3e9d6f4865",
+      "hash": "sha256:a65cb4f8444114d47ea190eee09f0637d485076fca28df363f5f0e067de52d02",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7120,
+        "triangles": 7164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -960,19 +1277,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-telekom-district.png",
-      "hash": "sha256:9f4c00d9a70b592a05d328a47f62418692b8aa4003e7869b03ed45e1fd136597",
+      "hash": "sha256:4347f3827e21d28c2ea7dd71ca60b75a7c3734c11d928cbc571dbe0ca2ccffe4",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9904,
+        "triangles": 10225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -994,19 +1323,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-telekom-street.png",
-      "hash": "sha256:e064f2cc9757470847bd9fb2fae3e37701aee332b55f3d6b2ac61044060b26a1",
+      "hash": "sha256:c9654e813a975381287f63a408ac57404e0b264483219133d6343475e952d079",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:50c39eefe29ca5ada73461e1a40185d54fa8910332802b07c3d104a0ffbb7220",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20996,
+        "triangles": 22246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1028,19 +1369,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-telekom-closeup.png",
-      "hash": "sha256:83a7b6acc32d67a383076fb25d6f93ba94979684ddc0c45814635a59e5c242d1",
+      "hash": "sha256:b23c8191e298100668f4d76017f52dc09f6890c77019a57a8d6bba632bb88588",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1062,19 +1415,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/district-open-gardens.png",
-      "hash": "sha256:dd21d9a8f1d45700f0d2f3eaee4a613ca12d3294e3af00e738f1e5d60add50af",
+      "hash": "sha256:d2467be8878ede881589b8066cbf10fc6fc9159c82fb534c8738b4dd1dab5316",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 9896,
+        "triangles": 10217,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1096,19 +1461,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-helipad.png",
-      "hash": "sha256:ec94a0f3bf2db0d7c969d7a9847399c99e4c5533035e95663ac6ba1731bb2bba",
+      "hash": "sha256:bf9ac70c4ddaf446ea21621e341191dd03fd62bdd28d7bf74888a4ee71007a05",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:50c39eefe29ca5ada73461e1a40185d54fa8910332802b07c3d104a0ffbb7220",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 14748,
+        "triangles": 15998,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1130,19 +1507,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-taper.png",
-      "hash": "sha256:57a1b61c0eda5dfe30f33b54d42ae2a7c075166988c0f8c92ac7c3ea4df7e7ac",
+      "hash": "sha256:bb09f7fead0959d1c2c2c04c04cfa11f75c2a5d5c7cff9a93e6840c8c13785e3",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 62784,
+        "triangles": 63998,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1164,19 +1553,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d9dcdb5b07725611d64ae0addab341e01e07a565c273be08f3a4ced1ece5dab0",
+      "hash": "sha256:b3726bb3d1c779b27e87a0ce1cd8cb51025486aa418cc215e6f9870a52f3827c",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:3154f2c0cb36e1044fb7b938e6adf96392e25e581631dc563ca9bc7d9d6b1c12",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7120,
+        "triangles": 7164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1198,19 +1599,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:50768dbf82786f97b2c017e0b2fe2214e6763c2fe8225a4e775754fab45cce88",
+      "hash": "sha256:cd476391094c3058806574a80cd98a6d0ebbdfa0220d7e5162b0ce6629280352",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:1de7e3e71916b7ad53353d786be9c3be96871a6de1e2ab092feb331bfc66f0a4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9904,
+        "triangles": 10225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1232,19 +1645,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1a61209268a2e178b964f25d2e114d5267d8d6fb45f50dbf8d6f1b3be792ba6b",
+      "hash": "sha256:c3fa8faeeeb908767ac1106624c08e251ccbdc803b2b87ff7c1f2e1dd9dceaf5",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:50c39eefe29ca5ada73461e1a40185d54fa8910332802b07c3d104a0ffbb7220",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20996,
+        "triangles": 22246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1266,19 +1691,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fdbdf423bed0a732395b85e3d50352d5b5a8731fc167ae2f5233ce66675b2ef3",
+      "hash": "sha256:5bed2345c5ebd237025c11626b594aee1970f01557f7617ccfb8ab442f83184d",
       "state": {
+        "assetId": "molen.worldgen.structure.telekom_tower",
+        "runtimeHash": "sha256:d77a92183264a20dd4d5e3c1a38a2fc2ce835ba4d3aac7ca2397d8416a387d27",
+        "lodHash": "sha256:b0d40529c420c4a9f71b8dbaec3bdb560d7fbe98c766e7a4c3bce1697a5b13cb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69032,
+        "triangles": 70246,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1300,7 +1737,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { ShapeUtils, Vector2 } from 'three';
 import {
   beam,
@@ -502,7 +503,7 @@ function components(detail) {
     podium(out);
   };
 }
-export const willisSkyline = components('skyline'),
-  willisDistrict = components('district'),
-  willisStreet = components('street'),
-  willisCloseup = components('closeup');
+export const willisSkyline = outward(components('skyline'), { maxTriangles: 1000 }),
+  willisDistrict = outward(components('district'), { open: ['clear_glass'], maxTriangles: 4000 }),
+  willisStreet = outward(components('street'), { open: ['clear_glass'], maxTriangles: 16000 }),
+  willisCloseup = outward(components('closeup'), { open: ['clear_glass'], maxTriangles: 64000 });

@@ -388,7 +388,8 @@ function entryFront(out, lod) {
   }
   for (const [label, y, width] of [
     ['TERMINAL', 18.44, 8.44],
-    ['STATION', 17.24, 7.21],
+    // The lettering kit has no letter O; its zero is the same figure.
+    ['STATI0N', 17.24, 7.21],
   ]) {
     lettering(out, label, {
       width,

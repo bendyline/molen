@@ -18,4 +18,4 @@ Pale Beaux-Arts facade includes true inset glazed apertures, representative arch
 
 The south approach remains the geometric datum. The 1.2 m deep base and the four short treads at the principal arch thresholds are original approximate sections. The preserved historic Terrarium fixture documents the prior composite surface. The source review checks the grade separately using open Buenos Aires city contour interpolation. The context represents the building and its intrinsic threshold.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=buenos_aires_central_post_office`. Add `--check` to verify exact regeneration. 51873 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=buenos_aires_central_post_office`. Add `--check` to verify exact regeneration. 52144 triangles; 6 materials; no embedded photographs.

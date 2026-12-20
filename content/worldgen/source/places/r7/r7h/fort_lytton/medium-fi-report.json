@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.fort_lytton",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fort_lytton",
-    "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f"
+    "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5"
   },
-  "sourceHash": "sha256:6f95879171a6f257e958be1e9844312dada71668e9f2233e39aa4129b9a0d239",
-  "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:566eb0c794bf156a8cb97cb0e50bc7dda0790dec3a53bcc0418d9f97988f24ca",
+  "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
-      "bytes": 96504,
-      "gzipBytes": 32548,
-      "triangles": 994,
-      "cpuBytes": 89304,
-      "gpuBytes": 89304,
+      "hash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
+      "bytes": 97048,
+      "gzipBytes": 32511,
+      "triangles": 1000,
+      "cpuBytes": 89848,
+      "gpuBytes": 89848,
       "errorMeters": 1.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:370842a07fdcef36bc87c387afd07f0d15d580e2e6a86f5616ebbabc9958617a",
-      "bytes": 344588,
-      "gzipBytes": 98394,
-      "triangles": 3835,
-      "cpuBytes": 337328,
-      "gpuBytes": 337328,
+      "hash": "sha256:25baffb7a2f9dd1d86c29a371e27d259adf51b351613ebf8a8c681f4be1b0ef9",
+      "bytes": 362648,
+      "gzipBytes": 102827,
+      "triangles": 4000,
+      "cpuBytes": 355384,
+      "gpuBytes": 355384,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:49fb22b2183018c8288d5756a9df0d507744c63a768f98eb631aa464fe758111",
-      "bytes": 630564,
-      "gzipBytes": 200688,
-      "triangles": 6737,
-      "cpuBytes": 623300,
-      "gpuBytes": 623300,
+      "hash": "sha256:be6ca0b41718993f4223b39cd39874a12645edef4a29415e11f0dc2c166d8b3b",
+      "bytes": 808204,
+      "gzipBytes": 256795,
+      "triangles": 8525,
+      "cpuBytes": 800924,
+      "gpuBytes": 800924,
       "errorMeters": 0.18,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
-      "bytes": 718672,
-      "gzipBytes": 231861,
-      "triangles": 7639,
-      "cpuBytes": 711404,
-      "gpuBytes": 711404,
+      "hash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
+      "bytes": 916020,
+      "gzipBytes": 298648,
+      "triangles": 9610,
+      "cpuBytes": 908740,
+      "gpuBytes": 908740,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:32bc017c02e30507e5c459b4248d74b6e1973fceedce3baef06c5b121bf35b72",
+      "hash": "sha256:3b0425d0e0691853f38a60991143f55d366b64a70c8215ac76f5b6cfd90be18f",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -132,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4d23689df9dd137850d61c23ae62ccf1fc61ce915dc3e197875ddd13ef95c475",
+      "hash": "sha256:32b65c21fc7ed2942d35f9a82b522aa78bfed9cdc518c4b8250883532d25f613",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -175,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d759e06355bd0252f65ea85751b9296f4d143df017bb36691e9e6410964f6406",
+      "hash": "sha256:8ba2088c232ea72f7c1f73d3dc2822a3839da0a0a8d9f8482c6c715347f9fcbc",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -218,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:53968f28e2373cf04be0045616e04555bed251c69b67b08a1578558f212c0643",
+      "hash": "sha256:27200b9ecccf93b05f4d7611c97ab5b5f858b3952e860a1964e1b9291e2f843e",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -261,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:54598ef9acc300b368aa62ee0e57683a9605280ec4962e817001cbd62fe53749",
+      "hash": "sha256:21ca626bf9dcc55de13883673e5f401f2900e32d16ea524bef912496fbf4f4d0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:370842a07fdcef36bc87c387afd07f0d15d580e2e6a86f5616ebbabc9958617a",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:25baffb7a2f9dd1d86c29a371e27d259adf51b351613ebf8a8c681f4be1b0ef9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42845,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -304,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3c110dc884604f1516bce548654344a87e2ee722d62c6dbe406af193a39b2e4c",
+      "hash": "sha256:994392a201d5c872f6579b1e8462b0359385b273ce405f99ff7c0ea6f7e3e042",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:370842a07fdcef36bc87c387afd07f0d15d580e2e6a86f5616ebbabc9958617a",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:25baffb7a2f9dd1d86c29a371e27d259adf51b351613ebf8a8c681f4be1b0ef9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42845,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -347,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5b60b7e9513026477d41feef1d6e06183c03898f5005cf59440da4e6ae5537d7",
+      "hash": "sha256:b5220d9be319b87563b1ef8d382ad10cbe7878754dcecc14ee0d1fc338379abe",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:370842a07fdcef36bc87c387afd07f0d15d580e2e6a86f5616ebbabc9958617a",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:25baffb7a2f9dd1d86c29a371e27d259adf51b351613ebf8a8c681f4be1b0ef9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42845,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -390,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fcafdaa355ec6957960b6a7fe4ce8c625ae39e79bdbec5ec306bcb3869e06031",
+      "hash": "sha256:e51ef91411f231df6fddf1fbbe1070c3efd9260518e52807d536909c62e6208a",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:370842a07fdcef36bc87c387afd07f0d15d580e2e6a86f5616ebbabc9958617a",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:25baffb7a2f9dd1d86c29a371e27d259adf51b351613ebf8a8c681f4be1b0ef9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42845,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -433,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0c0c15f167be08b937e256c9093013e48f4fedbf524ea82bcd877b259127447a",
+      "hash": "sha256:4f6ffdcce5dcaae9e4d076e2aff6bb0a9d8a8c06b8afa44d3fe552eafad8654e",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -476,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6280caa05e443e7a392967911a30857a903d191d70f8bbd7ca50989119974605",
+      "hash": "sha256:234df0b1e7d3595489569fa2356d5a12ccf22eb4cc99fe346fa955a96b740923",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -519,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ae591424cf76ff6751663afa7f561fd454e8b3a3193bfb4fa0fe92b26f3d5ba4",
+      "hash": "sha256:cf2e2f445411023025cfcc34b2b9722c7540f5723a6cfa2abe13807d746ad964",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -562,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c4ddeaffa7627fd98a64a44ddaf9451f8b7dbabb324290305ceae1d7fe6301b0",
+      "hash": "sha256:51560ad76f52372312c84e29fa2b669e88ac18ec98d6f428b6533547b4e76b49",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -605,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:13af2c2337a3d168f387fdd536c6f1cd4e1aeb31a7ebe539dd3c077e5b42e918",
+      "hash": "sha256:efe2cbe31239c366962ef9caa07f855ef98380d35f0c0418d20f705322ccf910",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33764,
+        "triangles": 33770,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -648,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-pentagonal-earthworks-moat-seven-pits-and-brick-stores.png",
-      "hash": "sha256:14cf6f38e85ebc8b48992c778b317f929a5c0c53493d0d437cc9cf77a02468c9",
+      "hash": "sha256:d4af351ac2905f4ef84e6d8253d7843d4573f89a86127fe1b6f0345a182161d0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -691,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inner-court-arched-casemates-loading-gallery-and-northern-pits.png",
-      "hash": "sha256:687ae0be2ed925e5f294e4ae2caa551646a33a2cb7eab0b38899357483c0c6f1",
+      "hash": "sha256:3503991529405823f4bce20ba133d9ade1c1cb2bd398ca624e1624ed3195a856",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46617,
+        "triangles": 48588,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -734,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-open-gun-pits-cannons-searchlight-and-cotton-ruin.png",
-      "hash": "sha256:f1dfec22508c0ca7eb0879fcb109c87edd5a613f4391547ce816c77e97cc0da3",
+      "hash": "sha256:39e28e262fe48f51353210269efa0e18823044ad90c8a689d41f4ba259dde80b",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -777,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-rectangular-pit3-and-curved-pit4-naval-gun.png",
-      "hash": "sha256:bbfac93920b377562ea9a6320781133bee32bf054c0b118025f809ca5a11637d",
+      "hash": "sha256:5bb80d402f64cd39928a17d705863975ca51b7376a8abf6800215ff3c968ade9",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46617,
+        "triangles": 48588,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -820,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/disappearing-gun1-open-arched-entry-and-covered-mount.png",
-      "hash": "sha256:1dcc7d01669663eded9513b81630371916e4c4a6cb677af8b3ceee17c2698fc7",
+      "hash": "sha256:103b34f07b780574e0a548a902679a06825ce6cc8efcbe52898a9c06a7d6404a",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46617,
+        "triangles": 48588,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -863,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-pit7-twin-guns-command-ruins-and-steep-glacis.png",
-      "hash": "sha256:9a765be67b65d3a4b4474f6173118bf2c7a2d1c915a6de6f6b6c0a01e1077313",
+      "hash": "sha256:132a3b4b895bcd2afb78726b1208a5db246545afaad9f79668f3446c54381753",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -906,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/causeway-whitewashed-entry-and-two-brick-store-gables.png",
-      "hash": "sha256:1773b42675a97372f264e596d667b796a25c128a18594d3f784d6203d80e1d1d",
+      "hash": "sha256:bef83668c0614c904bc3c2143fef77f68cc514cb303941591e804ec0dda9e0c5",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -949,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bbdd6120e6416d1a8c92a938417bd47c240bdeb460edd8eff38ad3997d19d184",
+      "hash": "sha256:7bf8ba80342413326379648b24e5766d93f4741af11896236e9459dadf3cb494",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:46e9445dcad199a6537048cf9369765162b839990985d052e270932afd2cb472",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8a8fd3cac899fe2b7a8168bd7223fb3e9fc92ee760cc56c7c2c51c771c3aa12d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40004,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -992,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3c110dc884604f1516bce548654344a87e2ee722d62c6dbe406af193a39b2e4c",
+      "hash": "sha256:994392a201d5c872f6579b1e8462b0359385b273ce405f99ff7c0ea6f7e3e042",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:370842a07fdcef36bc87c387afd07f0d15d580e2e6a86f5616ebbabc9958617a",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:25baffb7a2f9dd1d86c29a371e27d259adf51b351613ebf8a8c681f4be1b0ef9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42845,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -1035,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fc3205b64b1aaaaefb148a4cfa599c80bc95a6c18d51135ff540e65ce1324b70",
+      "hash": "sha256:ea16b65320a7e11616b6a9c6ffbf5f6cd0fec14e9ec4d0d28e2ca497add0ce0c",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:49fb22b2183018c8288d5756a9df0d507744c63a768f98eb631aa464fe758111",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:be6ca0b41718993f4223b39cd39874a12645edef4a29415e11f0dc2c166d8b3b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45747,
+        "triangles": 47535,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -1078,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:57abb66cd8c8acb48b942550b38e820f8729f3c0507c456237b0da4efded9699",
+      "hash": "sha256:86af4bb43b8ddbd898208b6129bbd6721ea84ecb1f765a9b9d9b8ff21a3eb701",
       "state": {
         "assetId": "molen.worldgen.structure.fort_lytton",
-        "runtimeHash": "sha256:81453a8aceebd8a63c2371824f91a944d3aeef4e07aca403fb43a6c5170a614f",
-        "lodHash": "sha256:75e1e2e6a084efc0e3f21050e5b6b86cdd03f261346143948838e661397ced6e",
+        "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+        "lodHash": "sha256:8ecae8214ed811f8cdb84c31df796fa4582f2c59bf07545d0479ed8748df4ea7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46649,
+        "triangles": 48620,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/fort_lytton/terrain-review.terrain.json",
@@ -1121,6 +1314,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          7.9341,
+          3.9875,
+          8.0496
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

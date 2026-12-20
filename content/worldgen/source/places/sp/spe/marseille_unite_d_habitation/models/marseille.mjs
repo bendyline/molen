@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.95 },
@@ -512,8 +513,8 @@ function build(out, detail) {
   pilotis(target, detail);
   roofFurniture(target, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered((out) => build(out, 0));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

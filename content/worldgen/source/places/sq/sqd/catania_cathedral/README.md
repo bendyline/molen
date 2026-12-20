@@ -19,7 +19,7 @@ Six existing shared256-square lime plaster,continuous limestone,basalt ashlar,ce
 
 ## Model and axes
 
-14,403 triangles; 43,209 vertices; 7 material groups; 1,732,572 bytes. Native bounds: -53.477, -2.636, -37.252 to 51.543, 58.000, 35.434. Source hash: `sha256:33a8a2fedb6866ba01ca03160f5f13bb5ff2911b2f5f817494b209510603ac7e`.
+14,409 triangles; 43,227 vertices; 7 material groups; 1,733,292 bytes. Native bounds: -53.477, -2.636, -37.252 to 51.543, 58.000, 35.434. Source hash: `sha256:6b734f98b1181353f25d07207e3587511c4523edeed535a713f0b2886a9572bb`.
 
 {"x":"generally east toward three apses","y":"up","z":"generally south toward attached ranges"}
 

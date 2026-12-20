@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hellenic_parliament",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hellenic_parliament",
-    "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14"
+    "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb"
   },
-  "sourceHash": "sha256:b58a66ee368ab77c8140d3964bc69eddf22c8c62e7e0ab914ec6674fafa9aa32",
-  "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:a8944f485a2dafd1a23e979f0e0ffe07cb7ebbd2d1073ef46c00b801bb0120d3",
+  "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
-      "bytes": 78232,
-      "gzipBytes": 16646,
-      "triangles": 969,
-      "cpuBytes": 72308,
-      "gpuBytes": 72308,
+      "hash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
+      "bytes": 80612,
+      "gzipBytes": 17735,
+      "triangles": 1000,
+      "cpuBytes": 74688,
+      "gpuBytes": 74688,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:542add41955f3599fbd8d3ced0c7ce774a1a23ee5cc006f559835d9cd0659e1a",
-      "bytes": 301240,
-      "gzipBytes": 70209,
-      "triangles": 3905,
-      "cpuBytes": 295268,
-      "gpuBytes": 295268,
+      "hash": "sha256:854a56b4f5451650e35390fa64c587671b17b663a9a109e94ca4c8be2bb53767",
+      "bytes": 310124,
+      "gzipBytes": 71976,
+      "triangles": 4000,
+      "cpuBytes": 304152,
+      "gpuBytes": 304152,
       "errorMeters": 0.92,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7c65ddc4a4fb5279221aba368c31faadc4b357abfdcc127bd5b36385aba14d79",
-      "bytes": 542740,
-      "gzipBytes": 128832,
-      "triangles": 7075,
-      "cpuBytes": 536768,
-      "gpuBytes": 536768,
+      "hash": "sha256:a39ce37682d6155c980ebb7e2758233420f573b3e620b8e3da87b950f001e8b3",
+      "bytes": 644644,
+      "gzipBytes": 155755,
+      "triangles": 8404,
+      "cpuBytes": 638664,
+      "gpuBytes": 638664,
       "errorMeters": 0.31,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
-      "bytes": 671456,
-      "gzipBytes": 161133,
-      "triangles": 8799,
-      "cpuBytes": 665480,
-      "gpuBytes": 665480,
+      "hash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
+      "bytes": 791612,
+      "gzipBytes": 196009,
+      "triangles": 10362,
+      "cpuBytes": 785628,
+      "gpuBytes": 785628,
       "errorMeters": 0.1,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c55af6569da667f6dde4c09418779279bd4fafda3362c02426497e0329511268",
+      "hash": "sha256:0c98b177ea3cfec7b46fcf2eb35844f00eb80865b35fd56504c9c6a6635d4217",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:00f2ef5e29c55e3d2d52df12cc2b9fad4068daf334bf240d54851f06ac5d2c48",
+      "hash": "sha256:599967f4bba53c5adbf0561f29b21112e55aa8968a5363053f58b6894e495c89",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:df9f1084d2994057f46435b26167ca7c0e8d6d5e04bc5b6e83e856a86369fe3f",
+      "hash": "sha256:5fa00e8bd7295227b16e79e9db0d0fe2b2c2cb2ce9e9097bbf4d75dabfc13218",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:710497665477e97ed82e8005c712b43636e5392fd28438f0be6363be30b2cc68",
+      "hash": "sha256:bafcb5f3bb6c8f5a301c66b4951e9732a136572c1f8e9d9bdc93b08051651c88",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:36e3f27934a77c0ae900eee03991a56fa421ba31e6e307cac5d01b93963d91b5",
+      "hash": "sha256:242bc51b8616f1b5a19bfd1375bfc932e096cc233cb5421890258e7f04e5e0ee",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:542add41955f3599fbd8d3ced0c7ce774a1a23ee5cc006f559835d9cd0659e1a",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:854a56b4f5451650e35390fa64c587671b17b663a9a109e94ca4c8be2bb53767",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 141219,
+        "triangles": 141314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:715cdf74018cf402f36c99c99f5e631d2d1c33dcebd44fa0c4eb29d9a81269c2",
+      "hash": "sha256:ac01f5bee9149aa12a17445d0cd21e321c4d6cff836479397990cda37c559e9b",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:542add41955f3599fbd8d3ced0c7ce774a1a23ee5cc006f559835d9cd0659e1a",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:854a56b4f5451650e35390fa64c587671b17b663a9a109e94ca4c8be2bb53767",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141219,
+        "triangles": 141314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:571bedc6448cf86b56e6928cfdceff6a096e61f18249f335cdfd888119192fdb",
+      "hash": "sha256:75161dfbb5dbe5e9cb8391a7aaedd69dab8cb472c33e1fbc623c58237e098cd6",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:542add41955f3599fbd8d3ced0c7ce774a1a23ee5cc006f559835d9cd0659e1a",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:854a56b4f5451650e35390fa64c587671b17b663a9a109e94ca4c8be2bb53767",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 141219,
+        "triangles": 141314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f9e9c57a58643f6a7fd9c9c1fdfaaf5e8020c2a8356ed3f161c034ebc2cff084",
+      "hash": "sha256:2a78f7123494bc43ff7e48971c0fee26ed16b710e13220ad442a4b2d9892f62c",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:542add41955f3599fbd8d3ced0c7ce774a1a23ee5cc006f559835d9cd0659e1a",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:854a56b4f5451650e35390fa64c587671b17b663a9a109e94ca4c8be2bb53767",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141219,
+        "triangles": 141314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b878bdec5f468ac9275566b088f06c4e3ed4b6101d7bcdf05425bd2127c865b3",
+      "hash": "sha256:e633fc7819849eb065d71b9be231689bacde05d7980374efc71ac08510f95715",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138283,
+        "triangles": 138314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0e70658398857b46b3a0411dafb8454765859ea86f44ee8501bd42be20af61b3",
+      "hash": "sha256:feb2fdfba3b988274f4ce382e9194861059955ee0c03cf2a774f29eb8a28b882",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138283,
+        "triangles": 138314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cb775f7e95d02de2cd070ca75479b36de20782be237c101f95b13a102df34079",
+      "hash": "sha256:d31918bbe5fb7007c259947a523bc466793ac4b22dd382d13b87ac73797887f9",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138283,
+        "triangles": 138314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9931469c36e3bd6e9a1b688ee998b34a77c4486dde3ff5a2c8bbd760054db7e8",
+      "hash": "sha256:fe14aeabe86572c0cbe74a3ee61182ea39e30543b4b0d3755ac773dea6a8bd3f",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138283,
+        "triangles": 138314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:271ba17d3844a350c7fd6cadee950de9c53b803ddbb5f2b48a26a5eb8030dee4",
+      "hash": "sha256:35af1a51c617a18ef968c3fa1e4e410478168895d5733344f9c0ff3dc68fb971",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 132043,
+        "triangles": 132074,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/syntagma-and-parliament.png",
-      "hash": "sha256:60bed7591810b22c5905d1a1658e2383b56d25044b3b8e2904cec78337e8338d",
+      "hash": "sha256:6b4ddb4a0dab06de9550fe3ef03ce9d681ac9060d2de862ecf0f09da02805593",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-doric-portico-and-pediment.png",
-      "hash": "sha256:78b1833140698a7a489407679acc28589097ee4a44e44d9b7cd754625f4e26a5",
+      "hash": "sha256:5242fd2c9c3f5a669e10e786a982fb74aa56f45eb38be173b6229c8080a46520",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-courts-and-north-portico.png",
-      "hash": "sha256:1c5af9b8eda33f35d29cc5f7592ebafb3767d86e10bc6fb7f07409944aa215f5",
+      "hash": "sha256:332c43782d4dac513ddbdbe740b3b5aad200ffa03b3cc91e51ac0395ee21a103",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hellenic-parliament-skyline.png",
-      "hash": "sha256:7b4de619afad0e17074f6af9b3a68dd6f9de22a4f4e3e2dd2b236d1fb9d2f5ab",
+      "hash": "sha256:bbe127bed7e7a0593c13def14aa183bac0fa13e62c2fa90cac086bcc402ad5ba",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138283,
+        "triangles": 138314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hellenic-parliament-district.png",
-      "hash": "sha256:d39be9915dd76934506ec256402247830d89b0c8432aa4a02fcd33fffc1f7985",
+      "hash": "sha256:57bd0c401c8bb34e2bdc0f170a65384f8a5552cbf30a847e856f0c25a7970079",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:542add41955f3599fbd8d3ced0c7ce774a1a23ee5cc006f559835d9cd0659e1a",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:854a56b4f5451650e35390fa64c587671b17b663a9a109e94ca4c8be2bb53767",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141219,
+        "triangles": 141314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hellenic-parliament-street.png",
-      "hash": "sha256:725d00beb12e668c8bec94339a4b3b31d3d4b2f0dbc2dce7f9d01d0c128ded00",
+      "hash": "sha256:1ca07949647f558feb5e8455b338c463cf441992ec3ea9af47d40306d017b490",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:7c65ddc4a4fb5279221aba368c31faadc4b357abfdcc127bd5b36385aba14d79",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:a39ce37682d6155c980ebb7e2758233420f573b3e620b8e3da87b950f001e8b3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 144389,
+        "triangles": 145718,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hellenic-parliament-closeup.png",
-      "hash": "sha256:16aac6795f53daf0f3aca2dc398db8a2e74925768ef3ac1e20191b2dde68b532",
+      "hash": "sha256:60a9b2a95f5700e1f397416173cc15b3ca3a860fa2d3bffc4d90ae6025b002f2",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9606b191490a795555caad4b40f912fb760f16ce939f40440636cf521ec20f47",
+      "hash": "sha256:0617d892781a566307c9ecd1fd07a237e8ce3171ab025a2f3a33549960d16935",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:ed93e746943d6bde9c3acfce9d3cb2058f8bb9605ac358f6ef313f1cb960b144",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:e1e930f7094c1a34c15885dce323d5ff3b4703d51c73d96e0670fb466497b23f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138283,
+        "triangles": 138314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:715cdf74018cf402f36c99c99f5e631d2d1c33dcebd44fa0c4eb29d9a81269c2",
+      "hash": "sha256:ac01f5bee9149aa12a17445d0cd21e321c4d6cff836479397990cda37c559e9b",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:542add41955f3599fbd8d3ced0c7ce774a1a23ee5cc006f559835d9cd0659e1a",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:854a56b4f5451650e35390fa64c587671b17b663a9a109e94ca4c8be2bb53767",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141219,
+        "triangles": 141314,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:532a17b9459f80ffb12814685a5edf074b5d251e08b813d298159bbc1c2a0acc",
+      "hash": "sha256:fb77147cd301b4685d278260bb41c5555a2c8b695a8909f57f9e5332f3804cf1",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:7c65ddc4a4fb5279221aba368c31faadc4b357abfdcc127bd5b36385aba14d79",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:a39ce37682d6155c980ebb7e2758233420f573b3e620b8e3da87b950f001e8b3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 144389,
+        "triangles": 145718,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f8c0521e08330156ed098471ee391dead0f9b159de4ae30ee55231e973006ac9",
+      "hash": "sha256:fd7bd6151eb6e67eaadfa88ff9a733cea109f2cb639cf1722d7579e2c20ee0d2",
       "state": {
         "assetId": "molen.worldgen.structure.hellenic_parliament",
-        "runtimeHash": "sha256:1b504dcabb73ab100486325327ce214a798ec7bc867fbd33ccbb59147c68bd14",
-        "lodHash": "sha256:d6b4a8e462d492c68fc10046c73409fcc163d2222c88dc7e25f185f7ef02a117",
+        "runtimeHash": "sha256:dc0fdfad38f16db3abbd85ccae54d30430aa2d9f1c0bf34ffbfe4241fd219ccb",
+        "lodHash": "sha256:b64501c4e1656e92302b0e363c92668e9d23474a606621042466e2ff452c1802",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 146113,
+        "triangles": 147676,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/hellenic_parliament/terrain-review.terrain.json",
@@ -1275,7 +1282,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.86,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

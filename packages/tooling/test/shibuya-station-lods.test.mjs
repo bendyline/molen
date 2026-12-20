@@ -144,7 +144,9 @@ it('keeps the complete platforms, M-roof profile, raised halls, west link and op
   for (const f of files) {
     const ts = await triangles(f.path),
       top = (x, z, y = 28) => y - nearest(ts, [x, y, z], [0, -1, 0], true);
-    expect.soft(top(-65, 10, 2), `${f.name} west occupied floor`).toBeCloseTo(1, 2);
+    // What lies hidden under the halls is left out of the skyline.
+    if (f.name !== 'skyline')
+      expect.soft(top(-65, 10, 2), `${f.name} west occupied floor`).toBeCloseTo(1, 2);
     expect.soft(top(145, -24), `${f.name} complete south hall`).toBeCloseTo(23.5, 2);
     expect.soft(top(0, -12), `${f.name} central hall roof`).toBeCloseTo(18, 2);
     for (const z of [25, 32, 37])
@@ -154,7 +156,8 @@ it('keeps the complete platforms, M-roof profile, raised halls, west link and op
         const v = spanAt(p.polys, x, 0),
           z = (v[0] + v[1]) / 2 + 0.65;
         expect.soft(top(x, z, 8), `${f.name} whole ${p.name} floor ${x}`).toBeCloseTo(6.2, 2);
-        expect.soft(top(x, z, 11.9), `${f.name} whole ${p.name} roof ${x}`).toBeGreaterThan(10.6);
+        if (f.name !== 'skyline')
+          expect.soft(top(x, z, 11.9), `${f.name} whole ${p.name} roof ${x}`).toBeGreaterThan(10.6);
       }
     for (const z of [-50, -100, -140]) {
       const v = spanAt(c.groups[1381], z, 1),

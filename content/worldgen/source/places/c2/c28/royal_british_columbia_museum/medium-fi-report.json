@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-    "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137"
+    "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e"
   },
-  "sourceHash": "sha256:a8a21ee1ea893f404d1f1a3b0cbc988be96736e023c0342f1e1fdf00215eb981",
-  "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a62982de936106dba47a19b5838d8b21ff6c23346d64750159e6fdd076c305cd",
+  "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+      "hash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
       "bytes": 71812,
-      "gzipBytes": 21441,
+      "gzipBytes": 21458,
       "triangles": 852,
       "cpuBytes": 65628,
       "gpuBytes": 65628,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:791bbe7601cfac8556b71602c29974ad66d6c360e1c6c4d890153bd805b56aae",
+      "hash": "sha256:7586937533e83922d1bdf9dbebc2f75b67ae5903b950c8087b51bb91560e4773",
       "bytes": 176896,
-      "gzipBytes": 50322,
+      "gzipBytes": 50361,
       "triangles": 2184,
       "cpuBytes": 169488,
       "gpuBytes": 169488,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f01b9eba302011bec20d0ab7ac7aefe9fe2fda4eb45a831a832b35e2b65cf41e",
+      "hash": "sha256:ac6014e9e3c7e40c57f835362285a7ca78723f4c3b51fed5e88e69065c9a4ce7",
       "bytes": 351380,
-      "gzipBytes": 91456,
+      "gzipBytes": 91510,
       "triangles": 4430,
       "cpuBytes": 343956,
       "gpuBytes": 343956,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+      "hash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
       "bytes": 365420,
-      "gzipBytes": 94961,
+      "gzipBytes": 95008,
       "triangles": 4610,
       "cpuBytes": 357996,
       "gpuBytes": 357996,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:64a46568485d0c45e5cdbc33ab4b6d431ed6d1a91f8d98422a64687e507ad319",
+      "hash": "sha256:e58e023b55295e7fa409a1f21b6e5c18d881181fa98683670f41690494c2ed66",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -143,16 +150,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:389d7e619a5ab625ba6ff872414dad44bd63881d4882139330c8bdc657bd0516",
+      "hash": "sha256:bff138452a746ee85a15e149060e1a69d285fa4f43f28704383bd26720db292a",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -194,16 +201,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:aed9633739956a5aadccc5322969895fd588fa9c1924be6015732ec635e5072a",
+      "hash": "sha256:b78c02e326c94fe2ae1b78dc6e200df145afba3961a6476f5d2f76ff4963c43a",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -245,16 +252,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ea2a0bb092d66e300fa7f46e4b89fbaabccca7c486a69620645f611b64d59b54",
+      "hash": "sha256:c5556340b9e744d5d432c78eb6072d325c37bfb2c06dfd09bc497168edc0e2b9",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -296,16 +303,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fdaeeabc1379aa9861e2799fef0ae3f0898af795ee437b7a015fb5d8dbe1a4d4",
+      "hash": "sha256:ebb0e96b4f0fe193b17e1f0f66ceee4ce495cc94e8475f409d9e802ee3c06036",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:791bbe7601cfac8556b71602c29974ad66d6c360e1c6c4d890153bd805b56aae",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:7586937533e83922d1bdf9dbebc2f75b67ae5903b950c8087b51bb91560e4773",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -347,16 +354,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5097b003a0ef2f79cbe2cdb3e3b5cf9a18486b937977a5e51155dccd78a8eca5",
+      "hash": "sha256:d2270352ff026a2102c815b8afc3c7b8840af74e9ce7eb7fa8baace5c2e203fc",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:791bbe7601cfac8556b71602c29974ad66d6c360e1c6c4d890153bd805b56aae",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:7586937533e83922d1bdf9dbebc2f75b67ae5903b950c8087b51bb91560e4773",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -398,16 +405,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a27a103e18a6bc891e1715919d9f9e98003d5c0b99a862ffcaedc0fc7425c3b7",
+      "hash": "sha256:7a13c8a994626eb3a658419070fb9014f49dd599805a7769e4e65fbf3b129163",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:791bbe7601cfac8556b71602c29974ad66d6c360e1c6c4d890153bd805b56aae",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:7586937533e83922d1bdf9dbebc2f75b67ae5903b950c8087b51bb91560e4773",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -449,16 +456,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d86ca83b40b50e81e173990045b6f8db70ecc8e5d955ae7e7f42e490aaabb74e",
+      "hash": "sha256:579073cd8a5104c9b3a89b4820a482b1b86758eff7512977416a5cd10f9608b7",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:791bbe7601cfac8556b71602c29974ad66d6c360e1c6c4d890153bd805b56aae",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:7586937533e83922d1bdf9dbebc2f75b67ae5903b950c8087b51bb91560e4773",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -500,16 +507,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:606ccdc23b10d869cbf2237cae93787c9322806aac7bb683568cd49330fff6d3",
+      "hash": "sha256:25dfebcb221b639968a2aef4aee56179b3f0bf5fe910d774c7b35b09334e8130",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -551,16 +558,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0a667b860c51bb59e9002e5651d1ae47fdd0beb67fa660b3ac5dd76c610f911a",
+      "hash": "sha256:4954c13f9c6f4938d453861c83ed5c021ef4e1b4fc671feede5dbb6a2215db52",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -602,16 +609,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3cbbff91f8ad4e38cfd8cd200cfb46f16ca0c8948f072e0f616893486fc9d6a3",
+      "hash": "sha256:dea17c919e15980f54a67419e6b6692b701e646448c0aec693444d6903a7873e",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -653,16 +660,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a65ccc72795b2da5745e413a275a121eed4a9fe0937d20d4cd7d56ab9d01794c",
+      "hash": "sha256:d901f8a6c44a069fe635a4ca0856e2b164e72ef49a5d7496833dacc8f6672bb8",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -704,16 +711,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:909a8402459f42d29d4c83bacc8b145ef1d11bd969336ab192516f63cfb486e3",
+      "hash": "sha256:7296aeeccf6bcd72138159e81b60661679ac371299defebf6b47d4441443cac4",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -755,16 +762,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/belleville-entrance-tower-and-archive.png",
-      "hash": "sha256:6d8e2e1ca61cdb004b721f36480fc8a97edae5776e1c36901b8b4ab30b247d16",
+      "hash": "sha256:3813150e68f74e314b0865936fa9ba9235c5da8d67416f187ae00f39cf1c090a",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -806,16 +813,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/long-gallery-clerestory.png",
-      "hash": "sha256:37dd147b2b04472c9744adf5d81630058686a361ac7baf297ee1deb6b4284056",
+      "hash": "sha256:6c28bad015a61c045585836eaaf9a2fd2f1e8989808f2d8125bbea94e57358d5",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -857,16 +864,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/folded-roof-and-tower-piers.png",
-      "hash": "sha256:b5502fcbbf5118a49653dc779791ff441e535c3c4bdd81652d729b612d71c31a",
+      "hash": "sha256:9ebf676f2095749203305376fd471a0f4a40b4550d27aed608585361eb75a7a0",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -908,16 +915,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/royal-british-columbia-museum-skyline.png",
-      "hash": "sha256:656ac41ac70dca629eb18a9abd682effa0e32955e5a2c73d4ba20cb2c7d92e33",
+      "hash": "sha256:6754ae8c1cdb513585b5dddb7b0a8dde9bac5c11a54130fcd7bf56aecf6700ad",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -959,16 +966,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/royal-british-columbia-museum-district.png",
-      "hash": "sha256:ea26e3ebe6cffc6ae98057295f242a9b268773f60afdb725733e5e76b21dc922",
+      "hash": "sha256:a198c015c283cf48ca77b2a2b8280013e99303d580755af6b58a241ec9a03049",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:791bbe7601cfac8556b71602c29974ad66d6c360e1c6c4d890153bd805b56aae",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:7586937533e83922d1bdf9dbebc2f75b67ae5903b950c8087b51bb91560e4773",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1010,16 +1017,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/royal-british-columbia-museum-street.png",
-      "hash": "sha256:7a1bc8a8b4ec40cec83a135430985ae942eccf2d6de686b544eda8edf2a50a42",
+      "hash": "sha256:56d6bbd458251e9cb8c6a58f8a0175b2800b8555b8ee2712b7e7e24aa973ec7f",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:f01b9eba302011bec20d0ab7ac7aefe9fe2fda4eb45a831a832b35e2b65cf41e",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:ac6014e9e3c7e40c57f835362285a7ca78723f4c3b51fed5e88e69065c9a4ce7",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1061,16 +1068,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/royal-british-columbia-museum-closeup.png",
-      "hash": "sha256:9400f2f7633b76894ca4eef199c2d2e08c7da9ebc8f678d6ed9f64fb9a113ac7",
+      "hash": "sha256:8a8cd203911e48e6bb05d14b52ed651d010a426641fedfd0bc0b8df5602d5315",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1112,16 +1119,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:63161fc04bd11f0c675a40e7bc45f2531ba78f48b1fefc32c7560fb19e6fb365",
+      "hash": "sha256:42bafedfc4f83e372eaa2360a5640d1dd5aca2f4b284c56f0f81059a92212642",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:beba1f95669d0d36923a1f810b992ea0663662e8b9419448d076ace4b77c7482",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:76ade67a1278f5d8a07fd38733581827d74f07733cad1ed5941203b06aedb260",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1163,16 +1170,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5097b003a0ef2f79cbe2cdb3e3b5cf9a18486b937977a5e51155dccd78a8eca5",
+      "hash": "sha256:d2270352ff026a2102c815b8afc3c7b8840af74e9ce7eb7fa8baace5c2e203fc",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:791bbe7601cfac8556b71602c29974ad66d6c360e1c6c4d890153bd805b56aae",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:7586937533e83922d1bdf9dbebc2f75b67ae5903b950c8087b51bb91560e4773",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1214,16 +1221,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d1d253ae8e0b3e84d1b727c7328500134f983da2b99cb0b6782ab6cbd6b064e0",
+      "hash": "sha256:84731ba3fbf5e601a13300b95e4c2303bbc60b373657b0ff21d0f276b9d354bb",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:f01b9eba302011bec20d0ab7ac7aefe9fe2fda4eb45a831a832b35e2b65cf41e",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:ac6014e9e3c7e40c57f835362285a7ca78723f4c3b51fed5e88e69065c9a4ce7",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1265,16 +1272,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:951049ab58d2642c88796640d5b064747a01a45376a18f1a56d6f70ad87ff1f9",
+      "hash": "sha256:6339ae162c231f8b0e341eac43d6db3468d3afab07706ae43dd7ce288732758d",
       "state": {
         "assetId": "molen.worldgen.structure.royal_british_columbia_museum",
-        "runtimeHash": "sha256:bafa66194592a6c2a78f98cbe0ac6527195bf8f1cdb58bccc4243b23e5ea8137",
-        "lodHash": "sha256:00d0d1a553c9321b22e655d82943901ca3d9d4b9b89b60fc19db270146236dd8",
+        "runtimeHash": "sha256:b48f1c4584698812dd5af80e99b61c4b03d518eefbccbdd794909e21d075902e",
+        "lodHash": "sha256:c07907eb226978e6320a42cb556a718e9ea2dea203f8ebea8f758a1b082a310b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.franja_partisan_hospital",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-    "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24"
+    "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517"
   },
-  "sourceHash": "sha256:56ac0e5b3fd0f639cba323e6aa7db4e34fcfa02be83b2de810decc6caa7bb1fa",
-  "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:73677e8f3d7ea3c11b025e73ba978ef27491f6b727e5cbc232b1783f469c4c27",
+  "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
-      "bytes": 62000,
-      "gzipBytes": 22334,
-      "triangles": 574,
-      "cpuBytes": 55716,
-      "gpuBytes": 55716,
+      "hash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
+      "bytes": 73708,
+      "gzipBytes": 24751,
+      "triangles": 722,
+      "cpuBytes": 67408,
+      "gpuBytes": 67408,
       "errorMeters": 0.76,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:447747064d3178fc93cba2428594d7f37586fb6c32d24fb427601d2446ada907",
-      "bytes": 165568,
-      "gzipBytes": 49868,
-      "triangles": 1840,
-      "cpuBytes": 158064,
-      "gpuBytes": 158064,
+      "hash": "sha256:5820a2a0bb16f08fe1c72afe625f2bac5ef221ee7543287c647eb10dcd5bccda",
+      "bytes": 187720,
+      "gzipBytes": 54480,
+      "triangles": 2122,
+      "cpuBytes": 180208,
+      "gpuBytes": 180208,
       "errorMeters": 0.42,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e73d85e1c573691ce7097ab5fc81256814c5c6278eb8e07b53cda41cb3ba6f77",
-      "bytes": 259648,
-      "gzipBytes": 80582,
-      "triangles": 3046,
-      "cpuBytes": 252132,
-      "gpuBytes": 252132,
+      "hash": "sha256:1cd78223251ca65f2a8c00975e74a601f2f2118a722622c518e42bce3f1a7588",
+      "bytes": 282300,
+      "gzipBytes": 85617,
+      "triangles": 3335,
+      "cpuBytes": 274784,
+      "gpuBytes": 274784,
       "errorMeters": 0.19,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
-      "bytes": 297088,
-      "gzipBytes": 89521,
-      "triangles": 3526,
-      "cpuBytes": 289572,
-      "gpuBytes": 289572,
+      "hash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
+      "bytes": 320128,
+      "gzipBytes": 94585,
+      "triangles": 3819,
+      "cpuBytes": 312608,
+      "gpuBytes": 312608,
       "errorMeters": 0.053,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2115055ca6e544550ea12800737ec2b28c39c55da7092bf83be0e4f0a2667b16",
+      "hash": "sha256:2c69cf7e631e12f0f8b18fcaaf8689b025724cee8675d86a61b95ff71c814f9c",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0823aadee2a1ad995766ee8d92ca2ed2021faf9c6e0efcfee388f04457b35611",
+      "hash": "sha256:7af3a0efd9354e228f523f8564bc0fe893bfe63adece2a51761750d5379f185b",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b2ebfd78c2842c6bec653a761cd3c858259433d4fcaa72b7cf5070144ce8c550",
+      "hash": "sha256:2e255f7682e33427482694fd35d84608e69432ed00f60e990a05856677be4470",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8a81c255407eee85d3a5a32388e66bf0632643e9540055b90ec653062ac3a902",
+      "hash": "sha256:f43e2b15ae8e7591865fcee47a6f69c91b523bd82e376a0f25aa6c3259dacc99",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2a15a2e8fd493c1c7fad6669ecf1035feafc21c06d3ef6867ba8c56362ec54f0",
+      "hash": "sha256:78b0ef2bfcde72d6b10b41d594a9acd8e36997dad9e17cacd89de67e556f6e51",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:447747064d3178fc93cba2428594d7f37586fb6c32d24fb427601d2446ada907",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:5820a2a0bb16f08fe1c72afe625f2bac5ef221ee7543287c647eb10dcd5bccda",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40850,
+        "triangles": 41132,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9e8e64aa78a9fd4d8f90d9a78f815bdd4c88cd9bdd29e5bf3229aea78d4b454b",
+      "hash": "sha256:58c3dfb132de25841cbf741166ef34e35318696ca288c51b9ddc99442f7ac030",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:447747064d3178fc93cba2428594d7f37586fb6c32d24fb427601d2446ada907",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:5820a2a0bb16f08fe1c72afe625f2bac5ef221ee7543287c647eb10dcd5bccda",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40850,
+        "triangles": 41132,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4c67c75a7871ba847f4b3dd857417282eeefaeae457a4f21a6c063964be76131",
+      "hash": "sha256:c17db41ef456028e10a0f47f16c5bbdc5fdb3ecb6b9501a2cac3637299267765",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:447747064d3178fc93cba2428594d7f37586fb6c32d24fb427601d2446ada907",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:5820a2a0bb16f08fe1c72afe625f2bac5ef221ee7543287c647eb10dcd5bccda",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40850,
+        "triangles": 41132,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9b9f87d94df89436e61c759748cf785b6c98278d50e6ed7a2bc106d39e0ed8aa",
+      "hash": "sha256:32e92df9cc595d720d5ae316c4dea6f0625525c78b6f4bcb86cdbd989a85c7e6",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:447747064d3178fc93cba2428594d7f37586fb6c32d24fb427601d2446ada907",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:5820a2a0bb16f08fe1c72afe625f2bac5ef221ee7543287c647eb10dcd5bccda",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40850,
+        "triangles": 41132,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:140cc70d32f03ed3eaaf8e51f0327c1b6c0cd5d212f3cdba048e543ff783c3c0",
+      "hash": "sha256:a464490691a53d68c59b4d1241e767caac4bb0cc4516953325fe9c5234df2e87",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39584,
+        "triangles": 39732,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:944ddae966e3c51cf2e710fbe851a1ec9a22a0cb723d54dc14a10018292579a4",
+      "hash": "sha256:020901b61087736c58347a853cc325bec71212a59bc6816e22763b9fe18bb88f",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39584,
+        "triangles": 39732,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3721ae52b8aa82802ba20b2fd6affa5ceadf5e9fe6d1931cce9837a7674ccb0b",
+      "hash": "sha256:167b8858b685731c9ad9164e72a7b9aa19310a69988ca4436b8274ecf3d5e3fe",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39584,
+        "triangles": 39732,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f12c341f5823a02851eb443921d9dbb592eedb70a0da1ecdaa1b39951518ca75",
+      "hash": "sha256:6642c753449a7bdd4422de34be9c5b1cd87a8dccc3d8212689079fdb1e1b32d3",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39584,
+        "triangles": 39732,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:170fcef3aaa7c6bc05ada8af8813448763d33f239291876f4049c1d55b53b8a0",
+      "hash": "sha256:4f840491b5259c80ad922833b81053e11caa751184d82c1b1e662f66f4835205",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33344,
+        "triangles": 33492,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/timber-huts-and-pasice-gorge.png",
-      "hash": "sha256:f3b0209266c10138311bf1e97f90bc0e70983dc88c40b1fc8ca5ed4a1f182f2c",
+      "hash": "sha256:e7f59d3c8a51755d8f98a094ec82a1952f1506f9cc43b51f592d36e02e815bef",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/weathered-board-cladding-and-walkway.png",
-      "hash": "sha256:1116dcfceadca79eaed77a7eb0c86be3a5a0b3159e5365722f0b14e85044c6f7",
+      "hash": "sha256:46eee1e74a2a920ada795f69e49b9b5ba3d46625e193d32816a62c8feb8a5ce8",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-huts-on-both-banks.png",
-      "hash": "sha256:bf5a6e389f5af9bac8cf80ddf3825e4b3b90424cb23ee07644fa8f809a07b2b8",
+      "hash": "sha256:2a448a1c7ff86d9d6dac982614021021f4a694a2f7e55cccd013eefff81eeb23",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/franja-skyline.png",
-      "hash": "sha256:508aadb3aa6af89feb4cc1c860f49fcc8156e8e410d047cead81cbf51e389ee8",
+      "hash": "sha256:18404fd12f60d1e1ea6d07fa819c22d5f5e661b7cf1c73ad1464f0f2a9a4f028",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39584,
+        "triangles": 39732,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/franja-district.png",
-      "hash": "sha256:0173ac082f1103302a62af17ac22098f7d9b67a387055c1f4234b525ae28937f",
+      "hash": "sha256:e4554ddf6dc25ddd0e2b92213b2ca44e932f00f0855d4f0dcd14b20e66ce180f",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:447747064d3178fc93cba2428594d7f37586fb6c32d24fb427601d2446ada907",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:5820a2a0bb16f08fe1c72afe625f2bac5ef221ee7543287c647eb10dcd5bccda",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40850,
+        "triangles": 41132,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/franja-street.png",
-      "hash": "sha256:df586ff2f8f0889769e7f590611ac90dae44be2e06e780761d59533866e5d9b1",
+      "hash": "sha256:4b72a66715e1bdca3972b22c3a9c9e8ceb49265db7f26627c0f1b24b9b9252c3",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:e73d85e1c573691ce7097ab5fc81256814c5c6278eb8e07b53cda41cb3ba6f77",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:1cd78223251ca65f2a8c00975e74a601f2f2118a722622c518e42bce3f1a7588",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42056,
+        "triangles": 42345,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/franja-closeup.png",
-      "hash": "sha256:a65a48cc53574e98f57c99a04c4dc280f620197de6a6d1d65e4231b6125546d0",
+      "hash": "sha256:4a71cb8dfe6780b7997cd4e3fb20ae22bbb26743f2c12b550b6ce11d90e84a63",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:79b158427ccc70366944f5df758ebbfe12eb17aec942633b4354204907189f2a",
+      "hash": "sha256:5c871560e643dadaf4397427f5ff44c17382ad05bf9d1d7385f18cc561665f21",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:18a52fecb4447a7a245e5b726b5e10b8cab50493685649726ee40e0d266f9e92",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:f5ca55abceeeb304ff14f5a51ef8244ae20cac6e346c4a856110dad70c71dbc9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39584,
+        "triangles": 39732,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9e8e64aa78a9fd4d8f90d9a78f815bdd4c88cd9bdd29e5bf3229aea78d4b454b",
+      "hash": "sha256:58c3dfb132de25841cbf741166ef34e35318696ca288c51b9ddc99442f7ac030",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:447747064d3178fc93cba2428594d7f37586fb6c32d24fb427601d2446ada907",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:5820a2a0bb16f08fe1c72afe625f2bac5ef221ee7543287c647eb10dcd5bccda",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40850,
+        "triangles": 41132,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:62c05eb0a562173a0db6bf2efbc1f026e404a4e9e30d9bf01afe94b7f3618ce6",
+      "hash": "sha256:728abc9b62c372d3d57c95c2881f3f6d827f7fc4de56359419f400ff6efa8f50",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:e73d85e1c573691ce7097ab5fc81256814c5c6278eb8e07b53cda41cb3ba6f77",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:1cd78223251ca65f2a8c00975e74a601f2f2118a722622c518e42bce3f1a7588",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42056,
+        "triangles": 42345,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:dc79ec2c4386e78b6db5d0d9897e5212372b5da43e0c960a03a792cfa53ec62c",
+      "hash": "sha256:42782fcb370dd02bdc653301642a8093970f9805b4b964a042b85f3c32d50c97",
       "state": {
         "assetId": "molen.worldgen.structure.franja_partisan_hospital",
-        "runtimeHash": "sha256:9323ee772b3d35fee5a39dadad4c74512639face455ca0664c340da1c3175b24",
-        "lodHash": "sha256:ceb8c2461e5bf57178cc249d6e11d8cfbd513e0777d7fcefad0b1a6138b82f36",
+        "runtimeHash": "sha256:627120f135b58d285e462c22c839789afa96b7c616652b081fd31c6c9e325517",
+        "lodHash": "sha256:6e01028f5e33123fbcf785fcfedc42b083ada6fe878ea20b33e05af4ce0c2f64",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42536,
+        "triangles": 42829,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u21/franja_partisan_hospital/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

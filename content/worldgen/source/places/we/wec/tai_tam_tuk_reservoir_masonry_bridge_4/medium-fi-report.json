@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-    "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c"
+    "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd"
   },
-  "sourceHash": "sha256:8af3cd14f44f6f40d582d9cee9fcf886564b9297116b33d6dea3fc11d5efda53",
-  "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:c6964636ca654c58829927577978426466b5e915b3a79c8f99c1cc4386346030",
+  "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
-      "bytes": 36160,
-      "gzipBytes": 11501,
-      "triangles": 460,
-      "cpuBytes": 32280,
-      "gpuBytes": 32280,
+      "hash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
+      "bytes": 41412,
+      "gzipBytes": 12892,
+      "triangles": 530,
+      "cpuBytes": 37524,
+      "gpuBytes": 37524,
       "errorMeters": 2.2,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4b9125847dd93d9b21284391c221b7ad17582559a772d41888607c87177a7dd7",
-      "bytes": 67112,
-      "gzipBytes": 22448,
-      "triangles": 916,
-      "cpuBytes": 63240,
-      "gpuBytes": 63240,
+      "hash": "sha256:7b783edcfea3ba5b09dca16fcd8328c60492479f3b3b7a2a1d000df89cca6855",
+      "bytes": 74096,
+      "gzipBytes": 24431,
+      "triangles": 1012,
+      "cpuBytes": 70224,
+      "gpuBytes": 70224,
       "errorMeters": 0.9,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:dd48aae4582b0f0d81dbc58ea4bb03963cbd864ae36024d52cff1b882f0eb3c4",
-      "bytes": 107636,
-      "gzipBytes": 34329,
-      "triangles": 1552,
-      "cpuBytes": 102552,
-      "gpuBytes": 102552,
+      "hash": "sha256:a4bb6bba9326e52817e1359ff57ad1c0d3821d17544685a5e253fa9714b5ddc0",
+      "bytes": 113652,
+      "gzipBytes": 35981,
+      "triangles": 1642,
+      "cpuBytes": 108564,
+      "gpuBytes": 108564,
       "errorMeters": 0.36,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
-      "bytes": 161528,
-      "gzipBytes": 55783,
-      "triangles": 2492,
-      "cpuBytes": 156432,
-      "gpuBytes": 156432,
+      "hash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
+      "bytes": 169664,
+      "gzipBytes": 58244,
+      "triangles": 2624,
+      "cpuBytes": 164568,
+      "gpuBytes": 164568,
       "errorMeters": 0.12,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:779c06d1f166cf43ba3c284b0796bfb88d8f140e0f244b3d775810554572af8d",
+      "hash": "sha256:7ab5c4ee5372eda96f09b3614b1d768a8a73ff85ecdeb52e0e0392ae1dc747c7",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:61fde9b68d7d78df1e200c0768877bc4b8ad02305a6e351aba89fe1d1ca4cd86",
+      "hash": "sha256:cb353761b020469413e0021a21bf387c32e650e2765c1a7509c81d6a706c89b8",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:593f54b675357cf19a45edb5b5e3461422341d2ac4c794f5466eb79e48e9a12e",
+      "hash": "sha256:3e30769bf70b8b6d595e5fc6fd29a397bbfff2703aeb74b5fb40b0d06443f787",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9c42c1b587c01879d873a63cc71fb0c9351895d954d98b49ad955f10239862d9",
+      "hash": "sha256:d79f58488eb43a4805b2f56677464bbcef8b0f129da0b4f05449d033c5371ddd",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f2e03b21d6412869012be9ffe9900e2f2e9670d331fa93087724dc6ab07dae04",
+      "hash": "sha256:7b03355a12214f66f08d9058ede3a85f7c3a5e3b0da111325bd8fe1cd7c407f6",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:4b9125847dd93d9b21284391c221b7ad17582559a772d41888607c87177a7dd7",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:7b783edcfea3ba5b09dca16fcd8328c60492479f3b3b7a2a1d000df89cca6855",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39926,
+        "triangles": 40022,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:89340a6b62f9a2468243669c8138b14ee8528042a42e659d325c5c4c4a94ef38",
+      "hash": "sha256:0a05b58e9e3802b2e2999dec0cc40dd12b4dcbc0c9f4845f10f058fe2ebd8e32",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:4b9125847dd93d9b21284391c221b7ad17582559a772d41888607c87177a7dd7",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:7b783edcfea3ba5b09dca16fcd8328c60492479f3b3b7a2a1d000df89cca6855",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39926,
+        "triangles": 40022,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4f81a6b69890ebec0ab626dce475d66d92f0ac2bf2841be00e8aee94c889722c",
+      "hash": "sha256:eb79afa9203d3001c4135d366324225eca5a2d787e4a762839119afcf323b0d6",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:4b9125847dd93d9b21284391c221b7ad17582559a772d41888607c87177a7dd7",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:7b783edcfea3ba5b09dca16fcd8328c60492479f3b3b7a2a1d000df89cca6855",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39926,
+        "triangles": 40022,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d317aac9eeb77dede33ab1bd1646da3c75065e6bd20a2dd15b267b0816d63603",
+      "hash": "sha256:3d91fe250a1ce4580b74239219a66288c245ef772b4feba85dee371ef5dcf77f",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:4b9125847dd93d9b21284391c221b7ad17582559a772d41888607c87177a7dd7",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:7b783edcfea3ba5b09dca16fcd8328c60492479f3b3b7a2a1d000df89cca6855",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39926,
+        "triangles": 40022,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2062cfb5c5c4d69c3ed5b6645d60dc704d6d1a8538b1ec5f9ed5b4851c35364c",
+      "hash": "sha256:f4904b81611f361bad6282e14866a5dada64887a3a5257e5c69d8c627129e5c7",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39470,
+        "triangles": 39540,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:62acdac96bb0b16712f1972ba7b49b3d69efb89aa8835481d20510d00be21a0e",
+      "hash": "sha256:a49e7bf2d07724ec262cbe19d8dafe75303e8df52f9ef1477e65a6c33b2efa04",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39470,
+        "triangles": 39540,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f264a0b80844b44bedac6328eae6a6f1b0b643652ebd2925e2a9fdd4ecd6fdb9",
+      "hash": "sha256:16e6216c494f2216bb30b8c169f5531d3cda00374ceec149344125dc0235b2a0",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39470,
+        "triangles": 39540,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:80c46ebfd57e9d6bd79715e4d8f0340e0722014971dc0d2a0af7b76848631eb5",
+      "hash": "sha256:2a1f4f0b945e37d21d7aec40308b1f59a4684f753a2662e5ab16a7ca683c5c41",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39470,
+        "triangles": 39540,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:68fa93dfae1c13dace566ec8e335bb87221ffe711c1737677093415f5b0099d3",
+      "hash": "sha256:3c80f4621a307471879d0e85709a4864349e0ea6b62802f08ef97417c70e8955",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33230,
+        "triangles": 33300,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/granite-arch-elevation.png",
-      "hash": "sha256:b00182788fdb5338c9f2217a30f2f74a4fe855aac109946e70491c4d599801a5",
+      "hash": "sha256:b2d27bea285651305e458391b9362e244d6d9f15eb34204717b5790103754b97",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/parapets-and-mapped-crossing.png",
-      "hash": "sha256:fd02092d42837280ce56d047cc18dc9c32f2c5ac34971dc671807054f8015dfa",
+      "hash": "sha256:938adaea89fddcb4d54b01f6c1333797a594f4b831450445ad8836fe7893f553",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/imposts-and-ravine.png",
-      "hash": "sha256:296033c9cd1a43b2505247da6d9de22b66f1c32ef037da9234c111c6d15ad2a5",
+      "hash": "sha256:6fb9f49462fe92fd13679c33eed55b33bcf4d1ef65a143a00e3da564e791aa8e",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-reservoir-masonry-bridge-4-skyline.png",
-      "hash": "sha256:4b1d25351ca501cbbdaeb1d28cf875a8804d84a6e696054aca5ae3a5e751fea4",
+      "hash": "sha256:aa00b7384fad4db2dee04ff507809a2d7e42cc4d2f9e4e4498ec8d7ec8a1dde8",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39470,
+        "triangles": 39540,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-reservoir-masonry-bridge-4-district.png",
-      "hash": "sha256:710596ee283f870d6578857e3286f89f8e768ac1bffa752a76799f92b157be4b",
+      "hash": "sha256:9ba1199a7858a3e3090e45a96279922b2a7b92a4f79ff58372f660ecc638513e",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:4b9125847dd93d9b21284391c221b7ad17582559a772d41888607c87177a7dd7",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:7b783edcfea3ba5b09dca16fcd8328c60492479f3b3b7a2a1d000df89cca6855",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39926,
+        "triangles": 40022,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-reservoir-masonry-bridge-4-street.png",
-      "hash": "sha256:a8899c184de07e0a1b8e48d1d95822493055492c1e98e360f57f82a40ab4ab38",
+      "hash": "sha256:186e68ba897aba7628a6b6ebaafb6677d9bc4d4936e6edec5758d113f365f54a",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:dd48aae4582b0f0d81dbc58ea4bb03963cbd864ae36024d52cff1b882f0eb3c4",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:a4bb6bba9326e52817e1359ff57ad1c0d3821d17544685a5e253fa9714b5ddc0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40562,
+        "triangles": 40652,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-reservoir-masonry-bridge-4-closeup.png",
-      "hash": "sha256:9385cfc4170560bf4fd9f0c6aa033d36fa3d3440d40fb61d23387d228e7deed4",
+      "hash": "sha256:5476ef4e868afe101e140959e11bee81aae6f029a255e9a2d019c812ada1a087",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f743dbce2706a9a69738d35009117e2978e43506abb39e933eec4ccefc0a08f1",
+      "hash": "sha256:f3f4a68bae7a3cb98e2c318308017af9f3602e8051b91eb0a3414e71d7d0cbc5",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:e5d958906ddda2ad8307ee1af05c18c2242408e5e8f99c3b614e5a7f4d4e9098",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:0cfb56f799fe28cc1976f2f4224d304bb6971f3fc50da5266565440fe8a06cee",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39470,
+        "triangles": 39540,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:89340a6b62f9a2468243669c8138b14ee8528042a42e659d325c5c4c4a94ef38",
+      "hash": "sha256:0a05b58e9e3802b2e2999dec0cc40dd12b4dcbc0c9f4845f10f058fe2ebd8e32",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:4b9125847dd93d9b21284391c221b7ad17582559a772d41888607c87177a7dd7",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:7b783edcfea3ba5b09dca16fcd8328c60492479f3b3b7a2a1d000df89cca6855",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39926,
+        "triangles": 40022,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:dd7a5fe37810ca0e5d495f80d6070796480efa1f9b6d6db733f7794cb1cf145d",
+      "hash": "sha256:f2e5a76f1bd002e666fc532d0fb6653c6c603350a174c4499b84d406160879b5",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:dd48aae4582b0f0d81dbc58ea4bb03963cbd864ae36024d52cff1b882f0eb3c4",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:a4bb6bba9326e52817e1359ff57ad1c0d3821d17544685a5e253fa9714b5ddc0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40562,
+        "triangles": 40652,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:12c3fc8d369bb8a821e23a389ea3bb77460d0d558c859c79fd967a6042e74353",
+      "hash": "sha256:b1a119fcbed6520d45bf3b84b582bb153675433b361966b4d7492e4dd370a2d2",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_masonry_bridge_4",
-        "runtimeHash": "sha256:2d84431dfa70676cf2f6e1b71625264df22b095621143957f58a1f694fa8b64c",
-        "lodHash": "sha256:f89a31e165e96ca52d93e4eb4cf2edfd83119b361e0940e8eb68cd12e651218f",
+        "runtimeHash": "sha256:c238606cb067efd5f8d8e67307b87e923a3718284a24ed98f6896a91e1d05dbd",
+        "lodHash": "sha256:9f33ef7fbcdd0bc06abd66ec08dbfa2b1de0f3f62692d870dda97d5261c9456d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41502,
+        "triangles": 41634,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_4/terrain-review.terrain.json",
@@ -1323,7 +1330,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.48,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

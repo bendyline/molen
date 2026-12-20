@@ -12,4 +12,4 @@ The exterior is based on the documented street and side elevations. The tower he
 
 The rose tracery, clock numerals, metal seams and rough masonry profiles are simplified at this scale.
 
-Build: `node content/worldgen/source/places/k6/k6s/dutch_reformed_church_springbok/models/generate-dutch-reformed-church-springbok.mjs`. Add `--check` to verify exact regeneration. 3549 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/k6/k6s/dutch_reformed_church_springbok/models/generate-dutch-reformed-church-springbok.mjs`. Add `--check` to verify exact regeneration. 3553 triangles; 6 materials; no embedded photographs.

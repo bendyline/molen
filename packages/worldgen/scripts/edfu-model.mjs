@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildEdfu, edfuCandidateId } from './edfu-temple-model.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const source = new URL(
@@ -63,10 +64,12 @@ function build(out, d) {
     r,
   );
 }
-export const buildEdfuSkyline = outward((o) => build(o, 0), { grade: -6, maxTriangles: 1000 }),
-  buildEdfuDistrict = outward((o) => build(o, 1), { grade: -6 }),
-  buildEdfuStreet = outward((o) => build(o, 2), { grade: -6 }),
-  buildEdfuCloseup = outward((o) => build(o, 3), { grade: -6 });
+export const buildEdfuSkyline = layered(
+    outward((o) => build(o, 0), { grade: -6, maxTriangles: 1000 }),
+  ),
+  buildEdfuDistrict = layered(outward((o) => build(o, 1), { grade: -6 })),
+  buildEdfuStreet = layered(outward((o) => build(o, 2), { grade: -6 })),
+  buildEdfuCloseup = layered(outward((o) => build(o, 3), { grade: -6 }));
 export const edfuStudy = {
   id: 'temple_of_edfu',
   key: 'temple_of_edfu',
@@ -76,7 +79,7 @@ export const edfuStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: outward((o) => build(o, 4), { grade: -6 }),
+  build: layered(outward((o) => build(o, 4), { grade: -6 })),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

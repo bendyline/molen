@@ -5,7 +5,7 @@ Retro ballpark on its SoDo block: a horseshoe of dark-green seat bands wrapping 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c23/a08_t_mobile_park_seattle/models/generate-t-mobile-park.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 22775 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 23312 triangles,
 9 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a08_t_mobile_park_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 

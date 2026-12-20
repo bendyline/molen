@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.carthage_amphitheatre",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-    "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae"
+    "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600"
   },
-  "sourceHash": "sha256:eb4b72ad3526238ed1f6fc179e6ede11305ff847ba29f45da02bcfa09a86155a",
-  "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:a02baf0471cc969a46143cb212698fd761de7730eaf5a33a171e01ea29c65c23",
+  "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
-      "bytes": 47004,
-      "gzipBytes": 12607,
-      "triangles": 575,
-      "cpuBytes": 42008,
-      "gpuBytes": 42008,
+      "hash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
+      "bytes": 67296,
+      "gzipBytes": 17027,
+      "triangles": 842,
+      "cpuBytes": 62292,
+      "gpuBytes": 62292,
       "errorMeters": 0.73,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8d2bcfc3b1094305ef6b8025763885a9c184bb8a82b05a3c3649ea4a1770c86a",
-      "bytes": 91312,
-      "gzipBytes": 22984,
-      "triangles": 1154,
-      "cpuBytes": 85116,
-      "gpuBytes": 85116,
+      "hash": "sha256:89e75ec67db771637e5a9462893de48625d2827bea7778d50cb031f98ac6b4c5",
+      "bytes": 120884,
+      "gzipBytes": 29721,
+      "triangles": 1544,
+      "cpuBytes": 114672,
+      "gpuBytes": 114672,
       "errorMeters": 0.28,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0ab3e83966783aecc93028e0cf5b5bbeebba14d42c0b003572f12267ee09ee8e",
-      "bytes": 155512,
-      "gzipBytes": 36339,
-      "triangles": 2003,
-      "cpuBytes": 149288,
-      "gpuBytes": 149288,
+      "hash": "sha256:1648812f71a7619f35f32b43abf3e8e8d5ee5cc181320e8e09a5b5b94bdba177",
+      "bytes": 194812,
+      "gzipBytes": 45053,
+      "triangles": 2522,
+      "cpuBytes": 188580,
+      "gpuBytes": 188580,
       "errorMeters": 0.1,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
-      "bytes": 179420,
-      "gzipBytes": 43125,
-      "triangles": 2345,
-      "cpuBytes": 173192,
-      "gpuBytes": 173192,
+      "hash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
+      "bytes": 223556,
+      "gzipBytes": 53671,
+      "triangles": 2932,
+      "cpuBytes": 217320,
+      "gpuBytes": 217320,
       "errorMeters": 0.038,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:197857d68204c5cf3e2a435c2423553f3ef90e7e12c2f8ed8bfbf8d789c1a09b",
+      "hash": "sha256:6217807c1568d016872e6e2fbb4bc6e6a2e08c54db5ed9eb3f1d57e2dc148b5b",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -134,8 +141,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -151,17 +166,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fc29e01768f849b2870852cecd30bf5c468b0ce6c687c64a0e3b67bd7daf26c3",
+      "hash": "sha256:083325f5223b0adf640ebc4aa1f47bf5173e94c3c632b4b478377ef57e0015e1",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -188,8 +203,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -205,17 +228,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0af2cd49abff1dcbffdadd239ed1303e4ed9163c3b2edb0e2376fab6a3f64e57",
+      "hash": "sha256:20905a6ef232c14f667642588d625ec852907b75af8c0338b3b845bcfa02e52d",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -242,8 +265,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -259,17 +290,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a98657e7c300412363c1473b46f6eba214404fec5c261466c9bc2038b9065bbb",
+      "hash": "sha256:865a331db32a2bf401b679e54b9847ff024a60e79056c375aea66c3f728b48de",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -296,8 +327,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -313,17 +352,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e1bbf336d20c36654803ed323617d7f24f0f1336f1a2a63f16b55736775e580a",
+      "hash": "sha256:6235e34b0bd53cf3d6e8e82ac2d8c232c50437f286e4c60a5d027b37f33f5ea2",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:8d2bcfc3b1094305ef6b8025763885a9c184bb8a82b05a3c3649ea4a1770c86a",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:89e75ec67db771637e5a9462893de48625d2827bea7778d50cb031f98ac6b4c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40190,
+        "triangles": 40586,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -350,8 +389,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -367,17 +414,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:13153ae0ee5e184982c31a4733f108be447e63de6d1b059041f911a4ca35561a",
+      "hash": "sha256:9a5b09fe5edd34970b32807256fa62498f68163cd9f515d5597184d2d5262270",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:8d2bcfc3b1094305ef6b8025763885a9c184bb8a82b05a3c3649ea4a1770c86a",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:89e75ec67db771637e5a9462893de48625d2827bea7778d50cb031f98ac6b4c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40190,
+        "triangles": 40586,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -404,8 +451,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -421,17 +476,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8fd1fb656c7b78301702cfb2c1038bcbacf7739083aa2c3cfddaf1a8e1e1f696",
+      "hash": "sha256:1035bfc4dcdf07616baa7a50e4c314f8496fd753e4d886d75c4d6cbe1f734790",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:8d2bcfc3b1094305ef6b8025763885a9c184bb8a82b05a3c3649ea4a1770c86a",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:89e75ec67db771637e5a9462893de48625d2827bea7778d50cb031f98ac6b4c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40190,
+        "triangles": 40586,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -458,8 +513,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -475,17 +538,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:08c732e2f94a9dd750622658b7904ce17a9f37ea6e5679e2ede10a618c44b140",
+      "hash": "sha256:31266ac68214591fb907261e895fae955a69d80f832b19d46a3cadda36a96531",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:8d2bcfc3b1094305ef6b8025763885a9c184bb8a82b05a3c3649ea4a1770c86a",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:89e75ec67db771637e5a9462893de48625d2827bea7778d50cb031f98ac6b4c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40190,
+        "triangles": 40586,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -512,8 +575,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -529,17 +600,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5ed641390a3bcb44294095f407c4b035b2ff4b2cb43e2906c2e0c25b3cf42a44",
+      "hash": "sha256:17bbcf7bedd6670d3d38d86e56adc851c75d3a773c5b69fcf61bfbaf6c245f47",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39611,
+        "triangles": 39884,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -566,8 +637,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -583,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:811bbd8c858818a54ae7ef103f64c53fd1719968a2cff0dcdcee83a945a71f75",
+      "hash": "sha256:13324e740b7f33045ed06c21ffb7a900ac374357548fea91d8a34b96ca6bed7d",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39611,
+        "triangles": 39884,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -620,8 +699,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -637,17 +724,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:22445094298fc48ae5f4f92cb7a1fb434c27ef8522153b3c702ba608d2d6696c",
+      "hash": "sha256:0b30d406db1d27cf96a4aa5d37c792d92816f57d82568b759b499c7545f6988a",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39611,
+        "triangles": 39884,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -674,8 +761,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -691,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:717840771c6bc17231d55f9e752c41a3d3f644de69c73b5b84d92bab7c99e8a2",
+      "hash": "sha256:19aa485feeca6fc07b0cad51c5e72388dcf801e2fc0986a3eae8b5e810efab66",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39611,
+        "triangles": 39884,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -728,8 +823,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -745,17 +848,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:13c71b6a151f6b8bb72454aa8a24bf53ddb902abf3a6de9f2709bf6b2a2faf83",
+      "hash": "sha256:94139112c0c60a8448894e11c9a7b9b8d75a472fbbab6f5a6502f342f868f0d8",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33371,
+        "triangles": 33644,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -782,8 +885,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -799,17 +910,17 @@
     },
     {
       "path": "medium-fi/northeast-approach-and-excavated-passage.png",
-      "hash": "sha256:9ca8b66f7996d13f722a4bb6e110c5001c70e7a38d637025a8f31a9b132cc849",
+      "hash": "sha256:f6f7cf73311dc38b6b292a5d383da46c0dc3a78c86219a50a59ea5d4d6d29838",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -836,8 +947,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -853,17 +972,17 @@
     },
     {
       "path": "medium-fi/retaining-wall-and-low-arena-remains.png",
-      "hash": "sha256:417d533784ca3551ec6aafd98fbae73c43807b68034e41ca439f70f572273184",
+      "hash": "sha256:ff134eb67d90cff9c445833cab57cd3bdb14d52555b9401d68ab9cf080a3c22e",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -890,8 +1009,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -907,17 +1034,17 @@
     },
     {
       "path": "medium-fi/central-openings-from-above.png",
-      "hash": "sha256:78e6b6ed4186b649b2d865892f8504130c8d4c340d408446f1f0b58c190d02a1",
+      "hash": "sha256:fba5c091bc5b31fdf5f0882d61945b71a01f91ee2db68e3257d086f6c2ca158a",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -944,8 +1071,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -961,17 +1096,17 @@
     },
     {
       "path": "medium-fi/whole-carthage-amphitheatre-skyline.png",
-      "hash": "sha256:fc7dc40797b65797487553d199aa036e8ae35f4016ffd89f98828bcd1ba0b80a",
+      "hash": "sha256:fc836e234496672fa86dd668c97a37558d2e231d379ae203fc76523238e6ce3e",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39611,
+        "triangles": 39884,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -998,8 +1133,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -1015,17 +1158,17 @@
     },
     {
       "path": "medium-fi/whole-carthage-amphitheatre-district.png",
-      "hash": "sha256:4421b3ed7eaee7f6edea842de361c41b30de6142e616f49453c0e93256381a86",
+      "hash": "sha256:fb342df849b1d6aacfe6e952f526cc020cc19ff1f3b2057e58bc2596a8c5b8de",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:8d2bcfc3b1094305ef6b8025763885a9c184bb8a82b05a3c3649ea4a1770c86a",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:89e75ec67db771637e5a9462893de48625d2827bea7778d50cb031f98ac6b4c5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40190,
+        "triangles": 40586,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -1052,8 +1195,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -1069,17 +1220,17 @@
     },
     {
       "path": "medium-fi/whole-carthage-amphitheatre-street.png",
-      "hash": "sha256:32354dc6a2255dcdd776ec6aec52f8c8e71b75a9982956625e119466b3116287",
+      "hash": "sha256:fb36ecbfb8d80caf5262ae68431a06676ba80c678c088473ef14688767f4f406",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:0ab3e83966783aecc93028e0cf5b5bbeebba14d42c0b003572f12267ee09ee8e",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:1648812f71a7619f35f32b43abf3e8e8d5ee5cc181320e8e09a5b5b94bdba177",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41039,
+        "triangles": 41564,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -1106,8 +1257,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -1123,17 +1282,17 @@
     },
     {
       "path": "medium-fi/whole-carthage-amphitheatre-closeup.png",
-      "hash": "sha256:a6102d82fabf02d80848581f9a9eae987f9837551f6b415b924728ed0056d966",
+      "hash": "sha256:2f86a128dc510c924cb4a085801bc4b31ed5ebe223102a77d25c828a9ee2d9f0",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -1160,8 +1319,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -1177,17 +1344,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9fcf7dea06ff2c4a9b02702ef31e9a4e257cb731123fa9f8d7424f3d2ea93fce",
+      "hash": "sha256:98b65cb01fcff2f42627b226f3cf4d93c160eea290f1643099c383710a162859",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:29693569b6f5d2472cc4dca38ebe6cd9d6c84eaa1ca46b009bd8852492d30a45",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:3c982da02225610c243fe61f31d344a6076fb9fd036935311a3e69e2ad3ff491",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39611,
+        "triangles": 39884,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -1214,8 +1381,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -1231,17 +1406,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:13153ae0ee5e184982c31a4733f108be447e63de6d1b059041f911a4ca35561a",
+      "hash": "sha256:9a5b09fe5edd34970b32807256fa62498f68163cd9f515d5597184d2d5262270",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:8d2bcfc3b1094305ef6b8025763885a9c184bb8a82b05a3c3649ea4a1770c86a",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:89e75ec67db771637e5a9462893de48625d2827bea7778d50cb031f98ac6b4c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40190,
+        "triangles": 40586,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -1268,8 +1443,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -1285,17 +1468,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9ba1f3f6263596d9670744008b3aaba24fbb65b1b52cc0fd362f8a8b6c534335",
+      "hash": "sha256:2da7619b0e1915f9eccaa109bcb1dc2455b1b29cae512cc9f80fcca3f604144d",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:0ab3e83966783aecc93028e0cf5b5bbeebba14d42c0b003572f12267ee09ee8e",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:1648812f71a7619f35f32b43abf3e8e8d5ee5cc181320e8e09a5b5b94bdba177",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41039,
+        "triangles": 41564,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -1322,8 +1505,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,
@@ -1339,17 +1530,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4a57cc6016bcbfd1bbe39ccfafb1a3f1c152e0a0e9158cc7a4c240ee76c51e55",
+      "hash": "sha256:85ad35a2cb470c17b7565c431087915538e0a649b7022b4e400541dc45c353bc",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_amphitheatre",
-        "runtimeHash": "sha256:ca36cee1310503f16df6a7ac30f7b3971ff7b625cd7d1b25448ef05ad23062ae",
-        "lodHash": "sha256:5be5a79196f68ccfacf586c593138f79437dc3af939c221cc0c473869732140b",
+        "runtimeHash": "sha256:1a438ccf8b9123e219049cd89a2d384c752640bd19b1115de6acd0200bd25600",
+        "lodHash": "sha256:fba89c31b60a720e5150e71840097a8a1cb5c716de3f54231c156aa3bb14e744",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41381,
+        "triangles": 41974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_amphitheatre/terrain-review.terrain.json",
@@ -1376,8 +1567,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          9.3126,
+          -0.1021,
+          -8.3868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 3,

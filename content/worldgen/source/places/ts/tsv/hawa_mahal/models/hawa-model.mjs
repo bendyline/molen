@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const controlsBytes = readFileSync(new URL('../layout.json', import.meta.url));
 if (
@@ -617,7 +618,8 @@ function rear(o, c) {
     balustrade(o, c, [r.x0, r.z], [r.x1, r.z], hi + 0.22, 1.0);
     void F;
   }
-  box(o, c, r.x0, r.backZ, r.x1, r.backZ + 0.15, lo, hi, 'wall', C.wall);
+  // The gallery's yellow back wall stands 3 cm before the pink street range behind it.
+  box(o, c, r.x0, r.backZ - 0.03, r.x1, r.backZ + 0.15, lo, hi, 'wall', C.wall);
   // Two upper rear pink galleries retreat with the street crown.
   for (const row of a.rows.slice(3)) {
     const y = a.floorY + row.y,
@@ -965,7 +967,7 @@ export function buildHawaLevel(output, level = 'master') {
   exterior(o, c);
   entry(o, c);
 }
-export const buildHawaSkyline = outward((o) => buildHawaLevel(o, 'skyline'), { grade: -2, maxTriangles: 1000 }),
-  buildHawaDistrict = outward((o) => buildHawaLevel(o, 'district'), { grade: -2, maxTriangles: 4000 }),
-  buildHawaStreet = outward((o) => buildHawaLevel(o, 'street'), { grade: -2 }),
-  buildHawaCloseup = outward((o) => buildHawaLevel(o, 'closeup'), { grade: -2 });
+export const buildHawaSkyline = layered(outward((o) => buildHawaLevel(o, 'skyline'), { grade: -2, maxTriangles: 1000 })),
+  buildHawaDistrict = layered(outward((o) => buildHawaLevel(o, 'district'), { grade: -2, maxTriangles: 4000 })),
+  buildHawaStreet = layered(outward((o) => buildHawaLevel(o, 'street'), { grade: -2 })),
+  buildHawaCloseup = layered(outward((o) => buildHawaLevel(o, 'closeup'), { grade: -2 }));

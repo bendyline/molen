@@ -16,7 +16,7 @@ Two shared256-square material graphs, metric UVs and linear tints. Nine domes, t
 
 ## Model and axes
 
-48,174 triangles; 144,522 vertices; 4 material groups; 5,783,896 bytes. Native bounds: -98.962, -1.076, -80.701 to 49.922, 43.644, 121.131. Source hash: `sha256:08f8b4fec97752598eccad92b322e17b3bcc39d912f04192ae645bf2991bcdca`.
+48,203 triangles; 144,609 vertices; 4 material groups; 5,787,376 bytes. Native bounds: -98.962, -1.076, -80.701 to 49.922, 43.644, 121.131. Source hash: `sha256:b4ca877f6b2f91184f3d60ca79eec77f16c21364c3ac4cf67e2e76147ccc4e49`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:7ffd799451f8b5541d7a24667178edd2171dc163f4fd6514ee203e5da483a2d7",
   "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0268cf9c76982d3aad76578729f6a4dcb84420e90e8a331c2a3072ad44189543",
+      "hash": "sha256:742a7246ed78b9425f355f46829be84e5e94d152a1b925dd3ac3687a7aed5d19",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:85e2b745167210533944a09d405af3089bdec3e5416bdb93943ff32dc2d2de58",
+      "hash": "sha256:ffd44a82e4a3fffc30db1862698796f33026eb1243d9349999b9bb5da4e9cb38",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -174,7 +181,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ad0b86013126f3c3afefa77269cfaa5945d91c6ae5a5a84bf440ef709ea0e7ad",
+      "hash": "sha256:48daca2b651cc9a8aea21666d4283372c353d615d7005ffb1c712823aea18292",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -234,7 +241,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -284,7 +291,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3bcc23b90cb07cc7e3d2f31fad4dd639a782b81d9b339dd0611987de8fffd9e5",
+      "hash": "sha256:5bdd1bac7a419e51d9cb085935dbaa881f4afe8ffa839133f1423a75bdb1ff6a",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -294,7 +301,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:465a716b7b43cb0fba6f2666c647cc3deedbb4c819b78ee54cf96edbab7cbb0b",
+      "hash": "sha256:72737c61425807bb3586662c696f956493599b11a2bebab72b26c5d77a1cc474",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -354,7 +361,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -404,7 +411,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5e2d44e96f491e7d16b44d802849191169a6f2c8e14277ae6edde6cd2c165214",
+      "hash": "sha256:5b9eb35025101320f50bd7ff954f8092cb96a03235837fa7156684b8aadfa2ca",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -414,7 +421,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -464,7 +471,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1c65e009e396f5c7b43028ed826344110d745268b59481d233b06f61df086c2f",
+      "hash": "sha256:fdb69f2243524e71aec04957e71e1e82c72f5fc2f19fe20d8a088bf886bf039a",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -474,7 +481,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -524,7 +531,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:af6198074c2f8ba58eb27742108b824dfcb72a5f31d66627aa2fffaaa0c92f8e",
+      "hash": "sha256:aaf8675be9f50450aba37f7c767bae6ae822ef233af1962f1f191bf2ed2ad850",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -534,7 +541,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cf278c849ff57fc11781f0ed1582979bfc7a350fe610d0ce1d5dad23eac94793",
+      "hash": "sha256:4c1e96f6f8e32b0a59146aa0100e70ba3a89865f7d3ef2d1172fd092e80c0f43",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -594,7 +601,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -644,7 +651,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9734103836e44b21052a848bae98f0489129579e2a06c9757bcacf79fc22120c",
+      "hash": "sha256:ee41f9d5e99acdf1bd34dc289201ed346d0b161314c513bcc12ff391d129c70b",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -654,7 +661,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -704,7 +711,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bf73aa945b7c15ad9487fe4f6144b8681b59a10b2a6e11723ca546181660f14a",
+      "hash": "sha256:48905cefbd2dc2b0f45c5bbdbd25306367b520d584097fdfc260bbe890889ea0",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -714,7 +721,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -764,7 +771,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:827bbe5a8d22404f741368f28545760d45cc13ec6ddca2f6de49a1ca43867a07",
+      "hash": "sha256:190f8651eb5101c7266f573f0aa6e28dffdc9e47e4c2128de446dc5da882228a",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -774,7 +781,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d682995d0a95bcbcd5f240e894a4f76b96b0cd59c064b722c16455a3bb76ce8e",
+      "hash": "sha256:4536ed296128561b27d0aebe7fcb4e3e212242bd6d688b6647f844eb457492f8",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -834,7 +841,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8189,
+        "triangles": 8175,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -884,7 +891,7 @@
     },
     {
       "path": "medium-fi/rock-ledge-in-context.png",
-      "hash": "sha256:b675641a6e6fad32670c0eee7176f6dfe9ab9eb0e39aec60dbc535107239a6e2",
+      "hash": "sha256:19166da22b02b1fae7d5f94baa5d3c0859acf4ba3e8217ed0911b80594a3ea1d",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -894,7 +901,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -944,7 +951,7 @@
     },
     {
       "path": "medium-fi/accessible-limestone-face.png",
-      "hash": "sha256:dc2fd2f372e1df1893f3aa187dd05fddeb0ab8e3b1a2f826d1294dded2ea1f96",
+      "hash": "sha256:dc44d7f7b319537d337d4e51e87991f0ac4ca74b14952b1b5ac8c638c607d3e2",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -954,7 +961,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
     },
     {
       "path": "medium-fi/slope-and-upper-bench.png",
-      "hash": "sha256:e86371cda468f54e31c9937d4fad4e21f722db62a2db59625b922a8c65323f6a",
+      "hash": "sha256:b6d4d364a3cdecc04e8b518eec6fc8653c5ac5a87b5ff22b5c88b682753853b2",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -1014,7 +1021,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ac8af7a12e9c0f393e6faa6c00aa3cf8914163680713178e957d840145102002",
+      "hash": "sha256:82c42f1cc9848fe9cadc9e96eab6a0fae5b28b4048500811dea16e1ee1014bf1",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -1074,7 +1081,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5e2d44e96f491e7d16b44d802849191169a6f2c8e14277ae6edde6cd2c165214",
+      "hash": "sha256:5b9eb35025101320f50bd7ff954f8092cb96a03235837fa7156684b8aadfa2ca",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -1134,7 +1141,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14429,
+        "triangles": 14415,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:59aae6389f45943d2ffefbae73c7a5ee109912430efbc580dca21dca9c09c60f",
+      "hash": "sha256:86e2f91ccda3db631eceb5e8f10a2c9b03a7891982be1fd7783a4bae5e1dbf33",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -1194,7 +1201,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fb6e7c315d8989ced93b57f6d54c84ce8dabe430a8eada32893fb775370a841b",
+      "hash": "sha256:13e7823af501e83787b61d2e8a467b3f2c5d515ecbe5524dd47a0d2cb264e1b2",
       "state": {
         "assetId": "molen.worldgen.structure.crocifisso_rock_church_pantalica",
         "runtimeHash": "sha256:3dc5859a2e37def189b1755ad8e9a62f20298dabe0a39d4e1bfd059d73da249d",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14527,
+        "triangles": 14513,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/crocifisso_rock_church_pantalica/terrain-review.terrain.json",

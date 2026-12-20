@@ -1,4 +1,5 @@
 /** Budgeted Lusail vessel and roof tiers; detailed source master stays separate. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, cross, loft, normalFor, normalize, radialRing } from './authored-structure-mesh.mjs';
@@ -365,7 +366,21 @@ function build(destination, d) {
     }
   }
 }
-export const buildLusailSkyline = (o) => build(o, 0);
-export const buildLusailDistrict = (o) => build(o, 1);
-export const buildLusailStreet = (o) => build(o, 2);
-export const buildLusailCloseup = (o) => build(o, 3);
+export const buildLusailSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 });
+export const buildLusailDistrict = outward((o) => build(o, 1), {
+  grade: -2,
+  open: ['membrane'],
+  maxTriangles: 4000,
+});
+export const buildLusailStreet = outward((o) => build(o, 2), {
+  grade: -2,
+  open: ['membrane'],
+  maxTriangles: 16000,
+  dropUnseen: true,
+});
+export const buildLusailCloseup = outward((o) => build(o, 3), {
+  grade: -2,
+  open: ['membrane'],
+  maxTriangles: 64000,
+  dropUnseen: true,
+});

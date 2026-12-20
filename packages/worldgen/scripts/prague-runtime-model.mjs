@@ -2,8 +2,12 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['carved'];
 
 const map = JSON.parse(
   readFileSync(
@@ -1433,17 +1437,26 @@ function buildReviewed(o, detail) {
   defences(o);
   daliborka(o, detail);
 }
-export const buildPragueReviewedMaster = outward((o) => buildReviewed(o, 'closeup'), {
-  grade: -29,
-});
-export const buildPragueReviewedCloseup = outward((o) => buildReviewed(o, 'closeup'), {
-  grade: -29,
-  maxTriangles: 64000,
-});
-export const buildPragueReviewedStreet = outward((o) => buildReviewed(o, 'street'), {
-  grade: -29,
-  maxTriangles: 16000,
-});
+export const buildPragueReviewedMaster = layered(
+  outward((o) => buildReviewed(o, 'closeup'), {
+    grade: -29,
+  }),
+  { over: LAYERS },
+);
+export const buildPragueReviewedCloseup = layered(
+  outward((o) => buildReviewed(o, 'closeup'), {
+    grade: -29,
+    maxTriangles: 64000,
+  }),
+  { over: LAYERS },
+);
+export const buildPragueReviewedStreet = layered(
+  outward((o) => buildReviewed(o, 'street'), {
+    grade: -29,
+    maxTriangles: 16000,
+  }),
+  { over: LAYERS },
+);
 
 function skyGeometry(out) {
   const o = grounded({ ...out, detail: 'skyline' }, 'skyline', (x, _z) =>
@@ -1538,33 +1551,39 @@ function districtGeometry(out) {
   daliborka(out, 'district');
 }
 
-export const buildPragueReviewedDistrict = outward((o) => districtGeometry(o), {
-  grade: -29,
-  maxTriangles: 4000,
-});
-export const buildPragueReviewedSkyline = outward(
-  function buildPragueReviewedSkyline(out) {
-    const o = Object.fromEntries(
-      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
-        k,
-        (s, r, p, n, u, c) =>
-          n[1] < -0.9
-            ? undefined
-            : out[k](
-                s,
-                r,
-                p,
-                n,
-                u,
-                (s === 'plaster' && n[1] > 0.9 ? tiles : c).map(
-                  (v, i) => v * (means[s === 'plaster' && n[1] > 0.9 ? 'tile' : s]?.[i] ?? 1),
+export const buildPragueReviewedDistrict = layered(
+  outward((o) => districtGeometry(o), {
+    grade: -29,
+    maxTriangles: 4000,
+  }),
+  { over: LAYERS },
+);
+export const buildPragueReviewedSkyline = layered(
+  outward(
+    function buildPragueReviewedSkyline(out) {
+      const o = Object.fromEntries(
+        ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
+          k,
+          (s, r, p, n, u, c) =>
+            n[1] < -0.9
+              ? undefined
+              : out[k](
+                  s,
+                  r,
+                  p,
+                  n,
+                  u,
+                  (s === 'plaster' && n[1] > 0.9 ? tiles : c).map(
+                    (v, i) => v * (means[s === 'plaster' && n[1] > 0.9 ? 'tile' : s]?.[i] ?? 1),
+                  ),
                 ),
-              ),
-      ]),
-    );
-    skyGeometry(o);
-  },
-  { grade: -29, maxTriangles: 1000 },
+        ]),
+      );
+      skyGeometry(o);
+    },
+    { grade: -29, maxTriangles: 1000 },
+  ),
+  { over: LAYERS },
 );
 
 export const pragueReviewedParts = {

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.al_alam_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.al_alam_palace",
-    "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989"
+    "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789"
   },
-  "sourceHash": "sha256:ace91fa78b645cf3fd2b3c89c54838e44e504b24f10e59f1c1481559fd7c2e22",
-  "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a3628ea6b904b55e206e4acac19d07c27a10f5da7a7f8fdc3f31b2c7853c2fa1",
+  "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
-      "bytes": 79212,
-      "gzipBytes": 20942,
-      "triangles": 842,
-      "cpuBytes": 71760,
-      "gpuBytes": 71760,
+      "hash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
+      "bytes": 90836,
+      "gzipBytes": 23438,
+      "triangles": 997,
+      "cpuBytes": 83384,
+      "gpuBytes": 83384,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5bc85c2ee4cebb7d7d2cda4a52fc88822ba51f8532f9caebb43753736d8310e4",
-      "bytes": 183348,
-      "gzipBytes": 47200,
-      "triangles": 2146,
-      "cpuBytes": 175848,
-      "gpuBytes": 175848,
+      "hash": "sha256:5cdb6c0a8888050ed6f165705555df6626cee4ee22425f558fff1d908f906ef2",
+      "bytes": 246212,
+      "gzipBytes": 60033,
+      "triangles": 2957,
+      "cpuBytes": 238712,
+      "gpuBytes": 238712,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3f130050876adeaa9286751bdd2424de51babf2d083aae45234085271d39350f",
-      "bytes": 391676,
-      "gzipBytes": 115895,
-      "triangles": 4766,
-      "cpuBytes": 384168,
-      "gpuBytes": 384168,
+      "hash": "sha256:a200b074c94af92610b30a1b0edd339461ab0ab1493b479c3b8f2ef6a2e3e1a0",
+      "bytes": 515932,
+      "gzipBytes": 149118,
+      "triangles": 6363,
+      "cpuBytes": 508412,
+      "gpuBytes": 508412,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
-      "bytes": 431580,
-      "gzipBytes": 125104,
-      "triangles": 5188,
-      "cpuBytes": 424068,
-      "gpuBytes": 424068,
+      "hash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
+      "bytes": 557468,
+      "gzipBytes": 160100,
+      "triangles": 6805,
+      "cpuBytes": 549944,
+      "gpuBytes": 549944,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e66f1f5d972c81778fa296d494138b13857b835b7efc64c6fd867cd8b4959b0c",
+      "hash": "sha256:d0a00880583871f95bf123f8d2d5163c1aef51934b71ace901edacf978201ff2",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:539679a6f934b98461dafb2712d5041f4e0abcbca09a309740a9fc8fd92c1b8e",
+      "hash": "sha256:5f9ba51de7b199026971667130e0538d63cb55c2ba9e6fcc9b308aa6f9b1c84a",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:37eb617d13d1e90fe896631da44a9bbc5cdccfda93983aac9859990a458b27f4",
+      "hash": "sha256:b95adce027bbc55d3e1910c61e23917b937aab52aca2fd98024912ca2d0ac58e",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9deec50b51d3e6cd7c3ec3a3b6d123deb8f9621ce8b416e82cd6fb24ddd43bb1",
+      "hash": "sha256:261b92c64dae4189c292e28256df0a6579796d276326706681614cf2124049ce",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:dec190e82aa153511e18ead6ac4b67392797a806865324a6e12d1f55326f971a",
+      "hash": "sha256:d27d2d5e8699b9f319b9eec605b9e5711b0d2a6c1b75c30d6dd417eb4f34d61c",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:5bc85c2ee4cebb7d7d2cda4a52fc88822ba51f8532f9caebb43753736d8310e4",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:5cdb6c0a8888050ed6f165705555df6626cee4ee22425f558fff1d908f906ef2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 66188,
+        "triangles": 66999,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2c24c3f55de2f17608c4756cd4b38cca74ed86d88fd719e8e4f9ada4a7de1d42",
+      "hash": "sha256:d5712df8a410d22e6121e797938d173464caa17ceee963f2cb94731755275ce1",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:5bc85c2ee4cebb7d7d2cda4a52fc88822ba51f8532f9caebb43753736d8310e4",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:5cdb6c0a8888050ed6f165705555df6626cee4ee22425f558fff1d908f906ef2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66188,
+        "triangles": 66999,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7aa1c744c4690656c819eee4d0babff33e5667c184a3a1d89963ab309068014a",
+      "hash": "sha256:757dd46cba19dccfefaff61787d5fd3615e159cfc485d7b80ee02e6a4defa5c6",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:5bc85c2ee4cebb7d7d2cda4a52fc88822ba51f8532f9caebb43753736d8310e4",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:5cdb6c0a8888050ed6f165705555df6626cee4ee22425f558fff1d908f906ef2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 66188,
+        "triangles": 66999,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8effc5a03881bde15ce880aa3a3c32eb416b7615b2f3a28055c72b8ba1238ca6",
+      "hash": "sha256:1ba2c4ba98a9415baa4e6db239b54f2909602704d4fd20ddc3205533021392af",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:5bc85c2ee4cebb7d7d2cda4a52fc88822ba51f8532f9caebb43753736d8310e4",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:5cdb6c0a8888050ed6f165705555df6626cee4ee22425f558fff1d908f906ef2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66188,
+        "triangles": 66999,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:205938b5770129820d4e2884b55374c782966ab53a4649a887df96ca1fb03dc5",
+      "hash": "sha256:04609124eb6c83148df04ff664157cf29ae668f990c987a70729dd48caf57126",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 64884,
+        "triangles": 65039,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:101cd8bae15937416073ad72304e9a8fdc6e4007321d8dd26db77599874a3675",
+      "hash": "sha256:3c155011d01b9185aab5bb3b0b02ecb24f1804ad8df80c67616e2a69f77cb6e3",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64884,
+        "triangles": 65039,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cce3a564bb7617720283940fd343fe40fdff529b27bcf390416751f7b0ef1cdc",
+      "hash": "sha256:ba7adac4ab9ce14c821e218abc65e34d485b87afd3b45c9192dc2c1e95bec6ea",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 64884,
+        "triangles": 65039,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:185110ec17d8ad0d9b8e60be2bcf05622e9ce69582ab42c1431657d0dca65e3b",
+      "hash": "sha256:da4f9a0899ba1887c5709f197506c495fa956e0b07ff0cab150c242685028855",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64884,
+        "triangles": 65039,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:afe1d5218adf5d07414c71bfdb074edf18a4fc5ed55910d8b89c5eb8bc411902",
+      "hash": "sha256:0875770500021a65a6f4e04e5db99cb470ed1eb5c79eec678b2fabd85451ad74",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 58644,
+        "triangles": 58799,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ceremonial-boulevard-palace-front.png",
-      "hash": "sha256:e08f22b0dc9b2cf32e9772e38abaf6c9b19bbcac2bed5419fa29060149c30881",
+      "hash": "sha256:873dacd8d535ab31c95181b7587bc6a719e0a8f3f3ffaa9391009eb08dc147d2",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gold-and-blue-flared-colonnade.png",
-      "hash": "sha256:f974d8ec5abdd56fcabfd21b1b83d349f527078e36ca1b249c285743d657bf8e",
+      "hash": "sha256:50eafdd6c71e971db84b57e8b3635d435a53d8f4249c0f606a944959a402e459",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-wing-and-central-pavilion.png",
-      "hash": "sha256:ec9f7181ab58336c7d9d25189a6f92a4ff66c11d5be2416c10f3d86ffb1707d8",
+      "hash": "sha256:f5d02d8afbb8542042902bdaa0aae77e536483a8082ff32f1a0a3268ab63e673",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-wing-and-flat-roof.png",
-      "hash": "sha256:7b519fe43b1e489306d966d7c7a7186990aee9d5390a493537f71a24b591449c",
+      "hash": "sha256:4d5d29018f29dac87086510b8476778a8e9d224620ad3ac4baa24731beb6be83",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/al-alam-palace-skyline.png",
-      "hash": "sha256:cf02f6f4d478d3643b7d723af4d2af99375db19f80ff9de4bc35b06001186dcb",
+      "hash": "sha256:bea103dd6786ae029f2f4f8d6b085a6be02bb064d588918115178480b1ddb1ba",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64884,
+        "triangles": 65039,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/al-alam-palace-district.png",
-      "hash": "sha256:1e8a85dd6344548a3ece00885a7fdc9f51873852e530105d1de23a4bbac3cf1b",
+      "hash": "sha256:083b3402fb73b2cecba0232ffb362fa2c0623a6a03c2bc6158b87132804f3ded",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:5bc85c2ee4cebb7d7d2cda4a52fc88822ba51f8532f9caebb43753736d8310e4",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:5cdb6c0a8888050ed6f165705555df6626cee4ee22425f558fff1d908f906ef2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66188,
+        "triangles": 66999,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/al-alam-palace-street.png",
-      "hash": "sha256:d8c0f525d524af6a402322c712b312a929233984cc6f51b8e45b28a58a289528",
+      "hash": "sha256:65286e858668b2e1f053d5bb237d88be9fa44d9bb0ede50daa19559c5bf46ef8",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:3f130050876adeaa9286751bdd2424de51babf2d083aae45234085271d39350f",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:a200b074c94af92610b30a1b0edd339461ab0ab1493b479c3b8f2ef6a2e3e1a0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68808,
+        "triangles": 70405,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/al-alam-palace-closeup.png",
-      "hash": "sha256:b8bb0cbedc1b827b79668ad7226ddfc9a6e7d98d7adf4a5650408735eec29edc",
+      "hash": "sha256:5d47dffaafd552dc6c1fcdf4a93a08482ee2a463b2025b03bb5021a7589bf166",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fb534411156252b933b5dcafea5864342352e3ae492f2b40f91db77a030d90d1",
+      "hash": "sha256:0970f442272694d6656b4324cb267e883dfa789d613fe8e982338c5f81d665f0",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:9b18137f5850dfc2d0876c28b35157aef7e9950309adf58e7b451da32d46c63b",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:59b30cb72e8217a56c3f7cf41117bad4096abdd938249d793cb594393feb5c9e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64884,
+        "triangles": 65039,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2c24c3f55de2f17608c4756cd4b38cca74ed86d88fd719e8e4f9ada4a7de1d42",
+      "hash": "sha256:d5712df8a410d22e6121e797938d173464caa17ceee963f2cb94731755275ce1",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:5bc85c2ee4cebb7d7d2cda4a52fc88822ba51f8532f9caebb43753736d8310e4",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:5cdb6c0a8888050ed6f165705555df6626cee4ee22425f558fff1d908f906ef2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66188,
+        "triangles": 66999,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c97c2704546650917bab74922723197eb59dc020acb32488e4d80d034b5ce164",
+      "hash": "sha256:f844bebfabfbb05a08383acc4f3e6cb88ffb1a5bec2d8f06ccc5064ed171689f",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:3f130050876adeaa9286751bdd2424de51babf2d083aae45234085271d39350f",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:a200b074c94af92610b30a1b0edd339461ab0ab1493b479c3b8f2ef6a2e3e1a0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68808,
+        "triangles": 70405,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1371,22 +1378,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7f63fb78120f1c4c85f44f3114cd7fd2f7a254bb2d43cef5b0412b20b1e39636",
+      "hash": "sha256:e45f9b8ecf21fa5978a61ad6b2c7a97303cbceee3b655ed45dec30435c9cbe1a",
       "state": {
         "assetId": "molen.worldgen.structure.al_alam_palace",
-        "runtimeHash": "sha256:171094337cb9015499b008a9b41e033b71fd3fe2ffcaf2e11879f77c94b7b989",
-        "lodHash": "sha256:c5c432624ad5cc43383eccb69b40d0947e37317ac0c3ae3a112b911160a27901",
+        "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+        "lodHash": "sha256:31bfaf401c17729b64889b3ac57e744ac65897f3a6cb8873978b5bae72ee72db",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69230,
+        "triangles": 70847,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_alam_palace/terrain-review.terrain.json",
@@ -1424,7 +1431,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.88,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

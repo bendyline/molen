@@ -13,4 +13,4 @@ Train shed span and length follow the architectural survey. Relative vertical da
 
 Only the standing shared building and its attached shed and street canopy are represented. Train service equipment, office interiors and nearby detached transit structures are outside scope.
 
-Build: `node content/worldgen/source/places/6g/6gy/museum_of_the_portuguese_language/models/generate-museum-of-the-portuguese-language.mjs`. Add `--check` to verify exact regeneration. 19288 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6g/6gy/museum_of_the_portuguese_language/models/generate-museum-of-the-portuguese-language.mjs`. Add `--check` to verify exact regeneration. 19312 triangles; 6 materials; no embedded photographs.

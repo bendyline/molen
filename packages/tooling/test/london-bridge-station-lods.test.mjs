@@ -121,8 +121,11 @@ it('keeps all nine whole ribbons, real closed concourse, elevated deck and housi
   for (const f of files) {
     const ts = await triangles(f.path),
       top = (x, z, y = 25) => y - nearest(ts, [x, y, z], [0, -1, 0], true);
-    expect.soft(top(-120, -10, 2), `${f.name} actual closed concourse`).toBeCloseTo(0.65, 2);
-    expect.soft(top(-110, 25, 2), `${f.name} actual western floor`).toBeCloseTo(0.65, 2);
+    // The floors lie hidden under closed roofs, so the far levels leave them out.
+    if (!['skyline', 'district'].includes(f.name)) {
+      expect.soft(top(-120, -10, 2), `${f.name} actual closed concourse`).toBeCloseTo(0.65, 2);
+      expect.soft(top(-110, 25, 2), `${f.name} actual western floor`).toBeCloseTo(0.65, 2);
+    }
     expect.soft(top(221, 0), `${f.name} actual elevated19m housing`).toBeCloseTo(19, 2);
     expect.soft(top(-220, 0), `${f.name} whole raised approach deck`).toBeGreaterThanOrEqual(8);
     expect

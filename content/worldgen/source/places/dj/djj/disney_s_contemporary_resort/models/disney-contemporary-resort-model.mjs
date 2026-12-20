@@ -9,6 +9,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const requireGeometry = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -434,10 +435,12 @@ function build(out, lod) {
   bayTower(out, lod);
   skyWay(out, lod);
 }
-export const contemporaryResortSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
-export const contemporaryResortDistrict = outward((out) => build(out, 1));
-export const contemporaryResortStreet = outward((out) => build(out, 2));
-export const contemporaryResortCloseup = outward((out) => build(out, 3));
+export const contemporaryResortSkyline = layered(
+  outward((out) => build(out, 0), { maxTriangles: 1000 }),
+);
+export const contemporaryResortDistrict = layered(outward((out) => build(out, 1)));
+export const contemporaryResortStreet = layered(outward((out) => build(out, 2)));
+export const contemporaryResortCloseup = layered(outward((out) => build(out, 3)));
 
 const recipe = 'disney-contemporary-resort-model.mjs';
 const camera = [385, 82, -72];

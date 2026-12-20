@@ -1,5 +1,6 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const controls = {
   portals: [
     [
@@ -1584,7 +1585,7 @@ export function buildDamLevel(o, level = 'master') {
   crestRail(o, c);
   roofLetter(o, c);
 }
-export const buildDamSkyline = outward((o) => buildDamLevel(o, 'skyline'), { ground: ['road', 'rock', 'terrace'], grade: -122, maxTriangles: 1000 });
-export const buildDamDistrict = outward((o) => buildDamLevel(o, 'district'), { ground: ['road', 'rock', 'terrace'], grade: -122 });
-export const buildDamStreet = outward((o) => buildDamLevel(o, 'street'), { ground: ['road', 'rock', 'terrace'], grade: -122 });
-export const buildDamCloseup = outward((o) => buildDamLevel(o, 'closeup'), { ground: ['road', 'rock', 'terrace'], grade: -122 });
+export const buildDamSkyline = layered(outward((o) => buildDamLevel(o, 'skyline'), { ground: ['road', 'rock', 'terrace'], grade: -122, maxTriangles: 1000 }));
+export const buildDamDistrict = layered(outward((o) => buildDamLevel(o, 'district'), { ground: ['road', 'rock', 'terrace'], grade: -122 }));
+export const buildDamStreet = layered(outward((o) => buildDamLevel(o, 'street'), { ground: ['road', 'rock', 'terrace'], grade: -122 }));
+export const buildDamCloseup = layered(outward((o) => buildDamLevel(o, 'closeup'), { ground: ['road', 'rock', 'terrace'], grade: -122 }));

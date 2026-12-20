@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.iraj_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.iraj_castle",
-    "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd"
+    "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704"
   },
-  "sourceHash": "sha256:1fe82bad8a4bc71b3bae89aeeffb88225c8e66569ef43d7b0b8b540ff53ac4c9",
-  "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:d4b3668314187c196deb5828f2766179aec8f0aa7eb02d66e85b918e53f5cdac",
+  "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
-      "bytes": 72608,
-      "gzipBytes": 30176,
-      "triangles": 844,
-      "cpuBytes": 68712,
-      "gpuBytes": 68712,
+      "hash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
+      "bytes": 84776,
+      "gzipBytes": 33894,
+      "triangles": 1000,
+      "cpuBytes": 80880,
+      "gpuBytes": 80880,
       "errorMeters": 2.2,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:457287d5a2c8985f784f344e2fd5ff44c75ac09687067e69f0b2b06f26c4925f",
-      "bytes": 239844,
-      "gzipBytes": 107262,
-      "triangles": 2936,
-      "cpuBytes": 235920,
-      "gpuBytes": 235920,
+      "hash": "sha256:746c98d4d023bf24218c48b6eaa2f8ac7f0d0811928083c4241618285d4b6b25",
+      "bytes": 322840,
+      "gzipBytes": 134592,
+      "triangles": 4000,
+      "cpuBytes": 318912,
+      "gpuBytes": 318912,
       "errorMeters": 0.9,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c1d697c38fb3524ddf58b801ac59d1b12bb5203971f12a04875417bb5e308860",
-      "bytes": 541772,
-      "gzipBytes": 240942,
-      "triangles": 6714,
-      "cpuBytes": 536652,
-      "gpuBytes": 536652,
+      "hash": "sha256:3b3ade48c731d697c4325aa71369fe2350e04f69383f302191fd10398d9c6835",
+      "bytes": 872880,
+      "gzipBytes": 387171,
+      "triangles": 10855,
+      "cpuBytes": 867752,
+      "gpuBytes": 867752,
       "errorMeters": 0.36,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
-      "bytes": 1092996,
-      "gzipBytes": 483606,
-      "triangles": 13658,
-      "cpuBytes": 1087860,
-      "gpuBytes": 1087860,
+      "hash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
+      "bytes": 1757828,
+      "gzipBytes": 823495,
+      "triangles": 21997,
+      "cpuBytes": 1752668,
+      "gpuBytes": 1752668,
       "errorMeters": 0.12,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3b8b8505a7d88f38a714f0470105da1c44fc4d05565c32efc26815e31381f04e",
+      "hash": "sha256:11fec46d4ef8ed40c7dfb818ae4e26596dff246b300ae229d59f92c34ef841d4",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bbe57351c755358628ad391b72d15439b7e7a61254bcd3dfae1a57fbdcb51c40",
+      "hash": "sha256:6fd9e7539308376e23651e98dc84241c776948b131ef6b91f9a81e3792405467",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3ac3209b851401f3bd16fa02c80e18584d418a4e0cac7154f951930373958956",
+      "hash": "sha256:bb722a4691db704f91d5e736e57a0d4b123bdca9bf0d52c0dceef51835c3446b",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:94a8fe5dfe6cf96b620135ebf95abad7d666cdc0428a7a1ea9ca10d6c890a420",
+      "hash": "sha256:de965329d69e65010b17df76e1b24bb1dea0a25f79c294362dad42c8d8a8d9e4",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fbaf571a2a6f544934e5318cf428cca91256f30f99c471e847908d1ac31e30f6",
+      "hash": "sha256:18e11185f2a5d8fccdc9529c01b03f3802211ae5091abf161af3cfcef03618ea",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:457287d5a2c8985f784f344e2fd5ff44c75ac09687067e69f0b2b06f26c4925f",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:746c98d4d023bf24218c48b6eaa2f8ac7f0d0811928083c4241618285d4b6b25",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 140250,
+        "triangles": 141314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:612afe272191721de9da4bb2abe6c76fd6b1de75dc5d5d588f1013caa9c73f1f",
+      "hash": "sha256:526d2764af12126f9e67980ac94b802e4e54ae8cbeced7339912e01d28e95cb5",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:457287d5a2c8985f784f344e2fd5ff44c75ac09687067e69f0b2b06f26c4925f",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:746c98d4d023bf24218c48b6eaa2f8ac7f0d0811928083c4241618285d4b6b25",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 140250,
+        "triangles": 141314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7b7a2926b6fb111008809af29a210748b9e0fd734b525c386d2fc17c02dd2eda",
+      "hash": "sha256:93209e455754d1d9bd271ee00defb64084a09e91b59d9df7565b78f44b4c5ecb",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:457287d5a2c8985f784f344e2fd5ff44c75ac09687067e69f0b2b06f26c4925f",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:746c98d4d023bf24218c48b6eaa2f8ac7f0d0811928083c4241618285d4b6b25",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 140250,
+        "triangles": 141314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ff3c2959b6319c1b73a10d8860e42690bd7c47e0c4953ff529a7500d7fc8b9c8",
+      "hash": "sha256:03c54f4699c103c0851c9abbd80c1fd3629c1459bc92245b53743a4ca3567453",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:457287d5a2c8985f784f344e2fd5ff44c75ac09687067e69f0b2b06f26c4925f",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:746c98d4d023bf24218c48b6eaa2f8ac7f0d0811928083c4241618285d4b6b25",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 140250,
+        "triangles": 141314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:82b11a43fb5934182f82d280fd4e45da8a1945033770aac235154cbf3fb14ebd",
+      "hash": "sha256:9653d66022b726f606d4e0a09f20d5ac4304996e9415fe0abdf0cef73f0f944f",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 138158,
+        "triangles": 138314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1bf6bc5708337bd30be97ddfd93373935fd5712e087ff435ab6ee4617b442de1",
+      "hash": "sha256:e7964a7d8f8511e0f69c40ea222067dbf3c7232919ed6cfb1b4581b0d32f52ca",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138158,
+        "triangles": 138314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ce8ab2765a7376ba08ee7fb6dd4d985e9d7371fcc15f5eb10d4a7272206b62a3",
+      "hash": "sha256:2b6106e9edac37e3373f0a3bdc5d009ec95ed85f04d1d8e12d331cb0714324f2",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 138158,
+        "triangles": 138314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b1320ca0e0a15acc568ca03ea164dd11f472ecf4c9363f7253ba8e1b761d6fc6",
+      "hash": "sha256:f68847932cbb8ac70441611257d30b637c816ee71ee38b0f554603deba79416e",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138158,
+        "triangles": 138314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c0c319eb8e95a73f12416ada3490fac77ba3d351305214d2fa822187b1d88530",
+      "hash": "sha256:04350871d16c756729de07a2f8c0f27b4347f03292b5a9b49cb6f38356d1ca4f",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 131918,
+        "triangles": 132074,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwestern-mudbrick-curtain.png",
-      "hash": "sha256:3b3fc84d919030b83a694b182033f7bf8b336855a148b47d553de9fe4cd935b8",
+      "hash": "sha256:7b69012ffe3ccea74576bd37f9c25e52c55dd89992756f0e39f5bf6305e719d4",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southeast-gate-sector.png",
-      "hash": "sha256:6206487bba1f967c1707aede31b34e233fbdf2cd9df7f811babd9b384a7987de",
+      "hash": "sha256:afd50abdd48192cef7bd9d319bea3093b8f8a065ad3364def2c9eef092ccc82e",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-earthen-enceinte.png",
-      "hash": "sha256:2f2b5bf0c6cb860eaa7e17e42e67aab77cda18f83f37911a640ab7048ff4d289",
+      "hash": "sha256:032fcf987a8f48adf8a2736218fdf556f0f8f2dd3431906638bc27c469e2bf80",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.11859464574760532,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/iraj-castle-skyline.png",
-      "hash": "sha256:5456a90ed074cb6f01d86f5dabc28f3f0c71c57bbda835eb6c5b172afdd29a8c",
+      "hash": "sha256:ce82a9db3bea87ea827d35385cfde9a371fe9efdcb0dd906ac89d7b65a3e4adb",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138158,
+        "triangles": 138314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.14749488126711383,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/iraj-castle-district.png",
-      "hash": "sha256:849f617b45e3481215a9d20182c7f486a306ec563c7b57fa9f5d48ef95dade03",
+      "hash": "sha256:b59d45398559c0ff679b6815c9b19b1ec4514f98ca5c035dc3d98bd883e5d916",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:457287d5a2c8985f784f344e2fd5ff44c75ac09687067e69f0b2b06f26c4925f",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:746c98d4d023bf24218c48b6eaa2f8ac7f0d0811928083c4241618285d4b6b25",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 140250,
+        "triangles": 141314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.14749488126711383,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/iraj-castle-street.png",
-      "hash": "sha256:e18e1f09de1d301529870824f1a508e2952fb9ee273a3b6db33662c562ca45c3",
+      "hash": "sha256:40883d388a0f4514a58aa45769d165d78ffdd283790a7976b99bd1634458b95f",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:c1d697c38fb3524ddf58b801ac59d1b12bb5203971f12a04875417bb5e308860",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:3b3ade48c731d697c4325aa71369fe2350e04f69383f302191fd10398d9c6835",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 144028,
+        "triangles": 148169,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.14749488126711383,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/iraj-castle-closeup.png",
-      "hash": "sha256:29ac08daaffeb6588cfd8b6dd0bc33bc3d3a0c0ca8681119b51d2e4beb0df6fa",
+      "hash": "sha256:a2640139afcbdff4e9406463ec9c28b1b2464e6e59bd05f73ebb2770a9bb0b04",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.14749488126711383,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6fdbb2fa4db397af22a1a7b806d3863985d8f98a8a64245a5c3ded897dea8101",
+      "hash": "sha256:23dc3af93b919acd367f06310dd92a75529c1e584f01507e546cd53ee2d39817",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:87f0303981408e417db40c09afe0222779901c9657f24d56cbf36915a3414dd1",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:52a45d02e9aa6cb3af8bbe22829de7318c180f25be0098d166d4ef9b347c48e8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138158,
+        "triangles": 138314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:612afe272191721de9da4bb2abe6c76fd6b1de75dc5d5d588f1013caa9c73f1f",
+      "hash": "sha256:526d2764af12126f9e67980ac94b802e4e54ae8cbeced7339912e01d28e95cb5",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:457287d5a2c8985f784f344e2fd5ff44c75ac09687067e69f0b2b06f26c4925f",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:746c98d4d023bf24218c48b6eaa2f8ac7f0d0811928083c4241618285d4b6b25",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 140250,
+        "triangles": 141314,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3618c7393143a7ef72a71fde1282a8ee01aacd5e8a1fe893dddc6913e40a13fb",
+      "hash": "sha256:77083d30b0a46ae74d4dd51b5f7bbf760ddeda1b7541fc6c9276031a0a3e1929",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:c1d697c38fb3524ddf58b801ac59d1b12bb5203971f12a04875417bb5e308860",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:3b3ade48c731d697c4325aa71369fe2350e04f69383f302191fd10398d9c6835",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 144028,
+        "triangles": 148169,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8543ca45a31212cdbf031b67bfea65bc418a5c34f258e7b3d830dfd2b8d45a10",
+      "hash": "sha256:22d15d70cab68fbd7b7283704bb9650c55767aba9f53683ca9f076c9ecdab66c",
       "state": {
         "assetId": "molen.worldgen.structure.iraj_castle",
-        "runtimeHash": "sha256:4fb918352c7cd7e98cee7e7114361885793c43d03006193da3da7014086220dd",
-        "lodHash": "sha256:002ffa7da4b3a506e3bdbd44224c89494e3e7371c3280a7128dd03628d1a371e",
+        "runtimeHash": "sha256:54a9f0a11d78f1d684ee4e44ebe8b7f2923397fd315556aa5f516c9f3047c704",
+        "lodHash": "sha256:4ead60c0a20d1a60bcd0120f7d368e5d641b7c512e2d15ed3ffbcb0cd766fbc0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 150972,
+        "triangles": 159311,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/iraj_castle/terrain-review.terrain.json",
@@ -1323,7 +1330,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.81,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

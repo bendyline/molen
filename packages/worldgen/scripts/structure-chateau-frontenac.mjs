@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { quad } from './structure-mesh.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const base = new URL(
   '../../../content/worldgen/source/places/f2/f2m/chateau_frontenac/',
@@ -769,15 +773,24 @@ export function frontenac(o, frame, d = 3) {
       for (let u = -w / 2; u <= w / 2; u += 2) B(o, 'trim', x + u, y, z, 0.18, 1, 0.18, trim);
     }
 }
-export function frontenacSkyline(o) {
-  frontenac(o, undefined, 0);
-}
-export function frontenacDistrict(o) {
-  frontenac(o, undefined, 1);
-}
-export function frontenacStreet(o) {
-  frontenac(o, undefined, 2);
-}
+export const frontenacSkyline = layered(
+  function frontenacSkyline(o) {
+    frontenac(o, undefined, 0);
+  },
+  { over: LAYERS },
+);
+export const frontenacDistrict = layered(
+  function frontenacDistrict(o) {
+    frontenac(o, undefined, 1);
+  },
+  { over: LAYERS },
+);
+export const frontenacStreet = layered(
+  function frontenacStreet(o) {
+    frontenac(o, undefined, 2);
+  },
+  { over: LAYERS },
+);
 const surfaces = {
   wall: { slot: 'wall', graph: 'brick', roughness: 0.92, metallic: 0 },
   trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.88, metallic: 0 },
@@ -800,7 +813,7 @@ export const frontenacModel = {
     { name: 'west-roof-vents', position: [-32, 72, 22], lookAt: [-3, 65, 0] },
     { name: 'east-roof-stacks', position: [30, 74, 24], lookAt: [3, 67, 4] },
   ],
-  build: frontenac,
+  build: layered(frontenac, { over: LAYERS }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

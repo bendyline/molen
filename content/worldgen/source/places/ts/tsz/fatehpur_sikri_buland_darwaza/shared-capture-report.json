@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.fatehpur_sikri_buland_darwaza",
-  "inputHash": "sha256:27424f6491d1031e216f0941e68aa5035e110813b2f0398a5da0b2fe7334c3a5",
-  "sourceHash": "sha256:d799652fae31bc8cc36f1cbc1ab8d2df7c87aa4dfc19ecbafa6b0b094a6df54a",
-  "runtimeHash": "sha256:5c56599243c97414528eb9f254f0f17a505a8f164baab2708240f38ca76edf70",
+  "inputHash": "sha256:80a6a4637081bc9e4be2579fd2542e44b8441d62546b47c72e93e3fd103d6d07",
+  "sourceHash": "sha256:744931ad9c8bb1eb39ab02eeed1a1f31be8c62b3ccbe401de47fb4fdb905959a",
+  "runtimeHash": "sha256:e9f2caaf1e494f74f971a1d7336a395c286ddb8ab56d5f0328bd6968d255a683",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:ef3d7c1aacef5e131deaa9772f11c446f60ace349c8e35c07188acb02752aabb",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:b412cfe86ed2dee55649f9b643aba370e1563dab4e8a3925183a5ef37d9d38f5",
@@ -37,7 +37,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:772565f9049e287768a26264499c9d54abd880363f182b53e30604f5e7b62f3d",
+      "hash": "sha256:316941c829c7ebd639eb15545aa26542800272542d294ed8431961986ed9eca7",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -53,7 +53,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -80,11 +80,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -93,7 +93,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -103,19 +103,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b37b74ef8819f904cd8d2fc6cc914759e69874027a152f65ff3aee1af55def64",
+      "hash": "sha256:437e58a0f927e47c7cb0227a3950156a3d448021e4f2040a5c22baa6a812ec17",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -131,7 +145,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -158,11 +172,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -171,7 +185,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -181,19 +195,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:f11936f3446216d847b3d498ea1fee6d1037622494c1b12a528d170f210f45f8",
+      "hash": "sha256:ed60e903704f0b231b037ce7f6b2a45d90d1ee024765e371177520303465ccc2",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -209,7 +237,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -236,11 +264,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -249,7 +277,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -259,19 +287,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:fc4299b1b67782e627930f9ef413e034990aaf60c3e8d27093d5491d21fd9d2d",
+      "hash": "sha256:a8334633c51a5db3bfd95c7e23446b12b802d1add47b77f42c72d235a5c7faa4",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -287,7 +329,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -314,11 +356,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -327,7 +369,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -337,19 +379,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/south-gateway-chhatris-and-wide-staircase.png",
-      "hash": "sha256:4dfc9e3a7e06a45a2ee6eaeba582145e64d1e0d56d29b007b5da290683e3e5e9",
+      "hash": "sha256:a9dba6ca03be7b212dcc0760704f8c30f536a1fecb01a8b7962188c293c3534e",
       "camera": {
         "name": "south-gateway-chhatris-and-wide-staircase",
         "position": [
@@ -375,7 +431,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -402,11 +458,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -415,7 +471,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -425,19 +481,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/courtyard-triple-arches-and-south-portal.png",
-      "hash": "sha256:ba82a466fae7743df57a70fc2dd79dcfe42ee8f4000a6fe0537455d724b7b970",
+      "hash": "sha256:85f6efccd77f28c4ae2f1d4cbc21a43df96aef508f5f3a8f11e205b24f2d39c4",
       "camera": {
         "name": "courtyard-triple-arches-and-south-portal",
         "position": [
@@ -463,7 +533,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -490,11 +560,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -503,7 +573,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -513,19 +583,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/mughal-marble-borders-and-iwan-vault.png",
-      "hash": "sha256:a6a5abfa810f78d2f473e336ae289bb08bcbe68bbf046f0f6aafe0be76a3bee4",
+      "hash": "sha256:8b19db0f96093993090363a22edb1ecfcc921f42d9dd4ec03f422b2e4111556a",
       "camera": {
         "name": "mughal-marble-borders-and-iwan-vault",
         "position": [
@@ -551,7 +635,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -578,11 +662,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -591,7 +675,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -601,19 +685,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/daylight-through-the-original-gate-passage.png",
-      "hash": "sha256:dd8476ae821123498039522aa2b0e0037b62541356bece7da4996f2e5eee86d8",
+      "hash": "sha256:f78bb5a4bd15b458ff90949012377a1c4ab0801a1578b081b459093e515bcd1c",
       "camera": {
         "name": "daylight-through-the-original-gate-passage",
         "position": [
@@ -639,7 +737,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -666,11 +764,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -679,7 +777,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -689,19 +787,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/domed-chhatris-and-carved-parapets.png",
-      "hash": "sha256:91c57cea7bcaa4623a6fe20127bb6e9e71dcde00afcfa0d233fef598cb3f000c",
+      "hash": "sha256:23b3eefb327b8490f40f5b49df9dc2c01a54000234d64df6b1a46101d8de3534",
       "camera": {
         "name": "domed-chhatris-and-carved-parapets",
         "position": [
@@ -727,7 +839,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -754,11 +866,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -767,7 +879,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -777,19 +889,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/mapped-stairs-and-native-mosque-threshold.png",
-      "hash": "sha256:0ce876ce1a5843633876e87f6d0d88c0a6d871f8870afbf2f2bd3f08d380a24c",
+      "hash": "sha256:eaa0c014bfb49440ba68ba8bd7ae9702b1fb2a79b92fe7f65a62013a8d80a5a6",
       "camera": {
         "name": "mapped-stairs-and-native-mosque-threshold",
         "position": [
@@ -815,7 +941,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -842,11 +968,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -855,7 +981,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -865,19 +991,33 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 6,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:23c0a010d2284207e5eeeae0c685b456aa4c72ecb37952b2d762cadb15d17c93",
+      "hash": "sha256:ae4b801965043f506ac84c64bdd94ff558b8923d3947377f8c81f0f323ee6c61",
       "camera": {
         "name": "placement",
         "placement": true
@@ -893,7 +1033,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 19614,
+        "triangles": 22863,
         "bounds": {
           "min": [
             -12.124682426452637,
@@ -920,11 +1060,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "41924015-061f-42ad-9866-25b72e01ac84",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "56f1012a-266e-4870-bad0-1ffa4aa821a6",
-          "worldgen:matgraph:molen.worldgen.material.stone_marble": "89cfa10b-f62e-4f01-a230-6d2db7375fb0",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0c4b7f63-82b6-427a-add9-3f8d854577cd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "3b0c51f3-e121-450b-bfaf-10ba140cc1bd"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "5792fe12-704f-4a3f-bebc-9d80bc2c8a85",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "4dfbf632-cb6f-4579-a591-e36ca44b161a",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "5be74030-0850-4820-b670-7a437f68019f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6b7a8f08-c322-4f2e-bd6f-0b14d5dd3d4b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "906edac3-6496-4333-acd2-8ec6956824e0"
         },
         "loads": [
           "molen.worldgen.structure.fatehpur_sikri_buland_darwaza"
@@ -933,7 +1073,7 @@
           77.66222977521237,
           27.093464111299188,
           77.66352135981889,
-          27.094613957661494
+          27.09461395766152
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -943,14 +1083,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.stone_marble": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.stone_marble": 1
         },
         "draws": 7,
-        "renderedTriangles": 19722
+        "renderedTriangles": 22965
       }
     }
   ],

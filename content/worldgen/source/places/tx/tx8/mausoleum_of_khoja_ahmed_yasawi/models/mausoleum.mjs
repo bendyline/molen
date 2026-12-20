@@ -205,8 +205,9 @@ function portal(out, p, nearX, detail, front) {
         out,
         'brick',
         [
-          [nearX(outer), wingHeight, outer],
-          [outerBack, wingHeight, outer],
+          // From the roof up: the middle block reaches further back than the wings beside it.
+          [nearX(outer), eaves, outer],
+          [outerBack, eaves, outer],
           [outerBack, crest(outer), outer],
           [nearX(outer), crest(outer), outer],
         ],

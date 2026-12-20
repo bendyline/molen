@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hacienda_buena_vista",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-    "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094"
+    "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea"
   },
-  "sourceHash": "sha256:52c7be4c7125390a9c6f1dff11b72f80084a6c7463a099b6cdf25fde4344caef",
-  "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:d232baa713ca0b185861cda6402b00baf0403ad82b8915389f7b1506c211daf6",
+  "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
-      "bytes": 74780,
-      "gzipBytes": 14072,
-      "triangles": 968,
-      "cpuBytes": 68664,
-      "gpuBytes": 68664,
+      "hash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
+      "bytes": 77496,
+      "gzipBytes": 14690,
+      "triangles": 1000,
+      "cpuBytes": 71376,
+      "gpuBytes": 71376,
       "errorMeters": 0.23,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8f15bc0abc9a218d5a12fcf0cb2476b965fd3775d0fc263895aa0e0bf492e235",
-      "bytes": 135016,
-      "gzipBytes": 24819,
-      "triangles": 1740,
-      "cpuBytes": 128880,
-      "gpuBytes": 128880,
+      "hash": "sha256:3dd5676dd40a9f54de4b49a889495ca99cd477a6638d304acff18a6494385d63",
+      "bytes": 137420,
+      "gzipBytes": 25247,
+      "triangles": 1768,
+      "cpuBytes": 131280,
+      "gpuBytes": 131280,
       "errorMeters": 0.11,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f54551215bd7a87c2b9da07e7e348a793ad9f0dbf3e059331e13d919ca9dc415",
-      "bytes": 172460,
-      "gzipBytes": 30760,
-      "triangles": 2220,
-      "cpuBytes": 166320,
-      "gpuBytes": 166320,
+      "hash": "sha256:83400991ac2756e6bf26b2e8256145f364c7fbcaa75bc62324b0af7f2794d1e6",
+      "bytes": 174748,
+      "gzipBytes": 31226,
+      "triangles": 2247,
+      "cpuBytes": 168608,
+      "gpuBytes": 168608,
       "errorMeters": 0.042,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
-      "bytes": 194924,
-      "gzipBytes": 34205,
-      "triangles": 2508,
-      "cpuBytes": 188784,
-      "gpuBytes": 188784,
+      "hash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
+      "bytes": 197212,
+      "gzipBytes": 34648,
+      "triangles": 2535,
+      "cpuBytes": 191072,
+      "gpuBytes": 191072,
       "errorMeters": 0.013,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e45c2a6cabada915d8d593060ff05fa170e0ab76a97e0f0aa324046ad0ecbd81",
+      "hash": "sha256:5104b7a6fdd40211305cd630287ab44e006580bd4ca498dd76a8db839043c934",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bd93a072a7d007970481f74bd0922332798f4ed227b70ca41695311c1eaa1f5f",
+      "hash": "sha256:fc5104fb4044e6fa8c57d6b6b0d57e5a0b9c3180f615d163d41fc0a2fb026bb3",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:62a89aad3a78e94922c6863fb00902bcf4a842192ebefe306f4f63baba59074d",
+      "hash": "sha256:166c1aa3a1afde82aa5247ca2cf9578aab04932558416420d8dd35c14fdd6d6e",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:32a9c7f401417b0df2f437dbcd37f888d13b01159c0e51f1f9cebc19f07fafe0",
+      "hash": "sha256:89b177928525387285f781016b1b58083c4f378c2c74558374208c9b6c7ea5f1",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:15a194597d4a2cad4575fdfe9b6544718c4b4086619eb7c830968ad8e620ec84",
+      "hash": "sha256:79c99a7cdba596d2838bfd13d5bba55bf51e154259b9de450cf38be1e5814c7f",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:8f15bc0abc9a218d5a12fcf0cb2476b965fd3775d0fc263895aa0e0bf492e235",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:3dd5676dd40a9f54de4b49a889495ca99cd477a6638d304acff18a6494385d63",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40750,
+        "triangles": 40778,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:be2d8ef5e96989a2b546af4b4049b43429cc4b4e5ccc531bc8faaba7ce1d292d",
+      "hash": "sha256:82c240446f4cefa3b7b0e5e14c69893841d14c527ae78d1993bc9332c426f015",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:8f15bc0abc9a218d5a12fcf0cb2476b965fd3775d0fc263895aa0e0bf492e235",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:3dd5676dd40a9f54de4b49a889495ca99cd477a6638d304acff18a6494385d63",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40750,
+        "triangles": 40778,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e91bdd36ab3457b4c09123af9f7149af5978b109d71942a3ef6016ea22e398b1",
+      "hash": "sha256:7ab14ed80515613615baa298e99a11137595c37231aa74748da67d1ed66ec51e",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:8f15bc0abc9a218d5a12fcf0cb2476b965fd3775d0fc263895aa0e0bf492e235",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:3dd5676dd40a9f54de4b49a889495ca99cd477a6638d304acff18a6494385d63",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40750,
+        "triangles": 40778,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b6c75eca46ff8dd7a92141c44543226887b3ef745f1a6d7f2dcc38a3e30ff218",
+      "hash": "sha256:3a6ef73bdedbf1d1d7e87c12fdb4c4fac1066fe5f7c595dec3ea7dd56615305c",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:8f15bc0abc9a218d5a12fcf0cb2476b965fd3775d0fc263895aa0e0bf492e235",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:3dd5676dd40a9f54de4b49a889495ca99cd477a6638d304acff18a6494385d63",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40750,
+        "triangles": 40778,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ebec498a6f9bcf3ffd51d22710f93b7453c26549169cf8e29e5eeb5504ccd337",
+      "hash": "sha256:47cc28009dc4ad9c98c1e1f3507864b96af42eff2c750de572a8f61bfa87108f",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:10cfd5c58463270347e9afe1e339e224d5f801bb630586ef9ab0080e4a927d12",
+      "hash": "sha256:2ff24412dd20578bf9c94ab093f57eec4c1bad1249db2148615eb680c657ded6",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6a5bab472a85406e6c26edf388d0c3f9c4d251127c05b1704bbb72ccebd437fa",
+      "hash": "sha256:b991d74b6a704a7065922fce3e492ff5a5fc7422f01102a1f40923aced2492f7",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:73dfc5a9578de3dff1aef1dbad8c8eccc66929de84cc49dc48115b4d37da1752",
+      "hash": "sha256:3cd6c9c1e10a7ae71c4f80c6fbac0c09c7a5a781fa768cf8194d8c40348d3b9f",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c4d2e128679a20c40813aa6dd1787e34e66b6f2bba0ee23fa53638864fcc7613",
+      "hash": "sha256:d9d83f0bbe15e69d7ba508c3b856c23a659d0513b9d42d745d3f86d5e450c053",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33738,
+        "triangles": 33770,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-veranda-and-storage.png",
-      "hash": "sha256:dc664dcbd724c8b168619c78129d16640815236ec8eb1767554ac2cc21b81807",
+      "hash": "sha256:f8ce4a2ecf53b1cc993c7f9e3846c9148c50060fff2c1ffecf233ef351dc4161",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-garden-entrance.png",
-      "hash": "sha256:cc5efe5987cea52d6911d8e9f7d1fd392fd5fbcb2df5f9e5eae6d4d97b5fa933",
+      "hash": "sha256:724121c7eadbf40f7e6e9720b86d6ee72c83c7ef7da2671fe0970951c3f7e631",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-open-courtyard.png",
-      "hash": "sha256:162e919d430c20cc10b8941927bca90536a70fd5ba012bb22dcac9eb0d7fc838",
+      "hash": "sha256:c9d93aab47278086200561ee1399316c3294dfbc8085de7842086e4a7564256b",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hacienda-buena-vista-manor-skyline.png",
-      "hash": "sha256:e4182e1fed705a416584137caf163cb9176c130fa889ac5f92017f69ec71c01c",
+      "hash": "sha256:02034f9ff80decdfa4f5f480e4b9ebe925ccbd0d0ba0bbfdd727002b121eb5c8",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hacienda-buena-vista-manor-district.png",
-      "hash": "sha256:2a01b212290f08443499c9c8697b91f57ac827f1ed7aaa3976e3af1ea8ef53ef",
+      "hash": "sha256:3aae36c30399e0bcc183c509bda7a6563c2a6b6ca2460f58d42a5cae0e376323",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:8f15bc0abc9a218d5a12fcf0cb2476b965fd3775d0fc263895aa0e0bf492e235",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:3dd5676dd40a9f54de4b49a889495ca99cd477a6638d304acff18a6494385d63",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40750,
+        "triangles": 40778,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hacienda-buena-vista-manor-street.png",
-      "hash": "sha256:fcbb6133bb4ebc1d4bd08f87c59a790ca72a623f868bc56ec72b6aa491b1feef",
+      "hash": "sha256:dabce50f233e0cf5def3277b6a6e8c13aba20b1dee4d5c7f49ee35fe8ead9c6e",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:f54551215bd7a87c2b9da07e7e348a793ad9f0dbf3e059331e13d919ca9dc415",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:83400991ac2756e6bf26b2e8256145f364c7fbcaa75bc62324b0af7f2794d1e6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41230,
+        "triangles": 41257,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hacienda-buena-vista-manor-closeup.png",
-      "hash": "sha256:d346af723625c5dbd3c1bc36ebbc4f645e890b9bca869faafd309743352a50ab",
+      "hash": "sha256:e195dc366a1497b57b128e7410aff71402069f69be01e814f091953392dcdfdf",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:390d7b85a478725a01cc45c60bc36e53682802002139aa2cfe2eee5c040e9a82",
+      "hash": "sha256:e3e32bd0a93248cf85f6a9ffa016f6b61d18e75d7700ba1b84cbb99b8bd71ee3",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:faa2adac9b0219b0b234bcfe8d3b10f9d760a88561132cae8614d6f5c8f48372",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:acbb2397dbf09460a58347cf926a005aa659271f1c53906ab5f623e32556d946",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:be2d8ef5e96989a2b546af4b4049b43429cc4b4e5ccc531bc8faaba7ce1d292d",
+      "hash": "sha256:82c240446f4cefa3b7b0e5e14c69893841d14c527ae78d1993bc9332c426f015",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:8f15bc0abc9a218d5a12fcf0cb2476b965fd3775d0fc263895aa0e0bf492e235",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:3dd5676dd40a9f54de4b49a889495ca99cd477a6638d304acff18a6494385d63",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40750,
+        "triangles": 40778,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:cb6882b29919d1687684289e1cef430dfcf98f5cc4886c9ce527804468b6e7b6",
+      "hash": "sha256:9579ef08f16da828d2f74b8e0009e4a897c71c179aa56041a9e0afcb294dc0f0",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:f54551215bd7a87c2b9da07e7e348a793ad9f0dbf3e059331e13d919ca9dc415",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:83400991ac2756e6bf26b2e8256145f364c7fbcaa75bc62324b0af7f2794d1e6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41230,
+        "triangles": 41257,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:399c4e6fe17c276705385d182a73a9d0dde7b408f6e77c6609763e7baa303654",
+      "hash": "sha256:dae8263c90ff01f1c3e22c5dc856ab61327c064e1683420a4e038d0f294f6c9f",
       "state": {
         "assetId": "molen.worldgen.structure.hacienda_buena_vista",
-        "runtimeHash": "sha256:9e725e2849330741cf8ca309936339bdaf6cc2687e6b0eadb21a32361ea46094",
-        "lodHash": "sha256:9b0a3780b140179c9f25e668df00eb1a8067fb6dc64a93b936c2d32be50d5c54",
+        "runtimeHash": "sha256:27138aaffa13c3290ef7346809f6478624bb0dd93f58e6f4170c2bb1f5024aea",
+        "lodHash": "sha256:6708649e6bf857d5129cab92ca7ba332dbed29cf5d02e28cdef512b32077daf2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41545,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de0/hacienda_buena_vista/terrain-review.terrain.json",
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0,
+          3.7,
+          -0.2075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

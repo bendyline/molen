@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/w0/w0z/suffolk_house_penang/models/generate-suffolk-house-penang.mjs`. Add `--check` to verify exact regeneration. 21152 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w0/w0z/suffolk_house_penang/models/generate-suffolk-house-penang.mjs`. Add `--check` to verify exact regeneration. 21318 triangles; 5 materials; no embedded photographs.

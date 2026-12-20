@@ -14,4 +14,4 @@ The six walls are geographically mapped. Their batter, masonry profiles and the 
 
 Preserves the unmodified source terrain. Some low foundation remnants and small stair sidewalls are simplified.
 
-Build: `node content/worldgen/source/places/xn/xn3/iwamura_castle/models/generate-iwamura-castle.mjs`. Add `--check` to verify exact regeneration. 18748 triangles; 2 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn3/iwamura_castle/models/generate-iwamura-castle.mjs`. Add `--check` to verify exact regeneration. 18758 triangles; 2 materials; no embedded photographs.

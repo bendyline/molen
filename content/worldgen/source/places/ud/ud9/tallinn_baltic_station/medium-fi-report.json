@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tallinn_baltic_station",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-    "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7"
+    "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093"
   },
-  "sourceHash": "sha256:bd1a22eaef9d8b1c9f2ffe5e06199df24a64b73cbcdde3df7cedd2c4ec79694f",
-  "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:282f47f06543ffd540691dafb30896c67b25a6074f1c86e6e9e59988fb3786f5",
+  "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
-      "bytes": 35296,
-      "gzipBytes": 9038,
+      "hash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
+      "bytes": 35300,
+      "gzipBytes": 9443,
       "triangles": 404,
       "cpuBytes": 33888,
       "gpuBytes": 33888,
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0bddf24df593ec38ec550a8cb151ef10e37cbbe80c1ed84dcf32d693bf6454e4",
-      "bytes": 143788,
-      "gzipBytes": 34762,
-      "triangles": 1606,
-      "cpuBytes": 135276,
-      "gpuBytes": 135276,
+      "hash": "sha256:ab7104b231b73b872d41995a7a9f98eff404d1652b8d87a321b917b194a2f89d",
+      "bytes": 147824,
+      "gzipBytes": 36168,
+      "triangles": 1654,
+      "cpuBytes": 139308,
+      "gpuBytes": 139308,
       "errorMeters": 1,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:28e4382ab5b88c67f762e1a48b30b823c5e36919174716ce4d90bb4bafa5eb44",
-      "bytes": 894236,
-      "gzipBytes": 211118,
-      "triangles": 9814,
-      "cpuBytes": 885660,
-      "gpuBytes": 885660,
+      "hash": "sha256:65d2cc752059bb39c0af912924c2e830fc7f69e319ca3ef0fde721edf1d6b58a",
+      "bytes": 899524,
+      "gzipBytes": 212792,
+      "triangles": 9873,
+      "cpuBytes": 890948,
+      "gpuBytes": 890948,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
-      "bytes": 986968,
-      "gzipBytes": 227019,
-      "triangles": 10902,
-      "cpuBytes": 978372,
-      "gpuBytes": 978372,
+      "hash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
+      "bytes": 992256,
+      "gzipBytes": 228611,
+      "triangles": 10961,
+      "cpuBytes": 983660,
+      "gpuBytes": 983660,
       "errorMeters": 0.15,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7fc14cc3d92767886735e28924d8457728cde1d9b08f33b0a58e3b1a2d5606c6",
+      "hash": "sha256:c29c67e4f235b902bd5f9f29ab4537645421be7a681dfba7c4d3e8b93c20636c",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -136,8 +143,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -153,17 +168,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:815376cf51ce009872cb8951159532c6c978f4eaf8ee2ce8809d86bd0f800898",
+      "hash": "sha256:99d6526175d5b6220848a5d1581887060e1094eae00764c2b2c4a45395dfad10",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -192,8 +207,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -209,17 +232,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e10af882e63ad3ea0992ecbe09a6e2a22d8ef755d5aaf3b5ac312288bab1b99e",
+      "hash": "sha256:e5e4ca0061b1b5b458e1c6bc3fc5e8f29d31058e50b0cdbc25dbbc36160a78c0",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -248,8 +271,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -265,17 +296,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3175a505b68a544b2dadf5aca87f2b6e0a32624c8c0d351734c677f961250ee2",
+      "hash": "sha256:1e513d342b54493d392418221a9ba178e9a36cf49825ae012b43e3c3fa5ee883",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -304,8 +335,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -321,17 +360,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d713e34a1933c9b92ea2e416532ff7f3efa399eff66bba4214e87d8539689753",
+      "hash": "sha256:57ef37906576f00968840b7a65f1626c47c533ddc2b219278f365eea4dc3dd77",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:0bddf24df593ec38ec550a8cb151ef10e37cbbe80c1ed84dcf32d693bf6454e4",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:ab7104b231b73b872d41995a7a9f98eff404d1652b8d87a321b917b194a2f89d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 38150,
+        "triangles": 38156,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -360,8 +399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -377,17 +424,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:65ff273d79610896a0758a602ab32ec15862c366eadc2745d07e1b87590c2bff",
+      "hash": "sha256:8afa24bb6d57ae7c646b075ce4f7648a037677351c87806e9731b939c3157ff2",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:0bddf24df593ec38ec550a8cb151ef10e37cbbe80c1ed84dcf32d693bf6454e4",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:ab7104b231b73b872d41995a7a9f98eff404d1652b8d87a321b917b194a2f89d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38150,
+        "triangles": 38156,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -416,8 +463,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -433,17 +488,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ae3da2e94550177c1f41edacc8c130bf1818856a454900908fd7e3f66a6f42ed",
+      "hash": "sha256:8e4148024ec83e4158dda3f4e19000f4b71463560a0f8361191d8d8ee7523b93",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:0bddf24df593ec38ec550a8cb151ef10e37cbbe80c1ed84dcf32d693bf6454e4",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:ab7104b231b73b872d41995a7a9f98eff404d1652b8d87a321b917b194a2f89d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 38150,
+        "triangles": 38156,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -472,8 +527,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -489,17 +552,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1339f7fe9cd11e12216cc2bc079170b6e600ab72a25abcd43b7c0d8498ba0996",
+      "hash": "sha256:29a29fbb82d3166d9aa9c7d792811dd79d523b68d9e4fe6e3a23ad2f5de11271",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:0bddf24df593ec38ec550a8cb151ef10e37cbbe80c1ed84dcf32d693bf6454e4",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:ab7104b231b73b872d41995a7a9f98eff404d1652b8d87a321b917b194a2f89d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38150,
+        "triangles": 38156,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -528,8 +591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -545,17 +616,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6a491ff8e73baf94e9d033392e5eaabbe9836bed75ec8581e3d662517c139cc9",
+      "hash": "sha256:867f03ba478188a08ce150721551aab0c6f6dd2a62a4bf7dc806dc0fcef19106",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 36948,
+        "triangles": 36906,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -584,8 +655,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -601,17 +680,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0295d636f35af03ca49c4f807a95122f2bb544476775b678ad5f7769dd871c15",
+      "hash": "sha256:64047ebfc9f689a8638d1c196acbd1e3063bf390432b32d5468bf823ce18b587",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36948,
+        "triangles": 36906,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -640,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -657,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6b903eb8197d887606b05e2dda988092d77c0477a77ef0e72ec6e7153861af24",
+      "hash": "sha256:c0d8781d523ad5120afee2cc967ee0942c003c4b8e8b30d2df13633515f5450b",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 36948,
+        "triangles": 36906,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -696,8 +783,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -713,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:223328dd399c7dbe28ca61c36333af7d617159d8181c447f6c24276dd772d47b",
+      "hash": "sha256:e50e88e2000338d8ac922d471154d01b87150f62477a1df2181df6481d736b8c",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36948,
+        "triangles": 36906,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -752,8 +847,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -769,17 +872,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ec8d9bfc707aecf4570e7116b28f4172a2d614a9ea55b87d381b802272de6359",
+      "hash": "sha256:291acdb9871c8c6cb000ddbe81c3606fa0823cc38084be2550c74a2e09e36435",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 31252,
+        "triangles": 31210,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -808,8 +911,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -825,17 +936,17 @@
     },
     {
       "path": "medium-fi/whole-platform-rear-and-pavilion.png",
-      "hash": "sha256:39f3d44a60bd36bfe9a9a065a0ab3348227d467d167e00301490b9f66c6d7289",
+      "hash": "sha256:887a3b181f1b82ecbadd9768869a5eae9de9ce801eb9ee692b649b3e611fd50a",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -864,8 +975,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -881,17 +1000,17 @@
     },
     {
       "path": "medium-fi/street-curtain-wall-and-northeast-entrance.png",
-      "hash": "sha256:c8726640ca4761b11d957b095e50c2138faee7cd419cd01a15419f63da19255d",
+      "hash": "sha256:d5843421f96a24e9cfbeddf3ea89dacf3719f3b40dcf668d692101bfcd801882",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -920,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -937,17 +1064,17 @@
     },
     {
       "path": "medium-fi/clock-end-tall-windows-and-open-connector.png",
-      "hash": "sha256:3539c24664d71cdb33fa98bb59aa9c0f3eccb29a84e683f42a5070aa5ff03b97",
+      "hash": "sha256:7458fd2283467c9aa716f77b120d5ad762f48cf159c878ba5f467ea84f6e3b47",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -976,8 +1103,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -993,17 +1128,17 @@
     },
     {
       "path": "medium-fi/complete-low-pavilion-open-portico-and-upper-core.png",
-      "hash": "sha256:5d35f6ebe74c36d6bfac1904dcd332c160fd311fce9f83b81eb671a2f3e38d62",
+      "hash": "sha256:243f911325daba385db6ad13fcce017dcc075825ae2c850d53ba4d0c2d66428c",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1032,8 +1167,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1049,17 +1192,17 @@
     },
     {
       "path": "medium-fi/whole-tallinn-connected-station-skyline.png",
-      "hash": "sha256:c2445e8cc07c7be1ffa0a88350e8cb7094507c14e64ef125921cf30a398f36c7",
+      "hash": "sha256:0caba09a1aabe8af058d59de6e25de6512f2bc5ec6d95fc2f8b8030ba44a8640",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36948,
+        "triangles": 36906,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1088,8 +1231,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1105,17 +1256,17 @@
     },
     {
       "path": "medium-fi/whole-tallinn-connected-station-district.png",
-      "hash": "sha256:01c9847689ab4bf252356246134176dee045fd418e76f30ad7d51c016fb0e6b5",
+      "hash": "sha256:1877a6dfa29ecf45f6041acd0a3018cfa12ebb4ca4bba394b82475fa06bf10ef",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:0bddf24df593ec38ec550a8cb151ef10e37cbbe80c1ed84dcf32d693bf6454e4",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:ab7104b231b73b872d41995a7a9f98eff404d1652b8d87a321b917b194a2f89d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38150,
+        "triangles": 38156,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1144,8 +1295,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1161,17 +1320,17 @@
     },
     {
       "path": "medium-fi/whole-tallinn-connected-station-street.png",
-      "hash": "sha256:eeeb8db9293fc8b72d794ce790e2c4f5933fa0383defdd9007bfa2e964d653ed",
+      "hash": "sha256:49586fa2015184605d470e903c1f731559253848fe16d8c0a0ab803eae183b76",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:28e4382ab5b88c67f762e1a48b30b823c5e36919174716ce4d90bb4bafa5eb44",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:65d2cc752059bb39c0af912924c2e830fc7f69e319ca3ef0fde721edf1d6b58a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 46358,
+        "triangles": 46375,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1200,8 +1359,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1217,17 +1384,17 @@
     },
     {
       "path": "medium-fi/whole-tallinn-connected-station-closeup.png",
-      "hash": "sha256:dca47772580d32a9575b96085a6f96109a7cdab7fe46a7c4c3a8d6ee6ac9a12e",
+      "hash": "sha256:f74d37119901c9215062aba445770ce6886e21891c0eda28f7a7d0d6c2282a4f",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1256,8 +1423,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1273,17 +1448,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:45de53c786827b5585021a24c77564d5fa4de512e22c23fa691b5a58034ee8bc",
+      "hash": "sha256:c618a71ff33e74358c8a2ea5ce6f269b0061aa738216ff2d0d6d9a0c54c21b53",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:cdf47630092880caf96fe5d50c723256f0d84aeda6ce4bdcdf3769d327677a61",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:13f6b1bfe6b4d43c1966dc83b8b136cff0ca9899f48085baef078fd8a3cd43b8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36948,
+        "triangles": 36906,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1312,8 +1487,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1329,17 +1512,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:65ff273d79610896a0758a602ab32ec15862c366eadc2745d07e1b87590c2bff",
+      "hash": "sha256:8afa24bb6d57ae7c646b075ce4f7648a037677351c87806e9731b939c3157ff2",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:0bddf24df593ec38ec550a8cb151ef10e37cbbe80c1ed84dcf32d693bf6454e4",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:ab7104b231b73b872d41995a7a9f98eff404d1652b8d87a321b917b194a2f89d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38150,
+        "triangles": 38156,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1368,8 +1551,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1385,17 +1576,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:52ed5e60f600d364b689a9fba6584dc05f4b1176131ada2daba0014e58f4fb59",
+      "hash": "sha256:2a63562fcf02950403e1650dd3d88040e370c732c9c825f413fac8b85fb671de",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:28e4382ab5b88c67f762e1a48b30b823c5e36919174716ce4d90bb4bafa5eb44",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:65d2cc752059bb39c0af912924c2e830fc7f69e319ca3ef0fde721edf1d6b58a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 46358,
+        "triangles": 46375,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1424,8 +1615,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,
@@ -1441,17 +1640,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3f12d5e954f02f7538319a3c606bf34b986b4b3958743ec3786c6f22766bb636",
+      "hash": "sha256:3d94d584f331a60691a4c478f81a10ef0c2b611091616e0a8799a6707b849a0b",
       "state": {
         "assetId": "molen.worldgen.structure.tallinn_baltic_station",
-        "runtimeHash": "sha256:1c859fed4e8017653f099629e8f2b05b7aae40fdab9afcd8f0c9c6f8e0505dd7",
-        "lodHash": "sha256:11a6cd23511af6e11cfa44808cfa4824c848874ae85465c93fdae46a5905f938",
+        "runtimeHash": "sha256:ac7ca08fcb91d303ff6988e0eb8698b299a643b213aca8be366f35e9eb836093",
+        "lodHash": "sha256:21f5df76f12fcce1501c7e748984ed0e4e78c5d640dc8b49eaabc6ecde093498",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47446,
+        "triangles": 47463,
         "groundY": -3.5649124999999984,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/tallinn_baltic_station/terrain-review.terrain.json",
@@ -1480,8 +1679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.15,
+        "reviewCenter": [
+          32.8332,
+          6,
+          -19.5992
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 19,
           "outlines": 2,

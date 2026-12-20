@@ -16,7 +16,7 @@ Five existing shared256² marble,limestone,painted metal,canvas and bronze graph
 
 ## Model and axes
 
-63,782 triangles; 191,346 vertices; 7 material groups; 7,658,092 bytes. Native bounds: -424.919, -30.415, -365.869 to 424.869, 133.798, 365.850. Source hash: `sha256:f99d1e9048db4d103bd2b5a957e624424c367961ac178164b5b3f71f978a8025`.
+64,000 triangles; 192,000 vertices; 7 material groups; 7,684,252 bytes. Native bounds: -424.919, -30.415, -365.899 to 424.900, 133.798, 365.874. Source hash: `sha256:920d798513c843c65128902604c734a7f092d985414f0dc30a660d884ac5061e`.
 
 {"x":"south-southeast toward old Mataf/Kaaba and separate clock tower","y":"up","z":"west-southwest"}
 

@@ -20,4 +20,4 @@ The bridge L-plan is constrained by the official aerial/entrance photos and mapp
 
 Original Terrarium pixels may oversample coarser composite DEM;1m sampling is not survey resolution. Default coarse world terrain is not certified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=belem_tower`. Add `--check` to verify exact regeneration. 56749 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=belem_tower`. Add `--check` to verify exact regeneration. 56793 triangles; 6 materials; no embedded photographs.

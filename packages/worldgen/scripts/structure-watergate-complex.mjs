@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam } from './authored-structure-mesh.mjs';
 import { B, c, landmarkSurfaces } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
@@ -277,23 +278,29 @@ function complex(o, frame, detail) {
 export function watergate(o, frame) {
   complex(o, frame, 3);
 }
-export const watergateSkyline = outward(
-  function watergateSkyline(o) {
-    complex(o, JSON.parse(fs.readFileSync(framePath)), 0);
-  },
-  { grade: -7, maxTriangles: 1000 },
+export const watergateSkyline = layered(
+  outward(
+    function watergateSkyline(o) {
+      complex(o, JSON.parse(fs.readFileSync(framePath)), 0);
+    },
+    { grade: -7, maxTriangles: 1000 },
+  ),
 );
-export const watergateDistrict = outward(
-  function watergateDistrict(o) {
-    complex(o, JSON.parse(fs.readFileSync(framePath)), 1);
-  },
-  { grade: -7, maxTriangles: 4000 },
+export const watergateDistrict = layered(
+  outward(
+    function watergateDistrict(o) {
+      complex(o, JSON.parse(fs.readFileSync(framePath)), 1);
+    },
+    { grade: -7, maxTriangles: 4000 },
+  ),
 );
-export const watergateStreet = outward(
-  function watergateStreet(o) {
-    complex(o, JSON.parse(fs.readFileSync(framePath)), 2);
-  },
-  { grade: -7, maxTriangles: 16000 },
+export const watergateStreet = layered(
+  outward(
+    function watergateStreet(o) {
+      complex(o, JSON.parse(fs.readFileSync(framePath)), 2);
+    },
+    { grade: -7, maxTriangles: 16000 },
+  ),
 );
 export const watergateModel = {
   id: 'watergate_complex',
@@ -305,7 +312,7 @@ export const watergateModel = {
     'Coordinated curved residential, hotel and office blocks with recessed strip glazing, projecting residential balconies and white balustrade rhythm, flush office spandrels, low courtyard connections and rounded rooftop service forms.',
   camera: [-250, 190, 285],
   mediumFiContext: { scale: 3.4 },
-  build: outward(watergate, { grade: -7 }),
+  build: layered(outward(watergate, { grade: -7 })),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

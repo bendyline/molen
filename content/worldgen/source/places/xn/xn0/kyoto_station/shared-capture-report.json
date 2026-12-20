@@ -1,75 +1,1218 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.kyoto_station",
-  "inputHash": "sha256:d59c4d883a44e417021cecf576ab5736eaee63937ae2f6ffdfe2b6836514d1da",
-  "sourceHash": "sha256:9f6ff2520401b955c3ae77ce52da6a57ecf64750a10710729736d4dea616b248",
-  "runtimeHash": "sha256:60f256ac88d4ae08f989ddebf2f78d7b71c533fd82453da7a2039a8722afdcfc",
-  "fixtureHash": "sha256:94621bb7508c0caa8c0131e21f3b655ea4f89bad1cdc858864f172ac69e5a342",
+  "inputHash": "sha256:bee9c56abcc37bd5252c1ef84d22557706fddf056e6f4f34d1a73d140b21d9ac",
+  "sourceHash": "sha256:32fc11affefa262084b7aee7d8db33ea1d11b82dc2eeaf818805635e1689fc67",
+  "runtimeHash": "sha256:6ddd089e72bacf701e3a6ef0db2f204754e4bb1dc161de62753ebf0d308dc973",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:e2af144a6c744c25b7904a8ca7ec22ae785514e8cdcb5a5fb3c33351f5e4104d",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:19f7f0c7750aa83756971593611a56da63e7eee45b3abfacd2ed5ba0bb1411c6",
   "materialGraphs": {
-    "molen.worldgen.material.concrete_panel": {
+    "matgraph:molen.worldgen.material.concrete_panel": {
       "path": "materials/concrete_panel.matgraph.json",
       "hash": "sha256:abe4cae93974b54fcec791eeaf719abfc7b069c87e136f4c371cebdaed7321f4"
     },
-    "molen.worldgen.material.concrete_plain": {
+    "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
-    "molen.worldgen.material.glass_frit_triangular": {
+    "matgraph:molen.worldgen.material.glass_frit_triangular": {
       "path": "materials/glass_frit_triangular.matgraph.json",
       "hash": "sha256:ab416307e458827df9d530e60622e3db805370db7cbf2697ebb4eb0716c967b6"
     },
-    "molen.worldgen.material.metal_standing_seam": {
+    "matgraph:molen.worldgen.material.metal_standing_seam": {
       "path": "materials/metal_standing_seam.matgraph.json",
       "hash": "sha256:d6c852efae1a3f20609dcca277110e774af539a79579dbd73533118a9c64f51d"
     },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "molen.worldgen.material.stone_granite": {
+    "matgraph:molen.worldgen.material.stone_granite": {
       "path": "materials/stone_granite.matgraph.json",
       "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
     }
   },
   "frames": [
     {
-      "path": "shots/shared/native-kyoto-station.png",
-      "hash": "sha256:c4fd20b6dd870ccd9c27eca650fe3b09c8aed09d49ae09769321e7ab376ca869",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:4260320c232309e27326a95451e8bf636e334b8cbffe0764d687b0dc3033faea",
       "camera": {
-        "name": "detail-station-and-karasuma-square",
-        "position": [
-          -147,
-          209,
-          -276
-        ],
-        "lookAt": [
-          -5,
-          12,
-          15
-        ],
-        "fov": 64,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.61
-        ],
-        "detail": true
+        "name": "angle-0",
+        "angle": 0.6
       },
       "state": {
-        "mode": "native-geographic-standard-terrain",
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
         "placementId": "kyoto.station",
-        "visibleDraws": 7
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:f720501a7e272329d2a9710505a0d015312e1076662c4181e093e5857c05ff84",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:d88c67b03f71468a8de7ad6b9e18af97e20c65c82ce5baa4b5ff58d5fccabd91",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:2e23b545df6315b3c9681fcdeaf43be6a28243cc4df211ed11a48ddae253fe19",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/karasuma-glass-front.png",
+      "hash": "sha256:050079b393caa1771b68ab21760ff75510dd7bf366a1f70fde6f9e27080d6616",
+      "camera": {
+        "name": "karasuma-glass-front",
+        "position": [
+          34.3,
+          2.3,
+          -91.4
+        ],
+        "lookAt": [
+          29,
+          13.4,
+          -67.5
+        ],
+        "fov": 68,
+        "lightDirection": [
+          -0.52,
+          1,
+          -0.72
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/grand-staircase.png",
+      "hash": "sha256:190cb6040fe597e238d8b5b6c6b31a38f11e61c9e0088481d3aa3b546438e443",
+      "camera": {
+        "name": "grand-staircase",
+        "position": [
+          -21,
+          9.7,
+          -43
+        ],
+        "lookAt": [
+          -113,
+          24.2,
+          -43.3
+        ],
+        "fov": 58,
+        "lightDirection": [
+          -0.53,
+          1,
+          -0.52
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/atrium-truss-and-skyway.png",
+      "hash": "sha256:14e503860b97b270a2cf40c5fe27e9a5ed991f1e82d326cfede193563ff24fab",
+      "camera": {
+        "name": "atrium-truss-and-skyway",
+        "position": [
+          31,
+          18.8,
+          -22.6
+        ],
+        "lookAt": [
+          -66,
+          28.8,
+          -44.1
+        ],
+        "fov": 67,
+        "lightDirection": [
+          -0.44,
+          1,
+          -0.56
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/skyway-and-east-balconies.png",
+      "hash": "sha256:2cea6363bc9b5c823eb1055a2540793b6c987171efce454543f88179408898b6",
+      "camera": {
+        "name": "skyway-and-east-balconies",
+        "position": [
+          -112,
+          33.65,
+          -50
+        ],
+        "lookAt": [
+          55,
+          31,
+          -48
+        ],
+        "fov": 60,
+        "lightDirection": [
+          0.42,
+          1,
+          -0.65
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/hachijo-south-entrance.png",
+      "hash": "sha256:e2f602734bbb3734a07766585ad03691fb49b671d425662bd3796c146c753116",
+      "camera": {
+        "name": "hachijo-south-entrance",
+        "position": [
+          66,
+          1.91,
+          134.4
+        ],
+        "lookAt": [
+          44,
+          6.8,
+          120
+        ],
+        "fov": 72,
+        "lightDirection": [
+          0.52,
+          1,
+          0.61
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/platforms-and-shinkansen-roof.png",
+      "hash": "sha256:a95530da71570ea6f56d2394680169b3486f224a2084c9602efad1f5ba3bb716",
+      "camera": {
+        "name": "platforms-and-shinkansen-roof",
+        "position": [
+          173,
+          1.45,
+          41
+        ],
+        "lookAt": [
+          -106,
+          2.25,
+          40.5
+        ],
+        "fov": 63,
+        "lightDirection": [
+          0.34,
+          1,
+          0.54
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/rooftop-terraces.png",
+      "hash": "sha256:ade2926c24d241d793b81b15f49d746f3ed6f6eb8d92320a5090a2c7ede71c6e",
+      "camera": {
+        "name": "rooftop-terraces",
+        "position": [
+          -207,
+          108,
+          85
+        ],
+        "lookAt": [
+          -46,
+          18,
+          -29
+        ],
+        "fov": 59,
+        "lightDirection": [
+          -0.56,
+          1,
+          0.57
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 52562
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:8d96d3f96d436df6e61c7477bd6e81ecece0208d610fa6f390313526b494653b",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kyoto_station",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kyoto.station",
+        "position": [
+          0,
+          34,
+          0
+        ],
+        "heading": 0.010525837302,
+        "meshes": 7,
+        "triangles": 51616,
+        "bounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -252.9594901350997,
+            24.923800468444824,
+            -120.78909105635691
+          ],
+          "max": [
+            249.59932215297366,
+            78.5,
+            157.17607952919462
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "cc895319-0220-4fee-9a56-28ad101cc0bf",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "3326ed51-dbea-4b41-a854-46d9d2e49227",
+          "worldgen:matgraph:molen.worldgen.material.glass_frit_triangular": "4c65d3c7-6817-4f3f-9672-705168a54cbd",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "a3517cd2-f047-4c3c-a09f-c517c1a509d3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "445aa8d5-63ea-45b7-8597-13cedc499944",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "0f9655aa-eb5a-45d1-847e-e1fedf01b6b3"
+        },
+        "loads": [
+          "molen.worldgen.structure.kyoto_station"
+        ],
+        "selectionBounds": [
+          135.7556207384147,
+          34.98295699352495,
+          135.76156542738548,
+          34.98782746681095
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kyoto.station"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.storefront": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 10,
+        "renderedTriangles": 52562
       }
     }
   ],
   "eviction": {
     "disposed": true,
     "liveModelGeometries": 0,
-    "groundRestored": true,
-    "waterRestored": true,
-    "landcoverRestored": true
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": true,
+    "visibleCapped": false,
+    "unchanged": false
   },
   "errors": [],
-  "notes": "Six shared graphs resolve once per tier for concrete, panel concrete, standing-seam roofing, painted steel, granite and tinted glazing. The atrium and guards use a local translucent material."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

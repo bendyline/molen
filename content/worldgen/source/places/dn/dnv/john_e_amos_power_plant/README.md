@@ -14,4 +14,4 @@ Cooling tower radius at grade follows the mapped circumference. Throat profile, 
 
 The model omits interior rooms, equipment, access infrastructure, minor ancillary buildings, steam, water and the wider industrial site.
 
-Build: `node content/worldgen/source/places/dn/dnv/john_e_amos_power_plant/models/generate-john-e-amos-power-plant.mjs`. Add `--check` to verify exact regeneration. 28946 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnv/john_e_amos_power_plant/models/generate-john-e-amos-power-plant.mjs`. Add `--check` to verify exact regeneration. 28948 triangles; 5 materials; no embedded photographs.

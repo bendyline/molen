@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.freedom_tower_miami",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.freedom_tower_miami",
-    "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb"
+    "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc"
   },
-  "sourceHash": "sha256:925a3efd3e12c919030468982d8d89fe710d29a22b2533a9200dcaf64f4b0e9d",
-  "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-  "fixtureHash": "sha256:dfc8344766522965b2ffc519d70b36f118775d0b3113ca62ecf08bc69163caff",
+  "sourceHash": "sha256:c65f456fbeb8fdcb6466e0dab4d7a5c60976d92a6909622d3688b711cf049c4f",
+  "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1e560e139164621d282796e9c9ae070decac4a378ca4993eb61ee6f8a2091288",
-      "bytes": 71772,
-      "gzipBytes": 15208,
-      "triangles": 949,
-      "cpuBytes": 70352,
-      "gpuBytes": 70352,
+      "hash": "sha256:861bee4b149a127b2eba90ad6c4fafe049c208c3378ef7e07431772d2873d0f6",
+      "bytes": 81904,
+      "gzipBytes": 17739,
+      "triangles": 1000,
+      "cpuBytes": 73648,
+      "gpuBytes": 73648,
       "errorMeters": 2.5,
-      "drawCalls": 1
+      "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:62f142fddfe5f2da37024b9f6642a620a90f681150baa157a8d0792673ae04ba",
-      "bytes": 271480,
-      "gzipBytes": 59614,
-      "triangles": 3571,
-      "cpuBytes": 264284,
-      "gpuBytes": 264284,
+      "hash": "sha256:d0cd4e4b236265d1b9fa143f4002ad0e7c9085bf94a07590b57916913d243c44",
+      "bytes": 299984,
+      "gzipBytes": 66395,
+      "triangles": 4000,
+      "cpuBytes": 292780,
+      "gpuBytes": 292780,
       "errorMeters": 1,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:026b0ea9260ac174afc6c5a52d7932fc02ff6565601522ca0cd4600342c2aecd",
-      "bytes": 1182612,
-      "gzipBytes": 263606,
-      "triangles": 15865,
-      "cpuBytes": 1174220,
-      "gpuBytes": 1174220,
+      "hash": "sha256:92f6d03cf8422ea44587289d44d8170a850a7c7ddfd4bf789dfa403db621a625",
+      "bytes": 1192964,
+      "gzipBytes": 270134,
+      "triangles": 16000,
+      "cpuBytes": 1184572,
+      "gpuBytes": 1184572,
       "errorMeters": 0.3,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
-      "bytes": 5821296,
-      "gzipBytes": 1063508,
-      "triangles": 48481,
-      "cpuBytes": 5817720,
-      "gpuBytes": 5817720,
+      "hash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
+      "bytes": 6118776,
+      "gzipBytes": 1125312,
+      "triangles": 50960,
+      "cpuBytes": 6115200,
+      "gpuBytes": 6115200,
       "errorMeters": 0,
       "drawCalls": 7
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fe68404c65865e1656527bb5aa51f067b96a7d113c3184d8f363f8d355702b27",
+      "hash": "sha256:93d716167eff09a08cc92d121741cd3484a62870a5262b2cf3c32d271fd869aa",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -132,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b68d7ec249e17e78ba02a168d6b73ce80f164b56d0895219e03fddbe7da4e740",
+      "hash": "sha256:952c19005b6b7103dc22c74ed2b1890fedfe3915a9ff963023ee073c517f9be1",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -175,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a8b61738864d566f766d5a663e789e14fc4ec0b9a1d8cdfc5a9ba63e4c7e67a3",
+      "hash": "sha256:a44187bd60c914c69f67a04b4af44ef8853e7079efeb066e622ee46b07d94c7b",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -218,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c5bbd27f6983a7775dbbfe8bc17803174dd2ed258c82384565925457113ff895",
+      "hash": "sha256:2bd1e55811dbabe7eecaaba67e31ab629a757261c8b330d0de98e8dc295d2d86",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -261,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:043d81bc0e0a8298d34716728d097c8271f68b7a03d81b37f9bc5f60c773edfd",
+      "hash": "sha256:61fc31dfe7b2378ba2e312d49d39cffb2791858bf6d0c4b563a275c191e3f29e",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:62f142fddfe5f2da37024b9f6642a620a90f681150baa157a8d0792673ae04ba",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:d0cd4e4b236265d1b9fa143f4002ad0e7c9085bf94a07590b57916913d243c44",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 18005,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -304,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7bf55d50ddc6df20be1fbaaa304448ee1f64a77a0c26bc7aa469ce733e4b6466",
+      "hash": "sha256:563b0a612c23e536c94c5e430abb7bf3fc02ffde7907fe78a113d4dc90c3d622",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:62f142fddfe5f2da37024b9f6642a620a90f681150baa157a8d0792673ae04ba",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:d0cd4e4b236265d1b9fa143f4002ad0e7c9085bf94a07590b57916913d243c44",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 18005,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -347,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e433cde285d8d522953ebe0f85226a737057bf171b0fea8e6eb56aa3bc5128df",
+      "hash": "sha256:522314e867ecf5dad38afa8e894f5a0e20f01b9642441bff9c606d23f82d3b2d",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:62f142fddfe5f2da37024b9f6642a620a90f681150baa157a8d0792673ae04ba",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:d0cd4e4b236265d1b9fa143f4002ad0e7c9085bf94a07590b57916913d243c44",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 18005,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -390,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:79f5f3f1b747b31529c88f88d889eba4f2e6002f8a911e2917bb83ccdc50deaa",
+      "hash": "sha256:3f947e765d76ca4bee441576e577827fb40d1ca007913db7d7cf2450839a7eb1",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:62f142fddfe5f2da37024b9f6642a620a90f681150baa157a8d0792673ae04ba",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:d0cd4e4b236265d1b9fa143f4002ad0e7c9085bf94a07590b57916913d243c44",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 18005,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -433,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2666144d529ebbcafe6bfc49fef46431ea9a0f1546be30fdba94ff5d7c982335",
+      "hash": "sha256:1103fd7d9fba273931f38fdd8a549a924ac67ecdcc62a709f0e46f8719851b3f",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:1e560e139164621d282796e9c9ae070decac4a378ca4993eb61ee6f8a2091288",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:861bee4b149a127b2eba90ad6c4fafe049c208c3378ef7e07431772d2873d0f6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 15383,
+        "drawCalls": 13,
+        "triangles": 15434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -476,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9a80064bc75d0422fbaaf69d4c1c62213254ad60e25f4b56e5d873c9b562a31e",
+      "hash": "sha256:79a08e8f7e663bea9891321175756734216bdf1566ad7ce3441fd05443bee99a",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:1e560e139164621d282796e9c9ae070decac4a378ca4993eb61ee6f8a2091288",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:861bee4b149a127b2eba90ad6c4fafe049c208c3378ef7e07431772d2873d0f6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15383,
+        "drawCalls": 13,
+        "triangles": 15434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -519,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ffcead59c8645df40e7f0cdb56fbb060573533d3512aa1509195d5a9c03410c0",
+      "hash": "sha256:787b9c3d97436bbad180dba5c563812cfb1368ad58c4820462023c99a0cd2693",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:1e560e139164621d282796e9c9ae070decac4a378ca4993eb61ee6f8a2091288",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:861bee4b149a127b2eba90ad6c4fafe049c208c3378ef7e07431772d2873d0f6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 15383,
+        "drawCalls": 13,
+        "triangles": 15434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -562,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9cde6c813a46819860dadb8e0d534d983572ed7751e91a32c3c6d082ba986626",
+      "hash": "sha256:5ff2c0cef36cac967ad74fd77d4f8260e373064f66b7196434733bdeabe8d4e7",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:1e560e139164621d282796e9c9ae070decac4a378ca4993eb61ee6f8a2091288",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:861bee4b149a127b2eba90ad6c4fafe049c208c3378ef7e07431772d2873d0f6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15383,
+        "drawCalls": 13,
+        "triangles": 15434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -605,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c520b88665b6b4ad9566f46a8f8c55bff4970b541ae49cccd4e5e303517fe378",
+      "hash": "sha256:0fd00e8b87dc09bf2fb9b34290c6211186f378a725fb5cdb44a5836f49716a7e",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:1e560e139164621d282796e9c9ae070decac4a378ca4993eb61ee6f8a2091288",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:861bee4b149a127b2eba90ad6c4fafe049c208c3378ef7e07431772d2873d0f6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
-        "triangles": 9143,
+        "drawCalls": 9,
+        "triangles": 9194,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -648,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front.png",
-      "hash": "sha256:4ac00fa2668ce58667ba514f0721bdf46dc878c1da6e862eef8585fea1408908",
+      "hash": "sha256:42fe5a8d07dd2dcc712f130b0a6aa4ba9ececcbe39984b2194f2a851b300035f",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -691,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-detail.png",
-      "hash": "sha256:272631352a71bdc40f350af5571be74b4c3abcb1775680252447c1b6d69de291",
+      "hash": "sha256:6afc726263a48f10e5ab7a90f5b77ec87c49b6f3637e890cb875a370128744b0",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -734,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/base-detail.png",
-      "hash": "sha256:4b863d237c6b47a53a6b8ee4cf20a9b0ed9177f5335ec3986552f43cfa5b5e52",
+      "hash": "sha256:f2368a23ef332d4fc0d4f8a1f393747ba62f23324a2ab0eabc7313e0aa45a454",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -777,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shaft-detail.png",
-      "hash": "sha256:163946de5f71d35aa76a92be78259bcf512720fc29eca4c7f4c39cbeaf4885c3",
+      "hash": "sha256:d3a5b58432849d32560754d7ddfe8e574248c60659dd76548852a16fd7930580",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -820,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crown-detail.png",
-      "hash": "sha256:b9e7238f29d9429c58f42ef5835f6d62cd49ad70a0a933371c31423c993bc4ec",
+      "hash": "sha256:5d0f67f090bb92908dbbbf10e249077121d90eec79ba99cb958bd99c10c235ef",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -863,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lantern-detail.png",
-      "hash": "sha256:4baa5fac6a4f5e59775328c6cbd5f4ff8d9df7aef502e0d47b19a095dedf70af",
+      "hash": "sha256:d3475c1599beb7d928231177e38c4e7be3bcc0d7470a2836730952b999d531ad",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -906,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dome-detail.png",
-      "hash": "sha256:f0385f720a2d09fb7ab44c8d671361dea6537222ed8157b97368ad68a350f179",
+      "hash": "sha256:3a32065bb9d43b8b38758e09b5527e9e053e3d782d9bd4840ec58560f6aaba81",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -949,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/back.png",
-      "hash": "sha256:e46a42ba60a02bea2aed43ed6eadae9ef4bec82021d8e31b676a12b686f98b29",
+      "hash": "sha256:85dfaf78220aeb45fd4990874008e74a6108718a8c88de112bf88cfb1cbead31",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -992,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b1993f40dd6af4e622b6c474cc6512ee2e3e614b5c786d2c52c66ca868f6f0ed",
+      "hash": "sha256:ccfb87535e14b12e9933df56d540c3e66741a544753025b5a243e17c13a727c0",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:1e560e139164621d282796e9c9ae070decac4a378ca4993eb61ee6f8a2091288",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:861bee4b149a127b2eba90ad6c4fafe049c208c3378ef7e07431772d2873d0f6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15383,
+        "drawCalls": 13,
+        "triangles": 15434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -1035,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7bf55d50ddc6df20be1fbaaa304448ee1f64a77a0c26bc7aa469ce733e4b6466",
+      "hash": "sha256:563b0a612c23e536c94c5e430abb7bf3fc02ffde7907fe78a113d4dc90c3d622",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:62f142fddfe5f2da37024b9f6642a620a90f681150baa157a8d0792673ae04ba",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:d0cd4e4b236265d1b9fa143f4002ad0e7c9085bf94a07590b57916913d243c44",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 18005,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -1078,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0d1e86420f54ab533c310858fc1d05526cfe11665fb523d201930028dfa4e044",
+      "hash": "sha256:06f8da0eeccebf26beeb98f6a0d3e4fa77a37d2af03fdfc192bcd32cd2e5f16c",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:026b0ea9260ac174afc6c5a52d7932fc02ff6565601522ca0cd4600342c2aecd",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:92f6d03cf8422ea44587289d44d8170a850a7c7ddfd4bf789dfa403db621a625",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 30299,
+        "triangles": 30434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -1121,23 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:134dc440d55a7396abe5836623820b3d7c7eeef45d7f17b8e73bee2c90b4cbb5",
+      "hash": "sha256:ef38f538f6fbc3673b427599195e2ff4f55e258170987200ada878295f0c6230",
       "state": {
         "assetId": "molen.worldgen.structure.freedom_tower_miami",
-        "runtimeHash": "sha256:54af30e2e82b6fb7a227c9c44781669089d1ce85228097383d7571555fb92ddb",
-        "lodHash": "sha256:92751cdb6a9ddbcddead7763fd46c26d91d9d2977817691f36e85ad840ebef9b",
+        "runtimeHash": "sha256:6d2aa646c34a8b188e66944527b0b28d111938cf90ec6f8b9d6046277c4f4ccc",
+        "lodHash": "sha256:bb5c55e8675addb09f2149c8bde48e939230a67d6a15f92f576e187a39927c49",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62915,
+        "triangles": 65394,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dh/dhw/freedom_tower_miami/terrain-review.terrain.json",
@@ -1164,17 +1365,18 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.371,
+          41.15,
+          -18.4526
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "referenceOnlyRebind": {
-    "originalInputHash": "sha256:93f3b89b1b0e0f98494f881f38be971331636d491093e54d7e5d10609cc7d915",
-    "newReviewInputHash": "sha256:9e5fa414c3ff874e9563912772ee95c402617b118d6652b7d9d8199a1d150f7f",
-    "sourceRuntimeUnchanged": true,
-    "renderedImagesUnchanged": true,
-    "newCapture": false
-  }
+  "errors": []
 }

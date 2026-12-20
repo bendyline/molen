@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:17d4dff010dc25c1fb3f563d999bafacfded87cfa8a4fb1d169c733e25ab6c9c",
   "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
-      "bytes": 77352,
-      "gzipBytes": 19290,
-      "triangles": 896,
-      "cpuBytes": 75936,
-      "gpuBytes": 75936,
+      "hash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
+      "bytes": 78236,
+      "gzipBytes": 19585,
+      "triangles": 905,
+      "cpuBytes": 76820,
+      "gpuBytes": 76820,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e6c536c4ab17e0e39526dbe37b3176cb54c875602b9847dc38c6a19981c3817d",
-      "bytes": 354860,
-      "gzipBytes": 74342,
-      "triangles": 3972,
-      "cpuBytes": 345096,
-      "gpuBytes": 345096,
+      "hash": "sha256:ba025218bf0ef60c5bb12b71c107a5560821f508f3ddb8ec83cca99a0affc6e8",
+      "bytes": 355556,
+      "gzipBytes": 74512,
+      "triangles": 3980,
+      "cpuBytes": 345792,
+      "gpuBytes": 345792,
       "errorMeters": 1,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9e6b4f3488460c2288d9dabeaa1642a832be0226efee848be868cff0334f4df7",
-      "bytes": 1316992,
-      "gzipBytes": 297461,
-      "triangles": 14270,
-      "cpuBytes": 1307172,
-      "gpuBytes": 1307172,
+      "hash": "sha256:ace05b7818be0aaab7dc0408e0fd70ec9d8b4475298c0b1f069ec6c5a533627a",
+      "bytes": 1398156,
+      "gzipBytes": 326393,
+      "triangles": 15052,
+      "cpuBytes": 1388336,
+      "gpuBytes": 1388336,
       "errorMeters": 0.4,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
-      "bytes": 5510048,
-      "gzipBytes": 1316528,
-      "triangles": 57924,
-      "cpuBytes": 5500188,
-      "gpuBytes": 5500188,
+      "hash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
+      "bytes": 5559500,
+      "gzipBytes": 1350240,
+      "triangles": 58329,
+      "cpuBytes": 5549640,
+      "gpuBytes": 5549640,
       "errorMeters": 0.15,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8ebfa184653b8f9f5a0c5767311e01d49caa98e1863d3ab94404cc44162511ff",
+      "hash": "sha256:2674e634f604ab260a5bfcfd711a62ebb9fa78d20d6a4fff201df8e59f9ad900",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -136,8 +143,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -153,17 +168,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8fa59b122c317aa71fd47d0d1559275928095d97b18ef713339f09b30e19bf31",
+      "hash": "sha256:361c5c7a5f9f0eff57970240e772ee1658782a5ada6313ce97698a07d0bc574d",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -192,8 +207,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -209,17 +232,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4613b8eaaf89f24b3d333b36b41ab5f75bd13649060cb55f58b5dd1428bbaa22",
+      "hash": "sha256:147c0439be18bb593f9d561244e904c494b87f1e8b3bc34a6f83922ad6ecf366",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -248,8 +271,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -265,17 +296,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:83d5e6043c7f87ca16723a690c4a340b3b76f72278c05af7eed830bc378eb518",
+      "hash": "sha256:66fc8a836f349e17eb158a1b101f6309f2aca9dfdacb6401a9ebdca4ed96b209",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -304,8 +335,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -321,17 +360,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:62127d87a051e850ebf60b7cf764d4d7229b650b9a6f6e374c6ec9f714bae213",
+      "hash": "sha256:733f6fa3b4a749aa0428be69d0f0881c3e1dc302b1207e03992ea09b4248df39",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:e6c536c4ab17e0e39526dbe37b3176cb54c875602b9847dc38c6a19981c3817d",
+        "lodHash": "sha256:ba025218bf0ef60c5bb12b71c107a5560821f508f3ddb8ec83cca99a0affc6e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 140310,
+        "triangles": 140301,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -360,8 +399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -377,17 +424,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5e54c58a2df5d8d138437bde581b8e00880000904282fb7c960ad4802379ce90",
+      "hash": "sha256:ff3876889ae2f75f9ed99c553db2aa17c366db8e7b0de013a85553bd85ad9037",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:e6c536c4ab17e0e39526dbe37b3176cb54c875602b9847dc38c6a19981c3817d",
+        "lodHash": "sha256:ba025218bf0ef60c5bb12b71c107a5560821f508f3ddb8ec83cca99a0affc6e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140310,
+        "triangles": 140301,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -416,8 +463,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -433,17 +488,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:730aeabe0cacbf48653c9d29d714a5bebfe6f814664cae67289df8205d5669a1",
+      "hash": "sha256:bfff64bd9ca9ca7e4062615e59e76bec4bbef6c77001dd6d06d04d93984b5f37",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:e6c536c4ab17e0e39526dbe37b3176cb54c875602b9847dc38c6a19981c3817d",
+        "lodHash": "sha256:ba025218bf0ef60c5bb12b71c107a5560821f508f3ddb8ec83cca99a0affc6e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 140310,
+        "triangles": 140301,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -472,8 +527,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -489,17 +552,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:983fdf7c73c7f02076b8d9f2f7b688e616427ce2a24b94a256af627abdcf43dd",
+      "hash": "sha256:0231e307cec7d4ef0520883f6c1c26f9427dfd702d5d6acbf7c7f6bf3f9b1c1a",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:e6c536c4ab17e0e39526dbe37b3176cb54c875602b9847dc38c6a19981c3817d",
+        "lodHash": "sha256:ba025218bf0ef60c5bb12b71c107a5560821f508f3ddb8ec83cca99a0affc6e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140310,
+        "triangles": 140301,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -528,8 +591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -545,17 +616,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:933bc3ed4b4cc287032d46dde1a00617260fe226cac2c67bbc530475e805a37c",
+      "hash": "sha256:8e0d4c904343bb334c09f88c39db5dbfe66ece0c60a08b4b71f9a4d832ef221d",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
+        "lodHash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137234,
+        "triangles": 137226,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -584,8 +655,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -601,17 +680,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:16bdc67cef92bf8934002bbe98984e52456ba8d3bded719a3c6d660ddc5450b3",
+      "hash": "sha256:3e2624c3e28a1269a240b0153ebdcae38d33612e763a61ab80ed9676a40fd679",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
+        "lodHash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137234,
+        "triangles": 137226,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -640,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -657,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bc48b040ff915c6d123a502b7fd75f85ab78e155c3923ac96d1556ad7fdc5d67",
+      "hash": "sha256:61962b691922565cec48308e24b86e947fbcd693ee4e22901e3ebfdc5a9bd82f",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
+        "lodHash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137234,
+        "triangles": 137226,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -696,8 +783,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -713,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7a7ecac3916442c212f26f7ff7b771b66a1bb67ea6940fbaf9f95087b234995d",
+      "hash": "sha256:049249e39b8eb5c16e76bfe2543df5c1a04a541b4f4a8f35a5a97a0772409069",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
+        "lodHash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137234,
+        "triangles": 137226,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -752,8 +847,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -769,17 +872,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f3510e6c49d172c1253da2f4d90e31f6dcc7d884320eef5a2c3623bd4702241b",
+      "hash": "sha256:80f2ecc3f5806267ffca230209521940a8dc25aa18c72448851a2ec5ed4c80b2",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
+        "lodHash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 131538,
+        "triangles": 131530,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -808,8 +911,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -825,17 +936,17 @@
     },
     {
       "path": "medium-fi/whole-ajmeri-rear-and-open-platform-areas.png",
-      "hash": "sha256:448f07786ac8ed4364258cad2fc035538454cde27b99090b7067d60a7be867b4",
+      "hash": "sha256:cde8445423daa3299f5a550353a593ca4a25aa3a58c622fc9d828c086d4e99f5",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -864,8 +975,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -881,17 +1000,17 @@
     },
     {
       "path": "medium-fi/paharganj-y-braces-and-projected-entrance-canopy.png",
-      "hash": "sha256:5e4f7c5134ebe9ea02601307f15e1aeac74b13d2496d65e42759fe86ad6cbd2d",
+      "hash": "sha256:cb8c90a57f218bae89202f36e65af4d4440bf7dec4f567a48b9f1d1ebaa847f3",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -920,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -937,17 +1064,17 @@
     },
     {
       "path": "medium-fi/paharganj-clock-end-windows-and-roof-services.png",
-      "hash": "sha256:f74186e73b35293f0d3f8932917f6e65eb9b43b1ce16a6750df50b651916e989",
+      "hash": "sha256:a0ff725d9f07beda9e723e22e51b35c42a8bc41002ac471500601bfc49709796",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -976,8 +1103,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -993,17 +1128,17 @@
     },
     {
       "path": "medium-fi/ajmeri-paired-colonnade-and-closed-entrances.png",
-      "hash": "sha256:a9fbf7187a55435641ff1ef7621d6519729d3647ea61609f69a961862c50f04c",
+      "hash": "sha256:d4332af42265dc777b8fa7f054f694ca05f6a5b8778ec42d1d9bccbea5b97115",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1032,8 +1167,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1049,17 +1192,17 @@
     },
     {
       "path": "medium-fi/whole-new-delhi-station-skyline.png",
-      "hash": "sha256:8f9b026dc3b4747a224d2807ba71be5534bceb3b8a0d890f87fe2aea3b8a8ce7",
+      "hash": "sha256:8c748102d46c45be606c1c3cfbca8a197417307d38d3bfdfde6a522a0c24336d",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
+        "lodHash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137234,
+        "triangles": 137226,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1088,8 +1231,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1105,17 +1256,17 @@
     },
     {
       "path": "medium-fi/whole-new-delhi-station-district.png",
-      "hash": "sha256:00c62689fa9c8e34a88b8dc3bd59db4c41882ee0bd05f96c4919bf79ce56b268",
+      "hash": "sha256:6ba774296aa1dcc4012de4cd8fd37c83bbf2844435b4a87ace24634a6e972e9b",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:e6c536c4ab17e0e39526dbe37b3176cb54c875602b9847dc38c6a19981c3817d",
+        "lodHash": "sha256:ba025218bf0ef60c5bb12b71c107a5560821f508f3ddb8ec83cca99a0affc6e8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140310,
+        "triangles": 140301,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1144,8 +1295,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1161,17 +1320,17 @@
     },
     {
       "path": "medium-fi/whole-new-delhi-station-street.png",
-      "hash": "sha256:65bd723d22289fb885e0d262d965d8177117a160a3670000edb0c17fe3b0142a",
+      "hash": "sha256:5bdc07674405642e02a24c80824d1157de56caed8c0802e3cf8780ee797a4f25",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:9e6b4f3488460c2288d9dabeaa1642a832be0226efee848be868cff0334f4df7",
+        "lodHash": "sha256:ace05b7818be0aaab7dc0408e0fd70ec9d8b4475298c0b1f069ec6c5a533627a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 150608,
+        "triangles": 151373,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1200,8 +1359,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1217,17 +1384,17 @@
     },
     {
       "path": "medium-fi/whole-new-delhi-station-closeup.png",
-      "hash": "sha256:82168b8dc817a3b959dd646e29b3ee383232a3b7608ff4f60d0192d01b62ad0b",
+      "hash": "sha256:b789d632ab8bfcc2011077ddd2f8d0b3a8e1f9ff082bf062b7718272cd6db27d",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1256,8 +1423,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1273,17 +1448,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:500f1ef28ec9b4ae2bbbfb030bcbc10ecda31ffe60f0edf268a50b8be6628d1a",
+      "hash": "sha256:f23e1159f84fef6179f6bfa69985e0e4706f28f87d7c373ef8e4f1c2d3a4d98c",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:55f9742786b92745d2996c1f00e6c9e46f29f8cf2ed405f6f1e350a2c9e4cd15",
+        "lodHash": "sha256:d75a115a784b29a314e9766707d246a3dd5d9cff7223b1a15dc8aadbaa57c83d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137234,
+        "triangles": 137226,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1312,8 +1487,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1329,17 +1512,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5e54c58a2df5d8d138437bde581b8e00880000904282fb7c960ad4802379ce90",
+      "hash": "sha256:ff3876889ae2f75f9ed99c553db2aa17c366db8e7b0de013a85553bd85ad9037",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:e6c536c4ab17e0e39526dbe37b3176cb54c875602b9847dc38c6a19981c3817d",
+        "lodHash": "sha256:ba025218bf0ef60c5bb12b71c107a5560821f508f3ddb8ec83cca99a0affc6e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140310,
+        "triangles": 140301,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1368,8 +1551,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1385,17 +1576,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8c021921033ac94d2477041edb8aa65fb59291e3b165d9d1a713671cfd55dd24",
+      "hash": "sha256:1c7b4c8e303b3f81decae5119a1632f929c2396e136607d5408dbb727e0601b6",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:9e6b4f3488460c2288d9dabeaa1642a832be0226efee848be868cff0334f4df7",
+        "lodHash": "sha256:ace05b7818be0aaab7dc0408e0fd70ec9d8b4475298c0b1f069ec6c5a533627a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 150608,
+        "triangles": 151373,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1424,8 +1615,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1441,17 +1640,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:273cc66b8f325902090133b34c9643a319cb84db23e413e4eb3e30fcbbafb202",
+      "hash": "sha256:8a883e7aac4f42bdae621b6c0a0286384d0483dcb01c1f271bbf64b3d0886c1b",
       "state": {
         "assetId": "molen.worldgen.structure.new_delhi_railway_station",
         "runtimeHash": "sha256:ef116ad1380e89dc2642d513f7555d01d1e0cb70e66e2ce40a68ca88b0b89980",
-        "lodHash": "sha256:06e72513aef92c43b11f5970b3cc8ba340607f5db298f95b9baa838e0faec4bc",
+        "lodHash": "sha256:a23700b49e2f5fbaa074665a7380bdf021174eef80090dfda33996dd98f74020",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194262,
+        "triangles": 194650,
         "groundY": -9.7131708,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/new_delhi_railway_station/terrain-review.terrain.json",
@@ -1480,8 +1679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.6,
+        "reviewCenter": [
+          -11.355,
+          7.75,
+          -0.1529
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,

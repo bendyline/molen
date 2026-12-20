@@ -12,4 +12,4 @@ The perimeter, two tower positions, and roof hierarchy are grounded in the mappe
 
 The model covers the attached monastery and church block. The separate aqueduct, gardens, agricultural outbuildings, defensive tower and museum interiors lie beyond its extent.
 
-Build: `node content/worldgen/source/places/ey/eyz/monastery_of_sant_jeroni_de_cotalba/models/generate-monastery-of-sant-jeroni-de-cotalba.mjs`. Add `--check` to verify exact regeneration. 23216 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ey/eyz/monastery_of_sant_jeroni_de_cotalba/models/generate-monastery-of-sant-jeroni-de-cotalba.mjs`. Add `--check` to verify exact regeneration. 22838 triangles; 6 materials; no embedded photographs.

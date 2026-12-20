@@ -18,4 +18,4 @@ Native14levels and other15floor conventions differ with basement/attic. Two base
 
 Independent180mrawTerrariumfield and fixed dry Second Avenue datum remain unchanged, with1.3mdeep base. Uphill street, basement/sidewalk threshold and host-DEM attachment are approximate. No terrain flattening, fitted grade, generic site platform, neighboring building or landscape included.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=alaska_building`. Add `--check` to verify exact regeneration. 25468 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=alaska_building`. Add `--check` to verify exact regeneration. 25640 triangles; 4 materials; no embedded photographs.

@@ -1,83 +1,35 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.el_morro",
-  "reviewedOn": "2026-10-19",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:e01c5c75bc6f37afd0c551e47600f45a4114abf8c1da8279a503a1697a0dc11e",
-  "sourceHash": "sha256:d20c4b6e21249449ab0d0fa01b99f4163b58e74c21d7795fae7746e39b075e57",
-  "runtimeHash": "sha256:a62b1206af2a09a60e5da0104d39410e8cd749799aeed2fb523aef91a52c031a",
-  "captureReportHash": "sha256:17efcade0c71dc786a04009cfe6eb54120ddeeec1e3136d88d22954347363312",
+  "reviewedOn": "2026-12-20",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:0060f5fa9b4e87f858dd52aee4d60ca60210613b748d6ad63773160d58599671",
+  "sourceHash": "sha256:02dcd0afb761f0be933b14c68a204bec1bdb9779b7552035ddb2a24fc62d9aaf",
+  "runtimeHash": "sha256:9d83a909089553a429d5941d85f601baa6e9e07f0794895543e542d29dd22b3e",
+  "captureReportHash": "sha256:87161a735b8c3fd0d76f4416a2722b6e4679352bf1aab454d712fd133e5e5f67",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/landfront.png",
-      "shots/seaward-tiers.png",
-      "shots/open-parade.png",
-      "shots/arcade.png",
-      "shots/gate-and-bridge.png",
-      "shots/lighthouse.png",
-      "shots/lower-battery.png",
-      "shots/overhead.png"
+      "preview.png"
     ],
-    "notes": "All13 current portable views actually inspected: full fort and four turntables plus eight detail cameras. Isolated portable ground at-36.18m exposes complete authored geometry, intentionally separate from geographic proof. Tiered bastions, batteries, Caballero wall, real ramps, dry moat/counterscarp, open parade and return galleries, true entrance bridge and lighthouse retain photo-constrained identity.",
-    "captureReportHash": "sha256:17efcade0c71dc786a04009cfe6eb54120ddeeec1e3136d88d22954347363312"
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the paving on top). In the worst view 2.05% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. 2026-12-19: Faces the runtime does not draw were mended with outward() at the distant levels. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. All13 current portable views actually inspected: full fort and four turntables plus eight detail cameras. Isolated portable ground at-36.18m exposes complete authored geometry, intentionally separate from geographic proof. Tiered bastions, batteries, Caballero wall, real ramps, dry moat/counterscarp, open parade and return galleries, true entrance bridge and lighthouse retain photo-constrained identity.",
+    "captureReportHash": "sha256:87161a735b8c3fd0d76f4416a2722b6e4679352bf1aab454d712fd133e5e5f67"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:228333912dffad77e1da32785abae6163959c6ee5481d641b897422ee196ccca",
+    "captureReportHash": "sha256:b61ef81a347542f64f407dfc306564dcb987e18f390f973ad11ead3ecf912013",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/landfront.png",
-      "shots/shared/seaward-tiers.png",
-      "shots/shared/open-parade.png",
-      "shots/shared/arcade.png",
-      "shots/shared/gate-and-bridge.png",
-      "shots/shared/lighthouse.png",
-      "shots/shared/lower-battery.png",
-      "shots/shared/overhead.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "All13 current shared-material views actually inspected, including actual semantic geographic placement. Five shared graphs plus local moat grass palette, warm weathered limestone/limewash, ochre white-trimmed arcade/green pier feet, blue-gray lighthouse with black helical lantern. Explicit stageY=-31 is isolated transform/material evidence. Actual placement opening active, probe not covered, explicit external terrain reference sampled; unloading restores terrain. Terrain accuracy separately demonstrated in25 real-field context views and six real-field study views."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All13 current shared-material views actually inspected, including actual semantic geographic placement. Five shared graphs plus local moat grass palette, warm weathered limestone/limewash, ochre white-trimmed arcade/green pier feet, blue-gray lighthouse with black helical lantern. Explicit stageY=-31 is isolated transform/material evidence. Actual placement opening active, probe not covered, explicit external terrain reference sampled; unloading restores terrain. Terrain accuracy separately demonstrated in25 real-field context views and six real-field study views."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:31fbb2b56ceec02b03e2489b45678a22575c5ccefa87f42a16aa5d173b8a967b",
+    "captureReportHash": "sha256:07c344d174ce587433b6cb5cc6d0168ca16f46796e059ad03d4f22c95d91556a",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/landfront.png",
-      "medium-fi/seaward-tiers.png",
-      "medium-fi/open-parade.png",
-      "medium-fi/arcade.png",
-      "medium-fi/gate-and-bridge.png",
-      "medium-fi/lighthouse.png",
-      "medium-fi/lower-battery.png",
-      "medium-fi/overhead.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "All25 current context/light/mode/forced-distance/detail frames actually inspected, with current actual asset/runtime/LOD identities verified. Independent281² original-raster crop used; all frames report active physical opening and unchanged source values. Bridge and arcade voids clear, no gallery/court gaps observed. Skyline intentionally merges gallery bays, omits small garitas/upper ramps/ornament, retains coarse bridge arches and declares6.6m error. District retains octagonal lighthouse base/compact shaft/lantern/corner turrets; street/close retain finer helical lantern, weathering, trim, gun tracks and small corbelled garitas."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All25 current context/light/mode/forced-distance/detail frames actually inspected, with current actual asset/runtime/LOD identities verified. Independent281² original-raster crop used; all frames report active physical opening and unchanged source values. Bridge and arcade voids clear, no gallery/court gaps observed. Skyline intentionally merges gallery bays, omits small garitas/upper ramps/ornament, retains coarse bridge arches and declares6.6m error. District retains octagonal lighthouse base/compact shaft/lantern/corner turrets; street/close retain finer helical lantern, weathering, trim, gun tracks and small corbelled garitas."
   },
   "geographicReview": {
     "status": "passed",
@@ -158,35 +110,55 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:4db76a4ee4ec71515fca1e5de5a39eeb6d3a764fe644534dcd03e1defa33f569",
+    "recipeHash": "sha256:5eeba73149e811836e540afbe5f52a6ac89d1a36e36bec98c93bf3cbc3f525b2",
     "levels": [
       {
-        "level": "skyline",
-        "authoredTriangles": 999,
-        "runtimeTriangles": 999,
-        "drawCalls": 1,
-        "hash": "sha256:32384be6861356011db99df2511634f3152333c64859589edab35d28bbd81183"
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e62b38cbed41f1039e3fce94e6bd20b228acdff90dd4c719380a5cebcbce1597",
+        "bytes": 86472,
+        "gzipBytes": 27526,
+        "triangles": 1000,
+        "cpuBytes": 80312,
+        "gpuBytes": 80312,
+        "errorMeters": 6.6,
+        "drawCalls": 5
       },
       {
-        "level": "district",
-        "authoredTriangles": 3968,
-        "runtimeTriangles": 3968,
-        "drawCalls": 5,
-        "hash": "sha256:4bb8ef0c627d755a9b0a998d3f65b89a9f023799f055f66e2f82932c6a933786"
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:26d02d60b2e6cb5ed5e8e5b9f2de4528a689784ec2a11b06f32d80c4ef22fbb9",
+        "bytes": 310644,
+        "gzipBytes": 88747,
+        "triangles": 4000,
+        "cpuBytes": 304448,
+        "gpuBytes": 304448,
+        "errorMeters": 0.7,
+        "drawCalls": 5
       },
       {
-        "level": "street",
-        "authoredTriangles": 15176,
-        "runtimeTriangles": 15176,
-        "drawCalls": 6,
-        "hash": "sha256:ab35b777c142d8bc7f613239c68a27b6cb2f12d0d737b4e546d45eb0ab62d1d5"
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:78f10ecbfca5355a3abfb44b259ab62f718959a21b9ad330f174f8e86bd13739",
+        "bytes": 1186020,
+        "gzipBytes": 341151,
+        "triangles": 16000,
+        "cpuBytes": 1178596,
+        "gpuBytes": 1178596,
+        "errorMeters": 0.22,
+        "drawCalls": 6
       },
       {
-        "level": "closeup",
-        "authoredTriangles": 29200,
-        "runtimeTriangles": 29200,
-        "drawCalls": 6,
-        "hash": "sha256:1940de9ac963cd070d9dd33dfa1b94f880032f00091c788b1ef86b77ec1582b1"
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:92983a25061e555dc637e8159fa11e1ed63e8766a2a7a576776c1e86c2d7f604",
+        "bytes": 3534300,
+        "gzipBytes": 788332,
+        "triangles": 29424,
+        "cpuBytes": 3530880,
+        "gpuBytes": 3530880,
+        "errorMeters": 0,
+        "drawCalls": 6
       }
     ],
     "notes": "Actual source/runtime normals, UVs, winding and registered Float32 component traces pass.176 mapped-plan, main continuous sallyport, six open bridge arch, parade floor/sky and lower-court floor/sky controls. Four levels have999/3968/15176/29200triangles and1/5/6/6draws. Full physical-opening coverage:17976grid+732joint probes per level, no misses;15 detailed positive/negative gallery checks distinguish true voids from solid south Caballero pier. Sampled geometric evidence, not complete interior navigation/collision certification."
@@ -494,16 +466,5 @@
       }
     },
     "previousImageryReview": null
-  },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:e01c5c75bc6f37afd0c551e47600f45a4114abf8c1da8279a503a1697a0dc11e",
-      "inputHash": "sha256:e5ef784b781e5d2c69e28efedc6cc5d553e7d93a04d99036bbab733880a5db5f",
-      "sourceHash": "sha256:d20c4b6e21249449ab0d0fa01b99f4163b58e74c21d7795fae7746e39b075e57",
-      "runtimeHash": "sha256:a62b1206af2a09a60e5da0104d39410e8cd749799aeed2fb523aef91a52c031a",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
-  ]
+  }
 }

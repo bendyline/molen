@@ -5,6 +5,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.7, metallic: 0.2 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.75, metallic: 0.16 },
@@ -126,6 +127,6 @@ function build(out, detail) {
         beam(out, 'trim', [x, 6.03, lo], [x, 6.03, hi], 0.27, 0.23, gray);
   }
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = layered((out) => build(out, 'master'));
+export const buildDistrict = layered((out) => build(out, 'district'));
+export const buildSkyline = layered((out) => build(out, 'skyline'));

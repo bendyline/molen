@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-    "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37"
+    "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383"
   },
-  "sourceHash": "sha256:908df4c53e13da5be65ea5cdfd9da5e462f1a3db5ee213f80a2abdb12f743e79",
-  "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:8acf71ee1e2b5a25be44cbad4bae7c7f068de42034f797a015bd24bb00c62c5d",
+  "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
-      "bytes": 88660,
-      "gzipBytes": 25508,
-      "triangles": 904,
-      "cpuBytes": 82572,
-      "gpuBytes": 82572,
+      "hash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
+      "bytes": 88776,
+      "gzipBytes": 25533,
+      "triangles": 905,
+      "cpuBytes": 82688,
+      "gpuBytes": 82688,
       "errorMeters": 0.55,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ad97d9c34b099cdddd1c3f69a15c2bdc0cea8989b155064b55593aeab7098fbc",
-      "bytes": 229376,
-      "gzipBytes": 53520,
-      "triangles": 2670,
-      "cpuBytes": 223236,
-      "gpuBytes": 223236,
+      "hash": "sha256:f2ed226274811d398e3fa4fbbfabf0fbb69d6b5a0adda5ed2d4fe4f3f4a18e85",
+      "bytes": 229492,
+      "gzipBytes": 53554,
+      "triangles": 2671,
+      "cpuBytes": 223352,
+      "gpuBytes": 223352,
       "errorMeters": 0.09,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6610400b3f93123be7c6d6686c1ec598db803b63a533aa29386a33d887b229e3",
-      "bytes": 324320,
-      "gzipBytes": 75594,
-      "triangles": 3852,
-      "cpuBytes": 318168,
-      "gpuBytes": 318168,
+      "hash": "sha256:d2712dc7c10e34d4492672299cb63012b446537ab68d71967015a007a148e187",
+      "bytes": 324436,
+      "gzipBytes": 75634,
+      "triangles": 3853,
+      "cpuBytes": 318284,
+      "gpuBytes": 318284,
       "errorMeters": 0.025,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
-      "bytes": 327228,
-      "gzipBytes": 76674,
-      "triangles": 3880,
-      "cpuBytes": 321072,
-      "gpuBytes": 321072,
+      "hash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
+      "bytes": 327344,
+      "gzipBytes": 76701,
+      "triangles": 3881,
+      "cpuBytes": 321188,
+      "gpuBytes": 321188,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:05021735e9290942d33b2ea111b7e633e4cf6d46fa8b962ba7e37143d679061a",
+      "hash": "sha256:8bf5bdecfc0241e82dc23aaeef916ddf4ea64b0112b39c6fbb982c7c2c0b519e",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -134,6 +141,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -151,17 +166,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:840f4115f86afb3cceeb4a3549031335146722cdef1339baa2ab491d0ae807ef",
+      "hash": "sha256:2f72295452e65035ec08689c894502fa6a1ddb6c01bd88e4293c07de194deed7",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -188,6 +203,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -205,17 +228,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:16f6d74c45f90ca990e00a6898344ef36592294e11a98de25a4c0cfbf344f1ea",
+      "hash": "sha256:6d54448793183ecf7c0d52187b2213dd8d0165a3544962c75858e402c1d13967",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -242,6 +265,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -259,17 +290,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5ccf0e3b6470d0b15f4d727e1da901118b32d4c6d8431c959d42623f5380b618",
+      "hash": "sha256:027c0c91797c26e3f61b2c86612c61d97396d4a3a22399978192d630cbccbe93",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -296,6 +327,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -313,17 +352,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9e15aa1e1842202843ab7814d18e96691f1575bc47089a9591d48e82134cae28",
+      "hash": "sha256:55f97df53a54e7ec18c2a83fbb490b929e9e57e26231a7edbf82f0cf97b1f732",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ad97d9c34b099cdddd1c3f69a15c2bdc0cea8989b155064b55593aeab7098fbc",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:f2ed226274811d398e3fa4fbbfabf0fbb69d6b5a0adda5ed2d4fe4f3f4a18e85",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41898,
+        "triangles": 41938,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -350,6 +389,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -367,17 +414,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:eca979c42bff8e25c887ac75e7b27618aaf16d843b35d5cbe6b5de929005470b",
+      "hash": "sha256:2890c98cdde0535b47eeaf13e303b476173d43265e3258e2b6fd7cb0414c432e",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ad97d9c34b099cdddd1c3f69a15c2bdc0cea8989b155064b55593aeab7098fbc",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:f2ed226274811d398e3fa4fbbfabf0fbb69d6b5a0adda5ed2d4fe4f3f4a18e85",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41898,
+        "triangles": 41938,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -404,6 +451,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -421,17 +476,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0e0fc6d081500b63998af6950584f5312ce77fcc49abe5f82bd9ef2756a414c1",
+      "hash": "sha256:4b275939a2e3e730c8db5e6582cd57c7f80713c59a2d302a9c3f71d90b9c9216",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ad97d9c34b099cdddd1c3f69a15c2bdc0cea8989b155064b55593aeab7098fbc",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:f2ed226274811d398e3fa4fbbfabf0fbb69d6b5a0adda5ed2d4fe4f3f4a18e85",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41898,
+        "triangles": 41938,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -458,6 +513,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -475,17 +538,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a4516ac5140e0d8110632d6686bc79290ca36b48e74f945405cffc2aebd0dcfc",
+      "hash": "sha256:79016cb582829af99e7f97244ec2ce64dcb6a7457498493a066ca8f5027a49dd",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ad97d9c34b099cdddd1c3f69a15c2bdc0cea8989b155064b55593aeab7098fbc",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:f2ed226274811d398e3fa4fbbfabf0fbb69d6b5a0adda5ed2d4fe4f3f4a18e85",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41898,
+        "triangles": 41938,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -512,6 +575,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -529,17 +600,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:620aea38ea4ba7b5c4efc10408da786fedd57db649a7ad99b08c6026317e4e54",
+      "hash": "sha256:fa9236dad47ce300fe6abbb97f44bcfa7be6e6ea480964fa142a7aab23cd1ecd",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40132,
+        "triangles": 40172,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -566,6 +637,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -583,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f3d75f3042606d8ad84b72a026c746ebd371a93a251bb741fb27b0a59aba4e34",
+      "hash": "sha256:4758c2791a3667f382534fd60337030c138dccfb4a124729e70799757bec1138",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40132,
+        "triangles": 40172,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -620,6 +699,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -637,17 +724,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f730fffb5bae471b9eb52ad7fc1720739ae8ad96c236667fb4554736354a8902",
+      "hash": "sha256:f149791d6fd70160b4c25281ae53c6f0bda5243a59dca02b7ec6241afd11fec9",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40132,
+        "triangles": 40172,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -674,6 +761,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -691,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:01b62cd64e1139aaf9875e188629d81128c12736c7f0deda05203b530704ce35",
+      "hash": "sha256:9d2cfb87e2a9c2b77e068457016d03c436b2ec93932910bf10c64973546a0d4b",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40132,
+        "triangles": 40172,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -728,6 +823,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -745,17 +848,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7b89c92909d071465535b8f19dba70cbce381956df41d82558f4d73237a2fea4",
+      "hash": "sha256:7ed13a77839f25c397b0999b25e876ae906d8691a4e3fc2d5893517473b3069a",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33892,
+        "triangles": 33932,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -782,6 +885,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -799,17 +910,17 @@
     },
     {
       "path": "medium-fi/whole-curved-wall-and-riverside-terrace.png",
-      "hash": "sha256:838574c054eaa81f1e72fd05495cdb4b4030448a6bcb49a327a348389934732a",
+      "hash": "sha256:2f4779767abf4731d0d8b284963a025e4492f702557bd2b7cc5a79b02073686a",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -836,6 +947,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -853,17 +972,17 @@
     },
     {
       "path": "medium-fi/whole-physical-wall-and-access-plan.png",
-      "hash": "sha256:fdee908ee2185013279c0bef0fee3b850877a23b29d71476dba1e9d2547d27ce",
+      "hash": "sha256:7ed7e2b5191df3a5ad660dfc4e4390a4a991e8a99edddc8c5c2cd4221dc851ae",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -890,6 +1009,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -907,17 +1034,17 @@
     },
     {
       "path": "medium-fi/whole-western-stair-eighteen-treads-and-rails.png",
-      "hash": "sha256:6d313ae4cd4e7da3ebac5249e0947ee7998861b077bea513f1fce15375e64b0e",
+      "hash": "sha256:47a0eadab58bcb0ea7774fb5c2bfe9f9bf8999bb755adb7077984b9b66a42309",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42998,
+        "triangles": 43038,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -944,6 +1071,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -961,17 +1096,17 @@
     },
     {
       "path": "medium-fi/east-ramp-entrance-plinth-and-greenstone.png",
-      "hash": "sha256:d607d2abb637420837be7f6b75547e06f7aef08cd51a48659c51ddea9f32f3f3",
+      "hash": "sha256:2d0ac116c025e136c734169b8198f132bcbd8d7a95a3c9f1fb5abe641af7713d",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42688,
+        "triangles": 42728,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -998,6 +1133,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1015,17 +1158,17 @@
     },
     {
       "path": "medium-fi/native-backless-wood-seats-and-marble-course.png",
-      "hash": "sha256:b6b04363b4778d455a358e983418cc3c477c5a034a02c651485699079e56a5f6",
+      "hash": "sha256:8428d3eed581087dda6dd92251d26ac3dcf1e07be566a81d43821a37eb6d7957",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42998,
+        "triangles": 43038,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1052,6 +1195,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1069,17 +1220,17 @@
     },
     {
       "path": "medium-fi/whole-memorial-skyline.png",
-      "hash": "sha256:18cd30b2d57fa8f8ef0f902148fe05f71205bfba610f9f57e671d0b84427c916",
+      "hash": "sha256:4bbe995884a6b941084711fa8029b07dc9cadab56dcfc3c46f86a48c9c67ad11",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40132,
+        "triangles": 40172,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1106,6 +1257,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1123,17 +1282,17 @@
     },
     {
       "path": "medium-fi/whole-memorial-district.png",
-      "hash": "sha256:fbbd58aa2f41e6c3a494fcbb45a20a9f3610985a7ab51d9690126fc5cfa6df8c",
+      "hash": "sha256:f18fd06b5f674baab82f6489d3e108366c2436a0d322571a776c45a498770e0e",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ad97d9c34b099cdddd1c3f69a15c2bdc0cea8989b155064b55593aeab7098fbc",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:f2ed226274811d398e3fa4fbbfabf0fbb69d6b5a0adda5ed2d4fe4f3f4a18e85",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41898,
+        "triangles": 41938,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1160,6 +1319,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1177,17 +1344,17 @@
     },
     {
       "path": "medium-fi/whole-memorial-street.png",
-      "hash": "sha256:4899ade63d26646f444f6e141d234dfc3f0a8719dafa61396d1a2a29c624a686",
+      "hash": "sha256:265f52852e19ef1fed90d238ee555b6d96abe110ad6e2133aebfad717ae0ab52",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:6610400b3f93123be7c6d6686c1ec598db803b63a533aa29386a33d887b229e3",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:d2712dc7c10e34d4492672299cb63012b446537ab68d71967015a007a148e187",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43080,
+        "triangles": 43120,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1214,6 +1381,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1231,17 +1406,17 @@
     },
     {
       "path": "medium-fi/whole-memorial-closeup.png",
-      "hash": "sha256:838574c054eaa81f1e72fd05495cdb4b4030448a6bcb49a327a348389934732a",
+      "hash": "sha256:2f4779767abf4731d0d8b284963a025e4492f702557bd2b7cc5a79b02073686a",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1268,6 +1443,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1285,17 +1468,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c5a0861e6b42c4a4f40832fe124ad959bc877c474cca3970a5b5973cb9d7afc5",
+      "hash": "sha256:e77096eb11ad034699017dbe2929b2ec8afe38cc7b2db1f472ee1c99b1ec8e31",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ea525a4e5b4cecc44c1f62bdb21811348fcc6a4ec9f0001f5ce6c2ae053a4e1c",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:bf638e4f6350c9102856e2251da7f0424cb97ceb8edb69e6545786c45b996818",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40132,
+        "triangles": 40172,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1322,6 +1505,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1339,17 +1530,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:eca979c42bff8e25c887ac75e7b27618aaf16d843b35d5cbe6b5de929005470b",
+      "hash": "sha256:2890c98cdde0535b47eeaf13e303b476173d43265e3258e2b6fd7cb0414c432e",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:ad97d9c34b099cdddd1c3f69a15c2bdc0cea8989b155064b55593aeab7098fbc",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:f2ed226274811d398e3fa4fbbfabf0fbb69d6b5a0adda5ed2d4fe4f3f4a18e85",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41898,
+        "triangles": 41938,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1376,6 +1567,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1393,17 +1592,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ab2a4f10071ea80fe5600bf2d63e614a4765ce131f6684f76814fa548ad076a8",
+      "hash": "sha256:f5e01a437d7c2bcbeccbf4f45b2cb406193f2f09714683cb70cf1e013f896ac1",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:6610400b3f93123be7c6d6686c1ec598db803b63a533aa29386a33d887b229e3",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:d2712dc7c10e34d4492672299cb63012b446537ab68d71967015a007a148e187",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43080,
+        "triangles": 43120,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1430,6 +1629,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1447,17 +1654,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5ff062ea46d12d84ee4328df02daa7bee732e5d3a09b65598d5fbecbcc909ae7",
+      "hash": "sha256:05807883900175e1ed0c37e80e583ecac81b63a4c4fe81984a9c9356f9b06b59",
       "state": {
         "assetId": "molen.worldgen.structure.canterbury_earthquake_national_memorial",
-        "runtimeHash": "sha256:c090f40ce7f784c022e8af2b30bf68785f2e9b1e4d37b1dcb0386eeaf2e90f37",
-        "lodHash": "sha256:895f8e472cc4fff18de541193abc0d27a9272b8c72a269f8a97eb0d09b8f5b28",
+        "runtimeHash": "sha256:47c80f9d1624a7044b472f9706dad1627c160566b5ada85f65c6e38dcfb1f383",
+        "lodHash": "sha256:90484ca2ddfe54b6d0c2e0a37d61a28435e150451d1170e49d50afedd59cae01",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43108,
+        "triangles": 43148,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/terrain-review.terrain.json",
@@ -1484,6 +1691,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.9195,
+          -1.3141,
+          -3.7966
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {

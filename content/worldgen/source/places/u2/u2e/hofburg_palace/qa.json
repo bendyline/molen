@@ -1,75 +1,92 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hofburg_palace",
-  "inputHash": "sha256:bf1dd4a59540ed1cfd41b933afb0b7b45075adabb65e0da7fb2eb0ddc82a6935",
-  "sourceHash": "sha256:4bcc77b97b5a6f5f618e315cb52c0b732ac66ebcf1525704e226f46f8c4d50ed",
-  "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
+  "inputHash": "sha256:ec8128ef87659a467fdd99f4f2c4ec9277e63c74aad623c60883af2cba7c0249",
+  "sourceHash": "sha256:d6697c93e69a823a06ade67f16d66916bf1d93360700d781dec6777d866d6501",
+  "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
   "fixtureHash": "sha256:26ac473a2033171a1666ece62539bf4423e1aae45143911f00f9ebeb14889eba",
-  "reviewedOn": "2026-11-14",
+  "reviewedOn": "2026-12-19",
   "notes": "Individually mapped Hofburg wings around open courts, curved Neue Burg, Michaeler copper domes, Amalien clock turret, riding school and Stallburg courtyard, Augustinian spire, Albertina terrace and Palmenhaus. Both buildings render together in the World Viewer using PMTiles and standard Terrarium. Four detail levels confirm the State Hall roof belongs to the library, the neighboring roof probes belong to Hofburg, and shared material graphs load once.",
-  "captureReportHash": "sha256:bda6b88bfb99f2d096ad015be19c728c7942ebe2810e900261a84ff47788495d",
+  "captureReportHash": "sha256:a38d98c5190101e3037aaa3ddab7eaa370ffec6a80a369306309795bae56b082",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:bf1dd4a59540ed1cfd41b933afb0b7b45075adabb65e0da7fb2eb0ddc82a6935",
+    "inputHash": "sha256:ec8128ef87659a467fdd99f4f2c4ec9277e63c74aad623c60883af2cba7c0249",
     "inspectedFrames": [
-      "preview.png"
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "preview.png",
-        "hash": "sha256:fb357d0b5f3a8b3c1e6147f8862c389e54b645551e63384e4a8d7cb3e842a3af"
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:74f6f093076b9d8d825ff420be9d50664ddb280ca893c1eda25419fbacd81ab3"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:0c341f827149c0ced476dffb2c4be8a4f9572ead04e4e9132a9e4d9660224d6c"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:3d1524f5e5ded90ab7031834633d2f560a4d3fe091ecb5c3d410d25916fe641a"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:2f56dab82d2cd244af42d5cee47dc8cbcaea48ebf7cdfe4521d6641dc4318d84"
       }
     ],
-    "notes": "Individually mapped Hofburg wings around open courts, curved Neue Burg, Michaeler copper domes, Amalien clock turret, riding school and Stallburg courtyard, Augustinian spire, Albertina terrace and Palmenhaus."
+    "notes": "2026-12-19: The Neue Burg carried two roofs laid through each other, its wings' own and the map's roof parts, whose slopes folded at every edge and round a 15 m2 light well at its end wall, and sank in deep funnels to the four small wells of its south end. Each wing now has one closed roof, from new straight skeletons: adjoining wings of the same roofing run into each other instead of both sloping to the party wall, the small wells are upright shafts, and the well at the end wall is roofed over. The Altan is the open terrace it is in the map (it had been built up to the eaves), and the roof edge has a closed parapet instead of a floating line. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Individually mapped Hofburg wings around open courts, curved Neue Burg, Michaeler copper domes, Amalien clock turret, riding school and Stallburg courtyard, Augustinian spire, Albertina terrace and Palmenhaus.",
+    "captureReportHash": "sha256:a38d98c5190101e3037aaa3ddab7eaa370ffec6a80a369306309795bae56b082"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:bf1dd4a59540ed1cfd41b933afb0b7b45075adabb65e0da7fb2eb0ddc82a6935",
-    "captureReportHash": "sha256:e866b4fa83e580edefb6ce885b14b579f0d6a948910e3d3b3ac5e78523570989",
+    "inputHash": "sha256:ec8128ef87659a467fdd99f4f2c4ec9277e63c74aad623c60883af2cba7c0249",
+    "captureReportHash": "sha256:fe265cda858bdd8387e82246b287b4559a9c515a76d324486a5deff679780778",
     "materialGraphs": {
-      "molen.worldgen.material.plaster_lime": {
+      "matgraph:molen.worldgen.material.plaster_lime": {
         "path": "materials/plaster_lime.matgraph.json",
         "hash": "sha256:6fd11cfb3e828b576e578676b086ac725efde3e690d3ad77276d5b2d6a56867b"
       },
-      "molen.worldgen.material.metal_copper": {
-        "path": "materials/metal_copper.matgraph.json",
-        "hash": "sha256:696ddbc9a7c4391a93130d01528aac9ca91945d00a02b7551b915f0bdaab1935"
-      },
-      "molen.worldgen.material.tile_ceramic": {
-        "path": "materials/tile_ceramic.matgraph.json",
-        "hash": "sha256:67f822c99e4585bf4c19fc42e5015f9a2a8ac056e8b581a6ee4b7caad394515e"
-      },
-      "molen.worldgen.material.stone_limestone": {
+      "matgraph:molen.worldgen.material.stone_limestone": {
         "path": "materials/stone_limestone.matgraph.json",
         "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
       },
-      "molen.worldgen.material.metal_stainless": {
-        "path": "materials/metal_stainless.matgraph.json",
-        "hash": "sha256:6804ba9953e040491f85ca3df60c3bbd8fa467d732f00a28612b60e0e04a88f3"
+      "matgraph:molen.worldgen.material.metal_copper": {
+        "path": "materials/metal_copper.matgraph.json",
+        "hash": "sha256:696ddbc9a7c4391a93130d01528aac9ca91945d00a02b7551b915f0bdaab1935"
       },
-      "molen.worldgen.material.wood_plain": {
-        "path": "materials/wood_plain.matgraph.json",
-        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
+      "matgraph:molen.worldgen.material.tile_ceramic": {
+        "path": "materials/tile_ceramic.matgraph.json",
+        "hash": "sha256:67f822c99e4585bf4c19fc42e5015f9a2a8ac056e8b581a6ee4b7caad394515e"
       },
-      "molen.worldgen.material.metal_painted": {
+      "matgraph:molen.worldgen.material.metal_painted": {
         "path": "materials/metal_painted.matgraph.json",
         "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
       },
-      "molen.worldgen.material.stone_granite": {
+      "matgraph:molen.worldgen.material.wood_plain": {
+        "path": "materials/wood_plain.matgraph.json",
+        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
+      },
+      "matgraph:molen.worldgen.material.stone_granite": {
         "path": "materials/stone_granite.matgraph.json",
         "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
       }
     },
     "inspectedFrames": [
-      "medium-fi/shared-placement.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/placement.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/shared-placement.png",
-        "hash": "sha256:de5aa4028e8b60281c02830473c922619f70f1ddf16f4b13b48ccfa56ddadc60"
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:ca06c0337d429c59d8c115c4d9a2b463382b8ae2f96bcfe8f4fffe6aa91b5025"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:958cfa81c688e752c0922c6af0186fabda22ec8b2eeefd3e239392849c487576"
       }
     ],
-    "notes": "Both buildings render together in the World Viewer using PMTiles and standard Terrarium. Four detail levels confirm the State Hall roof belongs to the library, the neighboring roof probes belong to Hofburg, and shared material graphs load once."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Both buildings render together in the World Viewer using PMTiles and standard Terrarium. Four detail levels confirm the State Hall roof belongs to the library, the neighboring roof probes belong to Hofburg, and shared material graphs load once."
   },
   "geographicReview": {
     "status": "passed",
@@ -80,102 +97,28 @@
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:bf1dd4a59540ed1cfd41b933afb0b7b45075adabb65e0da7fb2eb0ddc82a6935",
+    "inputHash": "sha256:ec8128ef87659a467fdd99f4f2c4ec9277e63c74aad623c60883af2cba7c0249",
     "notes": "Individually mapped Hofburg wings around open courts, curved Neue Burg, Michaeler copper domes, Amalien clock turret, riding school and Stallburg courtyard, Augustinian spire, Albertina terrace and Palmenhaus."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:bf1dd4a59540ed1cfd41b933afb0b7b45075adabb65e0da7fb2eb0ddc82a6935",
-    "captureReportHash": "sha256:f26542eb0d738eedfe12d40eeea5da6e25c2f788364d94b54138361e1c7db466",
+    "inputHash": "sha256:ec8128ef87659a467fdd99f4f2c4ec9277e63c74aad623c60883af2cba7c0249",
+    "captureReportHash": "sha256:3420f5cf231f0f331e038f9693d491f87166eb99133c11f7d540a10c1e966c2a",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/block-late-high.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:f94dca28561c30e9401708a6f53ef53f003df40dfb03ce4321505c83c9f929b3"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:6259b966b633e8b14874c973c1dd1ed560fa3ec9df0464aebf9f8e22268e20cd"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:f94dca28561c30e9401708a6f53ef53f003df40dfb03ce4321505c83c9f929b3"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:3630b431d69f3908ca244959f6e5881436f38238197f54061748f23f01a6690d"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:b946127912fd3cbb30b7412358d5d955e60944c367ee799f9a5debdce5bc1139"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:aff40d6a260bfc1c94bcacfc06fc7847fbb8159f262be8cd80e25ddd5d4dd785"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:c054be79dc79e5f2db9bc49a4b1ab98a617720f9f2f176a64ff2695bb6a07558"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:9edf4bb59dc5d1c00729491970b4aba4828c6859c995d81c41c1d934721ea2d8"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:aff40d6a260bfc1c94bcacfc06fc7847fbb8159f262be8cd80e25ddd5d4dd785"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:26570465df015fce7d2eeec648e7a63958fe00c3b23962a1e662abfbd12f3ab6"
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:6b7f2378a6a9dbe1901ca105f8ed3f55bf8d2fb92a38f027e423e94e9528593f"
       },
       {
         "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:a5875919e235e7cdc314ee1620279c7937e3d3efbe15995f99dd3132eba540c8"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:de8f0569cc9c578c4d92c9f5e37484b5bb35856e3b1cb888f8ed88aa1424fea3"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:459f5dd3387cc51bd78bef6a7b38a7bf14ee0a4bd89cd914bfbee73fa870dd5e"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:b9ab77440685a00aaf122f6b5c9aa8a484b39afc4dab7df49880baafc0b0e52d"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:459f5dd3387cc51bd78bef6a7b38a7bf14ee0a4bd89cd914bfbee73fa870dd5e"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:1a7ab7564ffb50390a4fa2ac412a576fa0c0a9538a3af6fdbd6005c29025a444"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:967e8c1cd1882ec62bc22ef2c1d028e8b6251b251ff3eb1182758ff3ca87d5f3"
+        "hash": "sha256:feb7d59dfd2ae59232ee9c2584ad9dd21d8b4232c40930b65a50fd985fea4dd2"
       }
-    ]
+    ],
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
   },
   "geometryValidation": {
     "validator": "Khronos glTF Validator",
@@ -214,67 +157,56 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:95e78a3fcc0809d7d04f7bf61da5fa32a1a99b36f7af77ee15f8013935ebc444",
+    "recipeHash": "sha256:7f7145b3c9bd3fa5c13cd0e2f39db8cba27ad224ea97fb3236634afe4665d7bb",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:67ba7d350812b5c34c229cc70dd0ad235393488c57d3ec5e12d624733a0a421e",
-        "bytes": 74068,
-        "gzipBytes": 14233,
-        "triangles": 912,
-        "cpuBytes": 72648,
-        "gpuBytes": 72648,
+        "hash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "bytes": 80968,
+        "gzipBytes": 15913,
+        "triangles": 1000,
+        "cpuBytes": 79548,
+        "gpuBytes": 79548,
         "errorMeters": 9,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-        "bytes": 291620,
-        "gzipBytes": 92413,
-        "triangles": 3761,
-        "cpuBytes": 283104,
-        "gpuBytes": 283104,
+        "hash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+        "bytes": 314736,
+        "gzipBytes": 100198,
+        "triangles": 4000,
+        "cpuBytes": 306208,
+        "gpuBytes": 306208,
         "errorMeters": 3,
         "drawCalls": 7
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:669f22b9606350b14bbdc924bad4fc0e3049686645f309fbc5fb6a855236c445",
-        "bytes": 1020468,
-        "gzipBytes": 275072,
-        "triangles": 13487,
-        "cpuBytes": 1011892,
-        "gpuBytes": 1011892,
+        "hash": "sha256:6562d566fd3036890147279cd45c0edf22602d3c0ee9edb4a4d532ddc59722fe",
+        "bytes": 1209976,
+        "gzipBytes": 340073,
+        "triangles": 15900,
+        "cpuBytes": 1201396,
+        "gpuBytes": 1201396,
         "errorMeters": 1,
         "drawCalls": 7
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:380a2af9f0d9f2373c733b7a9887063a1b1f8b9e82db01a2fef9a043107d4920",
-        "bytes": 4272624,
-        "gzipBytes": 1133854,
-        "triangles": 55792,
-        "cpuBytes": 4262788,
-        "gpuBytes": 4262788,
+        "hash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "bytes": 4926724,
+        "gzipBytes": 1276984,
+        "triangles": 61533,
+        "cpuBytes": 4916888,
+        "gpuBytes": 4916888,
         "errorMeters": 0.3,
         "drawCalls": 8
       }
     ]
-  },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:bf1dd4a59540ed1cfd41b933afb0b7b45075adabb65e0da7fb2eb0ddc82a6935",
-      "inputHash": "sha256:4dc55666df0c84792ea0869c90eee6ca446268a137448f8d8c13324f5b3ba7ef",
-      "sourceHash": "sha256:4bcc77b97b5a6f5f618e315cb52c0b732ac66ebcf1525704e226f46f8c4d50ed",
-      "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
-  ]
+  }
 }

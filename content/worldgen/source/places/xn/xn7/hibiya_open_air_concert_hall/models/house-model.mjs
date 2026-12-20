@@ -1,4 +1,5 @@
 /** Whole first Hibiya large outdoor concert hall,1937. Original field/frame/sections precede mesh. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -874,10 +875,10 @@ export function buildHouse(out, _frame, lod = 3) {
   auditorium(o, lod);
   stageStairs(o, lod);
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0), { grade: -7, maxTriangles: 1000 }),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1), { grade: -7, maxTriangles: 4000 }),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2), { grade: -7, maxTriangles: 16000, dropUnseen: true }),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3), { grade: -7, maxTriangles: 64000, dropUnseen: true });
 const root = 'content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall',
   cam = (p) => toWorld(p),
   camera = cam([83, 62, -109]),

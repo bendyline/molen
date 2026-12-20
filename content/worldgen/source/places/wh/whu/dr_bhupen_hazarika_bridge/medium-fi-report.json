@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:65b24612280d253de238f2097300f2b23fea37670f349fd46685840955dd74e5",
   "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158",
-      "bytes": 336840,
-      "gzipBytes": 90714,
-      "triangles": 3682,
-      "cpuBytes": 335292,
-      "gpuBytes": 335292,
+      "hash": "sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca",
+      "bytes": 368556,
+      "gzipBytes": 103518,
+      "triangles": 4000,
+      "cpuBytes": 367008,
+      "gpuBytes": 367008,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:714bf688effcd738b581ea9ba710055ca2554eaa423d4df8f58e816f0c1e90b1",
-      "bytes": 1542196,
-      "gzipBytes": 468730,
-      "triangles": 15898,
-      "cpuBytes": 1539456,
-      "gpuBytes": 1539456,
+      "hash": "sha256:5f896415d9c7e95da1804dad2396f6a8c8deba22e70d281301d43526f52c9f74",
+      "bytes": 1543564,
+      "gzipBytes": 470422,
+      "triangles": 15910,
+      "cpuBytes": 1540824,
+      "gpuBytes": 1540824,
       "errorMeters": 1,
       "drawCalls": 2
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
-      "bytes": 6065172,
-      "gzipBytes": 1664618,
-      "triangles": 61574,
-      "cpuBytes": 6062424,
-      "gpuBytes": 6062424,
+      "hash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
+      "bytes": 6072348,
+      "gzipBytes": 1668840,
+      "triangles": 61638,
+      "cpuBytes": 6069600,
+      "gpuBytes": 6069600,
       "errorMeters": 0.5,
       "drawCalls": 2
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:43a1536739e47cead36b0232fec86003d1b1bdaf1c13b475624c1705701d14ab",
+      "hash": "sha256:f6fa5a5bdc4dd33624e926dae22f15acf62627cf666cf1262afc647948a26341",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -120,23 +127,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:280d4a618890c83628b1f84f89914b4236be7f6ade882d736ddf3d7071e08c1d",
+      "hash": "sha256:ed07db4e68a5c3e244bb5f5c5ee0992118c79b39b80941b3fb5b4a47b6817461",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -158,23 +173,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0e14a8ed59e6a39f0b09333a2953b8774a8d992cf7e5a8fc6fee28f3f270a501",
+      "hash": "sha256:17072a9d8c86c353e0fca371818f473b62a4b18adee81d1d9f72a12e0b3318e6",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -196,23 +219,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6287bf03254680c9fe8be3381eac9017ba8a8e040db860df8b6e5f547db5fcd5",
+      "hash": "sha256:a85422223bae83598e1644602c894660061ede15d9884be5a224f1026f0f89d0",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -234,23 +265,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ba3dc8bb35fd501ecbabced2ec138f9f009ab0296a7f8cce42aadc396dd19ba2",
+      "hash": "sha256:45e91627749847fe4d1c2c567307f1bd2c1f69af1842a4ead116d06e9605c5ea",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158",
+        "lodHash": "sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 9380,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -272,23 +311,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:912cf82ca818db25cdf66457724eb548e11735fcaca85a92554af1550ca42504",
+      "hash": "sha256:d44676f02ddb1007fcc700ec0c0c112e82f7a97fde069825e3a5cc32ecf5b1e4",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158",
+        "lodHash": "sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 9380,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -310,23 +357,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0f05457f5a091acc3ea5af85b139222e2982193567f4ff0db63fa3b316cf7bb7",
+      "hash": "sha256:ffa0ef0714f1b122c52876303179b92f31732cd1628fc6b97d153aef40db6331",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158",
+        "lodHash": "sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 9380,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -348,23 +403,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f0ee03b462e8aef2e377d781d5d7c2cf60eed486bd76bd3405699645c5d4098a",
+      "hash": "sha256:f063c8dcba49a2d70bb2559163d947c863a997a9aa373d6bc9087b129b988ba3",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158",
+        "lodHash": "sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 9380,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -386,13 +449,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:64634c073bce8d7ee49e0c80009a2a2b04cd3d31bc5193b79351a5b94b537f2a",
+      "hash": "sha256:92d99c46a918615ae76b83cf23b1daeceab37bde79ffc8eea83a9e4371535517",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
@@ -424,13 +495,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c93b27eceb103d5eebc54835478545bd5cbcd16786979a16baaf61957c3aeb5c",
+      "hash": "sha256:1511f824b3d130c06742a92c15c1f919e679a4dc103bc80af3b58f703e7d1b2f",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
@@ -462,13 +541,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:62dc5360b86f71f37ae137c7c09aa4f5705d248c02a3ffe8d1566f11f990b7e5",
+      "hash": "sha256:1ec0f5567c4e9dcd9ee0dfff11e57d2772c686dcf3015f5389d4de66d9d79307",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
@@ -500,13 +587,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:55c0c16aeb8637492aaf2316821a3b00d7499201496d09e273fd62d28c127200",
+      "hash": "sha256:c64f0737967dbd1f7f24e85d91ff2b12d07703427340dd2b4e5a8f167ad6d6b9",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
@@ -538,13 +633,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ea071a7d6ed394b1d08532f3c9ee91859b358af0c5a9d6e8c3029821ba958e33",
+      "hash": "sha256:95f09435fc12345a14d02b43e920ab56150d2bef108aa79b6bccc520fceeed11",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
@@ -576,23 +679,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/full-curved-crossing.png",
-      "hash": "sha256:d6f8f7094ff5939ce5d8891345907d31fd084aa98c22786febf76e789eac30e9",
+      "hash": "sha256:fed0c5aa9abae26d8bc5f9d2e555d5992237fa277ffe53b1687a24f35e6a5104",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -614,23 +725,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-viaduct-and-rail.png",
-      "hash": "sha256:17196c0b204fcb5e89e099661e65a27a2f803721be73598a3007423fbc9c7062",
+      "hash": "sha256:546661724e4751c279265c795656ca48ff653cb6b367806ac48b27902af03d5e",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -652,23 +771,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-pier-and-girder.png",
-      "hash": "sha256:700cbbd9cc968af73a57b5d7397f7f3dd6e7a890d2213a78f66de78f384653a1",
+      "hash": "sha256:f10fbb53d60cc0ed098b5a938c562de96a2110649669253e949f36be2640732c",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 61576,
+        "triangles": 61640,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -690,13 +817,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-bhupen-skyline.png",
-      "hash": "sha256:8b708aadcdcd46eb27a7fe38ffd88bd79476d6094525f1ced5bbad59590823f9",
+      "hash": "sha256:0d4c0f82e2832622b659e388112ee10bac252a9d88a409751d386f723879bf1f",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
@@ -728,23 +863,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-bhupen-district.png",
-      "hash": "sha256:cd0daa8124d8fcaa34c0311ee9411f6eec9b835a37dd5a98a831b105177caebe",
+      "hash": "sha256:33c37ecf863fa2f0e08e419d7855c09b3fe2a2d94da1576557f3c53645f7800f",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158",
+        "lodHash": "sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 9380,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -766,23 +909,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-bhupen-street.png",
-      "hash": "sha256:aeb32af62f476da071e2098d0f1bcefbcb976e20dc1f95be4dfc866d72964e2f",
+      "hash": "sha256:eb107e131656065655618b08ceca1a652398675bef19bb87c75d09f578a8c936",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:714bf688effcd738b581ea9ba710055ca2554eaa423d4df8f58e816f0c1e90b1",
+        "lodHash": "sha256:5f896415d9c7e95da1804dad2396f6a8c8deba22e70d281301d43526f52c9f74",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 21596,
+        "triangles": 21608,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -804,23 +955,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-bhupen-closeup.png",
-      "hash": "sha256:d6f8f7094ff5939ce5d8891345907d31fd084aa98c22786febf76e789eac30e9",
+      "hash": "sha256:fed0c5aa9abae26d8bc5f9d2e555d5992237fa277ffe53b1687a24f35e6a5104",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -842,13 +1001,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1555b8f5f17cb3137d7a5ef7d70e58d9193f2bfa91510c56d98592eb1e2a4049",
+      "hash": "sha256:d796f05fe80a79b5f1d6c0e00da5f6317136caa393a55576833ed8c7ef705499",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
@@ -880,23 +1047,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:912cf82ca818db25cdf66457724eb548e11735fcaca85a92554af1550ca42504",
+      "hash": "sha256:d44676f02ddb1007fcc700ec0c0c112e82f7a97fde069825e3a5cc32ecf5b1e4",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:62f51c958d0a470ebe573999e8570d58d63d260f71365d54406e227b010b9158",
+        "lodHash": "sha256:6b3999d80512b3d16e6d4123152c404f3e0586d6636f7df36de8ef2e67fd86ca",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 9380,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -918,23 +1093,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c393f4d7c8b3e1ebba519402f370a206266a8a7153bbf846fed7b3368c2469e0",
+      "hash": "sha256:e2e51caa48e6faf2ea69e86e92522de896c9f587198b0547133b6869cf5b44c7",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:714bf688effcd738b581ea9ba710055ca2554eaa423d4df8f58e816f0c1e90b1",
+        "lodHash": "sha256:5f896415d9c7e95da1804dad2396f6a8c8deba22e70d281301d43526f52c9f74",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 21596,
+        "triangles": 21608,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -956,23 +1139,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5c78d2e8b93e9ffcace6b2a15d673ede5c1cd161701473f3a9a11588274e4246",
+      "hash": "sha256:d0faf07b7787a66fb0d7eb3a2e1c2b4d9bdca8a53e142b27f4a0233f322d68d8",
       "state": {
         "assetId": "molen.worldgen.structure.dr_bhupen_hazarika_bridge",
         "runtimeHash": "sha256:f27953a06e1ce586f6420ccd1256e5c362de1c0f1ddf60f9d80155b1b154a5ba",
-        "lodHash": "sha256:08da9ec0e7ae6acc1be0196e09e5ade2317efd0a79eaa4680b5955d3b6b279c7",
+        "lodHash": "sha256:07ec27b2efb2c0f00e0afd18f102118d4f967b6f2992b86a2d7d9fb944261250",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 67272,
+        "triangles": 67336,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -994,8 +1185,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 30000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

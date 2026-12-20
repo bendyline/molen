@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.south_carolina_state_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.south_carolina_state_house",
-    "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502"
+    "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc"
   },
-  "sourceHash": "sha256:8594fdf4f6ab3a224992b97cdb3a6c7a78e19c169f50400479578a18f069fca8",
-  "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:44b59b6f2a50e3f0b778a07c3856f6bb6e710a4e78c3b0b167ab4e60f4f02e01",
+  "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
-      "bytes": 78292,
-      "gzipBytes": 15634,
-      "triangles": 936,
-      "cpuBytes": 70992,
-      "gpuBytes": 70992,
+      "hash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
+      "bytes": 82660,
+      "gzipBytes": 16480,
+      "triangles": 992,
+      "cpuBytes": 75360,
+      "gpuBytes": 75360,
       "errorMeters": 1.62,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:29be51a19b0599e9fb8caeb6bdd9398fd13e676179ae50504fda4c5f995f75df",
-      "bytes": 274332,
-      "gzipBytes": 52667,
-      "triangles": 3482,
-      "cpuBytes": 266988,
-      "gpuBytes": 266988,
+      "hash": "sha256:fe668f92aa898b1798226eadc49d46ce8c12b4bfc866a5fdb904de7072577685",
+      "bytes": 299448,
+      "gzipBytes": 56852,
+      "triangles": 3804,
+      "cpuBytes": 292104,
+      "gpuBytes": 292104,
       "errorMeters": 0.76,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8da9dc5ae26f3052410a9e4ce537f1980c23c3ef57f4429b51cd3dd4d5ed7274",
-      "bytes": 1143216,
-      "gzipBytes": 223234,
-      "triangles": 14986,
-      "cpuBytes": 1135860,
-      "gpuBytes": 1135860,
+      "hash": "sha256:e18c423723d6ca24cd7a7c720be32a027f763b149fe7aff01b626275b25bdc00",
+      "bytes": 1216596,
+      "gzipBytes": 239189,
+      "triangles": 15936,
+      "cpuBytes": 1209240,
+      "gpuBytes": 1209240,
       "errorMeters": 0.24,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
-      "bytes": 1552788,
-      "gzipBytes": 304288,
-      "triangles": 20318,
-      "cpuBytes": 1545420,
-      "gpuBytes": 1545420,
+      "hash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
+      "bytes": 1593616,
+      "gzipBytes": 312237,
+      "triangles": 20846,
+      "cpuBytes": 1586244,
+      "gpuBytes": 1586244,
       "errorMeters": 0.081,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:12759a5c8b7ce0c3c02be7dafa1527a0114d66a592234ec4cd25e9078f2fa09d",
+      "hash": "sha256:4dd489ccbf9367f38ff9d2bd0b5fb004b92c5cb3536446354d8eb09ce98cebb1",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c139c4f08297242952a95c85e88e003fb20210946e2b3f87802b2a2f16ad652b",
+      "hash": "sha256:dec159aa3c5581b68b12b90ba68ce209180df0f5e9f1f438ad12e3c21de8429a",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:aa1e23983fe326b3e3a58e0b69b04b7d4c85a41d52619587d519324c79226a76",
+      "hash": "sha256:f9b769ed85f2fefbccffd4c0eba9dcff37bad6b094ff56ab7882b85cc620dee5",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:da9fe95683da0b6f941750a6780fa9d8bb4be289db9901615e03c7fda950d1b1",
+      "hash": "sha256:2f6a4f58174bf53070fc809324509efde204c8ce1fa8d26b96d6fc36cccdade5",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:519565098ef7836b6fd2ffcb04b1d960fd5f2b88c2ed53b7aad08125cde5c5bd",
+      "hash": "sha256:472a597ce72ada4316bd72cc23c3d065fae74301e6363f1707bd545f734541bc",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:29be51a19b0599e9fb8caeb6bdd9398fd13e676179ae50504fda4c5f995f75df",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:fe668f92aa898b1798226eadc49d46ce8c12b4bfc866a5fdb904de7072577685",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28156,
+        "triangles": 28478,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:33b87f5825140e91647abb49ed00f4d5c1189588f55a188655722843d4396fc2",
+      "hash": "sha256:211a730f0d92190efb7a0563a6d319ca9fd1c12bae13566894b5ef0d3d703a9f",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:29be51a19b0599e9fb8caeb6bdd9398fd13e676179ae50504fda4c5f995f75df",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:fe668f92aa898b1798226eadc49d46ce8c12b4bfc866a5fdb904de7072577685",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28156,
+        "triangles": 28478,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7e8f6b1085eb17ed3ad82947ea74ff2cdbbf0bc7ac85c1c8e0f00d4878e4258a",
+      "hash": "sha256:88cf06a6ddb5a4e92a6a1f912c079554c3fb5e3e478cfa15d59b64e336af99f7",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:29be51a19b0599e9fb8caeb6bdd9398fd13e676179ae50504fda4c5f995f75df",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:fe668f92aa898b1798226eadc49d46ce8c12b4bfc866a5fdb904de7072577685",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28156,
+        "triangles": 28478,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:51583201d5a00e094b8deb1a3cf18a597e551f9c2362400aa5a0cae85c3ca430",
+      "hash": "sha256:a88ae37a0e44045508cd94b42921d1082cb8fedc93bebc18cdcfd7508a96779e",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:29be51a19b0599e9fb8caeb6bdd9398fd13e676179ae50504fda4c5f995f75df",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:fe668f92aa898b1798226eadc49d46ce8c12b4bfc866a5fdb904de7072577685",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28156,
+        "triangles": 28478,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c17c16fcccb476959cf1c30c12d8702091608692057c582a6080a720b5a2abab",
+      "hash": "sha256:d987a30d68e76a0d569c5f2974c50ab13350da4003dd23577a809d85ab39c58c",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 25610,
+        "triangles": 25666,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b677ec8c34f7a0cdb7531c0293c840592410ef17211f80cf3cbc38f3b190bcd1",
+      "hash": "sha256:b30e9756e033ba744ec6e34b5d61d86c754dc86dd78400e7c583d58e039fdec2",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25610,
+        "triangles": 25666,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5eaca6e1fc92d0e117e708e1860d59ab3e8f0ea636b69642b10986b6b1b4748d",
+      "hash": "sha256:c123b3ef54c3f34cb2168ff8ae7cd73c4d3aa834f23edd3599894b8672d9e41d",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 25610,
+        "triangles": 25666,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0ac5ab1e90068201116c48da2b36bbcb0ebb75916cdb5809b7b43f6e6942a3fc",
+      "hash": "sha256:2d377e3cfca02088543eda021ad2be76b71a7f480192d524d161b5b0d4cbee88",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25610,
+        "triangles": 25666,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8928071217b90c07a844a30501bb6ec6a5568cf100be1ee0ab9048bbe59613c1",
+      "hash": "sha256:53a4aae4cd0d3b0fbee2388cf2cd392c799aeaeae1db805925efc2c445fd9546",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 19370,
+        "triangles": 19426,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-stair-and-north-portico.png",
-      "hash": "sha256:a4cba914ec4b5a9f3bf9016c0f7e613c984cbec50935a579b33407ac66f63c54",
+      "hash": "sha256:49f72cc6d9f4c36f69bd893014f9d6f1e2fdb775a42cebbdf50e7bfdc1bc4011",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-stairs-and-east-wing.png",
-      "hash": "sha256:49f48df5a86adc438fb76250bd5e1b3f808fedc97bc5acf93fff6e377b0c65fb",
+      "hash": "sha256:556923483746d4e895f41b6976737eb4fe1bd5b0194027ae59e19585c24b1e2c",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/copper-dome-and-drum.png",
-      "hash": "sha256:1db3216975e9a5d0aa42c91a227ae7d2ab5ca461ffbce854f948ebf7b68491fd",
+      "hash": "sha256:dbbfecc07d4f6a51b5ba93ac273098390aef3380b46adfeb3d090834baa39294",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rusticated-basement-and-three-sash-tiers.png",
-      "hash": "sha256:2860a11f305e648cf9c4f0bef3142741405e64dbf53e53c00447e889c031c7ea",
+      "hash": "sha256:ee47d855a88e14aff05eeb81089284f500bb0d1b5397d5bb14d9f89a5760aedc",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-house-skyline.png",
-      "hash": "sha256:c527c1bb70c5213bbf977e2ee9c0ee602414c386c895a7e6f1a11023f7a7bd89",
+      "hash": "sha256:86c503672170a472060e91c0a72fd3101a0996fb77941c2d4b9f9cd3f0a1241f",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25610,
+        "triangles": 25666,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-house-district.png",
-      "hash": "sha256:d8608c9b2ccf4373a76a89e3455022f515d9a23fd3bbd37b5dc9190b3f3fac68",
+      "hash": "sha256:4321219d305a16a9bc1e2a0fce122b2b388256419b95bac2eb9c2efb01abdf89",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:29be51a19b0599e9fb8caeb6bdd9398fd13e676179ae50504fda4c5f995f75df",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:fe668f92aa898b1798226eadc49d46ce8c12b4bfc866a5fdb904de7072577685",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28156,
+        "triangles": 28478,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-house-street.png",
-      "hash": "sha256:f147ecab92304b30b0a1faee011e4e81a01642ce31086f4f6829e3403344d63d",
+      "hash": "sha256:65e4b19f34e43aa0c70ee82905cf702a5a6edcaaf0536119acf9a9ceed699880",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:8da9dc5ae26f3052410a9e4ce537f1980c23c3ef57f4429b51cd3dd4d5ed7274",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:e18c423723d6ca24cd7a7c720be32a027f763b149fe7aff01b626275b25bdc00",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 40610,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-house-closeup.png",
-      "hash": "sha256:d6070acacc5737dfa66a4f2e868d202d8ac73e157180bd10e61323b7c646614b",
+      "hash": "sha256:7791d5ecb24f073f3075415bfb7b802b5b9b21ef14b4c9fa2c6f122bfb9f0368",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:56c45bc87b45a09fb015932b878c3232bd469aba856e8a211a1f4a6cf45c7c03",
+      "hash": "sha256:aa32d9a4cfecde5fa36f4eba23cee7aef5a1ea7a097507210a6c465924260eb0",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:b8fda63a62ce98de5393dac7c1aec68434631eca4e672d33fc9b0d63d50cf18a",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:933d663054e682f6c40a8115ae987f0c81bd48907cd488903446608cec42db58",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25610,
+        "triangles": 25666,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:33b87f5825140e91647abb49ed00f4d5c1189588f55a188655722843d4396fc2",
+      "hash": "sha256:211a730f0d92190efb7a0563a6d319ca9fd1c12bae13566894b5ef0d3d703a9f",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:29be51a19b0599e9fb8caeb6bdd9398fd13e676179ae50504fda4c5f995f75df",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:fe668f92aa898b1798226eadc49d46ce8c12b4bfc866a5fdb904de7072577685",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28156,
+        "triangles": 28478,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ab58a0e5f3d56ded07ff993dac9a9da0bcc366b0104b7f304b733c8fc9aafdeb",
+      "hash": "sha256:033460e01d8507caabf8277f3b1aaa732fe3eb4c2a9cf1f7af18a8885b5937fc",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:8da9dc5ae26f3052410a9e4ce537f1980c23c3ef57f4429b51cd3dd4d5ed7274",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:e18c423723d6ca24cd7a7c720be32a027f763b149fe7aff01b626275b25bdc00",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 40610,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1316,22 +1323,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:de326e52ea1ad728852749618102c6fc71865cd932fdb8839fd48cf624959521",
+      "hash": "sha256:b85cb57ee3f9f147db9f9ffa27d215cbb794af091d242acdc78edae9891b112f",
       "state": {
         "assetId": "molen.worldgen.structure.south_carolina_state_house",
-        "runtimeHash": "sha256:c9918bce49974095bfa3f966c4961f2380dd506d581570342ff2bec34b376502",
-        "lodHash": "sha256:0c13c3535c56716165520a4ea73e40025764c9e173c73cc04a463b22d366d273",
+        "runtimeHash": "sha256:00b6f83c7c2b2a49fb50811a38c217f5be54b1292f13bfaadea46129551e1ebc",
+        "lodHash": "sha256:4828291c19d46b038be75e084bf56eaa7173931d16600890223ab10a7c7ec468",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44992,
+        "triangles": 45520,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/south_carolina_state_house/terrain-review.terrain.json",
@@ -1367,7 +1374,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

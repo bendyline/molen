@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-    "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab"
+    "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3"
   },
-  "sourceHash": "sha256:0b0ac2ea2157ff9260430a7a2c582530ad73568f747ae5036a600029e46fcf54",
-  "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:0ed1a29acfd1832ff17a645c5cf53bd92a25b8da2bd185ef0a8dbcbde98aa9af",
+  "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
-      "bytes": 42792,
-      "gzipBytes": 10420,
-      "triangles": 456,
-      "cpuBytes": 35424,
-      "gpuBytes": 35424,
+      "hash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
+      "bytes": 52660,
+      "gzipBytes": 12765,
+      "triangles": 582,
+      "cpuBytes": 45288,
+      "gpuBytes": 45288,
       "errorMeters": 0.79,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0c3f90ed490f55f7dff5a18bc585626b8f066e7d371f9adcd901e243c7a0b1b3",
-      "bytes": 78520,
-      "gzipBytes": 19197,
-      "triangles": 937,
-      "cpuBytes": 71144,
-      "gpuBytes": 71144,
+      "hash": "sha256:106623e27ab187f573c586e18554081ac98482849d062229a9fef5b6a48e0e9a",
+      "bytes": 93376,
+      "gzipBytes": 22863,
+      "triangles": 1127,
+      "cpuBytes": 86000,
+      "gpuBytes": 86000,
       "errorMeters": 0.29,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a43f1899964f2d31596cf332929f20ea31a9da5ca661632b3d96efa97e0e91ce",
-      "bytes": 189540,
-      "gzipBytes": 43044,
-      "triangles": 2367,
-      "cpuBytes": 182144,
-      "gpuBytes": 182144,
+      "hash": "sha256:4d299b70583ca8f353cf0539c2571ff77594788661b48096bd7410b006f58127",
+      "bytes": 212252,
+      "gzipBytes": 49290,
+      "triangles": 2658,
+      "cpuBytes": 204844,
+      "gpuBytes": 204844,
       "errorMeters": 0.13,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
-      "bytes": 259008,
-      "gzipBytes": 62588,
-      "triangles": 3312,
-      "cpuBytes": 251568,
-      "gpuBytes": 251568,
+      "hash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
+      "bytes": 298608,
+      "gzipBytes": 72968,
+      "triangles": 3820,
+      "cpuBytes": 291156,
+      "gpuBytes": 291156,
       "errorMeters": 0.038,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5f111bc4f4419d946c1411c85ed5eee87c159511939bc3b3c091219a7bc60ee2",
+      "hash": "sha256:f61218a802fba2ff76b5bcb87ccef8b87865527ce5a8c78bde4647572ebf7675",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3cf514b0e73dd744f179f907059a83a77172255a36fc744b091f56a1f58affe8",
+      "hash": "sha256:51e1186d917f7885a2b03cde7f10e2d16aa41f6b8a1e65611d783aa1fb36edae",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c5a5be470676d0a01bbc7149b9229164c846ecaff9fc19c289b33b8f8c981528",
+      "hash": "sha256:4bb7b9227096815b830399a7c570eef9902755f52d720e2d7de0df059d4bb223",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b5f026b169594e55625c5366d9970f6e010a0d320e08ec11be3f94df3d005584",
+      "hash": "sha256:ffe4eed4f2b8a3aed7da53d374e30e4ff9f33bd1591143b778e62bd267265aa2",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b6a5ebf5be223c475af9803d7745018702a0645f986470bb11f410d1ba300a8a",
+      "hash": "sha256:babbab8db2fc60eba1a0292ff25f93203d0831bc95a9fd6514fc76f224a47c5f",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:0c3f90ed490f55f7dff5a18bc585626b8f066e7d371f9adcd901e243c7a0b1b3",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:106623e27ab187f573c586e18554081ac98482849d062229a9fef5b6a48e0e9a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39947,
+        "triangles": 40137,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ed62376ce222d09f80be18d30bd50d9d08fea9b4c47d162df077984de2954368",
+      "hash": "sha256:5bcf8b3d275d4cab58aa83720269c72f44ee1861734c56ef8c2139f9ce7df1ca",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:0c3f90ed490f55f7dff5a18bc585626b8f066e7d371f9adcd901e243c7a0b1b3",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:106623e27ab187f573c586e18554081ac98482849d062229a9fef5b6a48e0e9a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39947,
+        "triangles": 40137,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0570b48481916fca131b540c35aa98bfd2d05a0241ad8e8d39142436653f7a6d",
+      "hash": "sha256:f6f268b5470208fd313fba5a11920e79adbfbb15ae08e51c951f750fc35993fc",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:0c3f90ed490f55f7dff5a18bc585626b8f066e7d371f9adcd901e243c7a0b1b3",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:106623e27ab187f573c586e18554081ac98482849d062229a9fef5b6a48e0e9a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39947,
+        "triangles": 40137,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:60600f9397253ff472466281729e76e5be212d0b0eb83cd012c6fa28a9f51077",
+      "hash": "sha256:0924ca77df22f1da96e2b244b4ae6004783006de7d3175d16836615c1f940f9c",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:0c3f90ed490f55f7dff5a18bc585626b8f066e7d371f9adcd901e243c7a0b1b3",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:106623e27ab187f573c586e18554081ac98482849d062229a9fef5b6a48e0e9a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39947,
+        "triangles": 40137,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ac2be800f95534d8e4aed52bd89272f5f3f0dd80af7aab4cbad6fab05be6e523",
+      "hash": "sha256:9eed045944e5222abe5c94b8214d5cb125dbf86b80384ec3c7997d6e977bcdbc",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39466,
+        "triangles": 39592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a26b155f8328b9525065d425d8ee6e5c1ed84d59ede74f1a3bf40ad121a3f579",
+      "hash": "sha256:ea30c4d87b7baefda8d47a6ff76930f6b28dee2943b92569c6c2f6c2b70d68b8",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39466,
+        "triangles": 39592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:213a5f93d28cabbf09a3a2504cb0ddb8504f1c09b4c5772b63ec99de043604c7",
+      "hash": "sha256:890f1f263e27b74bd94a9195407518a379dc05bbbfc706a3dd15b131872e231b",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39466,
+        "triangles": 39592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e2bea6cd6fc173d1a0edc4df8e84d16ab4258d3833f7e271a1c61eb98e21294a",
+      "hash": "sha256:7cf542f77a0c5690fa2bb7044ee0fcf76621a4727ba45d594a9dff139b293fd7",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39466,
+        "triangles": 39592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:89f757e69b587b613eef518df9390db3890c94d69f78d997394a740553a73873",
+      "hash": "sha256:9cead83b2045b872439b7beea9b9aabedb443e1b2f3f2558bd6bad22b486f1f9",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33226,
+        "triangles": 33352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/queen-street-theatre-and-steel.png",
-      "hash": "sha256:d343579cb5e088f2181b76faa78a5a37e93997baa2dc25f3e2852a728d30e876",
+      "hash": "sha256:c4b5b58b79ee42a6ca0df925d3179672ff5350f1dc802766acc47c99148f7ea6",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/folded-steel-corner-and-roofline.png",
-      "hash": "sha256:7f69a4e692cbb1b2b1f1635381684e7d0ce1b5b6a31b664f94b92dcecc158abb",
+      "hash": "sha256:1c52b1cb48600b41affaa5e142afaddc586fb4cee04a9241a8373cc12236bcd5",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-gallery-pilasters-and-canopy.png",
-      "hash": "sha256:e063a79d269f642c29113b55204f3c0b1cc6dedb28945ff43a4a66af12b33fe6",
+      "hash": "sha256:8ff335bb7c5580307ebce77d1bef583c2e6a4cdfa12ff5275650adc89928e055",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-govett-brewster-skyline.png",
-      "hash": "sha256:cd7e0b227e1b2cbdacfc1ad628acf4fc4218523d4910aa51587fe53f79fe7ea2",
+      "hash": "sha256:3767426effd203ff9c71731b514ba150550d2d2d1795260ed67d006e328c5bff",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39466,
+        "triangles": 39592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-govett-brewster-district.png",
-      "hash": "sha256:c9d54c09a45ac54fd4d3d65d2ae80fbc849056551bbc206167200956e8c9808c",
+      "hash": "sha256:848f7a8d56ca9a465e3d8df9917269c8cf073d53b20c483b60b8117f76209283",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:0c3f90ed490f55f7dff5a18bc585626b8f066e7d371f9adcd901e243c7a0b1b3",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:106623e27ab187f573c586e18554081ac98482849d062229a9fef5b6a48e0e9a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39947,
+        "triangles": 40137,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-govett-brewster-street.png",
-      "hash": "sha256:0e813bfe74dc9718015b96c4746593d625305ff2d5cab727b98aa9a9c75ed97e",
+      "hash": "sha256:1ac5e2a44441cd91063141fd9cc1c3ae3eef0d93266226b36d47cb5a7b183b06",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:a43f1899964f2d31596cf332929f20ea31a9da5ca661632b3d96efa97e0e91ce",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:4d299b70583ca8f353cf0539c2571ff77594788661b48096bd7410b006f58127",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41377,
+        "triangles": 41668,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-govett-brewster-closeup.png",
-      "hash": "sha256:5d1c73c940662307534ad65178ae733472f7e6586a95a5a5057794401604ae76",
+      "hash": "sha256:bec979986e74e5bfb8cc53e78be76de6a2a876d14811ff965599a727c75e407e",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f02670da79b0a568fa1a7ffbb0748c8a2b2329d7900f1c3fbe72cdf53ab4e70c",
+      "hash": "sha256:446dea32fcbe96aa589fdbaa2e9d4edbfabf80ed0c00880891e47b8f071835af",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:cdfdc0f217fa0f3f8083f8d234f94ac8d9fc5b2abd4d86805df4b8fcfd2a5674",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:e0a7a5f934277b7da6e009ad17a4e7c9eb3dfc72cfebf9ca81e62063a3c5cf0e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39466,
+        "triangles": 39592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ed62376ce222d09f80be18d30bd50d9d08fea9b4c47d162df077984de2954368",
+      "hash": "sha256:5bcf8b3d275d4cab58aa83720269c72f44ee1861734c56ef8c2139f9ce7df1ca",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:0c3f90ed490f55f7dff5a18bc585626b8f066e7d371f9adcd901e243c7a0b1b3",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:106623e27ab187f573c586e18554081ac98482849d062229a9fef5b6a48e0e9a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39947,
+        "triangles": 40137,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:98edf2f72abbfe7a245b871e94b2e15dd87a530fbffd1a7740e0d6f1fd42784a",
+      "hash": "sha256:87234f8a4090af954aa6076c7ec34e793d3fbc11000fb72f4b37c93e2ffaa6cb",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:a43f1899964f2d31596cf332929f20ea31a9da5ca661632b3d96efa97e0e91ce",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:4d299b70583ca8f353cf0539c2571ff77594788661b48096bd7410b006f58127",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41377,
+        "triangles": 41668,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1dd77418c211ec7e5c7a746a3292b01e793521b744fd818058546e14b6ce49af",
+      "hash": "sha256:85593c4cf40b902e2f600e844dc130281a9ca3822b79bf0dc3fc49a731d371f9",
       "state": {
         "assetId": "molen.worldgen.structure.govett_brewster_art_gallery",
-        "runtimeHash": "sha256:30f21060b864ef75cf372512cfaca342e3e54e60cc6585f93c99b7cf509115ab",
-        "lodHash": "sha256:018943178b35135d19b94885404b9b97e6243aed51db76199d7195f4d86c6f23",
+        "runtimeHash": "sha256:4df54b8418f1b5c644ab2e2a04270102444cf867eb8854c88341ec74703cf9e3",
+        "lodHash": "sha256:419f9399283424963a077d7663eb671976dff73538499d09cb4fff9bc8503c8b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42322,
+        "triangles": 42830,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          4.2687,
+          7.8177,
+          1.9703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

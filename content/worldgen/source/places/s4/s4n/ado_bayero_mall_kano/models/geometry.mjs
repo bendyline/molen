@@ -4,6 +4,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.88 },
@@ -80,7 +84,7 @@ function build(out, detail) {
       B(out, 'wall', x, 11.27, -18.18, 8.88, 0.22, 5.72, blue);
     }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered((out) => build(out, 0), { over: LAYERS });
+export const buildDistrict = layered((out) => build(out, 1), { over: LAYERS });
+export const buildStreet = layered((out) => build(out, 2), { over: LAYERS });
+export const buildCloseup = layered((out) => build(out, 3), { over: LAYERS });

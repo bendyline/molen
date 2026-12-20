@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:385acbf69675fa53da078dc8dca32c9424c065feb1f173947150b10295351e97",
   "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
-      "bytes": 36732,
-      "gzipBytes": 9749,
-      "triangles": 441,
-      "cpuBytes": 35336,
-      "gpuBytes": 35336,
+      "hash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
+      "bytes": 37000,
+      "gzipBytes": 9837,
+      "triangles": 444,
+      "cpuBytes": 35604,
+      "gpuBytes": 35604,
       "errorMeters": 6,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ed8774f6c153f34f106f57af2f80ae4089c116adb0c3281a959019643636b9b4",
-      "bytes": 308344,
-      "gzipBytes": 81963,
-      "triangles": 3668,
-      "cpuBytes": 303388,
-      "gpuBytes": 303388,
+      "hash": "sha256:887e29c278c263cf2d7e9660412d2df13d2e5613a6fb351eab7b70c46fe91d2d",
+      "bytes": 345508,
+      "gzipBytes": 90241,
+      "triangles": 4000,
+      "cpuBytes": 340552,
+      "gpuBytes": 340552,
       "errorMeters": 3,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:caaca2fac2743f516be47ce7d3454a1b1089e40a4e3461c45cc0609fc0eb2f03",
-      "bytes": 686284,
-      "gzipBytes": 205202,
-      "triangles": 8008,
-      "cpuBytes": 681256,
-      "gpuBytes": 681256,
+      "hash": "sha256:ef45552ca2674c76fac074b7f39883e5ec240f3c36bcb2d8cdb2bf8d1eb73f1e",
+      "bytes": 755304,
+      "gzipBytes": 219971,
+      "triangles": 8771,
+      "cpuBytes": 750276,
+      "gpuBytes": 750276,
       "errorMeters": 1.5,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
-      "bytes": 3465284,
-      "gzipBytes": 884685,
-      "triangles": 47712,
-      "cpuBytes": 3460228,
-      "gpuBytes": 3460228,
+      "hash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
+      "bytes": 3538784,
+      "gzipBytes": 898157,
+      "triangles": 48538,
+      "cpuBytes": 3533728,
+      "gpuBytes": 3533728,
       "errorMeters": 0.6,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cb467f5443073c1d61f67496bbae287a438128b3ed604e1293ab17ade6de480a",
+      "hash": "sha256:f3440176dd380657a51e8c854e31df76bb8722dfa14fa8c724338c4becea454b",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e8b7ab2f7930810eb7f307e69655b0f60231289ce1d10a3aa4a314429857f892",
+      "hash": "sha256:47469e7791d01370a49d35c7c003e7e59c36afb7077bf8f2adfe4f1d6c6ebda5",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:33096b89c0bdd426295116e87d699392ad546e822f71f93a619ce75d22b0eb13",
+      "hash": "sha256:563da32bb726e70278c20ba8e70bef53af549eff31572b986994e0ae9487e1d3",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:92ede94d11ea60a3eb2ee4d196aaf6ddb3234b9ac6659d3eace688ec21b84dda",
+      "hash": "sha256:dbdf055d0e51632ac750a5dc0d836f6ae5b46460e1e2511e64c560a06a9b0d17",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:33e1db9859ee7667ebb52169e708e9fab4fca36682369fc5b6b22825fbf988b3",
+      "hash": "sha256:acb2ea81272290aca7bf1cb4417bacc7d5e23d6b5b1122d3800c610c5f437bec",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:ed8774f6c153f34f106f57af2f80ae4089c116adb0c3281a959019643636b9b4",
+        "lodHash": "sha256:887e29c278c263cf2d7e9660412d2df13d2e5613a6fb351eab7b70c46fe91d2d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42134,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:70f8b493be038b9fc7ca6ab6bcb25d70cb298ff72ab65de04afd6c7cb07be5e5",
+      "hash": "sha256:dfe2c1eb94d5b90ce36f971ed6154c570ee45ab0f39bd231929324285bb98b15",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:ed8774f6c153f34f106f57af2f80ae4089c116adb0c3281a959019643636b9b4",
+        "lodHash": "sha256:887e29c278c263cf2d7e9660412d2df13d2e5613a6fb351eab7b70c46fe91d2d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42134,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:63fbe596dffc2a082ef2ec4cee30ce3f719ee99b294b99f8b6b643b151420657",
+      "hash": "sha256:37532962fcb477a30726cf5e0c7f2dfb965dab7df3630bb2302a61e367364564",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:ed8774f6c153f34f106f57af2f80ae4089c116adb0c3281a959019643636b9b4",
+        "lodHash": "sha256:887e29c278c263cf2d7e9660412d2df13d2e5613a6fb351eab7b70c46fe91d2d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42134,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6c63541ffdc95e5b2b0ebd440d0effa8e1029c1702c43773c9761699472be565",
+      "hash": "sha256:51374ae86c79422a10948cade85be6666793daa434077b60115d383d19ed0385",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:ed8774f6c153f34f106f57af2f80ae4089c116adb0c3281a959019643636b9b4",
+        "lodHash": "sha256:887e29c278c263cf2d7e9660412d2df13d2e5613a6fb351eab7b70c46fe91d2d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42134,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:89a4d848c8fb2f50615fdfec262b0fb3924247ee9f1f5edcce7597228f48d025",
+      "hash": "sha256:247e37389f785bdb5e3dbf1ba1f8672a741e5b77bfa71ab1c6e682366f7dd5f6",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
+        "lodHash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 38907,
+        "triangles": 38910,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:85fb745caad982099e2b18075f7e503e0fdaf7042be65e5ff8982197a9a2b1c2",
+      "hash": "sha256:2e41577f116e9215ea1db7541d4109a5bac47a032ce1e66271dbbb90c6141439",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
+        "lodHash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38907,
+        "triangles": 38910,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7be255749397c89b76c7f24e50323c1f43b9db03d129f7a8c54be29e09f09be4",
+      "hash": "sha256:7cadcb3af5ce48033848d7bbaf2ceaa8b9a3206c6387344ed7f439335fdb3a26",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
+        "lodHash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 38907,
+        "triangles": 38910,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ff65f5de9e9dc5e7d9a32222b8c9bb87d82050e40484a82a54552506e0cd3aa1",
+      "hash": "sha256:fd30eb433bb15761bf46d38e241808c86d907e581b118efe44cfbd134d7f7ef7",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
+        "lodHash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38907,
+        "triangles": 38910,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:924668dfa561320b5032a8b2ee0e7939f67c1f7e0400b6ab7ea25a1568cf6d4f",
+      "hash": "sha256:b5d96fcbb2698f925583eccbb1a1e7cb5f98b262e2e7382d2b27ddd8374f935d",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
+        "lodHash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33211,
+        "triangles": 33214,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-twisted-tower-open-gap-and-low-complex.png",
-      "hash": "sha256:e9e9c0b082f3ba7e20984c05436134b15299dc2922206258bf78c03d3ae4d1d0",
+      "hash": "sha256:249634a2bf65f5bb95ef8cb71ad00979b8c8c34234ce45b2e0ddbe3cef8b45d8",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/straight-pale-core-and-whole-attached-garage.png",
-      "hash": "sha256:91c03c048bb91a0d03e433c8df61379d4ee8cb68b99505ba65a266ca0bbf6447",
+      "hash": "sha256:be0b5122dc1b4d8337eceb3675be8a6a9a87e850d48ce9c0ef16030ae563fe2f",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/twisted-blue-glass-lower-and-upper-lobes.png",
-      "hash": "sha256:7c71edf49e874ffe2e53674ebb3a6b7dacc8dea5803305128ef6900561f62283",
+      "hash": "sha256:f0da02cec5c30790ce142ecc617034ecc5996458da6d5a2432a07d1d46d41ec1",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/physical-open-gap-and-exposed-columns.png",
-      "hash": "sha256:d412e7641e02c1330327486622320e7bb9b030de5a93fb9abb8b516affaed4d3",
+      "hash": "sha256:c08692c9c429fe6ff074ad58596b059655d5eae5a53954652104f19915d08b87",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/straight-recessed-core-and-rounded-crown.png",
-      "hash": "sha256:78a1e2640192923dc4407002e5cd85b746f802c861cf5704e1325c317f308385",
+      "hash": "sha256:c7e0271beda66b9244908092fc8367c95f6f435af71145c8db544f27a1a92f54",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/forecourt-recess-canopy-and-native-posts.png",
-      "hash": "sha256:fa11a1a0651fef500ae3ca689ccc2eca24cbe8ec7968e044179a285cb1ceaa50",
+      "hash": "sha256:6e1efbb54224e4f327e5816706219cbf69e83f1794eeecb6e4069af112ac071f",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-low-garage-openings-and-roof-deck.png",
-      "hash": "sha256:23b2472625006adebdbfe1372dae176168b380f08ff3a6aa1de090e02a366c86",
+      "hash": "sha256:9ab7f71f573fb10e5d5f3bf8b8ea37cf05a4741e4bb6e55287a85b1e10c836f6",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-avaz-skyline.png",
-      "hash": "sha256:1e0032ba81b55824da2210260896aaec69447528ebfd5ab309c72db7164de460",
+      "hash": "sha256:50e6e80318ab3215ddd4fd3a48e90db8ee4049211c604cf8886eebe9cd00a2cf",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
+        "lodHash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38907,
+        "triangles": 38910,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-avaz-district.png",
-      "hash": "sha256:d2f2f9d8316334f89a5b124a02afef4a788b36b1521f4cde16920265753a03a7",
+      "hash": "sha256:917bf446f4e69079cf97b9e99990c98285535deb58d309f8e19ecfee2a138824",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:ed8774f6c153f34f106f57af2f80ae4089c116adb0c3281a959019643636b9b4",
+        "lodHash": "sha256:887e29c278c263cf2d7e9660412d2df13d2e5613a6fb351eab7b70c46fe91d2d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42134,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-avaz-street.png",
-      "hash": "sha256:44bccaf52894155dd1b9a56b7d1ca1a792a2c507d2bfbc7afcc26f0716e2a9c7",
+      "hash": "sha256:3aad238e5075e60354c7c6563ed845123bdfb2b8d152309047b62879a1993e25",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:caaca2fac2743f516be47ce7d3454a1b1089e40a4e3461c45cc0609fc0eb2f03",
+        "lodHash": "sha256:ef45552ca2674c76fac074b7f39883e5ec240f3c36bcb2d8cdb2bf8d1eb73f1e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46474,
+        "triangles": 47237,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-avaz-closeup.png",
-      "hash": "sha256:e9e9c0b082f3ba7e20984c05436134b15299dc2922206258bf78c03d3ae4d1d0",
+      "hash": "sha256:249634a2bf65f5bb95ef8cb71ad00979b8c8c34234ce45b2e0ddbe3cef8b45d8",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1099,23 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-physical-column-supported-gap.png",
-      "hash": "sha256:6c740135ec56bd0dcb32db5c5f6aae0c113031f2aaf8f21a81838c309a911605",
+      "hash": "sha256:5fe1cec0b83443d0e180a2f432106f30897393f99a9aa3e1d8734e624e473b57",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:caaca2fac2743f516be47ce7d3454a1b1089e40a4e3461c45cc0609fc0eb2f03",
+        "lodHash": "sha256:ef45552ca2674c76fac074b7f39883e5ec240f3c36bcb2d8cdb2bf8d1eb73f1e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46474,
+        "triangles": 47237,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1141,23 +1340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/closeup-straight-core-and-roof-crown.png",
-      "hash": "sha256:78a1e2640192923dc4407002e5cd85b746f802c861cf5704e1325c317f308385",
+      "hash": "sha256:c7e0271beda66b9244908092fc8367c95f6f435af71145c8db544f27a1a92f54",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1183,23 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5eca3f7ea1afa7f55faf8fdecde58325e8c3cc2baf77061a8ea0d6766da3bff9",
+      "hash": "sha256:a7a0eb307114e8af78f12bc4d85b076fc43a903289488fc45ccd62f46a7370f2",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:de5af96dd22332f8ff6cf5a5d3a91503190cd0309e0c5f710d66f59aa1fc93b8",
+        "lodHash": "sha256:ffb6e73f482064307d904f9b7a536855e9b39595d5f82bda8973f72c233586ee",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38907,
+        "triangles": 38910,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1225,23 +1440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:70f8b493be038b9fc7ca6ab6bcb25d70cb298ff72ab65de04afd6c7cb07be5e5",
+      "hash": "sha256:dfe2c1eb94d5b90ce36f971ed6154c570ee45ab0f39bd231929324285bb98b15",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:ed8774f6c153f34f106f57af2f80ae4089c116adb0c3281a959019643636b9b4",
+        "lodHash": "sha256:887e29c278c263cf2d7e9660412d2df13d2e5613a6fb351eab7b70c46fe91d2d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42134,
+        "triangles": 42466,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1267,23 +1490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fce7e8e2c36b0609c8118c065ac549ec92481df78ca2de20f725860a17694dd9",
+      "hash": "sha256:664f045393ed90538def4939c5971a428e7dc3c9d17c79cc6415a5ffa0432154",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:caaca2fac2743f516be47ce7d3454a1b1089e40a4e3461c45cc0609fc0eb2f03",
+        "lodHash": "sha256:ef45552ca2674c76fac074b7f39883e5ec240f3c36bcb2d8cdb2bf8d1eb73f1e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46474,
+        "triangles": 47237,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1309,23 +1540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7601990a4498f3485ab47dc4273c85134eabcd0cbe20f06e262e55670b1518bd",
+      "hash": "sha256:d17a60ccdf8ecb52b14857d0369a2f62f0403df18700262075d4b41124b4c417",
       "state": {
         "assetId": "molen.worldgen.structure.avaz_twist_tower",
         "runtimeHash": "sha256:9a24fd6d055777e545beac48006f88e51de57c2d85f54425a80d9fa0cec9a407",
-        "lodHash": "sha256:1478ffbbdfd290dcba742b395dc03cb8e2df7c18d72f56cca5e607190bf1f22e",
+        "lodHash": "sha256:18d4426b771d67a9dbf4aaad559282cda857a99c1915a8fdf4f0c1457bc5571a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 86178,
+        "triangles": 87004,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/avaz_twist_tower/terrain-review.terrain.json",
@@ -1351,8 +1590,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.4952,
+          82.5,
+          8.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

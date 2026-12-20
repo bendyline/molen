@@ -12,4 +12,4 @@ Scope covers the three principal halls, surrounding walls and two internal court
 
 The exact positions of the courtyard partitions, rear openings and individual ridge ornaments are visually estimated.
 
-Build: `node content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/models/generate-tang-chung-ling-ancestral-hall.mjs`. Add `--check` to verify exact regeneration. 12758 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/models/generate-tang-chung-ling-ancestral-hall.mjs`. Add `--check` to verify exact regeneration. 13016 triangles; 7 materials; no embedded photographs.

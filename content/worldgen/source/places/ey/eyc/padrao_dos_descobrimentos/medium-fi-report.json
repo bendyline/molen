@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:f0a30fe19dc2f96028f07eb7a08e4be108a675aaaad0d8929e739f3639842366",
   "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
-      "bytes": 85736,
-      "gzipBytes": 24530,
-      "triangles": 866,
-      "cpuBytes": 84324,
-      "gpuBytes": 84324,
+      "hash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
+      "bytes": 87248,
+      "gzipBytes": 24836,
+      "triangles": 884,
+      "cpuBytes": 85836,
+      "gpuBytes": 85836,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3b8e167a4db27a66729b8c0bb4d0038aefd898c2dd571a94ba76c0c92ff6a81f",
-      "bytes": 404248,
-      "gzipBytes": 126207,
-      "triangles": 3920,
-      "cpuBytes": 400372,
-      "gpuBytes": 400372,
+      "hash": "sha256:838a69fe3a077194ad7c1a36fa0ee03c385fe5dc7e657373c4cb28825b775d0c",
+      "bytes": 406640,
+      "gzipBytes": 126688,
+      "triangles": 3953,
+      "cpuBytes": 402764,
+      "gpuBytes": 402764,
       "errorMeters": 0.9,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:bb235527cae724715c47ccbc3a07bec0f4bb6c87ba2c9d40f10101631bfaa48b",
-      "bytes": 1263752,
-      "gzipBytes": 368906,
-      "triangles": 12313,
-      "cpuBytes": 1259864,
-      "gpuBytes": 1259864,
+      "hash": "sha256:d643ec7bd74a603cc1d83d8817b18dd7cddcabf36abb6a93b01e0c11825f0c39",
+      "bytes": 1271776,
+      "gzipBytes": 371406,
+      "triangles": 12408,
+      "cpuBytes": 1267888,
+      "gpuBytes": 1267888,
       "errorMeters": 0.35,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
-      "bytes": 2358412,
-      "gzipBytes": 740345,
-      "triangles": 22033,
-      "cpuBytes": 2354516,
-      "gpuBytes": 2354516,
+      "hash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
+      "bytes": 2371584,
+      "gzipBytes": 744320,
+      "triangles": 22206,
+      "cpuBytes": 2367688,
+      "gpuBytes": 2367688,
       "errorMeters": 0.15,
       "drawCalls": 3
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2443d87be3a7e824c56af85fc4ce03993fba66e7f82c0fbb28be40fd4359b441",
+      "hash": "sha256:1d0b25fc2e88e5b0a8ee0e92a95170fc326729426a8da1bc8fe6229d87516aa0",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -133,8 +140,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -150,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:37c35171c9dadd6762d22fc967fcf9f9768155dab01edde982b4a33c17ec9a62",
+      "hash": "sha256:58ad05adc206d1f6464cbfcbfa20cdc27e4a01f888ce6dd0a0b5ce5d93065af1",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -186,8 +201,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -203,17 +226,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:587111ab41ae1fcaa6c9d868713a400d244771d797fdd26bbfb435ebe03fc529",
+      "hash": "sha256:0d57d9c676d334912bed1563bc18376831792e1e915ff615b2fbddc960b666c3",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -239,8 +262,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -256,17 +287,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:55a9c0416a7589efc8ba2f8ba8ef10b1cc5142c20adeb5b30f2a8f91fefde6a4",
+      "hash": "sha256:7199acd32e78a431b5c47d33dbc4c88c75c1371512e2bb2a13053a6e0f1e59aa",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -292,8 +323,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -309,17 +348,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0b95262c625153fa6c110c2f45d7837ac494a0a73f2642adf2beafcf3c8ebb32",
+      "hash": "sha256:9af11f656c4fa0129daa521b218b3b98bfe7752c3ef34e288052f66259559d2e",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:3b8e167a4db27a66729b8c0bb4d0038aefd898c2dd571a94ba76c0c92ff6a81f",
+        "lodHash": "sha256:838a69fe3a077194ad7c1a36fa0ee03c385fe5dc7e657373c4cb28825b775d0c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 42219,
+        "triangles": 42244,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -345,8 +384,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -362,17 +409,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e4397f1e9da789a8e75e2ef1639eeaf9481c9b2e6d9b0df915dd17dbcaa62e5e",
+      "hash": "sha256:1849aa0f093828fea8e206aca732b0f50e55133d99b14f67ceee0ee126fbedd9",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:3b8e167a4db27a66729b8c0bb4d0038aefd898c2dd571a94ba76c0c92ff6a81f",
+        "lodHash": "sha256:838a69fe3a077194ad7c1a36fa0ee03c385fe5dc7e657373c4cb28825b775d0c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42219,
+        "triangles": 42244,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -398,8 +445,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -415,17 +470,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:022b7044ce4c565171f3f209f321fd279da19886d342e312a86c6802719919ea",
+      "hash": "sha256:8b1fbcf435138a913d096942cabae67750d6f97c557b2aca5bd7c7fa2966fb29",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:3b8e167a4db27a66729b8c0bb4d0038aefd898c2dd571a94ba76c0c92ff6a81f",
+        "lodHash": "sha256:838a69fe3a077194ad7c1a36fa0ee03c385fe5dc7e657373c4cb28825b775d0c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 42219,
+        "triangles": 42244,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -451,8 +506,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -468,17 +531,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c70e137a907a4f46d32c42563e68b435c46aa94007c6e8cc1aaa4d799ef3fb37",
+      "hash": "sha256:235b90f2674a382fa0a0ff5165b2f1a085be5756f30a52a1e3a5afd07de73411",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:3b8e167a4db27a66729b8c0bb4d0038aefd898c2dd571a94ba76c0c92ff6a81f",
+        "lodHash": "sha256:838a69fe3a077194ad7c1a36fa0ee03c385fe5dc7e657373c4cb28825b775d0c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42219,
+        "triangles": 42244,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -504,8 +567,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -521,17 +592,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:bd17f8fbfa1c443f207a6fdac0a385c16c91ddf22f158c4c8c0b743bbafabd7f",
+      "hash": "sha256:f96a4e79a06677fece5b841f3d1a944785ebeabb0a9b34d0091aaa0cc1fa9f4e",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
+        "lodHash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39165,
+        "triangles": 39175,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -557,8 +628,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -574,17 +653,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bd5f7791c3b0059f3c8612d2521d7df26a2ec46408d2b4de55a8d83a27d06ecf",
+      "hash": "sha256:160b83bebc0966514809645efc67ad1920c32ec2a958f8b6f7ed1cd74a930e69",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
+        "lodHash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39165,
+        "triangles": 39175,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -610,8 +689,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -627,17 +714,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e0e74bb02a32b0e3bc14e03fdb7fac6363538687a3329890a5f0ab2855fcc23f",
+      "hash": "sha256:16c4b60c4804bc2ab8ab232a041eaf580c2333855300aac5d276a4c2675fc742",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
+        "lodHash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39165,
+        "triangles": 39175,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -663,8 +750,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -680,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a5b6256ffefdd16aedd2ff349fed0a7456a4dc9f1b095dd39785390a194ea88e",
+      "hash": "sha256:46e9a875b08980df7536d0420568ed1314122c785846b41b6c4fe74940580cbd",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
+        "lodHash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39165,
+        "triangles": 39175,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -716,8 +811,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -733,17 +836,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4a572ef0b454b789112ed017a968c8eaff9e1dd30655ff41d780cb9118146b66",
+      "hash": "sha256:fc2541b04d96bf26e92c12c60f3ac6dd49ceeabbf14744dbb6a2fb7744914523",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
+        "lodHash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33469,
+        "triangles": 33479,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -769,8 +872,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -786,17 +897,17 @@
     },
     {
       "path": "medium-fi/whole-rear-cross-buttresses-stairs-and-closed-portal.png",
-      "hash": "sha256:c47436cdb08a6931becd666d181d9d2408b620adeac5d5fcc116265c8a9a7126",
+      "hash": "sha256:c0cc7ccb8fe33adeadc0ddc627fc62e92488ed9e983b936dc6359ba645338c54",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -822,8 +933,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -839,17 +958,17 @@
     },
     {
       "path": "medium-fi/ascending-original-figure-groups-and-leading-figure.png",
-      "hash": "sha256:47ca70b7967e15ac99157cc74794f20b8c1163c28760375658066088ba7fdbb3",
+      "hash": "sha256:cff65b34fc52de485dd09527392c0e6b7fb681eced26cf71efb75452efa17a1c",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -875,8 +994,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -892,17 +1019,17 @@
     },
     {
       "path": "medium-fi/rear-closed-arched-door-and-nine-step-entry.png",
-      "hash": "sha256:14cd2b8a3eace37689192525071ffe973a433c8f3ac885f9b213882f91e35921",
+      "hash": "sha256:78a878e99d73c1d23b259a5b79091c53fc4215f95f362e6fb2b0877f104323cb",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -928,8 +1055,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -945,17 +1080,17 @@
     },
     {
       "path": "medium-fi/whole-monument-skyline.png",
-      "hash": "sha256:433ae566ed0fa28e41ffa750f357c51019ff5a3ff934e217beef76757cc7dfc7",
+      "hash": "sha256:3be5de576b68c1397910012d995dde7dc33f07413b59856d941a1d142074b8d4",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
+        "lodHash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39165,
+        "triangles": 39175,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -981,8 +1116,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -998,17 +1141,17 @@
     },
     {
       "path": "medium-fi/whole-monument-district.png",
-      "hash": "sha256:53c0532a21626e06bee767d86be76e9a0572d6c54e059174a47eb5cf71b54bdc",
+      "hash": "sha256:5d04a11587961ddc9bad5190f5bd928019f7333f1bca9d84f05958ddccb8f10b",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:3b8e167a4db27a66729b8c0bb4d0038aefd898c2dd571a94ba76c0c92ff6a81f",
+        "lodHash": "sha256:838a69fe3a077194ad7c1a36fa0ee03c385fe5dc7e657373c4cb28825b775d0c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42219,
+        "triangles": 42244,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -1034,8 +1177,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -1051,17 +1202,17 @@
     },
     {
       "path": "medium-fi/whole-monument-street.png",
-      "hash": "sha256:2eb59901deba6226f59dc99ddfba2217d86887165f3f194b6561afb6531d327b",
+      "hash": "sha256:bf257d20074f812e6823bff4c6181071d0ccd202c14ed310e49acf9815dca6ec",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:bb235527cae724715c47ccbc3a07bec0f4bb6c87ba2c9d40f10101631bfaa48b",
+        "lodHash": "sha256:d643ec7bd74a603cc1d83d8817b18dd7cddcabf36abb6a93b01e0c11825f0c39",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 50612,
+        "triangles": 50699,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -1087,8 +1238,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -1104,17 +1263,17 @@
     },
     {
       "path": "medium-fi/whole-monument-closeup.png",
-      "hash": "sha256:f1e7b8cee87832ae009ace1e413d30d67eceff5cb342435c342aa53bddcd4756",
+      "hash": "sha256:74ab8e31dd43031175b875e1f7decb0e697c94d42aa29ba4f82cf585ee56055d",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -1140,8 +1299,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -1157,17 +1324,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ca7fc7d5e8cc9d1990b2428bc1281def216eb5db979eb350ac26ef3a741adc90",
+      "hash": "sha256:65d37adb7c0e335436574eba81e06510bc568ea8739299c3cdb8b706183f09db",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:a0222de28b946db94d64efd65eed6462197da4a30df6b4290d92e4f07df63393",
+        "lodHash": "sha256:1dc55b5e8804b17f0706dd78cdffefe77dda5a50ce66ee981589ac4e47be1da4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39165,
+        "triangles": 39175,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -1193,8 +1360,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -1210,17 +1385,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e4397f1e9da789a8e75e2ef1639eeaf9481c9b2e6d9b0df915dd17dbcaa62e5e",
+      "hash": "sha256:1849aa0f093828fea8e206aca732b0f50e55133d99b14f67ceee0ee126fbedd9",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:3b8e167a4db27a66729b8c0bb4d0038aefd898c2dd571a94ba76c0c92ff6a81f",
+        "lodHash": "sha256:838a69fe3a077194ad7c1a36fa0ee03c385fe5dc7e657373c4cb28825b775d0c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42219,
+        "triangles": 42244,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -1246,8 +1421,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -1263,17 +1446,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:340e700dd2cc3f1ffde8e7b0d8d257896184206123065b4163a7d9caaaa3360b",
+      "hash": "sha256:ea7b6174b87814ba7e82c74aa7fbe2ee04e974658edcc23c0a199439ab8a3751",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:bb235527cae724715c47ccbc3a07bec0f4bb6c87ba2c9d40f10101631bfaa48b",
+        "lodHash": "sha256:d643ec7bd74a603cc1d83d8817b18dd7cddcabf36abb6a93b01e0c11825f0c39",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 50612,
+        "triangles": 50699,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -1299,8 +1482,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,
@@ -1316,17 +1507,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5d5e2a853e261a38dbd2e2e8b3191af72f77c9eb1af5f0fb7a7925dbd110a979",
+      "hash": "sha256:624143610f320cf3e9a229d89ef325b619bd70b26c27aba2900bd97007b97753",
       "state": {
         "assetId": "molen.worldgen.structure.padrao_dos_descobrimentos",
         "runtimeHash": "sha256:75a0d7ac84859a89fbf0558a013b02c20a4502a5d08cc69f3dd345ae5d616359",
-        "lodHash": "sha256:91e551dd863817333bc920b27d9d6e1c76001fe54e92d93acadf10b38c8531f9",
+        "lodHash": "sha256:dda8b5aed53be6b44d63159f493899b4f6aa76832755a18c89d9240c723e6e4f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 60332,
+        "triangles": 60497,
         "groundY": -8.113334,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyc/padrao_dos_descobrimentos/terrain-review.terrain.json",
@@ -1352,8 +1543,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -0.0608,
+          23,
+          0.0056
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 12,
           "outlines": 1,

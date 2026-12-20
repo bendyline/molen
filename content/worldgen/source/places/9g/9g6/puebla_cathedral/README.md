@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/9g/9g6/puebla_cathedral/models/generate-puebla-cathedral.mjs`. Add `--check` to verify exact regeneration. 19277 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9g/9g6/puebla_cathedral/models/generate-puebla-cathedral.mjs`. Add `--check` to verify exact regeneration. 19787 triangles; 6 materials; no embedded photographs.

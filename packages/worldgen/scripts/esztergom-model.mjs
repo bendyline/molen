@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -918,10 +919,10 @@ function build(out, d) {
       );
   }
 }
-export const buildEsztergomSkyline = (o) => build(o, 0),
-  buildEsztergomDistrict = (o) => build(o, 1),
-  buildEsztergomStreet = (o) => build(o, 2),
-  buildEsztergomCloseup = (o) => build(o, 3);
+export const buildEsztergomSkyline = layered((o) => build(o, 0)),
+  buildEsztergomDistrict = layered((o) => build(o, 1)),
+  buildEsztergomStreet = layered((o) => build(o, 2)),
+  buildEsztergomCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const esztergomStudy = {
   id: 'esztergom_basilica',
@@ -932,7 +933,7 @@ export const esztergomStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

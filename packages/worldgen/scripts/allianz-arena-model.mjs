@@ -4,7 +4,7 @@ import { transformed } from './lighthouse-models.mjs';
 import { chair, curve, face, soccerPitch } from './stadium-models.mjs';
 import { box } from './structure-mesh.mjs';
 
-const outerPlan = [
+export const outerPlan = [
   [113.05999, -16.9979],
   [113.28923, 0.54311],
   [112.95362, 17.56117],
@@ -110,7 +110,7 @@ const TAU = Math.PI * 2,
   gray = [0.63, 0.65, 0.65],
   dark = [0.045, 0.065, 0.075];
 const native = (p, y) => [p[0], y, p[1]];
-function boundary(poly, a) {
+export function boundary(poly, a) {
   const dx = Math.sin(a),
     dz = Math.cos(a);
   let nearest = 1e9;
@@ -143,14 +143,14 @@ function rounded(a, hx, hz, r) {
   }
   return [x * t, z * t];
 }
-function loop(hx, hz, r) {
+export function loop(hx, hz, r) {
   const ps = Array.from({ length: 721 }, (_, i) => rounded((i * TAU) / 720, hx, hz, r)),
     ds = [0];
   for (let i = 1; i < ps.length; i++)
     ds.push(ds.at(-1) + Math.hypot(ps[i][0] - ps[i - 1][0], ps[i][1] - ps[i - 1][1]));
   return { ps, ds, total: ds.at(-1) };
 }
-function at(l, t) {
+export function at(l, t) {
   const d = (((t % 1) + 1) % 1) * l.total;
   let i = 1;
   while (l.ds[i] < d) i++;
@@ -321,7 +321,7 @@ function bowl(out) {
       [0.1, 0.12, 0.14],
     );
 }
-function skinPoint(a, t) {
+export function skinPoint(a, t) {
   const p = boundary(outerPlan, a);
   if (t <= 12) {
     const v = t / 12,

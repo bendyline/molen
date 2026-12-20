@@ -502,12 +502,14 @@ function body(out, tier) {
     {
       ring: [...plan.slice(20, 28), [17.29, north]],
       x0: 2.04,
-      x1: 17.16,
+      x1: 12.92,
       z0: -22.1,
       z1: -10.95,
       h: 10.04,
       top: 13.3,
       across: true,
+      // The narrow arm towards the apses, at the same pitch, out of the slope of the wide roof.
+      arm: { x0: 8, x1: 17.35, z0: -15.6, top: 11.42 },
     },
     {
       ring: [...plan.slice(0, 4), [20.24, 10.68], plan[33]],
@@ -535,6 +537,8 @@ function body(out, tier) {
       true,
       g.across ? C.warm : C.orange,
     );
+    if (g.arm)
+      roof(out, g.arm.x0, g.arm.x1, g.arm.z0, g.z1, g.h, g.arm.top, tier, false, true, C.warm);
   }
   const corner = [
     [7.88, -6.16],

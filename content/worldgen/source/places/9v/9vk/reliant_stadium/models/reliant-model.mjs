@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {
@@ -18,6 +19,11 @@ import {
 import { standFrame } from '../../../../../structure-catalog/grandstand-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+const clip = createRequire(
+  new URL('../../../../../../../../packages/terrain/package.json', import.meta.url),
+)('polygon-clipping');
 
 export const surfaces = {
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.94 },
@@ -146,13 +152,102 @@ function envelope(out, mesh, level) {
   }
 }
 
+const half = 125.23;
+/** How far out the fixed roof over each long side reaches, along the stadium. */
+const outer = (u) => {
+  const t = u / half;
+  return 112.18 - 35.4 * t * t;
+};
+
+/** Flat decks over the corner blocks, and walls up from them to the ends of the raised roofs. */
+function corners(out, mesh, level) {
+  const deck = 55.3,
+    inner = openingWidth - 0.9,
+    lip = openingWidth + 0.79;
+  const cap = (ring) =>
+    mesh.addCap(
+      'membrane',
+      '',
+      ring.map((q) => xy(...q)),
+      [],
+      () => h(deck),
+      [0, 1, 0],
+      (q) => q,
+      ivory,
+    );
+  if (level === 0) {
+    // From afar: the four blocks beside the roof and the four corners by the towers.
+    for (const block of [
+      [11, 12, 13, 14],
+      [29, 30, 31, 32],
+      [44, 45, 46, 47],
+      [62, 63, 0, 1],
+    ])
+      cap(block.map((i) => shell[i]));
+    for (const corner of [
+      [15, 16, 17],
+      [28, 27, 26],
+      [48, 49, 50],
+      [61, 60, 59],
+    ]) {
+      const [a, b, c] = corner.map((i) => shell[i]);
+      const v = Math.sign(c[1]) * inner;
+      cap([a, b, c, [c[0], v], [Math.sign(c[0]) * half, v]]);
+    }
+  } else {
+    const arc = Array.from({ length: 29 }, (_, i) => {
+      const u = mix(-half, half, i / 28);
+      return [u, outer(u) - 0.6];
+    });
+    const roofed = [...arc, ...arc.toReversed().map(([u, v]) => [u, -v])];
+    const panels = [
+      [-138.6, -inner],
+      [138.6, -inner],
+      [138.6, inner],
+      [-138.6, inner],
+    ];
+    const open = clip.difference([shell], [roofed], [panels], ...site.towerLimits.map((q) => [q]));
+    for (const [closed] of open) {
+      const ring = closed.slice(0, -1);
+      const area = ring.reduce((sum, [u, v], i) => {
+        const [w, x] = ring[(i + 1) % ring.length];
+        return sum + (u * x - v * w) / 2;
+      }, 0);
+      if (Math.abs(area) > 12) cap(ring);
+    }
+  }
+  const edge = top - 7.83 * (inner / openingWidth) ** 2;
+  for (const u of [-half, half])
+    for (const side of [-1, 1]) {
+      const end = Math.sign(u) * 138.6;
+      for (const [[ua, va, ya], [ub, vb, yb]] of [
+        [
+          [u, outer(u), 62.35],
+          [u, lip, 73.3],
+        ],
+        [
+          [u, lip, 73.3],
+          [u, inner, edge],
+        ],
+        [
+          [u, inner, edge],
+          [end, inner, edge],
+        ],
+      ].slice(0, level === 0 ? 1 : 3)) {
+        const quad = [
+          p(ua, deck, side * va),
+          p(ub, deck, side * vb),
+          p(ub, yb, side * vb),
+          p(ua, ya, side * va),
+        ];
+        if (u * side < 0) quad.reverse();
+        quad4(out, 'wall', ...quad, steel);
+      }
+    }
+}
+
 function fixedSides(out, level) {
-  const count = [8, 13, 20, 28][level],
-    half = 125.23;
-  const outer = (u) => {
-    const t = u / half;
-    return 112.18 - 35.4 * t * t;
-  };
+  const count = [8, 13, 20, 28][level];
   for (const side of [-1, 1])
     for (let i = 0; i < count; i++) {
       const a = mix(-half, half, i / count),
@@ -327,12 +422,13 @@ function build(out, level) {
   stands(out, level);
   envelope(out, mesh, level);
   fixedSides(out, level);
+  corners(out, mesh, level);
   parkedPanels(out, level);
   trusses(out, level);
 }
 
-export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
-export const buildStreet = outward((out) => build(out, 2), { maxTriangles: 16000 });
-export const buildCloseup = outward((out) => build(out, 3));
+export const buildSkyline = layered(outward((out) => build(out, 0), { maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => build(out, 1), { maxTriangles: 4000 }));
+export const buildStreet = layered(outward((out) => build(out, 2), { maxTriangles: 16000 }));
+export const buildCloseup = layered(outward((out) => build(out, 3)));
 export const buildMaster = buildCloseup;

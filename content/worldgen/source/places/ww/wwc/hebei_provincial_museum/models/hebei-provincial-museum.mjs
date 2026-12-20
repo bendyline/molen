@@ -6,6 +6,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   walls: { slot: 'wall', graph: 'stone_limestone', roughness: 0.93 },
@@ -137,6 +138,6 @@ function make(out, detail) {
       beam(out, 'column', [x, 2.1, 24.3], [x, 21.91, 24.3], 0.52, 0.56, shade);
   }
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = layered((out) => make(out, 'master'));
+export const buildDistrict = layered((out) => make(out, 'district'));
+export const buildSkyline = layered((out) => make(out, 'skyline'));

@@ -14,4 +14,4 @@ The cadastre-derived outline and bridge locate the major volumes. The cleared 20
 
 The original Terrarium hillside is preserved. The bridge and court use approximate terrace levels.
 
-Build: `node content/worldgen/source/places/u0/u00/chateau_de_hautefort/models/generate-hautefort-chateau.mjs`. Add `--check` to verify exact regeneration. 41016 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u0/u00/chateau_de_hautefort/models/generate-hautefort-chateau.mjs`. Add `--check` to verify exact regeneration. 41072 triangles; 6 materials; no embedded photographs.

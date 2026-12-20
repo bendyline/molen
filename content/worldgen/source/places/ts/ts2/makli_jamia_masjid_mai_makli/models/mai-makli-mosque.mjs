@@ -72,9 +72,11 @@ function pointsArc(u, half, spring, rise, n) {
     return [u + half * t, spring + archHeight(t, rise)];
   });
 }
+/** How far the walls go under the surveyed ground: the World draws it up to 0.6 m lower. */
+const FOOT = 0.85;
 function wallBody(out, w, l, r, lo, hi, slot, tint) {
-  const yL = lo ?? ground(w.p(l, 0)) - 0.18,
-    yR = lo ?? ground(w.p(r, 0)) - 0.18;
+  const yL = lo ?? ground(w.p(l, 0)) - FOOT,
+    yR = lo ?? ground(w.p(r, 0)) - FOOT;
   face(out, slot, [w.p(l, yL), w.p(r, yR), w.p(r, hi), w.p(l, hi)], w.normal, tint);
 }
 function blockwork(out, w, l, r, lo, hi, lod, tint) {
@@ -118,7 +120,8 @@ function foundations(out, w, l, r, lod, high = 0.76) {
     );
   }
 }
-function patch(out, w, u, v, base, top, lod, tint, phase = 0) {
+/** `lift` sets a patch that overlaps another over it: on one plane they flickered. */
+function patch(out, w, u, v, base, top, lod, tint, phase = 0, lift = 0) {
   if (lod === 0) return;
   const span = v - u,
     rise = top - base;
@@ -137,8 +140,8 @@ function patch(out, w, u, v, base, top, lod, tint, phase = 0) {
     [0.33, 0.025],
     [0.2, 0.13],
   ];
-  const points = t.map(([a, b], i) => w.p(u + a * span, base + b * rise, 0.018 + (i % 3) * 0.001));
-  const center = w.p(u + span * 0.5, (base + top) * 0.5, 0.02);
+  const points = t.map(([a, b], i) => w.p(u + a * span, base + b * rise, 0.018 + (i % 3) * 0.001 + lift));
+  const center = w.p(u + span * 0.5, (base + top) * 0.5, 0.02 + lift);
   for (let i = 0; i < points.length; i++)
     face(
       out,
@@ -152,7 +155,7 @@ function weatheredWall(out, w, l, r, top, lod, style, startOffset = 0) {
   if (r - l < 0.023) return;
   if (style === 'north' || style === 'east') {
     foundations(out, w, l, r, lod);
-    wallBody(out, w, l, r, 0.72, top, 'plaster', colors.lime);
+    wallBody(out, w, l, r, 0.76, top, 'plaster', colors.lime);
     if (r - l > 3 && lod > 0) {
       patch(out, w, l + 0.19, r - 0.25, 0.61, 1.74, lod, colors.patch, startOffset);
       patch(
@@ -170,7 +173,7 @@ function weatheredWall(out, w, l, r, top, lod, style, startOffset = 0) {
     }
   } else {
     foundations(out, w, l, r, lod);
-    blockwork(out, w, l, r, 0.73, top, lod, style === 'west' ? colors.brickDry : colors.brick);
+    blockwork(out, w, l, r, 0.76, top, lod, style === 'west' ? colors.brickDry : colors.brick);
     if (r - l > 1.1) {
       const span = r - l;
       patch(
@@ -258,13 +261,41 @@ function windowNiche(out, w, u, base, spring, r, height, lod, depth = 0.034) {
     }
   }
 }
-function splitWornWall(out, w, l, r, base, top, seed, lod, style) {
-  const levels = [top, top - 0.065, top + 0.08, top - 0.14, top - 0.04, top - 0.19, top + 0.045];
-  const count = lod <= 1 ? 3 : Math.max(3, Math.ceil((r - l) / 0.93));
+/** The pieces a worn wall breaks into; both of its faces take the count of the outer one. */
+const pieces = (length, lod) => (lod <= 1 ? 3 : Math.max(3, Math.ceil(length / 0.93)));
+/** The height of one such piece of a wall `top` meters high. */
+const wornTop = (top, seed, i) =>
+  top + [0, -0.065, 0.08, -0.14, -0.04, -0.19, 0.045][(i + seed) % 7];
+const along = (w) => {
+  const [a, b] = [w.p(0, 0), w.p(1, 0)];
+  return b.map((v, i) => v - a[i]);
+};
+/**
+ * The head of a worn wall: the masonry between its outer and inner face, at the height of each
+ * piece, with the steps between them. `a` and `b` are the two faces as [wall, from, to].
+ */
+function wornHead(out, a, b, top, seed, count) {
+  const q = ([w, l, r], i, y) => w.p(mix(l, r, i / count), y);
+  for (let i = 0; i < count; i++) {
+    const y = wornTop(top, seed, i);
+    face(out, 'stone', [q(a, i, y), q(a, i + 1, y), q(b, i + 1, y), q(b, i, y)], up, colors.jagged);
+    if (i + 1 === count) continue;
+    const next = wornTop(top, seed, i + 1);
+    const run = along(a[0]);
+    face(
+      out,
+      'stone',
+      [q(a, i + 1, y), q(b, i + 1, y), q(b, i + 1, next), q(a, i + 1, next)],
+      next < y ? run : mirror(run),
+      colors.jagged,
+    );
+  }
+}
+function splitWornWall(out, w, l, r, base, top, seed, lod, style, count = pieces(r - l, lod)) {
   for (let i = 0; i < count; i++) {
     const a = mix(l, r, i / count),
       b = mix(l, r, (i + 1) / count);
-    weatheredWall(out, w, a, b, levels[(i + seed) % levels.length], lod, style, seed);
+    weatheredWall(out, w, a, b, wornTop(top, seed, i), lod, style, seed);
   }
   if (lod > 1 && style === 'south')
     patch(
@@ -296,6 +327,7 @@ function splitWornWall(out, w, l, r, base, top, seed, lod, style) {
         lod,
         mixColor(colors.patch, colors.lightLime, (i % 3) * 0.19),
         i + 2,
+        0.02 * (i + 1),
       );
     }
     for (const t of [0.204, 0.436, 0.703, 0.927]) {
@@ -315,13 +347,16 @@ function splitWornWall(out, w, l, r, base, top, seed, lod, style) {
     }
   }
 }
-function southRemains(out, w, lod, inside) {
-  const l = w.length * 0.33,
-    r = w.length * 0.66;
-  splitWornWall(out, w, 0, l, 1.16, 6.92, 3, lod, inside ? 'west' : 'south');
-  splitWornWall(out, w, r, w.length, 0.97, 7.2, 1, lod, inside ? 'west' : 'south');
-  splitWornWall(out, w, r - 0.41, r, 1.05, 3.34, 5, lod, 'south');
-  const edges = [
+/** The south wall's two standing parts, by the share of its length, and the low stub at the break. */
+const SOUTH = { left: 0.33, right: 0.66, stub: 0.41 };
+const southPieces = (lod) => ({
+  left: pieces(2 * halfDepth * SOUTH.left, lod),
+  right: pieces(2 * halfDepth * (1 - SOUTH.right), lod),
+});
+/** The broken outline of the left part, up to the height of its last piece. */
+function southBreak(l, lod) {
+  return [
+    [l, -0.5],
     [l, 0.18],
     [l - 0.07, 0.55],
     [l + 0.12, 1.1],
@@ -334,19 +369,79 @@ function southRemains(out, w, lod, inside) {
     [l - 0.16, 4.1],
     [l + 0.11, 5.15],
     [l + 0.22, 6.03],
-    [l + 0.08, 6.92],
+    [l + 0.08, wornTop(6.92, 3, southPieces(lod).left - 1)],
   ];
+}
+function southRemains(out, w, lod, inside) {
+  const l = w.length * SOUTH.left,
+    r = w.length * SOUTH.right;
+  const { left, right } = southPieces(lod);
+  splitWornWall(out, w, 0, l, 1.16, 6.92, 3, lod, inside ? 'west' : 'south', left);
+  splitWornWall(out, w, r, w.length, 0.97, 7.2, 1, lod, inside ? 'west' : 'south', right);
+  splitWornWall(out, w, r - SOUTH.stub, r, 1.05, 3.34, 5, lod, 'south');
+  const edges = southBreak(l, lod).slice(1);
   for (let i = 1; i < edges.length; i++) {
     const [a, y] = edges[i - 1],
       [b, h] = edges[i];
     face(
       out,
       'brick',
-      [w.p(l - 0.099, y, 0.044), w.p(a, y, 0.044), w.p(b, h, 0.043), w.p(l - 0.099, h, 0.044)],
+      [w.p(l - 0.17, y, 0.044), w.p(a, y, 0.044), w.p(b, h, 0.043), w.p(l - 0.17, h, 0.044)],
       w.normal,
       colors.repair,
     );
   }
+}
+/** The south wall's masonry between its two faces: its heads, and its broken ends at the opening. */
+function southMasonry(out, a, b, lod) {
+  const part = (from, to) => [a, b].map((w) => [w, from(w), to(w)]);
+  const zero = () => 0,
+    full = (w) => w.length,
+    left = (w) => w.length * SOUTH.left,
+    right = (w) => w.length * SOUTH.right,
+    stub = (w) => right(w) - SOUTH.stub;
+  const counts = southPieces(lod),
+    short = pieces(SOUTH.stub, lod);
+  wornHead(out, ...part(zero, left), 6.92, 3, counts.left);
+  wornHead(out, ...part(right, full), 7.2, 1, counts.right);
+  wornHead(out, ...part(stub, right), 3.34, 5, short);
+  const run = along(a);
+  const [outline, behind] = [a, b].map((w) => southBreak(left(w), lod));
+  for (let i = 1; i < outline.length; i++) {
+    const tint = mixColor(colors.brick, colors.burnt, (i % 4) * 0.2);
+    face(
+      out,
+      'brick',
+      [
+        a.p(...outline[i - 1], 0.044),
+        a.p(...outline[i], 0.044),
+        b.p(...behind[i], 0.044),
+        b.p(...behind[i - 1], 0.044),
+      ],
+      run,
+      tint,
+    );
+  }
+  const [x, y] = outline.at(-1),
+    [u] = behind.at(-1);
+  face(
+    out,
+    'stone',
+    [a.p(left(a), y), a.p(x, y, 0.044), b.p(u, y, 0.044), b.p(left(b), y)],
+    up,
+    colors.jagged,
+  );
+  for (const [from, low, high] of [
+    [stub, -0.5, wornTop(3.34, 5, 0)],
+    [right, wornTop(3.34, 5, short - 1), wornTop(7.2, 1, 0)],
+  ])
+    face(
+      out,
+      'brick',
+      [a.p(from(a), low), b.p(from(b), low), b.p(from(b), high), a.p(from(a), high)],
+      mirror(run),
+      colors.burnt,
+    );
 }
 function innerArches(out, lod) {
   const n = [10, 14, 22, 32][lod],
@@ -466,7 +561,8 @@ function floor(out, lod) {
     m = [2, 3, 6, 8][lod];
   const q = (a, b) => {
     const p = [mix(x0, x1, a / n), mix(z0, z1, b / m)];
-    return at(p, level(p) + 0.097);
+    // Over the World's ground, which is up to 0.17 m higher than the survey toward the west wall.
+    return at(p, level(p) + 0.097 + 0.14 * Math.min(1, Math.max(0, (2.5 - p[1]) / 3)));
   };
   for (let i = 0; i < n; i++)
     for (let j = 0; j < m; j++) {
@@ -476,13 +572,14 @@ function floor(out, lod) {
       face(out, 'stone', [a, c, d], up, tint);
     }
 }
+/** Clear of the worn heads of the south wall it stands in. */
+const STAIR_TOP = 7.32;
 function staircase(out, lod) {
   const box = rect(7.56, 3.57, 9.4, 6.19);
   for (const [i, w] of sides(box).entries()) {
-    if (i === 0) continue;
-    weatheredWall(out, w, 0, w.length, 7.18, lod, i === 2 ? 'east' : 'south');
+    weatheredWall(out, w, 0, w.length, STAIR_TOP, lod, i === 2 ? 'east' : 'south');
   }
-  const pts = box.map((q) => at(q, 7.19));
+  const pts = box.map((q) => at(q, STAIR_TOP));
   face(out, 'stone', pts, up, colors.stone);
   if (lod > 0) {
     const panelWall = wallAt([7.82, 6.201], [9.17, 6.201], 1);
@@ -494,11 +591,21 @@ function build(out, lod) {
     inside = sides(inner, true);
   const capLeft = 7.12,
     capRight = 7.0;
+  const west = pieces(shell[0].length, lod);
   splitWornWall(out, shell[0], 0, shell[0].length, 1.14, capLeft, 2, lod, 'west');
-  splitWornWall(out, inside[0], 0, inside[0].length, 1.15, capLeft, 2, lod, 'east');
+  splitWornWall(out, inside[0], 0, inside[0].length, 1.15, capLeft, 2, lod, 'east', west);
+  wornHead(
+    out,
+    [shell[0], 0, shell[0].length],
+    [inside[0], 0, inside[0].length],
+    capLeft,
+    2,
+    west,
+  );
   westInterior(out, inside[0], lod);
   southRemains(out, shell[1], lod, false);
   southRemains(out, inside[1], lod, true);
+  southMasonry(out, shell[1], inside[1], lod);
   for (const w of [shell[2], inside[2]]) {
     const cx = w.length * 0.5 - entryX;
     doorway(out, w, cx, 1.12, 0.071, 2.7, 1.32, capRight, lod, 'east');
@@ -512,7 +619,7 @@ function build(out, lod) {
   for (const w of [shell[3], inside[3]])
     doorway(out, w, w.length * 0.48, 0.77, 0.08, 2.15, 0.99, 7.27, lod, 'north');
   // Close masonry wall heads while preserving the unroofed hall and the damaged south opening.
-  for (const i of [0, 2, 3]) {
+  for (const i of [2, 3]) {
     const a = outer[i],
       b = outer[(i + 1) % 4],
       c = inner[(i + 1) % 4],
@@ -523,6 +630,26 @@ function build(out, lod) {
       'stone',
       [a, b, c, d].map((p) => at(p, y - 0.005)),
       up,
+      colors.jagged,
+    );
+  }
+  // Where two walls meet at different heights, the higher one's end over the lower one's head.
+  const { right: southRight } = southPieces(lod);
+  const ends = [
+    [wornTop(capLeft, 2, 0), wornTop(capLeft, 2, west - 1)],
+    [wornTop(6.92, 3, 0), wornTop(7.2, 1, southRight - 1)],
+    [capRight - 0.005, capRight - 0.005],
+    [7.265, 7.265],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const before = ends[(i + 3) % 4][1],
+      after = ends[i][0];
+    if (Math.abs(before - after) < 0.002) continue;
+    face(
+      out,
+      'stone',
+      [at(outer[i], before), at(inner[i], before), at(inner[i], after), at(outer[i], after)],
+      after < before ? along(shell[i]) : mirror(along(shell[(i + 3) % 4])),
       colors.jagged,
     );
   }

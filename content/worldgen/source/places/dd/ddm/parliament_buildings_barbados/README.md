@@ -20,4 +20,4 @@ Coral stone/trim, green timber/ironwork, muted roof/hood palette and geometric R
 
 Footings extend.4m below a fixed open southern court approach selected before terrain sampling. Exact stair/foundation/terrain attachment remains approximate and host-dependent. Source relief is retained without a whole-courtyard platform or terrain flattening.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=parliament_buildings_barbados`. Add `--check` to verify exact regeneration. 64399 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=parliament_buildings_barbados`. Add `--check` to verify exact regeneration. 64423 triangles; 6 materials; no embedded photographs.

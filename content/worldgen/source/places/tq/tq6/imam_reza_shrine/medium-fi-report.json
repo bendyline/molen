@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.imam_reza_shrine",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.imam_reza_shrine",
-    "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777"
+    "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4"
   },
-  "sourceHash": "sha256:8fcf0322aaa9253d6276212e0a8b949af133ec30ce1622be8de6fe770d781118",
-  "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:af8afa6bad4d7972f345d2aca3fa6bc0e348032ed0985cc4179f35f7639c393b",
+  "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
-      "bytes": 81232,
-      "gzipBytes": 20723,
-      "triangles": 992,
-      "cpuBytes": 73816,
-      "gpuBytes": 73816,
+      "hash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
+      "bytes": 82368,
+      "gzipBytes": 21230,
+      "triangles": 1000,
+      "cpuBytes": 74944,
+      "gpuBytes": 74944,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9adf3d7a20fec3582d12f52f883bf43bac0e842c4b5387a5852ecc188411862f",
-      "bytes": 218936,
-      "gzipBytes": 54004,
-      "triangles": 2898,
-      "cpuBytes": 211468,
-      "gpuBytes": 211468,
+      "hash": "sha256:fd57a4587f78fd73831abd487923b158187d83aa591c19b979e1e1c27f67dbb8",
+      "bytes": 246088,
+      "gzipBytes": 59484,
+      "triangles": 3276,
+      "cpuBytes": 238608,
+      "gpuBytes": 238608,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8cbcf0c974684fcc0dd7f7430b9e5d104f86d5cc6235bc0764ca8343767510cc",
-      "bytes": 949264,
-      "gzipBytes": 246760,
-      "triangles": 13722,
-      "cpuBytes": 941764,
-      "gpuBytes": 941764,
+      "hash": "sha256:adf65eea12294757e768fdfb3d53c25b4a66d85181cb04c55325203779441168",
+      "bytes": 1088044,
+      "gzipBytes": 283270,
+      "triangles": 16000,
+      "cpuBytes": 1080532,
+      "gpuBytes": 1080532,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
-      "bytes": 1296704,
-      "gzipBytes": 339930,
-      "triangles": 18886,
-      "cpuBytes": 1289188,
-      "gpuBytes": 1289188,
+      "hash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
+      "bytes": 1701152,
+      "gzipBytes": 437375,
+      "triangles": 25512,
+      "cpuBytes": 1693620,
+      "gpuBytes": 1693620,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ec6fde648a0f7839ea3e68ab358bd62ccf36b03f3bc57ccce9b996afebcebf57",
+      "hash": "sha256:a232ce48a56ec0904a0fae33dd1159d799479c41cc776e8d2d826e9c4481a0fc",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1b3f522848c0cad671bcf36e54ee54b14e68a9ec251a5bc977c2e0d044b23aa9",
+      "hash": "sha256:b1cd5e8ccb31abd64bcbe8196f5a3169d0f55d13487dc1d137894d0a29221c24",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a57f21bcaa6872ef77d18b50c9edb07cb7474640ee5c4781b55b9a29437ef567",
+      "hash": "sha256:ed122383c10903e18f6a1a232be6216ac19d50af2cbfca3d5b3f45d57765e0d9",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3472762384de403789002f4f30f58f3dbbc81a045a1c44b305dd1a4fb64c1fea",
+      "hash": "sha256:6d612a5652923e41f54591f95671295edb8f21bfc87b20689b04d2ba8edb77fd",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9c42f6617448f7df3c741882b18011aa6dd1c2a98d6b52e23c38e824bc972015",
+      "hash": "sha256:e62e3d8d4d624467d1fe33a92f0c23195e6818ec1f253c30f9172e03eae140fc",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:9adf3d7a20fec3582d12f52f883bf43bac0e842c4b5387a5852ecc188411862f",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:fd57a4587f78fd73831abd487923b158187d83aa591c19b979e1e1c27f67dbb8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54140,
+        "triangles": 54518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d7eb9dd8565bec85429aaaff16137e33ab077786184ccb9b1310362cf9b66872",
+      "hash": "sha256:16a24c687f464d4d27accd01aaebe07b15b075b5e141262646d739de96227cc1",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:9adf3d7a20fec3582d12f52f883bf43bac0e842c4b5387a5852ecc188411862f",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:fd57a4587f78fd73831abd487923b158187d83aa591c19b979e1e1c27f67dbb8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54140,
+        "triangles": 54518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7ef4e9645b8f0d3c61482142c8c9896c810bb080cbafda08030e4544653a9cc6",
+      "hash": "sha256:cd35616d9d0f02b719d2eefe47d8fd447f35dec97ab3404976379efdad52fea0",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:9adf3d7a20fec3582d12f52f883bf43bac0e842c4b5387a5852ecc188411862f",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:fd57a4587f78fd73831abd487923b158187d83aa591c19b979e1e1c27f67dbb8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54140,
+        "triangles": 54518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:05cfaf2581cbd4a180a239b611671dc18404405bc7d447aabc54d135477b5cc1",
+      "hash": "sha256:1a5bf305bb89beb1b3a5ddf6f34f7b67c3f2f4308bfefed769b8f7cb07cf3828",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:9adf3d7a20fec3582d12f52f883bf43bac0e842c4b5387a5852ecc188411862f",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:fd57a4587f78fd73831abd487923b158187d83aa591c19b979e1e1c27f67dbb8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54140,
+        "triangles": 54518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dfefa13e1efee8946aad2d4a92f90128ceb6a4b54afbfc56aa811f605abd53fb",
+      "hash": "sha256:d3911463bbbe10f92d2372717e52e25d5c38e1bda3aca438f8b117aa33f44a6b",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 52234,
+        "triangles": 52242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0573318b7fd3cc01c75be1c40656e04f93dcdf04bb9e924749dcd6476179e4d0",
+      "hash": "sha256:ae8644f098bd93c87fd19e6f3bb01ef042a13620cbb0cf015a2952e727713f26",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52234,
+        "triangles": 52242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8d70c895d3635af2535bd89b845f0f51f59ca8ea6c4fcf1530757d0a0ca9da10",
+      "hash": "sha256:c8ea2d5214d7cf892976c60baede94f991ccce2c13cb91afd2bb2eef39fc0720",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 52234,
+        "triangles": 52242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f77947228fbd2986e513f15f5ee74b623030530e96d5873c00ae73e32a943cef",
+      "hash": "sha256:3d7393c44957c4ffb6f7574ab05787a681a981f0e9cee7cc7399018c90f62ce1",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52234,
+        "triangles": 52242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:13dae1feef93557f401fbe007c39f218b681364d41ed1f1bf299fc5e3ad97857",
+      "hash": "sha256:3d993190521fa0fff2786c6e65df399fa88c6290eb39616128b571f92a624d49",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 45994,
+        "triangles": 46002,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/golden-dome-and-iwan.png",
-      "hash": "sha256:ab5841f26d482a3ceb9215849e893ccd2c3559107777f245743107f7a10ad9ed",
+      "hash": "sha256:fa85905c977e514ad90a6eccc0b14d7d7f03dd318db0336562bfb37cdb7405f8",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-court-and-opposing-minarets.png",
-      "hash": "sha256:c55055713c07b78a0698a7dfd9494de53a2bd47ed4b3aa3fb19df065613d0953",
+      "hash": "sha256:7ad6d04231d68d1263ce99d9d7d3d7f1f9bb6a68c3a8a6bc14ebe28ccef9dc33",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/clock-iwan-and-gilded-fountain.png",
-      "hash": "sha256:b81b627145e299d58b89573c5af4eec51c62bcd8122172c8b7a7e425e5ad9d45",
+      "hash": "sha256:adfbdf7ce9b380469e9b2cb31cca6093c90f9f1f147c07e2f86ce766c85bd0e3",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/naqqara-khana-and-tiled-arcades.png",
-      "hash": "sha256:898d2f6bdbeb65f686f6a36aa24b214b251b682c0104b66dbece1c58e857766d",
+      "hash": "sha256:8e4502cb6e1f438ffe66ced0efbe6f75244b12532d4cee8aca20e122966836c4",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/imam-reza-shrine-skyline.png",
-      "hash": "sha256:98cca665fe2dd4426bad248789bf9a316803e16509bb6512529d527f18a4511f",
+      "hash": "sha256:c4ae7d1587a7205f48b36b58e7f1899ceb93ba268cff55334bc46c5dbba7a28e",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52234,
+        "triangles": 52242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/imam-reza-shrine-district.png",
-      "hash": "sha256:796df4362a37211978c42a9f795278eb868aa96141b6688daf32e66c4acce0f0",
+      "hash": "sha256:c09e41d050a0df7fa260e8ea7f4323f93255cd468b32d9c688a8d1fe9c17e643",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:9adf3d7a20fec3582d12f52f883bf43bac0e842c4b5387a5852ecc188411862f",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:fd57a4587f78fd73831abd487923b158187d83aa591c19b979e1e1c27f67dbb8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54140,
+        "triangles": 54518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/imam-reza-shrine-street.png",
-      "hash": "sha256:adb2561b073d41d0b3f729fb4ebe3b593df4c64599305506e7e311e220eb293d",
+      "hash": "sha256:53305b389342f8a7c44cdae9cd71819c02d954d2f0bda1b2b28106d97a5377bd",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:8cbcf0c974684fcc0dd7f7430b9e5d104f86d5cc6235bc0764ca8343767510cc",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:adf65eea12294757e768fdfb3d53c25b4a66d85181cb04c55325203779441168",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64964,
+        "triangles": 67242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/imam-reza-shrine-closeup.png",
-      "hash": "sha256:89a39feecfe807bcb0c7e2971b013d81dca1aeaee73ea12ca615539a6c00694c",
+      "hash": "sha256:48c6482f92834f686532c921de2aae066a7c0ea5b5b6685f5b881caad41ba018",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f4f37190fd7b183e32d751ae0c942f9dce873d5691ba9d041d85bb8365ce3279",
+      "hash": "sha256:5da8f81ee655c4dff71331c8a4daf88eb3ec5ac502ed966a9f94e77ca551a508",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:fe470c1c1b471848325eb9760cb5b151b019d525c99d7c378fd4ac3476968c05",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:f1dd410197df9091a8b5ad6fa772ec734727584ae06f23797c62b8f84d6041bb",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52234,
+        "triangles": 52242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d7eb9dd8565bec85429aaaff16137e33ab077786184ccb9b1310362cf9b66872",
+      "hash": "sha256:16a24c687f464d4d27accd01aaebe07b15b075b5e141262646d739de96227cc1",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:9adf3d7a20fec3582d12f52f883bf43bac0e842c4b5387a5852ecc188411862f",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:fd57a4587f78fd73831abd487923b158187d83aa591c19b979e1e1c27f67dbb8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54140,
+        "triangles": 54518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9aba7a42318ad5d2a1d991d26e2484b9e74dc63e5c05d183cce56b86b3cedad2",
+      "hash": "sha256:155f5a13cc6ab5c08b53019259379c9d77a1222e4027dc9c56f5ca9ae9618e79",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:8cbcf0c974684fcc0dd7f7430b9e5d104f86d5cc6235bc0764ca8343767510cc",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:adf65eea12294757e768fdfb3d53c25b4a66d85181cb04c55325203779441168",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64964,
+        "triangles": 67242,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1eea637296d59ba4dbd8a5b4b4a70464849db8fd14aacb391c32611bf415af6c",
+      "hash": "sha256:58cb9b6533e24bc954e35bcee4c82fa71ea1b3e466d2266ad7e866a8d888f6b2",
       "state": {
         "assetId": "molen.worldgen.structure.imam_reza_shrine",
-        "runtimeHash": "sha256:539c3385f4644e1e02bb361610e98715fac126b1bec99c5f3942cccab642b777",
-        "lodHash": "sha256:30d87dff552f0d8227b639bec8710faf2e84250e372b50a13fe89c5ac555ebc5",
+        "runtimeHash": "sha256:ff31d2b9f6c8dc93e4bb26c67d0fae3b4048ea6f141f443560484d54d09a11a4",
+        "lodHash": "sha256:dc46a5f54da7601dbd8ff50243b4607995116489b995258c83978976b0463afc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70128,
+        "triangles": 76754,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tq/tq6/imam_reza_shrine/terrain-review.terrain.json",
@@ -1399,7 +1406,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.67,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

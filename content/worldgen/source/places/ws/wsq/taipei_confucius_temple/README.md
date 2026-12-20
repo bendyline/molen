@@ -18,4 +18,4 @@ Third-party published ground is attributed by publisher to2024NLSC20mDTM; origin
 
 Modern Minglun Hall, toilets/services, neighboring temples, park, PanPond water, interior ritual objects, signage and temporary ceremony installations excluded.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=taipei_confucius_temple`. Add `--check` to verify exact regeneration. 63514 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=taipei_confucius_temple`. Add `--check` to verify exact regeneration. 63774 triangles; 5 materials; no embedded photographs.

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { buildArrowheadStadium } from './arrowhead-stadium-model.mjs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const source = new URL(
@@ -74,10 +75,10 @@ function build(out, detail) {
   };
   buildArrowheadStadium(emit, detail, r);
 }
-export const buildArrowheadSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
-  buildArrowheadDistrict = outward((o) => build(o, 1)),
-  buildArrowheadStreet = outward((o) => build(o, 2)),
-  buildArrowheadCloseup = outward((o) => build(o, 3));
+export const buildArrowheadSkyline = layered(outward((o) => build(o, 0), { maxTriangles: 1000 })),
+  buildArrowheadDistrict = layered(outward((o) => build(o, 1))),
+  buildArrowheadStreet = layered(outward((o) => build(o, 2))),
+  buildArrowheadCloseup = layered(outward((o) => build(o, 3)));
 export const arrowheadStudy = {
   id: 'arrowhead_stadium',
   key: 'arrowhead_stadium',

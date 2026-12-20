@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:783a76940bc14e92f7a77293aabda93018575bceebc2c056b41c7d1c3480bfe3",
   "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,65 +18,72 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
   },
-  "neighborTriangles": 2720,
+  "neighborTriangles": 2460,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
-      "bytes": 26740,
-      "gzipBytes": 9186,
-      "triangles": 344,
-      "cpuBytes": 22872,
-      "gpuBytes": 22872,
+      "hash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
+      "bytes": 30112,
+      "gzipBytes": 10151,
+      "triangles": 390,
+      "cpuBytes": 26244,
+      "gpuBytes": 26244,
       "errorMeters": 0.9,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d45ec981b4799856ee6ef116b14f756120dff94c1990f8cd393d730d7868efe7",
-      "bytes": 143076,
-      "gzipBytes": 46987,
-      "triangles": 1890,
-      "cpuBytes": 137988,
-      "gpuBytes": 137988,
+      "hash": "sha256:eb53768ab46273baaeac7cf3378e7f9b04110a55c3a1aca0827cd38f1d6cbd5b",
+      "bytes": 153796,
+      "gzipBytes": 49863,
+      "triangles": 2032,
+      "cpuBytes": 148704,
+      "gpuBytes": 148704,
       "errorMeters": 0.35,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9aabd321a377943166781884b91dc56b7bfb338ee4e5c8c93c99399098516f0f",
-      "bytes": 385516,
-      "gzipBytes": 114542,
-      "triangles": 5086,
-      "cpuBytes": 379248,
-      "gpuBytes": 379248,
+      "hash": "sha256:222db5d258200ff1cf61646424b4e7f773eebd0666b7623f44ac10db942989a9",
+      "bytes": 404940,
+      "gzipBytes": 120625,
+      "triangles": 5346,
+      "cpuBytes": 398664,
+      "gpuBytes": 398664,
       "errorMeters": 0.12,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
-      "bytes": 526364,
-      "gzipBytes": 154191,
-      "triangles": 6982,
-      "cpuBytes": 520080,
-      "gpuBytes": 520080,
+      "hash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
+      "bytes": 555020,
+      "gzipBytes": 165748,
+      "triangles": 7390,
+      "cpuBytes": 548736,
+      "gpuBytes": 548736,
       "errorMeters": 0.04,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5565f9f1eb5947ceb4606fe6b9633f56a4a04538da05d80d8b80be3027ab2f22",
+      "hash": "sha256:8692d79bc20e3827e1c88253bb32af34e54d05bccc707e75efe3dc07a08893d4",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -162,10 +169,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -181,17 +188,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:601d0e3b2898b129328336081aee29778129fb44e04d568c9da31caacbcc5e44",
+      "hash": "sha256:8f3e5f812add23cc66c4a41be8b8435c59031218a19847ce8620cfa8141c2fbe",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -235,10 +242,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -254,17 +261,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4e391d148b156bfa46ada582ffec2bc393b6901b334b5a099ce96b86e9ecabcb",
+      "hash": "sha256:d1ab6af96550e79437a63aa28683e41372a4ee43549f9f84482743a715c0e38a",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -308,10 +315,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -327,17 +334,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:20ac6037d3027d2cbf119f3cc836bd85d9847fe8a17a40e8d8e63aae7fe4e1da",
+      "hash": "sha256:44a4d64039b258af5aafb4e9ec46099d6f71cf9faec9293b8752c5ce73858852",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -381,10 +388,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -400,17 +407,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:71a5f949cbf2c4e5392c20c95e41276c2725fd9afd9d3d1bc7956911448ece60",
+      "hash": "sha256:345408e4f978e34843da058e08373e7a062b43d79f53a45bd33372a2e88d1552",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:d45ec981b4799856ee6ef116b14f756120dff94c1990f8cd393d730d7868efe7",
+        "lodHash": "sha256:eb53768ab46273baaeac7cf3378e7f9b04110a55c3a1aca0827cd38f1d6cbd5b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37939,
+        "triangles": 38897,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -454,10 +461,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -473,17 +480,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3829907f06f7c66f887644900cec8523db1fd7c12f7b78726bf53619a0ee8668",
+      "hash": "sha256:df42cf00dc6ca0a4361510b1adb7ab3c62ad62682c92c93830cdd11ad83ca9c5",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:d45ec981b4799856ee6ef116b14f756120dff94c1990f8cd393d730d7868efe7",
+        "lodHash": "sha256:eb53768ab46273baaeac7cf3378e7f9b04110a55c3a1aca0827cd38f1d6cbd5b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37939,
+        "triangles": 38897,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -527,10 +534,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -546,17 +553,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e52f41282a5433cc91b20a71cca2604ad297c38dc991dca7e4143d02a6d3e153",
+      "hash": "sha256:1887c6b750e12dee99f26265e74fef9deb811f129ea09ba598ee48e5a328409c",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:d45ec981b4799856ee6ef116b14f756120dff94c1990f8cd393d730d7868efe7",
+        "lodHash": "sha256:eb53768ab46273baaeac7cf3378e7f9b04110a55c3a1aca0827cd38f1d6cbd5b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37939,
+        "triangles": 38897,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -600,10 +607,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -619,17 +626,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6e295b80395779fed943e22bd88ba310580b6f6fb6ca5c15c555a42580386b50",
+      "hash": "sha256:15a6082ea5e84228ea0c2ef8264f6a7d2f1c6c4144443499415608d2a4098b44",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:d45ec981b4799856ee6ef116b14f756120dff94c1990f8cd393d730d7868efe7",
+        "lodHash": "sha256:eb53768ab46273baaeac7cf3378e7f9b04110a55c3a1aca0827cd38f1d6cbd5b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37939,
+        "triangles": 38897,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -673,10 +680,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -692,17 +699,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9b3a2f8152473d0c0acb02c2b17a75b5ab348e8a66d1fc69a85a2cd5e0c685fa",
+      "hash": "sha256:3d7ef74b9e735391c356a80ba01abae5bd1914d4a6f1eadacac00243ed84251e",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
+        "lodHash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 36393,
+        "triangles": 37255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -746,10 +753,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -765,17 +772,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:84801eab30642ef3caf9c15421ff99c1fca8b5b06bd471f341626809061c5a63",
+      "hash": "sha256:974d2949ab1a51fa36ea6ed02b7fbcf8bd7a59b6b628c85423bf07164f50669a",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
+        "lodHash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36393,
+        "triangles": 37255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -819,10 +826,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -838,17 +845,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ac1c176a80cd2afde107c0e801f58c3bc3f4bc09b6c2a2218c8784990e34c6b1",
+      "hash": "sha256:b95b92f4b48586fd02311cdbdc308766e7696c40fb3fa0134b81ad39a76b279b",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
+        "lodHash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 36393,
+        "triangles": 37255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -892,10 +899,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -911,17 +918,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0ee203d3e8ca4d636de6431510a9060f94847d4a16649bdf4bfb22c14fe7f276",
+      "hash": "sha256:68f5b394ddfa44be0992fefb01e1a56a6b59eea25e4cccebb42882c5f18492a2",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
+        "lodHash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36393,
+        "triangles": 37255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -965,10 +972,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -984,17 +991,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e1c866030b0d11680c2b4e8524406c83dd08651e55fc64b84e3fe32d11d15195",
+      "hash": "sha256:ed46a1619ab249a9a5493068b8d117081f100356afc870a58cc40c90e920e108",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
+        "lodHash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33673,
+        "triangles": 34795,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1038,10 +1045,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1057,17 +1064,17 @@
     },
     {
       "path": "medium-fi/west-two-vaults.png",
-      "hash": "sha256:3ca8cb97c33c91f69f4ae2a12d901507e8b59d87f4c949af6140e246dc18418f",
+      "hash": "sha256:6b4594e6e801fff25e5fd930fbdb4d0eabf54776350668da49fb13361deb2ccf",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1111,10 +1118,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1130,17 +1137,17 @@
     },
     {
       "path": "medium-fi/canal-and-towpath.png",
-      "hash": "sha256:16f7f5afc31d404966903a362f288a01ff550eba0f3ab6679dc26d7b34b4440e",
+      "hash": "sha256:60967f9815e3432115915a9b9372bd65ec78a7712c4981c9f478c3d1f10206ca",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1184,10 +1191,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1203,17 +1210,17 @@
     },
     {
       "path": "medium-fi/railway-vault.png",
-      "hash": "sha256:142e71ab0f5efab4240b638e3997ab688f768ce5a58fae9c5315ecf3c851ae65",
+      "hash": "sha256:29f143ebab40bed117212986385c82a51fe7d784a1dc0bae2ca9d57b6a436c59",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43015,
+        "triangles": 44239,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1257,10 +1264,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1276,17 +1283,17 @@
     },
     {
       "path": "medium-fi/coping-and-commemoration.png",
-      "hash": "sha256:006c6a677c51980637aba2c908b82ced3154a91bada53618c0455dffab6b6a74",
+      "hash": "sha256:f11881351eac78a660313388e5587852b9bd046bcd570f5dec81573e963d3748",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1330,10 +1337,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1349,17 +1356,17 @@
     },
     {
       "path": "medium-fi/humped-road.png",
-      "hash": "sha256:3c5f549e7117bd41d1e7f134cf852f05713b65204ddcef134fba15a8b01c7309",
+      "hash": "sha256:a7b8655522c928789a931854261a5cbc57e027d93d864d3cf4d17227379f3e0a",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43015,
+        "triangles": 44239,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1403,10 +1410,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1422,17 +1429,17 @@
     },
     {
       "path": "medium-fi/broom-bridge-skyline.png",
-      "hash": "sha256:8ef2e7f5090e1cade5aead2aff29fa842b9167cb72fa3dd3b5d272a0c466eee6",
+      "hash": "sha256:a62db3fc89e01adf22bd27789b5fe5f45005bac7fe57b458406aee364955cd26",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
+        "lodHash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36393,
+        "triangles": 37255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1476,10 +1483,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1495,17 +1502,17 @@
     },
     {
       "path": "medium-fi/broom-bridge-district.png",
-      "hash": "sha256:116ad819ed2ec05234744fb7d8f987a946b326624284dbb51e4607e9894882bc",
+      "hash": "sha256:0e0f46806a60cbb0166a0c9c26eb406e60e3bf960b204e0704567c00a2de910d",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:d45ec981b4799856ee6ef116b14f756120dff94c1990f8cd393d730d7868efe7",
+        "lodHash": "sha256:eb53768ab46273baaeac7cf3378e7f9b04110a55c3a1aca0827cd38f1d6cbd5b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37939,
+        "triangles": 38897,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1549,10 +1556,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1568,17 +1575,17 @@
     },
     {
       "path": "medium-fi/broom-bridge-street.png",
-      "hash": "sha256:c5d959c3d4c19c8a758e450fc020b810b735d7285fa1efb8133f4b2a661813c3",
+      "hash": "sha256:fae266cd251150410d73cf6b36b87d63ec3c57b32b67721bca0d5a18b66b2321",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:9aabd321a377943166781884b91dc56b7bfb338ee4e5c8c93c99399098516f0f",
+        "lodHash": "sha256:222db5d258200ff1cf61646424b4e7f773eebd0666b7623f44ac10db942989a9",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41135,
+        "triangles": 42211,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1622,10 +1629,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1641,17 +1648,17 @@
     },
     {
       "path": "medium-fi/broom-bridge-closeup.png",
-      "hash": "sha256:7f812b2a57894ad5def0e8c75035babce14f786e60f72082d8c753413616df32",
+      "hash": "sha256:c250822b443e074748eedea9de1d2182cc0c40f77d3676c0685c719858c982f7",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1695,10 +1702,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1714,17 +1721,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c3e0c0c3c72ceefacfa33f53eda7761af1b0fb08c0b5fc42899b32d9726e9cd6",
+      "hash": "sha256:f3ad157104725b93796a08301c54e2e4155ef66ce8bc74722a79af6f2f776ba1",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:1df6bf702daddbacb07d8a2f3d39f463c753c3ece41e4a9a0b15b1c85cf99e03",
+        "lodHash": "sha256:507732ccb5042007d999193e5bd4dff09914273e4326a46629725588e4003297",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36393,
+        "triangles": 37255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1768,10 +1775,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1787,17 +1794,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3829907f06f7c66f887644900cec8523db1fd7c12f7b78726bf53619a0ee8668",
+      "hash": "sha256:df42cf00dc6ca0a4361510b1adb7ab3c62ad62682c92c93830cdd11ad83ca9c5",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:d45ec981b4799856ee6ef116b14f756120dff94c1990f8cd393d730d7868efe7",
+        "lodHash": "sha256:eb53768ab46273baaeac7cf3378e7f9b04110a55c3a1aca0827cd38f1d6cbd5b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37939,
+        "triangles": 38897,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1841,10 +1848,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1860,17 +1867,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:95f129c10f658aaf3ddc24db1fbf51e3c5703b217700953d05f3d42fac3b6fb6",
+      "hash": "sha256:56217bc41cd5d3629e8e3abfa33bb1fa392bdb43353a66ff4e5c461644f79499",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:9aabd321a377943166781884b91dc56b7bfb338ee4e5c8c93c99399098516f0f",
+        "lodHash": "sha256:222db5d258200ff1cf61646424b4e7f773eebd0666b7623f44ac10db942989a9",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41135,
+        "triangles": 42211,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1914,10 +1921,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1933,17 +1940,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:434ae1b841d6d43e128b0b575ca4b373b26ffd3956c2a907f7747cc925e28824",
+      "hash": "sha256:40449e0674927532dc128e0bc729f1f363d70242c652b972660881624a3b6682",
       "state": {
         "assetId": "molen.worldgen.structure.broom_bridge",
         "runtimeHash": "sha256:4679f481b17446c7752126deab4cc4497d562d0d0d29f5255f75b1f83845588c",
-        "lodHash": "sha256:94e457294993aa14d818104de6235541e68aecd8fb66affe00896a4ee3e18a66",
+        "lodHash": "sha256:06fe6a44479936c7b53403dc6ab1f72a92e4ee9bcc2f9f9615fdb1c563a645ae",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43031,
+        "triangles": 44255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc7/broom_bridge/terrain-review.terrain.json",
@@ -1987,10 +1994,10 @@
           "holes": 0,
           "triangles": 16,
           "shorelineCutouts": true,
-          "bankTriangles": 424
+          "bankTriangles": 1564
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,

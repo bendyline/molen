@@ -20,4 +20,4 @@ Independent unchanged IGN provider terrain was acquired and verified before geom
 
 Four authored levels simplify small details: distant applied windows and reduced lantern/roof ornament; street exterior stairs use a helical ramp; close uses actual treads and open landing shafts. Balusters, stair arcade columns, crown tracery, chimney relief and thresholds are original proportional approximations, with no interior or engineering reconstruction.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_de_chambord`. Add `--check` to verify exact regeneration. 70778 triangles; 8 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_de_chambord`. Add `--check` to verify exact regeneration. 72200 triangles; 8 materials; no embedded photographs.

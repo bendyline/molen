@@ -15,7 +15,7 @@ Five existing shared 256-square sandstone/slate/raw-stone/bronze/wood graphs use
 
 ## Model and axes
 
-6,064 triangles; 18,192 vertices; 8 material groups; 732,392 bytes. Native bounds: -43.325, -1.621, -15.670 to 30.788, 47.420, 20.100. Source hash: `sha256:ba666a1c6e8fbb3f09e243a86b4be38c707eade2eb19915c45d0229e5aa61b4a`.
+6,109 triangles; 18,327 vertices; 8 material groups; 737,792 bytes. Native bounds: -43.325, -1.621, -15.670 to 30.788, 47.420, 20.100. Source hash: `sha256:3a4877d343b2842b74b2446b4543ef7278b0bfc8d5474000ad7197ac901f589e`.
 
 {"x":"east toward rounded apse","y":"up","z":"south toward terrace steps"}
 

@@ -237,6 +237,8 @@ function topMesh(lod) {
     const s = (crestLength * i) / sections,
       f = station(s),
       w = downWidth(s);
+    // Both edges of the level crest: without them the rockfill fell away under the road between its bends.
+    for (const d of [-5.9, 5.9]) insert(f.q.map((v, k) => v + f.n[k] * d));
     for (let j = 1; j <= crossCount; j++)
       insert(f.q.map((v, k) => v + f.n[k] * (6 + ((w - 7) * j) / (crossCount + 1))));
   }

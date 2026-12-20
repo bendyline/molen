@@ -2,6 +2,7 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   panel: { slot: 'wall', graph: 'metal_painted', metallic: 0.25, roughness: 0.57 },
@@ -140,7 +141,7 @@ function build(out, detail) {
   curtain(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { sections: 7 });
-export const buildDistrict = (out) => build(out, { sections: 12 });
-export const buildStreet = (out) => build(out, { sections: 20 });
-export const buildCloseup = (out) => build(out, { sections: 32 });
+export const buildSkyline = layered((out) => build(out, { sections: 7 }));
+export const buildDistrict = layered((out) => build(out, { sections: 12 }));
+export const buildStreet = layered((out) => build(out, { sections: 20 }));
+export const buildCloseup = layered((out) => build(out, { sections: 32 }));

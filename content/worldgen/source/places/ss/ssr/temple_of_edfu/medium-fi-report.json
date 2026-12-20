@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.temple_of_edfu",
-  "sourceHash": "sha256:085653d72367539c7b00b5202e9e413d12f030c6fe1373831ff10cfd07f5895b",
-  "runtimeHash": "sha256:ffc2aead8befe6506d76c012174c0bd49d565b3362435aa1f0a0aad875a6f44b",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.temple_of_edfu",
+    "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1"
+  },
+  "sourceHash": "sha256:94919594ca6712f7bfb0990c35d387e19dbeae294e6be53e1beeb7d3ad56c164",
+  "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:14c27e890030b6f65d59bd8e029fe2da4343af6bc78b768c530795426d843377",
-      "bytes": 96528,
-      "gzipBytes": 16914,
-      "triangles": 939,
-      "cpuBytes": 95096,
-      "gpuBytes": 95096,
+      "hash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
+      "bytes": 101944,
+      "gzipBytes": 17850,
+      "triangles": 989,
+      "cpuBytes": 100508,
+      "gpuBytes": 100508,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2194a755be06e980fd91a2df26a1138b333eee73c08c02f3253c8923871cda19",
-      "bytes": 280944,
-      "gzipBytes": 87090,
-      "triangles": 2767,
-      "cpuBytes": 275948,
-      "gpuBytes": 275948,
+      "hash": "sha256:e7ff7e1912b58db3ec7146025c38c835be09fc9f7b7b629464fef7236727424a",
+      "bytes": 303660,
+      "gzipBytes": 95450,
+      "triangles": 2982,
+      "cpuBytes": 298660,
+      "gpuBytes": 298660,
       "errorMeters": 0.5,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a4646c4220e1148915d84036e69549731d4f6f2c07aaba00cb6646a04e06d6de",
-      "bytes": 808540,
-      "gzipBytes": 250591,
-      "triangles": 7987,
-      "cpuBytes": 803528,
-      "gpuBytes": 803528,
+      "hash": "sha256:454ef48599094d4a7f06d79aa6e3d1ceb3f4a9a3bb0b6c9c75f2cdefaa12752d",
+      "bytes": 852356,
+      "gzipBytes": 264888,
+      "triangles": 8406,
+      "cpuBytes": 847336,
+      "gpuBytes": 847336,
       "errorMeters": 0.2,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6677f836ca74f60a5f6e6042798906668617e115577de36c29dc2b1dea8aad75",
-      "bytes": 1116840,
-      "gzipBytes": 352498,
-      "triangles": 11003,
-      "cpuBytes": 1111820,
-      "gpuBytes": 1111820,
+      "hash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
+      "bytes": 1174392,
+      "gzipBytes": 372694,
+      "triangles": 11521,
+      "cpuBytes": 1169364,
+      "gpuBytes": 1169364,
       "errorMeters": 0.1,
       "drawCalls": 4
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:84faabd6623f83a271a976d8085a04201ed8bd315fe8b416732ca92dc9948ea7",
+      "hash": "sha256:1ddec02a641b8761547631375fdb034ff73f6e06b6d7f663c70c71ae5bdb9982",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -106,12 +123,12 @@
         "position": [
           86.27090000000001,
           63.585100000000004,
-          163.94570000000002
+          163.9308
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -123,20 +140,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:36f6a8d5e1efb75ee78bc956c2e6824895356baaa06e0d14c72c5bce28a7780c",
+      "hash": "sha256:966d9396efe721ead982924b3ca21a35bb3a78ea38f64216c51836baeb979318",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -145,12 +184,12 @@
         "position": [
           86.27090000000001,
           63.585100000000004,
-          163.94570000000002
+          163.9308
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -162,20 +201,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a52f0c11128800e2f6080698338bf81287665deb5c16c23626af90cb4d5569b8",
+      "hash": "sha256:ca115548a6f20147f99df9bc98cbe113e02fe17479c8c86eb4f5f2ed460f821d",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -184,12 +245,12 @@
         "position": [
           86.27090000000001,
           63.585100000000004,
-          163.94570000000002
+          163.9308
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -201,20 +262,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bcfbcac64874bfb42c889b70f188ae8fc45c00fd857a3fb54a0b7b5c46244574",
+      "hash": "sha256:a1cfc83b61926eb9fb76a1a5e1415ec613290add87afc818da9598636f76e1cd",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -223,12 +306,12 @@
         "position": [
           86.27090000000001,
           63.585100000000004,
-          163.94570000000002
+          163.9308
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -240,20 +323,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:04040a52d2b91fd772a0f6a736c7c0f03e6a19d0957c8121ae33a40f168e940d",
+      "hash": "sha256:ba9d404ae8722f9df78a062fc392df74084f77e082c41f648d924bbf437c1b36",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7ff7e1912b58db3ec7146025c38c835be09fc9f7b7b629464fef7236727424a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42257,
+        "triangles": 39454,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -262,12 +367,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -279,20 +384,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b274ed669f79e8463a87746e6eda78613b460dc3a630fe8972bdf34d8461014b",
+      "hash": "sha256:a2c2f83b2f6d40d62c1623e2972adda8da886830552d9ccf3d71737b6b5829ee",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7ff7e1912b58db3ec7146025c38c835be09fc9f7b7b629464fef7236727424a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42257,
+        "triangles": 39454,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -301,12 +428,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -318,20 +445,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:027b0feb1414a76e78b52b65ba0e4e07282ec978bde01e7de78e4baad5dbdc7d",
+      "hash": "sha256:94ed3cb10b6dc673836e11fe3e3d8f32312829d5573ce76c86f74486676793ad",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7ff7e1912b58db3ec7146025c38c835be09fc9f7b7b629464fef7236727424a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42257,
+        "triangles": 39454,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -340,12 +489,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -357,20 +506,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:16c3e41974685d42e48a9fb53b000efc8cf31a8855468aced70c7e713897629f",
+      "hash": "sha256:f569359041c835a503eceab6f3abb0a7600b8e39e16f7d3da1f98a5804abde69",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7ff7e1912b58db3ec7146025c38c835be09fc9f7b7b629464fef7236727424a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42257,
+        "triangles": 39454,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -379,12 +550,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -396,20 +567,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:43a44118abaef7924528d8e084f4ba143793dbcdfa959e851c2378516252a0ad",
+      "hash": "sha256:9a17428acad9f427ee7ff11c1eca4415aba4d2e5a6e60aca22e0d9f450d31692",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40429,
+        "triangles": 37461,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -418,12 +611,12 @@
         "position": [
           349.0709,
           196.7851,
-          619.3457000000001
+          619.3308000000001
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -435,20 +628,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8ec4c0c05f186c33bdddf7216e6d0628d1d76438ffcef29e3e75ca239f00eb06",
+      "hash": "sha256:6f7953b06a4ba4b2c2830c36df031e80bebcd6d073df72a5c445bda9d3b12870",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40429,
+        "triangles": 37461,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -457,12 +672,12 @@
         "position": [
           349.0709,
           196.7851,
-          619.3457000000001
+          619.3308000000001
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -474,20 +689,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3b5f02376340fcba3df54c756594b586ee9288c4bcfb2ccbde4a40407063dde8",
+      "hash": "sha256:ca48360426b8f428578724b10f71d5273a24222d6c4956e0cc05a1fc86af3f93",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40429,
+        "triangles": 37461,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -496,12 +733,12 @@
         "position": [
           349.0709,
           196.7851,
-          619.3457000000001
+          619.3308000000001
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -513,20 +750,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:640147a5ddbb4d80679c2ae19b18e878219a95910a8f9c094be177d61b8ea34a",
+      "hash": "sha256:5ea82c96031f09f91975d9bc8738b607b5d7bbc2e8d0bb20c79d89749a277da8",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40429,
+        "triangles": 37461,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -535,12 +794,12 @@
         "position": [
           349.0709,
           196.7851,
-          619.3457000000001
+          619.3308000000001
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -552,20 +811,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0e71119ad0a51825d8d165c6668da19d75a0cfa726b06f23f47abfd877277d7c",
+      "hash": "sha256:b52b318c209a6d892f39237de6c90a6e441a2fd09271e4933c2162052ef1ce18",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34733,
+        "triangles": 31765,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -574,12 +855,12 @@
         "position": [
           349.0709,
           196.7851,
-          619.3457000000001
+          619.3308000000001
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -591,20 +872,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/south-pylons-and-gateway.png",
-      "hash": "sha256:4f126f04d81ed6f36a0d16dea442289083b3a1004c9cbe51dcd841e54e961426",
+      "hash": "sha256:7f2a71556ebe36cedd28aee07146d6a5a482dfd4268522969d321889bca4efcf",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -630,20 +933,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-central-gateway.png",
-      "hash": "sha256:0e39d2ed59ed209afe5f7cce2ece59fec08f350419fc932a5bd2532a160218f1",
+      "hash": "sha256:7e2ceabaeb8e90372b9572f99684da9f857ea712b21e1012b89135d7337241d5",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -669,20 +994,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/forecourt-and-peristyle.png",
-      "hash": "sha256:cda87e04c0e798a7fb277dd7c16060f010881385aeee4d73f37dbf8871d73eab",
+      "hash": "sha256:7126a7882911bf890ad9147b086fd2b47069d1448a6ed687e6fd83501c5291ff",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -708,20 +1055,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/columned-hall-front.png",
-      "hash": "sha256:fbda870c815f74c8dcf441fef787426567a06c8389faba88fc9a2beea7e88d20",
+      "hash": "sha256:dee5639028b50712c0c75e795352bd6cdda667e43a638a71c3eeeac6964d2401",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 50373,
+        "triangles": 47873,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -747,20 +1116,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/rear-roof-ranges.png",
-      "hash": "sha256:53a1ce6f020b801a3b31660f28f36756c73af29219f25bc22ce6bbba54012a85",
+      "hash": "sha256:fd29b64d50e2c98f65277429f78fe0a1dc38cd90e5bc2ecec0bae71d323bf6f1",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -786,20 +1177,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/southern-colonnaded-building.png",
-      "hash": "sha256:a8c0bc44676a3763a4612bfac3da526eebe64b2ef725f137df900967eefc41ea",
+      "hash": "sha256:f85f2f2d622d2817df9c43596c41a516a7ca0c5168a3a4673666564c31a76543",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -825,20 +1238,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-skyline.png",
-      "hash": "sha256:40c38cd9c41e5dc5d5c1b0bdd0bcd62a989fa7d74b42b8a9a9c2d9d87487cdef",
+      "hash": "sha256:6d1a2e32e73e5dc0cfa0ca47e0f2a82abe8ef0e7ad1b27c07fa82ef8a01e8d31",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40429,
+        "triangles": 37461,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -864,20 +1299,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-district.png",
-      "hash": "sha256:a006028bceb4c70f47bd3a8ac7ecf3522884acf3ada8340dfd171a7433936c92",
+      "hash": "sha256:777b2d09702b97006feac5764b1a591e0f0265de6263e77361a8831dadc530c9",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7ff7e1912b58db3ec7146025c38c835be09fc9f7b7b629464fef7236727424a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42257,
+        "triangles": 39454,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -903,20 +1360,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-street.png",
-      "hash": "sha256:ccc526e65007d13b7e3160637d44c5713fb6385fecea8a7ae5559b45ad00a261",
+      "hash": "sha256:baaf7e8599d9bcf98285263a71b8ec1855a3b07eb8aeeae20da7dd71a344375d",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:454ef48599094d4a7f06d79aa6e3d1ceb3f4a9a3bb0b6c9c75f2cdefaa12752d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 47477,
+        "triangles": 44878,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -942,20 +1421,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-closeup.png",
-      "hash": "sha256:a286a2d4563ef3789474ab1ed99ead4722d46084bba6a4d291bf164f791258b2",
+      "hash": "sha256:5f58ed1bdbca3cdd9a261dac26a012d7ed9d8c0abb44c93a33ce720dd2101946",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -981,20 +1482,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a231beab3ed5cda7fb72d2dfdd03c38c221e25aa300469bcf7264d570c538484",
+      "hash": "sha256:f6bc98ebd7536cd549c656d30c08424e9d5bcde33b80cc726a408f172d693383",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:aed083d7b150c9e3ae03d720e49f43679c5254fc79f39f02f4634a670693f293",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40429,
+        "triangles": 37461,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -1003,12 +1526,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1020,20 +1543,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b274ed669f79e8463a87746e6eda78613b460dc3a630fe8972bdf34d8461014b",
+      "hash": "sha256:a2c2f83b2f6d40d62c1623e2972adda8da886830552d9ccf3d71737b6b5829ee",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7ff7e1912b58db3ec7146025c38c835be09fc9f7b7b629464fef7236727424a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42257,
+        "triangles": 39454,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -1042,12 +1587,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1059,20 +1604,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3e7a627825ca5f894b43dfc7de17185674544184172931825d27fed99be6cf94",
+      "hash": "sha256:e5ac36d908b2c7146a70891f4b29e077c048b819526f1a776ac2e15506465676",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:454ef48599094d4a7f06d79aa6e3d1ceb3f4a9a3bb0b6c9c75f2cdefaa12752d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 47477,
+        "triangles": 44878,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -1081,12 +1648,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1098,20 +1665,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f3b6e982a8ca4f9dc8fca30c1a27e252bdd59c43eda742d09c5fd3268a46a534",
+      "hash": "sha256:aec036575f48efb48bae1b78b275c1cd112fc5c3d06b1b62973716b78f9d2c17",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_edfu",
+        "runtimeHash": "sha256:2a5a8e6bcb1195df5afe6431fc9394a175549f5ed903610a8803d14b8c5e46f1",
+        "lodHash": "sha256:e7aaa837570b412008f61853b9aca35ac4187592871fc004f1b47defe622cd71",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50493,
+        "triangles": 47993,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssr/temple_of_edfu/terrain-review.terrain.json",
@@ -1120,12 +1709,12 @@
         "position": [
           174.4709,
           128.38510000000002,
-          316.94570000000004
+          316.93080000000003
         ],
         "lookAt": [
           -0.1291,
           36.5851,
-          14.5457
+          14.5308
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1137,8 +1726,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          -0.1291,
+          16.7851,
+          14.5308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 17,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 16,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

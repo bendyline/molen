@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:2edbf6cba75b6689310a6a254bee51055df7925c20104aa424bf400b83240669",
   "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
-      "bytes": 83012,
-      "gzipBytes": 29296,
-      "triangles": 930,
-      "cpuBytes": 81612,
-      "gpuBytes": 81612,
+      "hash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
+      "bytes": 90596,
+      "gzipBytes": 32512,
+      "triangles": 1000,
+      "cpuBytes": 89196,
+      "gpuBytes": 89196,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3a6ee02a3fa10164a9a75ae654653dcb170c1df3f0625cfa200f2114ad45f107",
-      "bytes": 178988,
-      "gzipBytes": 55538,
-      "triangles": 1950,
-      "cpuBytes": 172764,
-      "gpuBytes": 172764,
+      "hash": "sha256:b97c2a250bb0ff4fdf2788bb6d77a62d09d37aa9a8d7429871f3a8f7988b2d6c",
+      "bytes": 212804,
+      "gzipBytes": 65172,
+      "triangles": 2322,
+      "cpuBytes": 206568,
+      "gpuBytes": 206568,
       "errorMeters": 1.6,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:623c794a6eedfd926981daeedbf5a3becf59604a0b7646f45242347e6bf98104",
-      "bytes": 500880,
-      "gzipBytes": 141442,
-      "triangles": 5530,
-      "cpuBytes": 494628,
-      "gpuBytes": 494628,
+      "hash": "sha256:4d06810a6ae324e2276b737723c954e292c9baf03f1cbaabe8a76fe7b003bdf7",
+      "bytes": 562228,
+      "gzipBytes": 156749,
+      "triangles": 6202,
+      "cpuBytes": 555976,
+      "gpuBytes": 555976,
       "errorMeters": 0.6,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
-      "bytes": 633508,
-      "gzipBytes": 179986,
-      "triangles": 6982,
-      "cpuBytes": 627252,
-      "gpuBytes": 627252,
+      "hash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
+      "bytes": 698060,
+      "gzipBytes": 196894,
+      "triangles": 7684,
+      "cpuBytes": 691800,
+      "gpuBytes": 691800,
       "errorMeters": 0.2,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4739c7f356d8d19ddd4157b26f193e12d72d2ec215a537f562d26a90dbb3e761",
+      "hash": "sha256:d8f72e5933a0f0df03b32dca5cc586218598eae928d3c3aa21f54a4ef0b50e49",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -163,10 +170,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -182,17 +189,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:df7fd84284e70a580aabfa603c722da314da072de09f590d18331c3abe356719",
+      "hash": "sha256:e3c8bb87ff45a0d6d0e3d2f283824da5735657e8024652cf213a1568c46be125",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -237,10 +244,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -256,17 +263,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fbbd83c34c3e5e97990ebdaf6aea05c0aad8848f7b05a572b9fa1c3836ee40ad",
+      "hash": "sha256:8ded78b3eda73b6f6804abdb72ef18efbcb2eba379d1c6d96e298f449b7dbc41",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -311,10 +318,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -330,17 +337,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d8c3c1f1fea11d1af2a403561dbc0b41c0a2c0380b321004ca36ccd14c90ee69",
+      "hash": "sha256:c34c49f42fc554bd37e080bb635a79ad22507b80de7fbdc711a720f2c42edcb1",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -385,10 +392,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -404,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c31623ab1fde042c3eb0809c20a5b528359a36e49cd48e1723b3fa25e1e015cc",
+      "hash": "sha256:9ab9b7398677183ee5d879ce161b56be0e5610f1563833eaa54ed31710d7bb94",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:3a6ee02a3fa10164a9a75ae654653dcb170c1df3f0625cfa200f2114ad45f107",
+        "lodHash": "sha256:b97c2a250bb0ff4fdf2788bb6d77a62d09d37aa9a8d7429871f3a8f7988b2d6c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 141036,
+        "triangles": 141213,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -459,10 +466,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -478,17 +485,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:72fae2b26455195371e3d6cf4f38a9f0390ac5dbf17b9f24444868315de8e28f",
+      "hash": "sha256:1af92b4349422655817916a450bb6af72fd6202b4aa91c3e4de805316ad42f37",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:3a6ee02a3fa10164a9a75ae654653dcb170c1df3f0625cfa200f2114ad45f107",
+        "lodHash": "sha256:b97c2a250bb0ff4fdf2788bb6d77a62d09d37aa9a8d7429871f3a8f7988b2d6c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141036,
+        "triangles": 141213,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -533,10 +540,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -552,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:16314c531c216115ad86acf76b31ec784b86a392ff3afd7e696556d02cedf5f8",
+      "hash": "sha256:c870b0905662d2a80530aba321910b6a718fee3d5e601d4596be9ffb4c8d9fd1",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:3a6ee02a3fa10164a9a75ae654653dcb170c1df3f0625cfa200f2114ad45f107",
+        "lodHash": "sha256:b97c2a250bb0ff4fdf2788bb6d77a62d09d37aa9a8d7429871f3a8f7988b2d6c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 141036,
+        "triangles": 141213,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -607,10 +614,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -626,17 +633,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9ba0ecbf78b87541aee8059ea5f86c91027a5b21bd495c2e9df61f87d83a8f5e",
+      "hash": "sha256:54d622cb04d2dd319fd1bb1b283914056f7321a445a72491450a1458c39f404b",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:3a6ee02a3fa10164a9a75ae654653dcb170c1df3f0625cfa200f2114ad45f107",
+        "lodHash": "sha256:b97c2a250bb0ff4fdf2788bb6d77a62d09d37aa9a8d7429871f3a8f7988b2d6c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141036,
+        "triangles": 141213,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -681,10 +688,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -700,17 +707,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c97e5f8d5694602d65e110bef8fe63401df775317993f1ab858991e1a7e4a9da",
+      "hash": "sha256:4b8eccc1c2f929e8009a3f182cd0042a45d3d255d4114e2b411be5b488642718",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
+        "lodHash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 140016,
+        "triangles": 139891,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -755,10 +762,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -774,17 +781,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7a26324528b4acff1a15a9b159e8c20139b3ee1baff763bc73fc9dc0e59a2d87",
+      "hash": "sha256:54e0c26814993bfe6f410e38f73a18b28ff8cef9e52c960035952e40bdcf37dc",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
+        "lodHash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140016,
+        "triangles": 139891,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -829,10 +836,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -848,17 +855,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0673edc07b522dd13071b8fb7cc842d1f77511e92135bf11dd36e85d269c8da8",
+      "hash": "sha256:1adcb8d8b022d29a380c03926d47877b3bbfe77c22f2cefab36ea26207bdaba4",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
+        "lodHash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 140016,
+        "triangles": 139891,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -903,10 +910,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -922,17 +929,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:89a76f91946941eb596750139053bd40d0cd08fec21d6061b8b14b76a9d53ad7",
+      "hash": "sha256:61f78a75f6fb5afa9b3229f1fc54c9e7524d0527da1eef0fe279da295a68c6c0",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
+        "lodHash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140016,
+        "triangles": 139891,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -977,10 +984,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -996,17 +1003,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1e12adc95c013fe551f17646d88cb8cdc2e72e6794f7ebd9f9993e964a369667",
+      "hash": "sha256:2b828a5244bfc9ed5a147ffe398feeb1f1dc527e8071ac2fb074f9edd78f0b77",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
+        "lodHash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 134320,
+        "triangles": 134195,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1051,10 +1058,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1070,17 +1077,17 @@
     },
     {
       "path": "medium-fi/crest-gates-and-gantry.png",
-      "hash": "sha256:1ec201dd0a6578de5b24ccf274b7f64ede5af921a8ca2d9dd2de73aadf8c3856",
+      "hash": "sha256:0ab86779ff239d5c66f84a3f5155147aadee1de4dfedb4b7ac7eeb294cab1bd2",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 146012,
+        "triangles": 146519,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1125,10 +1132,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1144,17 +1151,17 @@
     },
     {
       "path": "medium-fi/from-upstream-reservoir.png",
-      "hash": "sha256:260551a8946d886802f60ae1bb8bc2cc488dcf02fc0285db7cd0431feccd52e2",
+      "hash": "sha256:3fea9afe5247ce9226eed98788314b299c7cd2bcc60f8f97001af1f268f9b962",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1199,10 +1206,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1218,17 +1225,17 @@
     },
     {
       "path": "medium-fi/chute-runout-and-plant.png",
-      "hash": "sha256:e3e2004a5dfdeb2a6a9f6dbd1825f20e6f30cc31ac3a3c3dff948dc2876d9d68",
+      "hash": "sha256:316b721af2635f9b1d1a5d2e7337afc79afa28e0b9647d4574e6d007d69a11b6",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1273,10 +1280,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1292,17 +1299,17 @@
     },
     {
       "path": "medium-fi/downstream-ten-chutes.png",
-      "hash": "sha256:89e0f65f46c775927bccd747d851d697b3bfacb9f721aef72b1eb316cb9049f1",
+      "hash": "sha256:088871957f6a33c1499d597a92e12c4e9298fa6580335069fe4f947aa04f96c2",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1347,10 +1354,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1366,17 +1373,17 @@
     },
     {
       "path": "medium-fi/northwest-abutment.png",
-      "hash": "sha256:146282390f9146b3162ec183907699c19b7166d7ab1d9ba55911079f5ea9e22b",
+      "hash": "sha256:adc4f98ed16ba2d720fa4c16eb53ca267986b444c729676429e75cb2ae7481c1",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1421,10 +1428,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1440,17 +1447,17 @@
     },
     {
       "path": "medium-fi/karakaya-skyline.png",
-      "hash": "sha256:2a62483fb57105d4e1da6c7ded49a993ae166da21a6b6529d9acf659154ce9ca",
+      "hash": "sha256:f6ba20acd33b01e285889046ac237b833f2cf2b47715bd73f38cc6042bce4d9f",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
+        "lodHash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140016,
+        "triangles": 139891,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1495,10 +1502,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1514,17 +1521,17 @@
     },
     {
       "path": "medium-fi/karakaya-district.png",
-      "hash": "sha256:ee49f0a0e36d512c5698687d1f1a926142ec5809956c13e7a5e79a13dde436d9",
+      "hash": "sha256:659673d221b49535a7a262f2a2b015608f2aa650a0b8f87430f70d8860c3bbcb",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:3a6ee02a3fa10164a9a75ae654653dcb170c1df3f0625cfa200f2114ad45f107",
+        "lodHash": "sha256:b97c2a250bb0ff4fdf2788bb6d77a62d09d37aa9a8d7429871f3a8f7988b2d6c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141036,
+        "triangles": 141213,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1569,10 +1576,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1588,17 +1595,17 @@
     },
     {
       "path": "medium-fi/karakaya-street.png",
-      "hash": "sha256:5d8abc208296864789149cf25d62ef86ed527f9a6fbc003596be5e1e79ff959b",
+      "hash": "sha256:81e6570c9976a711252769a507f462ae87d90a0d82e7ea3e2503a894b595705d",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:623c794a6eedfd926981daeedbf5a3becf59604a0b7646f45242347e6bf98104",
+        "lodHash": "sha256:4d06810a6ae324e2276b737723c954e292c9baf03f1cbaabe8a76fe7b003bdf7",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 144616,
+        "triangles": 145093,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1643,10 +1650,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1662,17 +1669,17 @@
     },
     {
       "path": "medium-fi/karakaya-closeup.png",
-      "hash": "sha256:fb106c6ad22fe877e142c60f3d266a72b9b0a2eea4daa7852c871de8eac8ae9f",
+      "hash": "sha256:2c0c558a09999775bbd95e69ea4e1e7b193742a67a3d881d14dbc75a89b82073",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1717,10 +1724,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1736,17 +1743,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d2ed914415726fa91143262cb8ac465aa53bbbf76161bc6279a253109d6b4473",
+      "hash": "sha256:c7ac9f8a0bca739368f12812e2c51a191fb13316ef9b05ddb17a8123a5643ffd",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:f3a0803e16a145b97b6a4beb276c6fb4a248e7cef59b3d4b19866be3b4b26855",
+        "lodHash": "sha256:fc6cb6dc308eb00982b5b530992915c1f2bd457f852b588101272f8bb57ded21",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140016,
+        "triangles": 139891,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1791,10 +1798,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1810,17 +1817,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:72fae2b26455195371e3d6cf4f38a9f0390ac5dbf17b9f24444868315de8e28f",
+      "hash": "sha256:1af92b4349422655817916a450bb6af72fd6202b4aa91c3e4de805316ad42f37",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:3a6ee02a3fa10164a9a75ae654653dcb170c1df3f0625cfa200f2114ad45f107",
+        "lodHash": "sha256:b97c2a250bb0ff4fdf2788bb6d77a62d09d37aa9a8d7429871f3a8f7988b2d6c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141036,
+        "triangles": 141213,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1865,10 +1872,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1884,17 +1891,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:615abef7352f0c8865ef34448ff0c108b8ce9fe0d76ea6f8de8c2112aa4b32ae",
+      "hash": "sha256:9818c24cec43ac36143a8870a37d0cbd6d62b0c815a472e01f24d66a1a516f51",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:623c794a6eedfd926981daeedbf5a3becf59604a0b7646f45242347e6bf98104",
+        "lodHash": "sha256:4d06810a6ae324e2276b737723c954e292c9baf03f1cbaabe8a76fe7b003bdf7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 144616,
+        "triangles": 145093,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -1939,10 +1946,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,
@@ -1958,17 +1965,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ce5e32099d1079e406fe116e0859dde330ab36fb97791d0049cc106c028675de",
+      "hash": "sha256:2ce6370da75e57420474c89d91ad8110ff8b69c5331717f3b68ff5168abeebe3",
       "state": {
         "assetId": "molen.worldgen.structure.karakaya_dam",
         "runtimeHash": "sha256:dcc6d36a2d5058221e3d214c8b62e1da132517c49b93e7edf66b040ceec9cd5e",
-        "lodHash": "sha256:02d8e4d080bb94c3ac1564fe212bf4f9d33958cfb2d8f8c1e6a704bedad220ec",
+        "lodHash": "sha256:d0958c87629f6a455483acfdca46b8ac1fa13bdf2c360576eeda97c22eed851c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146068,
+        "triangles": 146575,
         "groundY": -135,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syg/karakaya_dam/terrain-review.terrain.json",
@@ -2013,10 +2020,10 @@
           "holes": 0,
           "triangles": 2228,
           "shorelineCutouts": true,
-          "bankTriangles": 3606
+          "bankTriangles": 6240
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 50,
           "outlines": 1,

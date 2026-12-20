@@ -17,7 +17,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-41,492 triangles; 115,930 vertices; 4 material groups; 4,674,204 bytes. Native bounds: -35.890, 0.000, -20.020 to 35.802, 384.000, 181.850. Source hash: `sha256:3c166e36b1f2c249ccacd45c2945fe8e7dd060e5f88da9a58e0eed09c0bb41da`.
+41,543 triangles; 116,083 vertices; 4 material groups; 4,680,324 bytes. Native bounds: -35.890, 0.000, -20.020 to 35.802, 384.000, 181.850. Source hash: `sha256:c315b1911f70f40ef78d9d3e49a68e4d9d4dc67d90b48d7e3bffb3099b548c24`.
 
 {"up":"+Y","longitudinal":"+X south-southeast","front":"+Z west-southwest; doors unverified","origin":"Mapped main tower ground-contact frame"}
 

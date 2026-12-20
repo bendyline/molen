@@ -7,6 +7,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'stone_limestone', slot: 'wall', roughness: 0.86, metallic: 0 },
@@ -195,12 +196,21 @@ function mosque(out, detail) {
     }
   }
 }
-export function buildMaster(out) {
-  mosque(out, 2);
-}
-export function buildDistrict(out) {
-  mosque(out, 1);
-}
-export function buildSkyline(out) {
-  mosque(out, 0);
-}
+export const buildMaster = layered(
+  function buildMaster(out) {
+    mosque(out, 2);
+  },
+  { grade: 0 },
+);
+export const buildDistrict = layered(
+  function buildDistrict(out) {
+    mosque(out, 1);
+  },
+  { grade: 0 },
+);
+export const buildSkyline = layered(
+  function buildSkyline(out) {
+    mosque(out, 0);
+  },
+  { grade: 0 },
+);

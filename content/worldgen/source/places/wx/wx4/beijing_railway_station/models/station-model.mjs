@@ -1,4 +1,5 @@
 /** Original Beijing station exterior, true courts and open platform-roof wings. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -5009,7 +5010,7 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
   connector(o, c);
   mark('all-open-platform-canopy-rows-and-elevated-connector');
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { grade: -10, maxTriangles: 1000 });
+export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { grade: -10, maxTriangles: 4000 });
+export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { grade: -10, maxTriangles: 16000, dropUnseen: true });
+export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { grade: -10, maxTriangles: 64000, dropUnseen: true });

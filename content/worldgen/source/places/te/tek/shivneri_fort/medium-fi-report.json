@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.shivneri_fort",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.shivneri_fort",
-    "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8"
+    "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00"
   },
-  "sourceHash": "sha256:f8847e7ee8a1fdb1b7508a7c83ebd7f77211dd9189c5f0c07464f61e17c2765c",
-  "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:2a4c4797defb23e4016c9661bdcd3366d35a9b61214cf13fdf612fbe4a86e7a6",
+  "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
-      "bytes": 76820,
-      "gzipBytes": 23495,
-      "triangles": 984,
-      "cpuBytes": 69408,
-      "gpuBytes": 69408,
+      "hash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
+      "bytes": 78216,
+      "gzipBytes": 23837,
+      "triangles": 1000,
+      "cpuBytes": 70804,
+      "gpuBytes": 70804,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a32307a155196fa0bddab2f440f39f2fc6a9e4c34707ebcfdd13a2a32523c8a2",
-      "bytes": 231452,
-      "gzipBytes": 78723,
-      "triangles": 3170,
-      "cpuBytes": 224004,
-      "gpuBytes": 224004,
+      "hash": "sha256:3cb01ac0e66c81253f7f309460b8e1596a86b23745b28c626a3e261c5e00447d",
+      "bytes": 310568,
+      "gzipBytes": 105739,
+      "triangles": 4000,
+      "cpuBytes": 303112,
+      "gpuBytes": 303112,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a5f6ff22ba35c27827227162f75005834820ce40d3a7aa36f8e51d3c3f29f09a",
-      "bytes": 301104,
-      "gzipBytes": 98995,
-      "triangles": 4218,
-      "cpuBytes": 293652,
-      "gpuBytes": 293652,
+      "hash": "sha256:03515bfc34332d3553bf9b6281030d8a9d285722de1c2d8229175737b91d38d0",
+      "bytes": 467276,
+      "gzipBytes": 154194,
+      "triangles": 6322,
+      "cpuBytes": 459816,
+      "gpuBytes": 459816,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
-      "bytes": 340296,
-      "gzipBytes": 110466,
-      "triangles": 4918,
-      "cpuBytes": 332844,
-      "gpuBytes": 332844,
+      "hash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
+      "bytes": 509300,
+      "gzipBytes": 166580,
+      "triangles": 7104,
+      "cpuBytes": 501840,
+      "gpuBytes": 501840,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0e01d6ceedb2e3499e4c7998e45fac8f42f5a2dcc576b5b995eb8ac582ef13b7",
+      "hash": "sha256:f5206f294928e5898fd047b2de52814c57ec332688e79f1fa7bf9984459e32fe",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:801693cd19a937aafd8a3c08175969585ad262f84f311ebbd3e38c76cf9c1f11",
+      "hash": "sha256:7aeef6d2ece9e5f132de47ea6fd5f4fcf8fcad5afab0884daf0e80204216a55c",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fcf8e540d81e3d12c162abe3e7dd3aef014cd7cdd59cb7c16baa9c9511b3b69d",
+      "hash": "sha256:220fea1a1a0c32a4148421d7e213388137f2461f960fa9a6ad2ed93aa9a81b51",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1705dcb51c06ef85bea2b2446f6adabebc63b4ea33658cce69290bec0412ffb1",
+      "hash": "sha256:f87831249377d07c94a7e34cbd3aa40d2e30c16090aa31ca9e494e1eac0708f1",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:08c1364cbe8095c2bbf7a60f26d53aa982d4e7990c756d88426a46d12dada264",
+      "hash": "sha256:0e90510e8a6e02bf87b95246383ae940b9a6a484f8147b5bd8d17179292967e1",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a32307a155196fa0bddab2f440f39f2fc6a9e4c34707ebcfdd13a2a32523c8a2",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:3cb01ac0e66c81253f7f309460b8e1596a86b23745b28c626a3e261c5e00447d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 268554,
+        "triangles": 269389,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:58ac515bdfc9d1c09fef08d058730fe7db0bbf55ac0fd606bca37eed11262ded",
+      "hash": "sha256:4196736aec470061fb771e5c1128d6c4235bd4fa350bd702024f1e40094aa0d1",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a32307a155196fa0bddab2f440f39f2fc6a9e4c34707ebcfdd13a2a32523c8a2",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:3cb01ac0e66c81253f7f309460b8e1596a86b23745b28c626a3e261c5e00447d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 268554,
+        "triangles": 269389,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3c13674dd9b33f7919837598e90603ac0ff7887ab8fa8bc8835fb5e48ed07b02",
+      "hash": "sha256:df7a126bfa663a80f6cfeec74d59ba89432aefb1024e3b39d01579a6dcbb6372",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a32307a155196fa0bddab2f440f39f2fc6a9e4c34707ebcfdd13a2a32523c8a2",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:3cb01ac0e66c81253f7f309460b8e1596a86b23745b28c626a3e261c5e00447d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 268554,
+        "triangles": 269389,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f58c916d65105a14617f0013352752a6af406275591b39c413423a2779fc9aa5",
+      "hash": "sha256:fa598641a6bcc24a4c24d55b2a3627aa88c583d346e06c0301f2811e358e8ce4",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a32307a155196fa0bddab2f440f39f2fc6a9e4c34707ebcfdd13a2a32523c8a2",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:3cb01ac0e66c81253f7f309460b8e1596a86b23745b28c626a3e261c5e00447d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 268554,
+        "triangles": 269389,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:02d3e412a50c14ae91b30a00e25dd5d89fcf2744a52e87241a96041c713e19a7",
+      "hash": "sha256:0cef2a84a7015e22096155560fc2c887530ebcf9c9eb894bd0dbc524e494019c",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 266370,
+        "triangles": 266376,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d46c4770080c32fb471daed75fbb966d867303d547a0d94ed5310a944c4cfbcc",
+      "hash": "sha256:3d4373ded8334c26269e82f31467c3ea40b4557208afaee8853ef9a5f8664e08",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 266370,
+        "triangles": 266376,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a9eabb99864587066a0d752e9f1eca3c6912eafa94f2e7dfd8330f58068c778a",
+      "hash": "sha256:3c4984b061dac86d9962110891906424511c132048b00e4d2eabdd7b541f9bd0",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 266370,
+        "triangles": 266376,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0fd5335f9f921db4cb914bbd2b4ce1906b6f26f1057ed64994a27ef18217cbf6",
+      "hash": "sha256:7f83368553bb6cb0a463fa7957ea4fa9af18a01283dca09b460c5fae9339f02b",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 266370,
+        "triangles": 266376,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a03272932dd2ddb510d267736769f422510ce9f9094af763c8ec134c934c7345",
+      "hash": "sha256:06e31eb272d8a1b0e760f88bf93ff3905da754921a941dbaebd440a93e5e2639",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 260130,
+        "triangles": 260136,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seven-gates-on-southwestern-ascent.png",
-      "hash": "sha256:c58428ea4c3b2c74988e1a5cf6c222b52db53e1025e31dfb33e4aa75503380d8",
+      "hash": "sha256:f7f79ba8068e68aa48571c7f4d50cec68e7e43052b97a8de057acfc78968095d",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mahadarwaza-basalt-portal.png",
-      "hash": "sha256:6e4ae7eab3bcbc8aee366dce20449e758e6c8c0539efa0d578690587dd904ecf",
+      "hash": "sha256:f974dda030e058017c73ef41546ba4c230b22ca284769c58c48b4f85358a8b5e",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/amberkhana-vaults.png",
-      "hash": "sha256:113309e56eac990d60af9d5993727772c31838455c53c35b5979b507b63525ef",
+      "hash": "sha256:2c1fa229f081524fe2fc3e201df2d1b2578ae50be9a1db0ff7d54551930e6a3d",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/birthplace-and-badami-rim.png",
-      "hash": "sha256:07df174066de9ecd176549c4537ec2440402a58ac3e0e1530aec6cde9c4bddd9",
+      "hash": "sha256:bb4627b8005a9c3a823983078babfc42c1ceaa36035a3b5fbd60b7e2e4457670",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 270360,
+        "triangles": 272546,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-end-and-summit.png",
-      "hash": "sha256:f0ba07d1812093b3fe229f6c6cf1d4c67b4f0989d7f52333d3017b32b9801f89",
+      "hash": "sha256:c287e0765f1cbb7c417630f8ab7b8480ec223a7f05fadbe152b9fd271e7b2e76",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 270360,
+        "triangles": 272546,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shivneri-fort-skyline.png",
-      "hash": "sha256:ddeec766c9dc7678fbb6a2b35bbade5c71630141e58f2540f9ee795ea19631c9",
+      "hash": "sha256:dbe3dec123f69f1807d2875c8f847e681271a0da893ba6929facd94a8ac4219f",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 266426,
+        "triangles": 266442,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shivneri-fort-district.png",
-      "hash": "sha256:d6205a366d90279779532b4bd522794998ff97285a41e9bc288a00a78bc675e1",
+      "hash": "sha256:6c88761287c6da991dde077457c9aaf84c5abe4a86948e98eae1e28682f3c8a2",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a32307a155196fa0bddab2f440f39f2fc6a9e4c34707ebcfdd13a2a32523c8a2",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:3cb01ac0e66c81253f7f309460b8e1596a86b23745b28c626a3e261c5e00447d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 268612,
+        "triangles": 269442,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shivneri-fort-street.png",
-      "hash": "sha256:654618f229ef3920477f642a4e68ead0e65cc910e4bbb22a206694a7c3a92dc0",
+      "hash": "sha256:c1ccc714e7bf059781166862a9e4313c16e5c3d5f0a6927c5bba536f7edb3ddd",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a5f6ff22ba35c27827227162f75005834820ce40d3a7aa36f8e51d3c3f29f09a",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:03515bfc34332d3553bf9b6281030d8a9d285722de1c2d8229175737b91d38d0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 269660,
+        "triangles": 271764,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shivneri-fort-closeup.png",
-      "hash": "sha256:6a5f60e081ef939ef55c1ec7e3c812b4f1f2f8bfaccb4b8972e6b34ea8cf2c84",
+      "hash": "sha256:d7e7b73164b9dd4653078eb25f7fb54d65e9311056ce2e8d13d3e2309766d946",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 270360,
+        "triangles": 272546,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d88795494ba94478e10fd590c422e4c5c7df8db35eb80adb746e59d02b13c70d",
+      "hash": "sha256:9a36bfa0263ec97bbedb0b340fd9a54b6e00fbb0a312b1c58d2876c8053f8bc1",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:5bc83a524178f932c4b5f5d203e9ddd60f5ae4d3447c1b9b465f83a3410be9d6",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:4020caae00b3a68061e84b6ad81a0a14eefe7f27bc53e6be5fc441ada091127b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 266370,
+        "triangles": 266376,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:58ac515bdfc9d1c09fef08d058730fe7db0bbf55ac0fd606bca37eed11262ded",
+      "hash": "sha256:4196736aec470061fb771e5c1128d6c4235bd4fa350bd702024f1e40094aa0d1",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a32307a155196fa0bddab2f440f39f2fc6a9e4c34707ebcfdd13a2a32523c8a2",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:3cb01ac0e66c81253f7f309460b8e1596a86b23745b28c626a3e261c5e00447d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 268554,
+        "triangles": 269389,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:01d98ce33d3d5473fee2e6938ba52a2f77ea8fdddb3db801e71925427bb9d0d9",
+      "hash": "sha256:9c0859722c71dd67185a0dd1ff16287ea7d8631cf70bcacbbe320c394ea850e8",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:a5f6ff22ba35c27827227162f75005834820ce40d3a7aa36f8e51d3c3f29f09a",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:03515bfc34332d3553bf9b6281030d8a9d285722de1c2d8229175737b91d38d0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 269574,
+        "triangles": 271678,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1399,22 +1406,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bf8925bcf7716d5dff86ca11d944306eef7e0204f5a83ff3ce838f2afb91209e",
+      "hash": "sha256:eb63d3d4806396b2ce9f901487c1e313eeb5130cf8d48ada3315562d66c6166f",
       "state": {
         "assetId": "molen.worldgen.structure.shivneri_fort",
-        "runtimeHash": "sha256:d805fd04caa9e4cb8694610049ee9c5e278e91f13147bf89535acdc0650227d8",
-        "lodHash": "sha256:75ce2303325f7c4f3892214202aae116fe96d6d9d12aec966c44ea1c80279195",
+        "runtimeHash": "sha256:e34511ab2dff4f6656e479809ec8cc323b73d2986b36a219bf024423ef8d8f00",
+        "lodHash": "sha256:aa6a3c6c471fca5d0979e06152f4c7feb05f70d4cd59a2c967e5ac02fdc026f1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 270274,
+        "triangles": 272460,
         "groundY": -155,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/shivneri_fort/terrain-review.terrain.json",
@@ -1451,7 +1458,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

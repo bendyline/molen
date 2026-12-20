@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hiroshima_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hiroshima_castle",
-    "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7"
+    "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8"
   },
-  "sourceHash": "sha256:faa71e67f819c0ab9ecc3cd8d4005f9b1f1b49094769d2e558d95eb798820e88",
-  "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a9710d9dcde4377c92d91af4be0056395299f051eabb2243a6f1d66f1e894ecd",
+  "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:de5b4ec7044525f1cca3c682c0609bc4c856f67e696668f4057d0ddbb6677350",
-      "bytes": 82428,
-      "gzipBytes": 22468,
-      "triangles": 980,
-      "cpuBytes": 76332,
-      "gpuBytes": 76332,
+      "hash": "sha256:ab396e1c261f0406508ae2b88395e9fc341defaf4b98459278b3c6141b9cb90b",
+      "bytes": 84056,
+      "gzipBytes": 23333,
+      "triangles": 999,
+      "cpuBytes": 77960,
+      "gpuBytes": 77960,
       "errorMeters": 1.28,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cfc7b661a06b7ce423db9cde7e6da22da610b3fed2f653efd8b56a4fb0d97ab7",
-      "bytes": 263052,
-      "gzipBytes": 74369,
-      "triangles": 3360,
-      "cpuBytes": 255708,
-      "gpuBytes": 255708,
+      "hash": "sha256:bccbec295a3175b0ac6a8192a4bf2fbefeb5dd2f4815a07e406405ab7b2890bc",
+      "bytes": 309408,
+      "gzipBytes": 85693,
+      "triangles": 3956,
+      "cpuBytes": 302052,
+      "gpuBytes": 302052,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6df3a3880336bf9d22f18170cd775344d62e2a74d5f14358f68791d6c7e50410",
-      "bytes": 1107504,
-      "gzipBytes": 336713,
-      "triangles": 14254,
-      "cpuBytes": 1100112,
-      "gpuBytes": 1100112,
+      "hash": "sha256:ec7c04b23d2d29af57716012e0d320b1828594a5b4d883e2b32c22178593f4c7",
+      "bytes": 1215952,
+      "gzipBytes": 361978,
+      "triangles": 15648,
+      "cpuBytes": 1208556,
+      "gpuBytes": 1208556,
       "errorMeters": 0.12,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
-      "bytes": 1779392,
-      "gzipBytes": 535338,
-      "triangles": 22936,
-      "cpuBytes": 1771980,
-      "gpuBytes": 1771980,
+      "hash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
+      "bytes": 2025376,
+      "gzipBytes": 595720,
+      "triangles": 26096,
+      "cpuBytes": 2017956,
+      "gpuBytes": 2017956,
       "errorMeters": 0.044,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f95da386b63afcff545555f73c3e6c20a70a4a1de2f2accd60b86f2a64c70ae8",
+      "hash": "sha256:9145be56e875fb5c619c5a4d0a3762adb6e49f26c8a0769b010b9019e4231d57",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -163,7 +170,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -171,17 +178,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6e01fd0c13157c6a790040efe0c3077243773e22e294ebe0831f0b5b4897d6d4",
+      "hash": "sha256:0b53674a00288c6f0ae2247a12d1fa60b2dafd7986d34d4cad63a257920e5789",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -226,7 +233,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -234,17 +241,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6a5a19dfe819fa5803f394a2f8dafcbf4e19f707ebb64f52688322156cc16faf",
+      "hash": "sha256:5b5b98615ce00ff551510997518cb3c4227033c9b827fce11a4458778541741c",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -289,7 +296,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -297,17 +304,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ca9785806891543bd6e7c2ada4e9ee576b57552b594b177cdb2d9bb2aea7dbf8",
+      "hash": "sha256:504e916442bb7186157f6ac0da4bf9937f0205d75eaac9e86d4a0400500bb559",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -352,7 +359,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -360,17 +367,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:375b3b5771d2d93895501d70d2cd154646515ef647a8d6275f28eb7e062287e3",
+      "hash": "sha256:955959360ef860812888a49cb224f9822844183f41577a7b77f9cedcfdc18894",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:cfc7b661a06b7ce423db9cde7e6da22da610b3fed2f653efd8b56a4fb0d97ab7",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:bccbec295a3175b0ac6a8192a4bf2fbefeb5dd2f4815a07e406405ab7b2890bc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 18405,
+        "triangles": 19700,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -415,7 +422,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -423,17 +430,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3a3dbf6935054a9b8a800bcb29b7ebce0157a42443f8caa92bd0bc94845007ce",
+      "hash": "sha256:96c79336c0a813a80ced810761cb55faab395bb23b28893c71fdb706f04d5f65",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:cfc7b661a06b7ce423db9cde7e6da22da610b3fed2f653efd8b56a4fb0d97ab7",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:bccbec295a3175b0ac6a8192a4bf2fbefeb5dd2f4815a07e406405ab7b2890bc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 18405,
+        "triangles": 19700,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -478,7 +485,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -486,17 +493,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:256169b9e93ca75f6c9a155e416a8d8b3f6e725bca80a526af35e40da040d983",
+      "hash": "sha256:bf5c376483053c21f0af32007195fcc5afd10344c60b6f832cbcf35a50cb0d85",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:cfc7b661a06b7ce423db9cde7e6da22da610b3fed2f653efd8b56a4fb0d97ab7",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:bccbec295a3175b0ac6a8192a4bf2fbefeb5dd2f4815a07e406405ab7b2890bc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 18405,
+        "triangles": 19700,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -541,7 +548,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -549,17 +556,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2683181901f1efa0681c540aab0bbf22529a5979c9adecbc5ad640c264b12f80",
+      "hash": "sha256:683a9d8ceeaf652a34515634aaa20c5ed23b8771a494fb34707dbf7920ec1475",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:cfc7b661a06b7ce423db9cde7e6da22da610b3fed2f653efd8b56a4fb0d97ab7",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:bccbec295a3175b0ac6a8192a4bf2fbefeb5dd2f4815a07e406405ab7b2890bc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 18405,
+        "triangles": 19700,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -604,7 +611,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -612,17 +619,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e5ab3f0d1206b727eecb3217142ffa5fafb4e1ae2ada4319d37d8341c8142fb9",
+      "hash": "sha256:8313fecec1631219e23ffd8e16fd30340a0ef3a64aab32d814c1fc434a2ea7b1",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:de5b4ec7044525f1cca3c682c0609bc4c856f67e696668f4057d0ddbb6677350",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:ab396e1c261f0406508ae2b88395e9fc341defaf4b98459278b3c6141b9cb90b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 16025,
+        "triangles": 16743,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -667,7 +674,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -675,17 +682,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1ae3ed349fde4b0ec6456a2bfc3549dca0b0ec2b4edad6c7e135f7fe99e026f6",
+      "hash": "sha256:33214b8a4aa0c8d9d63e0646e7a9930497b4662473c1d591aff962bed4d7f857",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:de5b4ec7044525f1cca3c682c0609bc4c856f67e696668f4057d0ddbb6677350",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:ab396e1c261f0406508ae2b88395e9fc341defaf4b98459278b3c6141b9cb90b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16025,
+        "triangles": 16743,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -730,7 +737,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -738,17 +745,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:87013ac21fcd8f59c2549ab25d9ba9ac53e270e238c0079792389100043e1755",
+      "hash": "sha256:72d121c335916cc62c212e76797dc30234e718a38d7a5706a40b1ff1384f53cc",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:de5b4ec7044525f1cca3c682c0609bc4c856f67e696668f4057d0ddbb6677350",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:ab396e1c261f0406508ae2b88395e9fc341defaf4b98459278b3c6141b9cb90b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 16025,
+        "triangles": 16743,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -793,7 +800,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -801,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3742e9a5a58a8c9c60000300c99ecafcdaab15ccc3fff76d61153949bcfac7e6",
+      "hash": "sha256:3fb899c7f1fc6f86fbabd348e0ec3c4d03741cb4608a97f1031fa859498a3034",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:de5b4ec7044525f1cca3c682c0609bc4c856f67e696668f4057d0ddbb6677350",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:ab396e1c261f0406508ae2b88395e9fc341defaf4b98459278b3c6141b9cb90b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16025,
+        "triangles": 16743,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -856,7 +863,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -864,17 +871,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:391130222b9ace35184efdb40b96d9eb876ac272d2d0dba509f9f2ceb9b4cf2c",
+      "hash": "sha256:13722ed6bfd2c04eb2dd0a96801ab87fe722487e0136deef01b299bba91299de",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:de5b4ec7044525f1cca3c682c0609bc4c856f67e696668f4057d0ddbb6677350",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:ab396e1c261f0406508ae2b88395e9fc341defaf4b98459278b3c6141b9cb90b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 9785,
+        "triangles": 10503,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -919,7 +926,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -927,17 +934,17 @@
     },
     {
       "path": "medium-fi/moat-and-five-tiered-keep.png",
-      "hash": "sha256:f2cc658cb94f4eb3c16797f771db62f111691880d1461c97e7a4dd8379b3eb84",
+      "hash": "sha256:7f438abae52c2478104450a14e2e1d1caa277e463bb2997a766b948a88edaba0",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -982,7 +989,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -990,17 +997,17 @@
     },
     {
       "path": "medium-fi/south-entrance-and-timber-gables.png",
-      "hash": "sha256:844dfabee687ecb2c3cb79c41dd9b1c6d47844775e7152464d05fc2bcc8917d1",
+      "hash": "sha256:bacf564f3d2acd2727ebb7d2505b0606a0addd951dc0eb7464e03505a18b30a1",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1045,7 +1052,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1053,17 +1060,17 @@
     },
     {
       "path": "medium-fi/roof-ends-and-observation-balcony.png",
-      "hash": "sha256:702bcfe7dae7af4f7adfa50edaffa78630335861ef123bed888bf11d34676189",
+      "hash": "sha256:e8d36be7c9d05d18319e478367726db161fc514c985aa8338efdce8bf76f21bf",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1108,7 +1115,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1116,17 +1123,17 @@
     },
     {
       "path": "medium-fi/gomonbashi-bridge-and-open-main-gate.png",
-      "hash": "sha256:d06f39c6425b68d0d8606fa871b236a33e581db54b005f8dddaef3e23b05b9a6",
+      "hash": "sha256:b0b47bd77fbdc595615f2aae81f6fa60c6763b441e20db85a990cba82aa6d2d0",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1171,7 +1178,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1179,17 +1186,17 @@
     },
     {
       "path": "medium-fi/ninomaru-stone-batter-and-three-turrets.png",
-      "hash": "sha256:17bbb2240e3d2eb02251ba269b78555a5cf86e9fbd352ddd483cb3b20ad10d9c",
+      "hash": "sha256:8b53ffe890446b46f3b4bd356ce80bdc6bf567221f0991088997af2a54f9fd9f",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1234,7 +1241,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1242,17 +1249,17 @@
     },
     {
       "path": "medium-fi/reconstructed-gate-bridge-and-enclosure.png",
-      "hash": "sha256:9e3e38e475e7981fe54363a2bb12101827b96c4e069a572d41f0545b8e2d5f64",
+      "hash": "sha256:5bc4e7c87dd5c63ed1088e7b46e1da7e45fc8bb6dc6b072e8a0afb40df87a114",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1297,7 +1304,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1305,17 +1312,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d7245519f0b22042e06ec29bab33266a5cdc65ea15a6828d9fb39678069ce105",
+      "hash": "sha256:1f3bd1273da5dde94c53b655c41295c4179b6bb3d714bdea1338d65dc1909127",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:de5b4ec7044525f1cca3c682c0609bc4c856f67e696668f4057d0ddbb6677350",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:ab396e1c261f0406508ae2b88395e9fc341defaf4b98459278b3c6141b9cb90b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16025,
+        "triangles": 16743,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1360,7 +1367,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1368,17 +1375,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3a3dbf6935054a9b8a800bcb29b7ebce0157a42443f8caa92bd0bc94845007ce",
+      "hash": "sha256:96c79336c0a813a80ced810761cb55faab395bb23b28893c71fdb706f04d5f65",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:cfc7b661a06b7ce423db9cde7e6da22da610b3fed2f653efd8b56a4fb0d97ab7",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:bccbec295a3175b0ac6a8192a4bf2fbefeb5dd2f4815a07e406405ab7b2890bc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 18405,
+        "triangles": 19700,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1423,7 +1430,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1431,17 +1438,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:25b0cf4b0c32a18480e3e3035d9f05606555ec1fcef31f458ef6fb71fc76b234",
+      "hash": "sha256:55bd6c43aef167c1fe2d16b2df6ff5ab114a09993c431597eb9960a8f71e83b7",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:6df3a3880336bf9d22f18170cd775344d62e2a74d5f14358f68791d6c7e50410",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:ec7c04b23d2d29af57716012e0d320b1828594a5b4d883e2b32c22178593f4c7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 29299,
+        "triangles": 31392,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1486,7 +1493,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1494,17 +1501,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b080f482fe829b569c4abce1fa977a09f9d6a65f235c5fe833f30a8faf212a0b",
+      "hash": "sha256:bd4ef068181c099da8965a11d539b0d23fef6999dadb9a7707aa9d8c4f0887c9",
       "state": {
         "assetId": "molen.worldgen.structure.hiroshima_castle",
-        "runtimeHash": "sha256:c490193bb4cfb8340b04803b0b955a4760aad50fc0957fd09492732ff856d9c7",
-        "lodHash": "sha256:7e1db315388755351c32fa98af8b657a27e9c02bc9b3bdd844088a8d8f871f86",
+        "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
+        "lodHash": "sha256:70560f4b8129054c365d2c503a484fd83386dd7f730139a5b79633dafbea644d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 37981,
+        "triangles": 41840,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyn/hiroshima_castle/terrain-review.terrain.json",
@@ -1549,7 +1556,7 @@
           "holes": 0,
           "triangles": 59,
           "shorelineCutouts": true,
-          "bankTriangles": 882
+          "bankTriangles": 1692
         },
         "cameraYaw": 0,
         "reflections": "none"

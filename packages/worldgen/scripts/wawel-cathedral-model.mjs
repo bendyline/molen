@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/u2/u2y/wawel_cathedral/',
@@ -871,10 +872,10 @@ function build(out, d) {
   };
   cathedral(out, d);
 }
-export const buildWawelCathedralSkyline = (out) => build(out, 0);
-export const buildWawelCathedralDistrict = (out) => build(out, 1);
-export const buildWawelCathedralStreet = (out) => build(out, 2);
-export const buildWawelCathedralCloseup = (out) => build(out, 3);
+export const buildWawelCathedralSkyline = layered((out) => build(out, 0));
+export const buildWawelCathedralDistrict = layered((out) => build(out, 1));
+export const buildWawelCathedralStreet = layered((out) => build(out, 2));
+export const buildWawelCathedralCloseup = layered((out) => build(out, 3));
 export const wawelCathedralStudy = {
   id: 'wawel_cathedral',
   key: 'wawel_cathedral',
@@ -884,7 +885,7 @@ export const wawelCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: layered((out) => build(out, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual Wawel cathedral exterior with pale west gable/rose and portico, separate green clock/Sigismund and brick Silver Bells towers, steep nave/transept/choir roofs, dark Vasa/gold Sigismund domed chapels and connected northern treasury/chapterhouse. The existing royal palace remains a separate asset.',

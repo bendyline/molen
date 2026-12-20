@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
-  "sourceHash": "sha256:720d2b24252d60f142d46afdf9ebd1a3bf2cb9fdc4c5346aac3ff3dd0f145709",
-  "runtimeHash": "sha256:bebdc6c810624f74a8550967f80f6cc5782af421ae1544510416531c66a88e81",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+    "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8"
+  },
+  "sourceHash": "sha256:bc759874c1b6019fc0011da5e2272e2643852038010462f58fbb2a8352285a57",
+  "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:032e0fcbae0f50a9f81a11ebb32de0ea8d00f153eca32848c1963db9d3453710",
-      "bytes": 101516,
-      "gzipBytes": 19094,
-      "triangles": 966,
-      "cpuBytes": 100080,
-      "gpuBytes": 100080,
+      "hash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
+      "bytes": 105920,
+      "gzipBytes": 20503,
+      "triangles": 998,
+      "cpuBytes": 104484,
+      "gpuBytes": 104484,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3a6ec64a644d3bc913ad4b22329654c9b805078a45996b8fae822853ad71ad1f",
-      "bytes": 358408,
-      "gzipBytes": 97811,
-      "triangles": 3756,
-      "cpuBytes": 350928,
-      "gpuBytes": 350928,
+      "hash": "sha256:4b59b79c20239b75fd9cc545dd545961c5eb347157fdf258f33c90a61332cade",
+      "bytes": 360164,
+      "gzipBytes": 98428,
+      "triangles": 3772,
+      "cpuBytes": 352684,
+      "gpuBytes": 352684,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:caf44c0856829990c0113066af8b89e5bd9a3168016a6081e855869d397906d4",
-      "bytes": 1172292,
-      "gzipBytes": 350613,
-      "triangles": 11827,
-      "cpuBytes": 1163600,
-      "gpuBytes": 1163600,
+      "hash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
+      "bytes": 1177936,
+      "gzipBytes": 352759,
+      "triangles": 11879,
+      "cpuBytes": 1169244,
+      "gpuBytes": 1169244,
       "errorMeters": 0.16,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:caf44c0856829990c0113066af8b89e5bd9a3168016a6081e855869d397906d4",
-      "bytes": 1172292,
-      "gzipBytes": 350613,
-      "triangles": 11827,
-      "cpuBytes": 1163600,
-      "gpuBytes": 1163600,
+      "hash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
+      "bytes": 1177936,
+      "gzipBytes": 352759,
+      "triangles": 11879,
+      "cpuBytes": 1169244,
+      "gpuBytes": 1169244,
       "errorMeters": 0.05,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ce950c1138cff5b3df51637932c60dfdaab0a745b7ed623a81bea495b1d3e8ca",
+      "hash": "sha256:c24495fed90c530b801c06a2699d80c7770e3dd9db53d87e9d38979b9e730fcf",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -126,20 +143,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a160f88c8ee81a8da72df9ff9cdd47856ff01dd7f9df40a8bce28512cc807ce2",
+      "hash": "sha256:ac0d375eb54e2c79f15bb2f6b37b955b2f69c55e5447d13428aad8531f5b14f4",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -168,20 +196,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d40b3e03e82fb2644dd31776551d553be32a2d259da358be6caab8e4f0659a0c",
+      "hash": "sha256:054d91dcd26c46d88db33820b8cc40e4a778354c88825eb6c2883e2aafa229f7",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -210,20 +249,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:43330ab352c8afeee3030dcd80a4a6a686e4408a7db456245f8ac48dcfa53a69",
+      "hash": "sha256:53a978a9464b24dde21e5d4ceacbdebae2a73ee4df2ea8f7c24b6b66cd7b9bd0",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -252,20 +302,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:eadfe82b808f5ba89fbbf14e9f1d4b1f68438cc5f62494b57df82e18616058b8",
+      "hash": "sha256:bc73ad4e117a114f5e8f06500523b2a1b482b504840a50d88fc2a57e915f0249",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:4b59b79c20239b75fd9cc545dd545961c5eb347157fdf258f33c90a61332cade",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 142574,
+        "triangles": 142590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -294,20 +355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6d7fa11eae0803a12b351e14ec98d49efb7542be3c387fdad09382400df8a6a5",
+      "hash": "sha256:f5636a89a0184f4df266795e5cc827579c5ba10c5f529741a3ba2e675e5f5cfd",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:4b59b79c20239b75fd9cc545dd545961c5eb347157fdf258f33c90a61332cade",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142574,
+        "triangles": 142590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -336,20 +408,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b1fadd79331834b41336d532531d4f7632c6375a1fd13d3f129a77c4c977bec4",
+      "hash": "sha256:1b9529d3f89a61d1ee43b23c91983bb8219c6c179e3124608537635610e622e0",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:4b59b79c20239b75fd9cc545dd545961c5eb347157fdf258f33c90a61332cade",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 142574,
+        "triangles": 142590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -378,20 +461,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ff58d90f2b387ece32ca571a9d71b92a4c4171e22dd5e1fff764a7033f26317a",
+      "hash": "sha256:e90534b18b97f923106b89aa5b1cb01b5c23068ffbbcfbdfa9c812f7d9577ce5",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:4b59b79c20239b75fd9cc545dd545961c5eb347157fdf258f33c90a61332cade",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142574,
+        "triangles": 142590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -420,20 +514,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:377639c45d21679efe173eae3b58a3ed81c6a4b4ccabe0743ceef8cf47723be8",
+      "hash": "sha256:2af04702337b9cd6824adbdc40b692082c45dc8eefcd1ed4c02e52019a50e07f",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139784,
+        "triangles": 139816,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -462,20 +567,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d2f62d97c9b2b16b0973bc4996e43e1d0b3e1ffa94845feb6dabf345392068a8",
+      "hash": "sha256:9ab695de62311bb5858d0364dc409d9dae57888c39beadaecc6969325efc4f31",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139784,
+        "triangles": 139816,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -504,20 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0b4712d72eb6d5adf088190c34c572698041655ddd0074d4c8bb751d654842ee",
+      "hash": "sha256:394e7c01546880b3a2fcdc5963d36b8d5171e94d2218f92954478be5ebe10b8e",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139784,
+        "triangles": 139816,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -546,20 +673,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e1afe7d8351f94d42328df1d1eb71646ebe851dc3bded0fac7c146dafbc113f3",
+      "hash": "sha256:79ab6ce6448a0f0ec34b9cd4533f0fcbfa1e4b0ef0c979e1b16374cff82beb3c",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139784,
+        "triangles": 139816,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -588,20 +726,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1c7d6a4dae88c313e8810067edac05bad0f8e4a8b0f75d99183cdb3749399119",
+      "hash": "sha256:247e2412dcf8171df433b43a040c89562e433f7fb32829da2a8b3658f28617fa",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 134088,
+        "triangles": 134120,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -630,20 +779,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-stone-front-portal-window-pinnacles.png",
-      "hash": "sha256:9a0a652b550d8303f0a00f8ee9ee9a652e756d746c84b3db729e66c6b3201f9b",
+      "hash": "sha256:a76aa4c0a60a3c8ce126a9986bc134f816f79a49c6280613db7098f9fe3dc04f",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -672,20 +832,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-cloister-arches-tracery-and-fountain.png",
-      "hash": "sha256:19dd335829fe5d3db80f62adcf3ac9225edc59ad672378e862e2fdfbac1d99a9",
+      "hash": "sha256:aa1d49bfccadd4520d6bea20f34bca0220f9ff94e65ffca0ca562ba20fa65660",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 150621,
+        "triangles": 150673,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -714,20 +885,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cloister-court-and-surrounding-roofs.png",
-      "hash": "sha256:d8e48d61bc373058ee0889e6a20ff747c4d4d3ff84c013222b5a7562632e4e06",
+      "hash": "sha256:ac8c3ac1627deb9cfee683334752d985fb75c4af197c43bdd834b81163cc9f96",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 150621,
+        "triangles": 150673,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -756,20 +938,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santacruz-skyline.png",
-      "hash": "sha256:519fc58fbda653bcfd67924adb6b5b5ea9e486cd71f19d2e5ffb0abe523c4014",
+      "hash": "sha256:8e928a1b0d688864d728412b2de9074b77533606157ceed649dd74f218a1b727",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139784,
+        "triangles": 139816,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -798,20 +991,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santacruz-district.png",
-      "hash": "sha256:c5da7938833015122e7faff4460c45d7e57e7bd75cf6eb9d5069f5760e56ccea",
+      "hash": "sha256:8d660bcdc22f268fee89b5ea84d94387ba8224b8f6bf8debd44316ab2c1a2d68",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:4b59b79c20239b75fd9cc545dd545961c5eb347157fdf258f33c90a61332cade",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142574,
+        "triangles": 142590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -840,20 +1044,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santacruz-street.png",
-      "hash": "sha256:25ed7809c5deb8a9dcfcd32f27cdab0037a031613071101ce7243ddf84734bf2",
+      "hash": "sha256:37f23d12554695f7cf3ec55bebe9925cee61f4f7b50ada227d2388038a663100",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -882,20 +1097,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santacruz-closeup.png",
-      "hash": "sha256:7ab1bd15008e019e4e9b214b5d9a163fcc8cfa821ec593a7a17889b1becdc89a",
+      "hash": "sha256:78128850d318cc17e6393b75b66c0ba7c30d73b43f2895118a5bd36bcc94ac92",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -924,20 +1150,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ff07ab1ca87b7291a8428be2fd14d2fa3d31b64804eb003bb01b6cce203e26ec",
+      "hash": "sha256:821ab5d4ac2c6cddaf24ae4afaae6fa0c22dee35dfb7b3b4d12518d3b5c2fe23",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:9684250296ff9b0f6a53317e58e297f0ce2571fa3f084f2532792e4f02f00e27",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139784,
+        "triangles": 139816,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -966,20 +1203,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6d7fa11eae0803a12b351e14ec98d49efb7542be3c387fdad09382400df8a6a5",
+      "hash": "sha256:f5636a89a0184f4df266795e5cc827579c5ba10c5f529741a3ba2e675e5f5cfd",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:4b59b79c20239b75fd9cc545dd545961c5eb347157fdf258f33c90a61332cade",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 142574,
+        "triangles": 142590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -1008,20 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ba4946716e38d692ffe59e051cdb6aabe6412752bbc4a0ad017b67855dbdda77",
+      "hash": "sha256:2a5101755434220318e464e8c2861ea0a3658761dceed9b042ad9365ff0859eb",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -1050,20 +1309,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:70a289000a8aba0f10b9e9e1bf0084f289fef3cda819f601c8ddcf6f8b16430f",
+      "hash": "sha256:1b6f957bbd27da9ff734ec3b0aeabfe930df149a6356ac02cd01b2b9ad7da5cb",
       "state": {
+        "assetId": "molen.worldgen.structure.monastery_of_santa_cruz",
+        "runtimeHash": "sha256:237d43ab7357af1721bae8a857b890c05c13854e512d13061b54bd7f04a095f8",
+        "lodHash": "sha256:31275219e6913f5cd46fb1e539e90e3d43cbbf13f2883a335c4b8239df5a12cc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150645,
+        "triangles": 150697,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez4/monastery_of_santa_cruz/terrain-review.terrain.json",
@@ -1092,8 +1362,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          26.0376,
+          15.1115,
+          -26.712
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

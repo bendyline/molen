@@ -7,6 +7,7 @@ import {
   beam as solidBeam,
   torus,
 } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   clockwise,
   face,
@@ -504,8 +505,8 @@ function build(out, level) {
         : out;
   build23Marina(target, map, cfg);
 }
-export const buildMarinaReviewedMaster = (out) => build(out, 'closeup');
-export const buildMarinaSkyline = (out) => build(out, 'skyline');
-export const buildMarinaDistrict = (out) => build(out, 'district');
-export const buildMarinaStreet = (out) => build(out, 'street');
-export const buildMarinaCloseup = (out) => build(out, 'closeup');
+export const buildMarinaReviewedMaster = layered((out) => build(out, 'closeup'));
+export const buildMarinaSkyline = layered((out) => build(out, 'skyline'));
+export const buildMarinaDistrict = layered((out) => build(out, 'district'));
+export const buildMarinaStreet = layered((out) => build(out, 'street'));
+export const buildMarinaCloseup = layered((out) => build(out, 'closeup'));

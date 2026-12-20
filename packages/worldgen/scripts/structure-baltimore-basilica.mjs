@@ -3,7 +3,11 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof', 'trim'];
 
 const dir = new URL(
     '../../../content/worldgen/source/places/dq/dqc/baltimore_basilica/',
@@ -665,13 +669,25 @@ function build(o, _f, d = 3) {
   for (const x of [-A.towerX, A.towerX]) belfry(o, x, A.towerZ, d);
   dome(o, d);
 }
-export const baltimoreBasilicaSkyline = outward((o, f) => build(o, f, 0), {
-    grade: -4,
-    maxTriangles: 1000,
-  }),
-  baltimoreBasilicaDistrict = outward((o, f) => build(o, f, 1), { grade: -4, maxTriangles: 4000 }),
-  baltimoreBasilicaStreet = outward((o, f) => build(o, f, 2), { grade: -4, maxTriangles: 16000 }),
-  baltimoreBasilicaCloseup = outward((o, f) => build(o, f, 3), { grade: -4 });
+export const baltimoreBasilicaSkyline = layered(
+    outward((o, f) => build(o, f, 0), {
+      grade: -4,
+      maxTriangles: 1000,
+    }),
+    { over: LAYERS },
+  ),
+  baltimoreBasilicaDistrict = layered(
+    outward((o, f) => build(o, f, 1), { grade: -4, maxTriangles: 4000 }),
+    { over: LAYERS },
+  ),
+  baltimoreBasilicaStreet = layered(
+    outward((o, f) => build(o, f, 2), { grade: -4, maxTriangles: 16000 }),
+    { over: LAYERS },
+  ),
+  baltimoreBasilicaCloseup = layered(
+    outward((o, f) => build(o, f, 3), { grade: -4 }),
+    { over: LAYERS },
+  );
 export const baltimoreBasilicaModel = {
   id: 'baltimore_basilica',
   key: 'baltimore_basilica',
@@ -680,7 +696,7 @@ export const baltimoreBasilicaModel = {
   title: 'Baltimore Basilica',
   category: 'religious-building',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build: outward(build, { grade: -4 }),
+  build: layered(outward(build, { grade: -4 }), { over: LAYERS }),
   surfaces,
   brief: p.authoringDirection,
   camera: [94, 67, 115],

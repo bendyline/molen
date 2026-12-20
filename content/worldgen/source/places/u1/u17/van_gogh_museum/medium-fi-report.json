@@ -4,38 +4,47 @@
   "assetId": "molen.worldgen.structure.van_gogh_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.van_gogh_museum",
-    "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219"
+    "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706"
   },
-  "sourceHash": "sha256:a501c74f81e51b4c3a0fb783b4a452b0dddf7cc8e7b87085ca5c62617b67f432",
-  "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:d2f68f85529196ae76633d2fab3f49899b44579146bf2ab3b178a5a16ff4d838",
+  "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+      "hash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
       "bytes": 63464,
-      "gzipBytes": 16135,
+      "gzipBytes": 16234,
       "triangles": 828,
       "cpuBytes": 62028,
       "gpuBytes": 62028,
@@ -45,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:889f0c56f46e8355a5005179d5076534e5eb272ce083cc1342ac30205b52d29b",
-      "bytes": 168028,
-      "gzipBytes": 46824,
-      "triangles": 2044,
-      "cpuBytes": 160552,
-      "gpuBytes": 160552,
+      "hash": "sha256:cd77dfdacce795d1e80cb2649dfb8ade47958fc4414b512ac60e06ebc704f04a",
+      "bytes": 168256,
+      "gzipBytes": 47015,
+      "triangles": 2046,
+      "cpuBytes": 160780,
+      "gpuBytes": 160780,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
-      "bytes": 214040,
-      "gzipBytes": 58040,
-      "triangles": 2554,
-      "cpuBytes": 206560,
-      "gpuBytes": 206560,
+      "hash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
+      "bytes": 214268,
+      "gzipBytes": 58182,
+      "triangles": 2556,
+      "cpuBytes": 206788,
+      "gpuBytes": 206788,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
-      "bytes": 214040,
-      "gzipBytes": 58040,
-      "triangles": 2554,
-      "cpuBytes": 206560,
-      "gpuBytes": 206560,
+      "hash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
+      "bytes": 214268,
+      "gzipBytes": 58182,
+      "triangles": 2556,
+      "cpuBytes": 206788,
+      "gpuBytes": 206788,
       "errorMeters": 0.05,
       "drawCalls": 6
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4ec609df8be7b9e716782b694ae7e5e2016b3c6aa9a0642fe8725d8d19a0df84",
+      "hash": "sha256:47e287bbe410b1f56885c08b7c1c10231c13f216d0010442d09b366500446128",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -132,14 +141,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -149,17 +166,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8a2d7b13e5131b014495a192ab8ce4f820634714bad12d9eac7208a87d3e2898",
+      "hash": "sha256:5577948e4dcb40be8b54edb9e6111d6169344f755356b8a5fd39704eba4dc660",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -186,14 +203,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -203,17 +228,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8a9ba38e32208855a9dffdd0e36d200bb5c7d4ac042f95dbfa6e0cacb8e269fa",
+      "hash": "sha256:fd4bb6b37267d9ea2ed1c271f26c2f4eaad64ba5c81fc161e7dc16eaba16d7d9",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -240,14 +265,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -257,17 +290,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:62e1f6c7e3c019e630d3f1895f686f647793dfcbecc045cc8e345e77af39f70c",
+      "hash": "sha256:ef0c8db1aaabed3af4384624dc900c5690e7f3b785df228839c4a379709329b1",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -294,14 +327,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -311,17 +352,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:be39dd7337e5a487e274331f461fa79280f712e0a0fd7680615d516526e0265b",
+      "hash": "sha256:b77d44b7f0aeed1b2273cd9579d43e66712015f97d5468ad501e8ab95b067867",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:889f0c56f46e8355a5005179d5076534e5eb272ce083cc1342ac30205b52d29b",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:cd77dfdacce795d1e80cb2649dfb8ade47958fc4414b512ac60e06ebc704f04a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140009,
+        "triangles": 139686,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -348,14 +389,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -365,17 +414,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5ac70ef79d34a582bc94a2fd5d916c4a59bb920d472680dda82bd826b648a36c",
+      "hash": "sha256:2566a83bd5ee2c6c225c177faf049b68b72c7ff3f2f5062d127d7bc82686d04d",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:889f0c56f46e8355a5005179d5076534e5eb272ce083cc1342ac30205b52d29b",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:cd77dfdacce795d1e80cb2649dfb8ade47958fc4414b512ac60e06ebc704f04a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140009,
+        "triangles": 139686,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -402,14 +451,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -419,17 +476,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:44097e96cf5c9b30678c5a280ebaa3fd3e3d49fddd784103346fb0a5c0251a91",
+      "hash": "sha256:bb40120635556a0d353f749c9ebd5d36047cdceba64fe56134486923da497a65",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:889f0c56f46e8355a5005179d5076534e5eb272ce083cc1342ac30205b52d29b",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:cd77dfdacce795d1e80cb2649dfb8ade47958fc4414b512ac60e06ebc704f04a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140009,
+        "triangles": 139686,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -456,14 +513,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -473,17 +538,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:61c2551505c4566fe4b584628605013d9fecdb4570336c995b98fc013b318a73",
+      "hash": "sha256:00718179a425333395c9245f055750264496cbfc379500aad826a979d80287ee",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:889f0c56f46e8355a5005179d5076534e5eb272ce083cc1342ac30205b52d29b",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:cd77dfdacce795d1e80cb2649dfb8ade47958fc4414b512ac60e06ebc704f04a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140009,
+        "triangles": 139686,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -510,14 +575,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -527,17 +600,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c78f3ae0a823842469b52326ca0b245342563bbc76e77d3a923e89b21f0c4bc7",
+      "hash": "sha256:4c0a5ccd689120d91066e342a4bcf6bc3060b4d3095028e705da46ce79b155ed",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 138793,
+        "triangles": 138468,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -564,14 +637,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -581,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2ef94bc53208451b9140d12324e81274e3ea11217d03ecb2187c1ccd987508a8",
+      "hash": "sha256:223b93f2a858b0cecf963d81f91a1b9c65e456b8cfaf195a27fbecb331e46af3",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138793,
+        "triangles": 138468,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -618,14 +699,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -635,17 +724,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2a406f0a8f7194236a6d7d23a0772d8e92460cb59ab87deacbbd810b42690e43",
+      "hash": "sha256:94620e30d56c5a98fc029763bc0e990b77a06218aac6af7f0e5cc3d4259262e4",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 138793,
+        "triangles": 138468,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -672,14 +761,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -689,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:be47eefe02323c15c6bce18920774f3a459a72055696ac3f77095260c77e28da",
+      "hash": "sha256:76739c6337e38d5496c17d458f3f64bc037e8be1387d65cbafcdd6ea59322d4f",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138793,
+        "triangles": 138468,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -726,14 +823,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -743,17 +848,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0ed6286685fab86699336225ac32775a756bbf7393ed7b875ca36f839d0f67a9",
+      "hash": "sha256:aa8fe4997d9db0d9381e4a2d102b3bc9b1d221658e6d297939edc2ff35443474",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 133097,
+        "triangles": 132772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -780,14 +885,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -797,17 +910,17 @@
     },
     {
       "path": "medium-fi/museumplein-stepped-main-block-and-curved-wing.png",
-      "hash": "sha256:6948f12496e6ace5fd9ada8ee4aba40e25b9bda35fbbb9b236940fdbb831fa14",
+      "hash": "sha256:c893c2cdf053e10360ffd740964edc6149215ef4fdd829ee0d6e9a8a95058f72",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -834,14 +947,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -851,17 +972,17 @@
     },
     {
       "path": "medium-fi/street-brick-front-frosted-atrium-and-canopy.png",
-      "hash": "sha256:dceccc4535f30b19b781fe42ab93894b327fee09dfba6cbc7a9c13912a139331",
+      "hash": "sha256:761875ffaaa5025fab585f053f725fa90164314e1c5a4bea5240eee06ae4a2ad",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -888,14 +1009,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -905,17 +1034,17 @@
     },
     {
       "path": "medium-fi/glazed-curved-entrance-roof-and-recess.png",
-      "hash": "sha256:195b24afdabd94fd21e7194e8a56ec7a8b0f2d1d16cc4327ebb2746c1110fa3b",
+      "hash": "sha256:01c244d9f0426a928ef71e0a10b8252ecfab7ba098defd42bc983f4dd5a5d184",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -942,14 +1071,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -959,17 +1096,17 @@
     },
     {
       "path": "medium-fi/vangogh-skyline.png",
-      "hash": "sha256:e7de9a7f1029736ef08a30ad9d42b9805b5a4d8c3fdbb61aa156b36615f12da1",
+      "hash": "sha256:8be8e7ffd8fd418061069684941c75709660d2a08aab7f6a87d2833756be5d43",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138793,
+        "triangles": 138468,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -996,14 +1133,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1013,17 +1158,17 @@
     },
     {
       "path": "medium-fi/vangogh-district.png",
-      "hash": "sha256:c621cae6d2559dd377e3d93eb8c3e9b58e54a6322752ba68922ca2e625334fd6",
+      "hash": "sha256:b2f3d1a95fa6e48c90bf302c4438f5294851605dfee74fc4266c4420e9652455",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:889f0c56f46e8355a5005179d5076534e5eb272ce083cc1342ac30205b52d29b",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:cd77dfdacce795d1e80cb2649dfb8ade47958fc4414b512ac60e06ebc704f04a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140009,
+        "triangles": 139686,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -1050,14 +1195,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1067,17 +1220,17 @@
     },
     {
       "path": "medium-fi/vangogh-street.png",
-      "hash": "sha256:e74d30b7789a61db52af242774c5a6a6cd0445394b11367668efcb318a049802",
+      "hash": "sha256:db3fe453d86776f31d0b7743cbb49bf4588666df3c29f2b86bf4cf903a550eb9",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -1104,14 +1257,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1121,17 +1282,17 @@
     },
     {
       "path": "medium-fi/vangogh-closeup.png",
-      "hash": "sha256:08f349eff660897297902fd3471f7fd13c9127d5e877a5243f46ed72b8f0f9d7",
+      "hash": "sha256:8666ec55e040d22a15473da56388ea8aa4ac432a20145d34a48a379910af75e1",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -1158,14 +1319,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1175,17 +1344,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6e1c31ebf9b45ff111e0a72dde7900812edf8eeaed48507670227acd1691b004",
+      "hash": "sha256:ea1f238439a8ef8b7f595a7d141b6bfffc2829524f594f96e774ade70c8a391f",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:784948fbcd43f295baf6a3704776a4555ed106ffe4dd8377eef275153052ff37",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:3de6c9b4c67acb7c0f4369e47c4b9514fc716756d7be3678deb7d466d09570a6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138793,
+        "triangles": 138468,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -1212,14 +1381,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1229,17 +1406,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5ac70ef79d34a582bc94a2fd5d916c4a59bb920d472680dda82bd826b648a36c",
+      "hash": "sha256:2566a83bd5ee2c6c225c177faf049b68b72c7ff3f2f5062d127d7bc82686d04d",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:889f0c56f46e8355a5005179d5076534e5eb272ce083cc1342ac30205b52d29b",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:cd77dfdacce795d1e80cb2649dfb8ade47958fc4414b512ac60e06ebc704f04a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140009,
+        "triangles": 139686,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -1266,14 +1443,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1283,17 +1468,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c694a91db29b4061ff1578b5cdc57a912cca20b7eeeed3a954e3a2d29279d0af",
+      "hash": "sha256:cd016f5a25c5c2696f198503563f3202269cc423f625376c0b0a760bb9b4443a",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -1320,14 +1505,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1337,17 +1530,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:226ef4728c73ea885820c21565146c5260a741cea1207dd67c888cc2de93a201",
+      "hash": "sha256:c0e55cf7bd0096e30bf2f545301b00122bbd3ec3ef8a886262eeb1bfa8e822c3",
       "state": {
         "assetId": "molen.worldgen.structure.van_gogh_museum",
-        "runtimeHash": "sha256:d91be38bb13518d908cba1c10259ada52db45bee6e872925421f9bb491840219",
-        "lodHash": "sha256:03403bccc58b539ce1087ef7f13d5662a57dd85de79f25108e1139d2f1b30997",
+        "runtimeHash": "sha256:de4190875c8119cdef9b4adddc63bc6ec9c4e4b8a9e7c58101e85e46243d1706",
+        "lodHash": "sha256:4a7a4f289ec0a68bee4f3c4e753a8d299a777729843268c96015580aba55e1c1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140519,
+        "triangles": 140196,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/van_gogh_museum/terrain-review.terrain.json",
@@ -1374,14 +1567,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          2.4246,
+          9.6802,
+          14.6567
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 23,
-          "outlines": 1,
+          "points": 101,
+          "outlines": 2,
           "surfaces": 1,
           "coverage": {
-            "probes": 8,
+            "probes": 17,
             "covered": 0
           },
           "active": true,

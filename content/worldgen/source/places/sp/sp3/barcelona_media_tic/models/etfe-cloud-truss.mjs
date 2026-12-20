@@ -4,6 +4,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'concrete_plain', slot: 'wall', roughness: 0.84, metallic: 0 },
@@ -173,6 +174,6 @@ function asset(out, tier) {
   diaphragm(out, tier);
   cushions(out, tier);
 }
-export const buildMaster = (out) => asset(out, 'master');
-export const buildDistrict = (out) => asset(out, 'district');
-export const buildSkyline = (out) => asset(out, 'skyline');
+export const buildMaster = layered((out) => asset(out, 'master'));
+export const buildDistrict = layered((out) => asset(out, 'district'));
+export const buildSkyline = layered((out) => asset(out, 'skyline'));

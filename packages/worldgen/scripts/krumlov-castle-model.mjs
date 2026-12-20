@@ -200,7 +200,48 @@ function clip(r, axis, value, positive = true) {
   }
   return out;
 }
-function roof(face, r, holes, eave, profile, axis, slot) {
+/** Walls carried up from the eaves to the roof, wherever its slopes meet the plan's edge above them. */
+function gables(face, r, eave, profile, axis, inward = false) {
+  const across = (p) => p[0] * axis[0] + p[1] * axis[1];
+  const height = (u) => {
+    for (let j = 1; j < profile.length; j++) {
+      const [a, ya] = profile[j - 1],
+        [b, yb] = profile[j];
+      if (u > b) continue;
+      return Number.isFinite(a) && Number.isFinite(b) ? ya + ((yb - ya) * (u - a)) / (b - a) : 0;
+    }
+    return 0;
+  };
+  const turn = r.reduce((n, a, i) => {
+    const b = r[(i + 1) % r.length];
+    return n + a[0] * b[1] - b[0] * a[1];
+  }, 0);
+  const sign = Math.sign(turn) * (inward ? -1 : 1);
+  for (let i = 0; i < r.length; i++) {
+    const p = r[i],
+      q = r[(i + 1) % r.length],
+      u = across(p),
+      v = across(q);
+    const ticks = profile.map(([x]) => (x - u) / (v - u)).filter((t) => t > 1e-4 && t < 1 - 1e-4);
+    ticks.push(0, 1);
+    ticks.sort((a, b) => a - b);
+    for (let j = 1; j < ticks.length; j++) {
+      const [s, e] = [ticks[j - 1], ticks[j]],
+        [hs, he] = [s, e].map((t) => height(u + (v - u) * t));
+      if (Math.max(hs, he) < 0.02) continue;
+      const [a, b] = [lerp(p, q, s), lerp(p, q, e)];
+      face(
+        'plaster',
+        [at(a, eave), at(b, eave), at(b, eave + he), at(a, eave + hs)],
+        [(q[1] - p[1]) * sign, 0, (p[0] - q[0]) * sign],
+      );
+    }
+  }
+}
+/** `closed`: the walls carried up to this roof, 'all', only those 'outside', or 'none'. */
+function roof(face, r, holes, eave, profile, axis, slot, closed = 'all') {
+  if (closed !== 'none') gables(face, r, eave, profile, axis);
+  if (closed === 'all') for (const h of holes) gables(face, h, eave, profile, axis, true);
   for (const t of triangles(r, holes))
     for (let j = 1; j < profile.length; j++) {
       let p = t;
@@ -219,7 +260,7 @@ function roof(face, r, holes, eave, profile, axis, slot) {
       cap(face, p, y, slot);
     }
 }
-function pitched(face, r, holes, eave, rise, slot) {
+function pitched(face, r, holes, eave, rise, slot, closed = 'all') {
   let longest = 0,
     axis = [1, 0];
   for (let i = 0; i < r.length; i++) {
@@ -251,6 +292,7 @@ function pitched(face, r, holes, eave, rise, slot) {
     ],
     axis,
     slot,
+    closed,
   );
 }
 function band(face, a, b, w, y, slot, depth = 0) {
@@ -382,6 +424,7 @@ function range(face, d, f) {
       ],
       [0, 1],
       slot,
+      d > 0 ? 'all' : 'outside', // The far levels have no triangles left for courts and small ranges.
     );
   else if (f.role === 'theatre') {
     const west = clip(r, [1, 0], -178, false),
@@ -418,7 +461,8 @@ function range(face, d, f) {
         [0, 1],
         slot,
       );
-  } else pitched(face, r, holes, eave, rise, slot);
+  } else
+    pitched(face, r, holes, eave, rise, slot, d > 1 || (d === 1 && area(r) > 500) ? 'all' : 'none');
   facade(
     face,
     d,

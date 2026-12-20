@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 
 const root = '../../../content/worldgen/source/places/u1/u10/dover_castle/';
 const read = (name) => JSON.parse(readFileSync(new URL(root + name, import.meta.url)));
@@ -819,8 +820,8 @@ function reviewed(o, d) {
     d,
   );
 }
-export const buildDoverReviewedMaster = (o) => reviewed(o, 3);
-export const buildDoverReviewedSkyline = (o) => reviewed(o, 0);
-export const buildDoverReviewedDistrict = (o) => reviewed(o, 1);
-export const buildDoverReviewedStreet = (o) => reviewed(o, 2);
-export const buildDoverReviewedCloseup = (o) => reviewed(o, 3);
+export const buildDoverReviewedMaster = layered((o) => reviewed(o, 3));
+export const buildDoverReviewedSkyline = layered((o) => reviewed(o, 0));
+export const buildDoverReviewedDistrict = layered((o) => reviewed(o, 1));
+export const buildDoverReviewedStreet = layered((o) => reviewed(o, 2));
+export const buildDoverReviewedCloseup = layered((o) => reviewed(o, 3));

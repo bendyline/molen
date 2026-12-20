@@ -10,6 +10,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from '../site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['seats'];
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -1027,8 +1031,8 @@ function build(out, level) {
   stage(out, level);
 }
 
-export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
-export const buildStreet = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
-export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
+export const buildSkyline = layered(outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 }), { over: LAYERS });
+export const buildDistrict = layered(outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 }), { over: LAYERS });
+export const buildStreet = layered(outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 }), { over: LAYERS });
+export const buildCloseup = layered(outward((out) => build(out, 3), { grade: -2 }), { over: LAYERS });
 export const buildMaster = buildCloseup;

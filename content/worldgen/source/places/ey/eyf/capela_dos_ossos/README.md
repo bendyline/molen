@@ -17,7 +17,7 @@ Specific Capela dos Ossos interior and connected São Francisco exterior envelop
 
 ## Model and axes
 
-54,368 triangles; 163,104 vertices; 8 material groups; 6,528,992 bytes. Native bounds: -56.568, -2.622, -48.606 to 13.904, 25.428, 39.871. Source hash: `sha256:d618ff81f2b2bf282bd2b515b04fc766677f04b7920693946e6c3375bdec84c8`.
+54,384 triangles; 163,152 vertices; 8 material groups; 6,530,912 bytes. Native bounds: -56.568, -2.652, -48.606 to 13.904, 25.428, 39.871. Source hash: `sha256:e23abc97f300900a5a58b5713fa520f44a13bc21a0c6e44411c5123b6ef47313`.
 
 {"x":"east","y":"up","z":"south"}
 

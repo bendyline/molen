@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
-  "sourceHash": "sha256:bb7c4f7ed8ec06625e97afc5ac726e62ad75d593f2837c5d3654023a09287b09",
-  "runtimeHash": "sha256:c6a2c31bf0b68c1321c885936b84d0e53cffaf1be86eabc1c21b50f867984f2f",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+    "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66"
+  },
+  "sourceHash": "sha256:54019174b11a01c479c8c05da6e1389ff4e847b95514135debdee523efb2e18d",
+  "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:12c2079f8ffe9fe0658737eed34d7e4fdc6be609146a333c5d921324995e314c",
-      "bytes": 77384,
-      "gzipBytes": 14529,
-      "triangles": 826,
-      "cpuBytes": 75948,
-      "gpuBytes": 75948,
+      "hash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
+      "bytes": 83228,
+      "gzipBytes": 15406,
+      "triangles": 882,
+      "cpuBytes": 81792,
+      "gpuBytes": 81792,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b4fe2b46c33e40dc84a0e910f53dccc6eae51cfdbaaba8f1a66879251fab9d6d",
-      "bytes": 194468,
-      "gzipBytes": 50830,
-      "triangles": 2080,
-      "cpuBytes": 185860,
-      "gpuBytes": 185860,
+      "hash": "sha256:9f7a661e76bf3992c1d66ad8c5eb2e2544f306c0483c0294711eec307bce5195",
+      "bytes": 206272,
+      "gzipBytes": 53464,
+      "triangles": 2211,
+      "cpuBytes": 197660,
+      "gpuBytes": 197660,
       "errorMeters": 1.1,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e17e9d74a456ce9652bb1cedb3a48e3d9c162d9792029c7f9907a1cab1115c2e",
-      "bytes": 552512,
-      "gzipBytes": 158391,
-      "triangles": 5720,
-      "cpuBytes": 543868,
-      "gpuBytes": 543868,
+      "hash": "sha256:8ad9d76c6f02d1796ad3baca5f1ed2ef58614b4ccd017d3db996eaf6e44de4d2",
+      "bytes": 620200,
+      "gzipBytes": 173891,
+      "triangles": 6411,
+      "cpuBytes": 611556,
+      "gpuBytes": 611556,
       "errorMeters": 0.45,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:457c381bc43e936e9e8177c750985e4d68c057a08c947f3b7ca3d2f5042527b3",
-      "bytes": 694028,
-      "gzipBytes": 201297,
-      "triangles": 7118,
-      "cpuBytes": 685384,
-      "gpuBytes": 685384,
+      "hash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
+      "bytes": 775208,
+      "gzipBytes": 220638,
+      "triangles": 7916,
+      "cpuBytes": 766564,
+      "gpuBytes": 766564,
       "errorMeters": 0.22,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:368d9c325c6ddee677fb6e5c3b0c99211d486c6032a5088fa7bd7553105aa436",
+      "hash": "sha256:415e94d04224180f19c29a0f732e2adb3f5de304bfe4d7065ff413864c1e1ecb",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -126,20 +143,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:27d4a0a6394d31367fb44f03389246a8c31ab423fe0f3989bb486b23363bcd34",
+      "hash": "sha256:87c56c2917a511460ec4767eca48afcfb3b9d719c99486165d4faae8d42bbdb8",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -168,20 +207,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:854032e56180c172bb78c287169f4cb7ee67f2854550aaeb9d7bf633c40e8ff5",
+      "hash": "sha256:e59be1d6614efc84633453dd08b9c943104958dca746968c5866d45ce15a78a5",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -210,20 +271,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:65151733d33d1e900d609e67c11fb8addaeba4441bc91df8a23c5c771f75993d",
+      "hash": "sha256:04044fdf8841bb515b46982c76e1b5e57884839725d060bad5996cdf50536188",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -252,20 +335,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7a6ddeaeb673e7af9708ac6b64d6682d3dddd3e53f90f07bfc4a3c87cddc1cf7",
+      "hash": "sha256:096381608b1b84447f49c00121f8d4fb8165fbffbf83a032a1a6e2ee7e401d74",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:9f7a661e76bf3992c1d66ad8c5eb2e2544f306c0483c0294711eec307bce5195",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 28578,
+        "triangles": 28547,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -294,20 +399,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9251119736be2d31dd60ea1796eac2f501c9cc02b0799f2c57e70d215e5eeb45",
+      "hash": "sha256:307173e64579b6ee7dc9b7320d740761ef80120a4637c2f07073bbd396d02003",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:9f7a661e76bf3992c1d66ad8c5eb2e2544f306c0483c0294711eec307bce5195",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28578,
+        "triangles": 28547,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -336,20 +463,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c12f7648a132b91a831b418d1b7ff78559f56ca0aacc2ec1fe8647bebb0c6034",
+      "hash": "sha256:3246212bf0b3d1545132ae2268889f3ed0febe0de680b55613eafc24c35c1238",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:9f7a661e76bf3992c1d66ad8c5eb2e2544f306c0483c0294711eec307bce5195",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 28578,
+        "triangles": 28547,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -378,20 +527,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c5f5189a510915d6b79764304b77e625c90f8a8b0c7f7ae5c103dd308823612d",
+      "hash": "sha256:de9d502defc4bc68cb81b02dcf689fc37925c40495a272a339c96f33990fd874",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:9f7a661e76bf3992c1d66ad8c5eb2e2544f306c0483c0294711eec307bce5195",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28578,
+        "triangles": 28547,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -420,20 +591,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:df641523df1f50602d7a8d422186001cd61df0d9ff6403b35b368bd02116ee47",
+      "hash": "sha256:329185c6a6960f46fcd545ec4fc6e155ce363ec36ed28d495c9443ec91c06604",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27324,
+        "triangles": 27218,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -462,20 +655,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:75b48947c8f99f757ff0c44c20fc8d41944bac8c1b40443834fecfa8630a080c",
+      "hash": "sha256:b312f6d95313dfdbaa3e1b86d2a51f1ee3f339609e26977851d207ca67655bab",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27324,
+        "triangles": 27218,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -504,20 +719,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:209062a89ef365875efba4f24b4936f21614e59569d74e96cd4a079ab811cc40",
+      "hash": "sha256:d6d2c2a413bcd6fd1bf563abbcec4744e9dfba97c6b511e8ae43d2ef6979bd79",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27324,
+        "triangles": 27218,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -546,20 +783,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6ed0ff6795ad9e83913ef051c5f728d28ea873e21928e6687799baf7ab3f3518",
+      "hash": "sha256:80f749b08fcf65eddd4c22b331baf4fd135d44ec198f4b1409312520d049e702",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27324,
+        "triangles": 27218,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -588,20 +847,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a112c277203d0db0c323eca102cf5dbe701d4df3304eb0d22ea56bfd659e179d",
+      "hash": "sha256:ec9af2d55a4c98d3d69f977e2514a01d129abf48e0f71184ae3d0b1ceb9525da",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21628,
+        "triangles": 21522,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -630,20 +911,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/five-bay-open-porch.png",
-      "hash": "sha256:0f01493f2e3fcae15cce5b6064ccdd8e654750f14f6c2af82ed421bf06a1e307",
+      "hash": "sha256:fa2047104a13dbb31c7ba5d0c0829bf0cb3ef05fb57c78c05057bd96c6bddf09",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -672,20 +975,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/coarse-original-portal.png",
-      "hash": "sha256:60a3317a78c58355a9de3f81092d38b4fc341c006ccc640f9545e1950840dcf5",
+      "hash": "sha256:d86fb03ba0007993c45f1754e35c964bcc93c5a35bf61fbf6fa11f0a214048ac",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -714,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/central-side-and-rear-domes.png",
-      "hash": "sha256:b916111ab94ba99f29763373636c7970a3c0089a3df675fafc78a762a1dc7de9",
+      "hash": "sha256:8d32f03ffe820f4dfe820bb2cff6fe118611ff120d4006bb1369fa8f16d15b4c",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -756,20 +1103,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/stone-minaret-and-open-balcony.png",
-      "hash": "sha256:004bcebffd6882a213f4d71771c3d75f08e4b8120c9919c9ed72d6b7432c88d9",
+      "hash": "sha256:4eb5117a7b25f33dfef388fc39a05fc039fe6f81a4d5e445c74f1c349a5e7988",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -798,20 +1167,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gray-cone-and-finial.png",
-      "hash": "sha256:e218343b07a59a927902f61a8966af0f22cf40b66f2b76526507af1f2be55f89",
+      "hash": "sha256:a1ab24b478a5990749309e42198998eaa16f161cd85c95b27e369dfa54355353",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33563,
+        "triangles": 34199,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -840,20 +1231,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/retained-stepped-envelope.png",
-      "hash": "sha256:488851fe89871ebe0e4410d0db6acb4c0282dd071e06ba6d9268ce6d7bb08f7a",
+      "hash": "sha256:c357c7e3d6ead900c21a8aa22e6591e2a6db9238a4dbe1eab69c2cc364448076",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -882,20 +1295,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-gazi-skyline.png",
-      "hash": "sha256:e589a20ba0c904ba0f2739a1dd89f55a387be12ecac44de2534fb3062062fcb5",
+      "hash": "sha256:335ce14e2e76a4af9014502c5abde8d784baf7d9a478558c108f8921132335fb",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27324,
+        "triangles": 27218,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -924,20 +1359,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-gazi-district.png",
-      "hash": "sha256:48743d3178d7ec82f0adc98c5845308fde6248a1a0b1e50a67c98487aa6f3a7d",
+      "hash": "sha256:9963f740c2172c8be738b3b716fe0d8548efe9323e1283e86427a51728f08c31",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:9f7a661e76bf3992c1d66ad8c5eb2e2544f306c0483c0294711eec307bce5195",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28578,
+        "triangles": 28547,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -966,20 +1423,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-gazi-street.png",
-      "hash": "sha256:1bfe27b4af130b52eb85269fbab01f285fefa78928ef08471d87f552cdead093",
+      "hash": "sha256:478b7f1412408aacc79149c60293f562e63fd033e5745752e5bf67e28e9d03ea",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:8ad9d76c6f02d1796ad3baca5f1ed2ef58614b4ccd017d3db996eaf6e44de4d2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32218,
+        "triangles": 32747,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -1008,20 +1487,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-gazi-closeup.png",
-      "hash": "sha256:b82e4dd7ae1de40ca8da75346451ad02fdc6b95a408ddaeafcf18e22cb863c0d",
+      "hash": "sha256:0b6e06bf0782414fc2149f36b15b5fc578d453f81a43f66aa75fc5d4c5d9df94",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -1050,20 +1551,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:78a974c2c9c8d024e0a88d979d4e07503da3f62ac2ebd0f8a86854794b3c4d2f",
+      "hash": "sha256:68f08b42f55a5f405937efb5f161c67a701c0fb2b263f454643d769487e55d04",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:f0f90f492bb1a1c63b27ff27e0431e106201d00341192b0d8591cc264bc49157",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27324,
+        "triangles": 27218,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -1092,20 +1615,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9251119736be2d31dd60ea1796eac2f501c9cc02b0799f2c57e70d215e5eeb45",
+      "hash": "sha256:307173e64579b6ee7dc9b7320d740761ef80120a4637c2f07073bbd396d02003",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:9f7a661e76bf3992c1d66ad8c5eb2e2544f306c0483c0294711eec307bce5195",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28578,
+        "triangles": 28547,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -1134,20 +1679,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:257c9e5cdffa0a8d3404bedd9e57860defb7e0e0952016353a58e6a8e75ce532",
+      "hash": "sha256:e55fb8591cb45c0478c5c18b4d261c0c663341f867315dad22570683ff2f65e9",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:8ad9d76c6f02d1796ad3baca5f1ed2ef58614b4ccd017d3db996eaf6e44de4d2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 32218,
+        "triangles": 32747,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -1176,20 +1743,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3ca9fb1217f2c600ad2de9a4b81cf21b79f33321971dbf9b5a564c87df10f593",
+      "hash": "sha256:418cf7596f005ed67dfcd499dfafc1428b0375adf991bb7f2f2610de641a52fe",
       "state": {
+        "assetId": "molen.worldgen.structure.gazi_husrev_beg_mosque",
+        "runtimeHash": "sha256:b465f2cc9a4dbd54aed302723d03b134044cca4ff8f766b0165672f9af2aac66",
+        "lodHash": "sha256:12216f336405d0cb531e1e287caa9af7eff3a38c273861ceca9c632b229705ed",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33616,
+        "triangles": 34252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/srv/gazi_husrev_beg_mosque/terrain-review.terrain.json",
@@ -1218,8 +1807,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0197,
+          23.3492,
+          -0.7359
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

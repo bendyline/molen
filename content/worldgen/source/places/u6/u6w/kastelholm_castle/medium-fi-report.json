@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kastelholm_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kastelholm_castle",
-    "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a"
+    "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024"
   },
-  "sourceHash": "sha256:44afd614fd57d963828f33954523205d1b32204c171ed44c2849d06bc66e1803",
-  "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:30ba14b942d4f590683cf28f3aacf33e811f500a349bb2f25d7dd58169e47b4f",
+  "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
-      "bytes": 59192,
-      "gzipBytes": 18434,
-      "triangles": 754,
-      "cpuBytes": 50676,
-      "gpuBytes": 50676,
+      "hash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
+      "bytes": 77088,
+      "gzipBytes": 22434,
+      "triangles": 1000,
+      "cpuBytes": 68568,
+      "gpuBytes": 68568,
       "errorMeters": 1.38,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:324a1f9aaab3f1510a902cdbf5035060bc7e17182658c024621df9d5f40bba52",
-      "bytes": 266840,
-      "gzipBytes": 84284,
-      "triangles": 3546,
-      "cpuBytes": 257076,
-      "gpuBytes": 257076,
+      "hash": "sha256:b5df0ffe26805a069c85f20727770c907dda9807895069ca870eaefffb6931f4",
+      "bytes": 300208,
+      "gzipBytes": 91089,
+      "triangles": 4000,
+      "cpuBytes": 290436,
+      "gpuBytes": 290436,
       "errorMeters": 0.68,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:eb318b6d071bf03b464235e735dbe9b7750203e7bc4f72fc67c31ce73bddef31",
-      "bytes": 666280,
-      "gzipBytes": 233297,
-      "triangles": 9318,
-      "cpuBytes": 656460,
-      "gpuBytes": 656460,
+      "hash": "sha256:832a0b777814dfe99a91a40a5efd1dc33d52dd0bf0d986c50df95b86f172d342",
+      "bytes": 807808,
+      "gzipBytes": 272920,
+      "triangles": 11198,
+      "cpuBytes": 797988,
+      "gpuBytes": 797988,
       "errorMeters": 0.25,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
-      "bytes": 1165656,
-      "gzipBytes": 486215,
-      "triangles": 17302,
-      "cpuBytes": 1155804,
-      "gpuBytes": 1155804,
+      "hash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
+      "bytes": 1330712,
+      "gzipBytes": 536943,
+      "triangles": 19490,
+      "cpuBytes": 1320852,
+      "gpuBytes": 1320852,
       "errorMeters": 0.09,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e84873e8a330324e31ec2fe1e35e14844ec906456a62d3faa9dab187305fac7d",
+      "hash": "sha256:f994d728559efb89c1beda70476a3ef269d721b17e73932fec301ba13bccb722",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -146,22 +153,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ebf0c6a8455299e8e7a78d034db7605aeb184322651946b813461a4dbfe34d9d",
+      "hash": "sha256:879ee57e9e8dd70e259ffc87dfc1cbfbac9717bd16501ca6e72d054e6aaeec18",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -200,22 +207,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:dc1dfa91ac5be76a3373f64f627d4bed425b61420da8fad8bdcb2cdbc4172d72",
+      "hash": "sha256:03d7b430d0e1fe580a40ef2cbc414b3e2300de154b506e909e4422db73dadd26",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -254,22 +261,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ca634a7313a7523a7ce3ce5f5e34de6c92898062e2517721255904368156c7b6",
+      "hash": "sha256:4f812587b6b62f56d8119a0a08ac6f41467e0a8a3287f36c7e22c7ff7ac4f8b1",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -308,22 +315,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:78da057ab0e17daaaf984ed97139af2f51479783e403479b138981c7151cd5e4",
+      "hash": "sha256:6f376a53b912b6194f95fbb80dc4d55dd57aec386d5312ff6fa14ac6fd6fd984",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:324a1f9aaab3f1510a902cdbf5035060bc7e17182658c024621df9d5f40bba52",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:b5df0ffe26805a069c85f20727770c907dda9807895069ca870eaefffb6931f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42556,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -362,22 +369,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:67ff64670a8253842e9f457d8406939140e42e2fc949feaf469ceebc88066bd2",
+      "hash": "sha256:1a1d512aa52e0d6dfedd4883927d28a0f9515cd0cd54e480a5c910e0cee8628b",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:324a1f9aaab3f1510a902cdbf5035060bc7e17182658c024621df9d5f40bba52",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:b5df0ffe26805a069c85f20727770c907dda9807895069ca870eaefffb6931f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42556,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -416,22 +423,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:09222e1ece500bbaa1797ecda4b62d4699939188d758e3ead11296840214a427",
+      "hash": "sha256:27508ec8f10f0daff27dbb805b6af1f62b20a7a47d870d1c71373d17a1d55dac",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:324a1f9aaab3f1510a902cdbf5035060bc7e17182658c024621df9d5f40bba52",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:b5df0ffe26805a069c85f20727770c907dda9807895069ca870eaefffb6931f4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42556,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d0af797de239484a4f29ab8c9135727645ccf5680ac3ad70004c80d652a8731f",
+      "hash": "sha256:8f2fcdbda2ced2830178c560f1c4507507c94167e38c73f4ecae77126e05a2da",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:324a1f9aaab3f1510a902cdbf5035060bc7e17182658c024621df9d5f40bba52",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:b5df0ffe26805a069c85f20727770c907dda9807895069ca870eaefffb6931f4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42556,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -524,22 +531,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:efcff07d29633bcf2945938d089c48a555f237da6a88fec7ad6f2d01e8b4148a",
+      "hash": "sha256:398bca6bf809b35a2f17c41939c5b7be8ea46de617769f4a31b4915483b74b06",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39764,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -578,22 +585,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cbc0005b6d8e8d60290905c07138f2e286b003094e95c35737e3cc0772aa57fc",
+      "hash": "sha256:3ca9268e8f884d5eb124467d2f8c167c0935cb91106d87648833ae2c82298634",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39764,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -632,22 +639,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3934c5c30ffa526da523588b721f96bccd01cd78dff87c67b823e836f7d3d7f4",
+      "hash": "sha256:db065df74c68cf4ab8c7b205653fb7ad1d7e6d158d39da2a38343f318b4f5d03",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39764,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -686,22 +693,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:699a6591bda81d7763fa02abd6208d0af0d16eba60a5447ebb449978147fa095",
+      "hash": "sha256:217dc439fd855e81174ae7e2d3ebb7de7e97e3665e970c6a30733887619b2bac",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39764,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -740,22 +747,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3b5396be8d4ca40847672bb41913fc368f218817b482c3af3805384aa42e5c56",
+      "hash": "sha256:38dcc71a791f9c438e606b5edf1f7c5561e7fdcca3ef208c1b29dcbb0dcc6c9e",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33524,
+        "triangles": 33770,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -794,22 +801,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-range-and-gabled-keep.png",
-      "hash": "sha256:22c762b071eeaf986d7b02f12f71cf04890dd9b3e376e595947763e11db3f4e4",
+      "hash": "sha256:6c246c0c7a845706bc09a82166107ed0ea8ba24f96bb9ea49e08aeca9cace96d",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -848,22 +855,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-entry-arched-windows-and-ruin.png",
-      "hash": "sha256:cc81a3bccb3b750f39130d085e64e785310dd9f2d40d4a2822a36141fc646a3b",
+      "hash": "sha256:5889f79617fda715e9dc2e43021ef9327232a176beffde858791f4843e28ac80",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -902,22 +909,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-courtyards-and-kuretornet.png",
-      "hash": "sha256:bd6213f22ab9b5ebb15fa8c32a423bb38d6adb3a450b27ce1b8a3fd7fb77a2f7",
+      "hash": "sha256:06d20719fb419b773d971f8b591f3febac7fc25257dc7a92b6b0c762f38cf77c",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -956,22 +963,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kastelholm-castle-skyline.png",
-      "hash": "sha256:17cc59b5119cd5faf02d1ca516dd7683acd08ad0fda480fe81336339c8521bc4",
+      "hash": "sha256:0948c3c3fd0034fb085f83cfff22e1a35817118193f4b942f3d119aacf3c8536",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39764,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kastelholm-castle-district.png",
-      "hash": "sha256:bb458af35256378c1f3e79cbe9f86f01416f52e91e9284f8d19393db28b35137",
+      "hash": "sha256:9a272b268123009b78199a67a610fc4c893fb2af343ab6cf42b7301d76050cdd",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:324a1f9aaab3f1510a902cdbf5035060bc7e17182658c024621df9d5f40bba52",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:b5df0ffe26805a069c85f20727770c907dda9807895069ca870eaefffb6931f4",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42556,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1064,22 +1071,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kastelholm-castle-street.png",
-      "hash": "sha256:bacd5700442e0cd7620874727153791bf909e968ecd1eeef5507a24ca4bf62ac",
+      "hash": "sha256:7cbcefffde08db3390e0bb7747f63f16f23b329358f421029c43ef93ef571778",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:eb318b6d071bf03b464235e735dbe9b7750203e7bc4f72fc67c31ce73bddef31",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:832a0b777814dfe99a91a40a5efd1dc33d52dd0bf0d986c50df95b86f172d342",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 48328,
+        "triangles": 50208,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1118,22 +1125,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kastelholm-castle-closeup.png",
-      "hash": "sha256:a5ef0cf3fc0e67519c97129c41aa97f8dbd7b0c58770d3e93f01ec83ea49fc09",
+      "hash": "sha256:8dc4dfe5140b218e57bb2ecab52370752b7333936bedfb61a31b96539b347909",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1172,22 +1179,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ee02a4bc6342802f27118eba8c3415dc28129fa5a12ae595cc6db778aa982078",
+      "hash": "sha256:aec001a65ac4e56effba66e88319f00da523461e837f69e830fd826147da66f3",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:c2c685d76c87f3cca208ca1edae4e3d59bdaa65cddb037baf71534d3761ecd6b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:3bf786df88cb135161b6bdb056f96a91a8ff7fa6fb83394a648a197d4d97f77d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39764,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:67ff64670a8253842e9f457d8406939140e42e2fc949feaf469ceebc88066bd2",
+      "hash": "sha256:1a1d512aa52e0d6dfedd4883927d28a0f9515cd0cd54e480a5c910e0cee8628b",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:324a1f9aaab3f1510a902cdbf5035060bc7e17182658c024621df9d5f40bba52",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:b5df0ffe26805a069c85f20727770c907dda9807895069ca870eaefffb6931f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42556,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1280,22 +1287,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e0316b0ed5fc1e71641144eceb440c3acb1184ca8e6f4084a12b548cc7bc177e",
+      "hash": "sha256:a153a0c3743f62f0e264b593fd913b5299a0bf3dc385003e7db080a836fdd27c",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:eb318b6d071bf03b464235e735dbe9b7750203e7bc4f72fc67c31ce73bddef31",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:832a0b777814dfe99a91a40a5efd1dc33d52dd0bf0d986c50df95b86f172d342",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 48328,
+        "triangles": 50208,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1334,22 +1341,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f5474e1ce20bf7e335de7317ca07eb84ff50931d59c8d3f0a40cc1e78069b319",
+      "hash": "sha256:6db57d534bf7143bbcd36a6a9bc8843839aac7e79b5c8a8e604283bacc632281",
       "state": {
         "assetId": "molen.worldgen.structure.kastelholm_castle",
-        "runtimeHash": "sha256:4dbf59ebb76d29778479451ae5dfb530e3a9e36f376d5a499cefc726eab61f3a",
-        "lodHash": "sha256:5af569f63d806e4654bd22d5eef84b0d8dc5a17056b104566cb8c1f8fe12ca3b",
+        "runtimeHash": "sha256:b72a5dad2fa449af7b6118b9e77f857e652e6145213ca073809420801a592024",
+        "lodHash": "sha256:64fc6f29ec2cf723e261027a6d1f5bec44f1eac05cc2d9fa991567f58b8e8de9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 56312,
+        "triangles": 58500,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u6/u6w/kastelholm_castle/terrain-review.terrain.json",
@@ -1388,7 +1395,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

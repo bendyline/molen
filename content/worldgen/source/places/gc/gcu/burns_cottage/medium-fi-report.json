@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.burns_cottage",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.burns_cottage",
-    "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4"
+    "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6"
   },
-  "sourceHash": "sha256:7ed812f9145dd7e42e269ac70dba86150a05623ff74aa70b27cc338e80a12b80",
-  "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:8fa8f9bec092d7a7137ff05b6f7a8687521ce707700702ebf613f95ee83825e4",
+  "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
-      "bytes": 16064,
-      "gzipBytes": 3992,
-      "triangles": 142,
-      "cpuBytes": 11148,
-      "gpuBytes": 11148,
+      "hash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
+      "bytes": 19736,
+      "gzipBytes": 4790,
+      "triangles": 188,
+      "cpuBytes": 14808,
+      "gpuBytes": 14808,
       "errorMeters": 1.02,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:60ea1e095388f435285024d13ce6c884992ddfe8d18a0b25d258487397627011",
-      "bytes": 21288,
-      "gzipBytes": 5546,
-      "triangles": 194,
-      "cpuBytes": 15204,
-      "gpuBytes": 15204,
+      "hash": "sha256:1fc946363a78c5202ac64880addbd3a262fb87c99e2b96b6eda507b66bc3ac85",
+      "bytes": 26532,
+      "gzipBytes": 6733,
+      "triangles": 260,
+      "cpuBytes": 20424,
+      "gpuBytes": 20424,
       "errorMeters": 0.45,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4e6b4f6a7edb727f1f245c6e3c88f27e8ee93e3649fde39249a58ef9bec7db83",
-      "bytes": 52276,
-      "gzipBytes": 13133,
-      "triangles": 602,
-      "cpuBytes": 46164,
-      "gpuBytes": 46164,
+      "hash": "sha256:4596ce79c24d8453fc8109211f8be8aee63f33c65f6b027adfa31a8e28ca04ba",
+      "bytes": 69520,
+      "gzipBytes": 17078,
+      "triangles": 822,
+      "cpuBytes": 63396,
+      "gpuBytes": 63396,
       "errorMeters": 0.16,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
-      "bytes": 62264,
-      "gzipBytes": 15273,
-      "triangles": 730,
-      "cpuBytes": 56148,
-      "gpuBytes": 56148,
+      "hash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
+      "bytes": 81072,
+      "gzipBytes": 19503,
+      "triangles": 970,
+      "cpuBytes": 74940,
+      "gpuBytes": 74940,
       "errorMeters": 0.055,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c4ff7f1bf5ce40569f63b539d8d2e3668ca5512aab604c93a910954242bcf1df",
+      "hash": "sha256:85f35ac030874fe260175de7d400b14fbc78a497cdc7dc8b9b04f1f4c55c5755",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a0d79a6d559e2226d64b714a4834e93e2774d12c7d6f2c2d7b844c5876066a99",
+      "hash": "sha256:d559dc3f9596bc37dd39d7aa9bc3539989f60d17ef86e37af87c78d0582d0f79",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2d26f511508bb7526c320972f82773a79765ec5f68f3147b4c1251193ed6877c",
+      "hash": "sha256:c82da4998a5dfbdeb1c4c536e041a7efe0ce97257fa31b139adee2c9fb3679be",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:87e2561e4394f1f4f8e0c416104ab8cd9c87f955b3d5bb334346ba2421195199",
+      "hash": "sha256:8d70b06d3e469c05d3b8e97f594ebb1f6ce88adcc03facf44526c15930a66a23",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:53d3bd5ea7b7d9ba32bc99916008c9cc7032c4a7cff9db3058537e86138e3277",
+      "hash": "sha256:f525546f87fe5f6a15926547147f6c1b3570ab4f5e7a5122778e49df2eafc092",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:60ea1e095388f435285024d13ce6c884992ddfe8d18a0b25d258487397627011",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:1fc946363a78c5202ac64880addbd3a262fb87c99e2b96b6eda507b66bc3ac85",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39204,
+        "triangles": 39270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:bb35c9ad07b203f05a9156134049aac0c38bea7b915f294dbfff3c6a801fc9c0",
+      "hash": "sha256:b7cfdf7ad00676cfad9eb8a50eab237e11a4f5ab4c4a4a9135aaa3db01a88911",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:60ea1e095388f435285024d13ce6c884992ddfe8d18a0b25d258487397627011",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:1fc946363a78c5202ac64880addbd3a262fb87c99e2b96b6eda507b66bc3ac85",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39204,
+        "triangles": 39270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cd8306543f99e6d47cdabd791833ba9849a21337916fa2c8704540ebbfe94571",
+      "hash": "sha256:0fbbd08e21557d6318010bd5b846b4f2d33f55169b91eb6eb3b3bf597ae9954e",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:60ea1e095388f435285024d13ce6c884992ddfe8d18a0b25d258487397627011",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:1fc946363a78c5202ac64880addbd3a262fb87c99e2b96b6eda507b66bc3ac85",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39204,
+        "triangles": 39270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:89086d7ace92459e9d345cf120a8fcd1e4c6b50f4fb50130548d187a27f65716",
+      "hash": "sha256:529e5374b6473a26d3ab4021492372598c8755dc430f86c419bf40d9fdd12f86",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:60ea1e095388f435285024d13ce6c884992ddfe8d18a0b25d258487397627011",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:1fc946363a78c5202ac64880addbd3a262fb87c99e2b96b6eda507b66bc3ac85",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39204,
+        "triangles": 39270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a5a051e04b00c46ed9e60d8f06330f51c46afb544e2a7574378b0b923df7320a",
+      "hash": "sha256:81d9744def33fb1a9c08e0b0da9a68635a22ecb225a2a7526953d524c277de63",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:34bf0c8ac4a55968b6abbd0d318a877d84213dccaac9a656d99090f24afcd9a2",
+      "hash": "sha256:43afdbfe8b06d40096e5f0b5b79acc6760f8aa230f1233d4e8641cc87a11cbf3",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5f978625848e7bb356aebd59895afbad2eca74120b80b6471606501ae746a062",
+      "hash": "sha256:0587c19f9e1ab88fd2265dd0e652300fad4754b3f2c93bc4fa2fccaa61d67fc5",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cdc8b645fe2d6672c0926a587451df492dff774c4cfd36d837fd0751bb8c5bc5",
+      "hash": "sha256:51e4ee35d8b6a4d2b3c93284a43f4362c769e89eb852b1eda15ebeee708dedc3",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d14ab3c3bbef99b3b5ba49922ee2ff79c3eee2e1e1f5864102883d0301c2c1f0",
+      "hash": "sha256:95f7fbeeb10a46247c3ed82a88a0b7d58418444d862cb2c79cdc830aa4eea6ac",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 32912,
+        "triangles": 32958,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwest-gable-and-entrance-row.png",
-      "hash": "sha256:fd85868fb18fbe8006bd763d3bee79aee65a6e714acb49824441c7a0fa564240",
+      "hash": "sha256:dd2f526db8c64c642adc634774525731ee07185b47a954e7d17cf6ef8e0cd34b",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southeast-reed-eaves-and-shutters.png",
-      "hash": "sha256:4961629ecc3da483c34d86eea984c71b594c30ed84acfc4dca7da2a89d4c9246",
+      "hash": "sha256:93b304e0b46d1ee411f45a25129b5b6f71f94b8c5ef1b77ecff32380f5b0a49d",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bent-rear-range-and-ridge.png",
-      "hash": "sha256:481cca499460714d3dd685965e00a335e5310852a92c936835983327dc7493a2",
+      "hash": "sha256:aa8dc2834ffca6dfbc07bf482dfec482ab57ea201dde85e8987fc84c225c87bb",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/burns-cottage-skyline.png",
-      "hash": "sha256:15cad65286c69bd2c1b8a3ec65cb5529471907589e791f15c5419db1202532a1",
+      "hash": "sha256:321767ecd04b506ece7380a0ef60e48bbdbe8becb5a5fb522ce1ea9b3d5d09df",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/burns-cottage-district.png",
-      "hash": "sha256:aff377b06be6499e7996cd14ae35da3c5abd2b11e468983cd9f9d04b911e0c33",
+      "hash": "sha256:f60738e052c5725828d2f38015066aed634e052c34db818bf989a0ba947ee180",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:60ea1e095388f435285024d13ce6c884992ddfe8d18a0b25d258487397627011",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:1fc946363a78c5202ac64880addbd3a262fb87c99e2b96b6eda507b66bc3ac85",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39204,
+        "triangles": 39270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/burns-cottage-street.png",
-      "hash": "sha256:51cc8f2a5acc87469e827904ea9d132b9df2104b83b145c6c174c008116beb9a",
+      "hash": "sha256:931ccb9e4c68a8faa0963da41eaff6604baec45d56165c52e258105915c012cd",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:4e6b4f6a7edb727f1f245c6e3c88f27e8ee93e3649fde39249a58ef9bec7db83",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:4596ce79c24d8453fc8109211f8be8aee63f33c65f6b027adfa31a8e28ca04ba",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39612,
+        "triangles": 39832,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/burns-cottage-closeup.png",
-      "hash": "sha256:fd85868fb18fbe8006bd763d3bee79aee65a6e714acb49824441c7a0fa564240",
+      "hash": "sha256:dd2f526db8c64c642adc634774525731ee07185b47a954e7d17cf6ef8e0cd34b",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ab1d3e49d03110b789b0fd5a215a8a842c9cdad48d0729eb495bcd99841415bc",
+      "hash": "sha256:8bdac988837b16f3eb1f1a163de948077159fc9ea32db1a8561404beeddc9f3e",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:519959c1fc9848e312e6bfd7a28c3814cb9bb59e9a015a787bf9b9a74252c3ad",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:b4b247582c99404d0e52ff77185fdc4c5e63b9a185a565bb276098938c7c18ef",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:bb35c9ad07b203f05a9156134049aac0c38bea7b915f294dbfff3c6a801fc9c0",
+      "hash": "sha256:b7cfdf7ad00676cfad9eb8a50eab237e11a4f5ab4c4a4a9135aaa3db01a88911",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:60ea1e095388f435285024d13ce6c884992ddfe8d18a0b25d258487397627011",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:1fc946363a78c5202ac64880addbd3a262fb87c99e2b96b6eda507b66bc3ac85",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39204,
+        "triangles": 39270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fe8092ddfdc30a6d83dfbe9ddf6097d915039028c94bd417e8554aa4d71e6ea8",
+      "hash": "sha256:0cb4a7efc4eaa5c8228abbc555885158352f0526109a922095c8f09a8c70be96",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:4e6b4f6a7edb727f1f245c6e3c88f27e8ee93e3649fde39249a58ef9bec7db83",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:4596ce79c24d8453fc8109211f8be8aee63f33c65f6b027adfa31a8e28ca04ba",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39612,
+        "triangles": 39832,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a4fdde85ec88ecc2c421076ccb837b0827a1a10dad7d56a0638f38facfd88d77",
+      "hash": "sha256:941475d61fe13d1d56797103c0722bd3ffa627fb598482b8a09d654ed33327a6",
       "state": {
         "assetId": "molen.worldgen.structure.burns_cottage",
-        "runtimeHash": "sha256:36af9cd45c1d06ae4cd646dc964e843a705656d9cdb3b9a19e1701442186dfe4",
-        "lodHash": "sha256:a4fcbd5f35ee06c31988f28f5cacacf9a88d07e261d14b3771ebe17db418813a",
+        "runtimeHash": "sha256:90440f10be0014b2ae70bf661f81b50921f49c61a0b193a4d74e9fdf6c8fc7e6",
+        "lodHash": "sha256:25d6b2a4e34b3dfd06eaf2dd36dada7e699198fe05bc68987b6b2547bb6184d2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39740,
+        "triangles": 39980,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcu/burns_cottage/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

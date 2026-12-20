@@ -109,6 +109,10 @@ function solidCourse(out, surface, a, b, side, bottom, height, width, color) {
   for (const face of faces) quad4(out, surface, ...(side < 0 ? face.toReversed() : face), color);
 }
 
+/** How far the string course under the parapet reaches in from the bridge's side, meters. */
+const COURSE_INSIDE = 0.46 * 0.78;
+/** From the bridge's side to the curb, meters. */
+const WALK = 1.84;
 const half = archWidth * 0.5;
 const arcRadius = (half * half + archRise * archRise) / (2 * archRise);
 const arcAngle = Math.asin(half / arcRadius);
@@ -247,6 +251,28 @@ function supportSpandrel(out, a, b, y, level, bank = false) {
   }
 }
 
+/** The brick face across the bridge's end, from its stone footing up to the road between the side walls. */
+function endWall(out, x, bottom) {
+  // The string course under the parapet closes the corners, and the sidewalks start at its inner side.
+  const [left, right] = [bankEdge(x, -1), bankEdge(x, 1)],
+    road = grade(x);
+  const strips = [
+    ['brick', bottom, road - 0.38, left, right, lighterRed],
+    ['brick', road - 0.38, road, left + COURSE_INSIDE, right - COURSE_INSIDE, lighterRed],
+    ['granite', road, road + 0.105, left + COURSE_INSIDE, left + WALK, lightStone],
+    ['granite', road, road + 0.105, right - WALK, right - COURSE_INSIDE, lightStone],
+  ];
+  for (const [surface, low, high, a, b, color] of strips) {
+    const face = [
+      [x, low, a],
+      [x, low, b],
+      [x, high, b],
+      [x, high, a],
+    ];
+    quad4(out, surface, ...(x === endA ? face : face.toReversed()), color);
+  }
+}
+
 function vaultedBody(out, level) {
   for (const x of archCenters) bridgeVault(out, x, level);
   for (const x of archCenters.slice(0, -1)) {
@@ -260,6 +286,7 @@ function vaultedBody(out, level) {
   ]) {
     const y = springing((a + b) * 0.5) - 0.06;
     supportSpandrel(out, a, b, () => y, level, true);
+    endWall(out, a === endA ? a : b, y);
     abox(
       out,
       'stone',
@@ -371,11 +398,11 @@ function lantern(out, x, side, level) {
 
 function carriageway(out, level) {
   const spans = deckProfile.slice(1).map(([x], i) => [deckProfile[i][0], x]);
-  const walk = (side) => (x) => bankEdge(x, side) - side * 1.84;
+  const walk = (side) => (x) => bankEdge(x, side) - side * WALK;
   for (const [a, b] of spans) {
     deckTop(out, a, b, walk(-1), walk(1), 0, road);
     for (const side of [-1, 1]) {
-      const edge = (x) => bankEdge(x, side);
+      const edge = (x) => bankEdge(x, side) - side * COURSE_INSIDE;
       const borders = side < 0 ? [edge, walk(-1)] : [walk(1), edge];
       deckTop(out, a, b, ...borders, 0.105, sidewalk);
       const w = walk(side);

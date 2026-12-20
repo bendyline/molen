@@ -12,4 +12,4 @@ Roof subdivisions, retaining stone sizes, doors and hermitage heights are approx
 
 Cloister furnishing positions, granite boulders and the main entry steps are reconstructed from oblique photographs and the terrain. The small rooms are modeled from their visible exterior.
 
-Build: `node content/worldgen/source/places/ey/eyc/convent_of_the_capuchos_sintra/models/generate-convent-of-the-capuchos-sintra.mjs`. Add `--check` to verify exact regeneration. 2402 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ey/eyc/convent_of_the_capuchos_sintra/models/generate-convent-of-the-capuchos-sintra.mjs`. Add `--check` to verify exact regeneration. 2403 triangles; 6 materials; no embedded photographs.

@@ -12,4 +12,4 @@ The full hotel is mapped. The postcard gives a clear riverside view of the dinin
 
 The independently mapped convention center, sports facilities, stables, marina and manor are outside this asset.
 
-Build: `node content/worldgen/source/places/f2/f24/chateau_montebello/models/generate-chateau-montebello.mjs`. Add `--check` to verify exact regeneration. 38418 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f24/chateau_montebello/models/generate-chateau-montebello.mjs`. Add `--check` to verify exact regeneration. 38466 triangles; 7 materials; no embedded photographs.

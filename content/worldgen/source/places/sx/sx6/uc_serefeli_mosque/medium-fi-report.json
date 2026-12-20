@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-    "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885"
+    "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554"
   },
-  "sourceHash": "sha256:51aeda790bc9d10013268d8bc059fbeb80e90d105940a92f4184cd82c6e3b17b",
-  "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:ce4d76c51770892b27140bfa5273501747e672c926d7ca52f4b934c861485450",
+  "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
-      "bytes": 83908,
-      "gzipBytes": 23091,
-      "triangles": 990,
-      "cpuBytes": 80100,
-      "gpuBytes": 80100,
+      "hash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
+      "bytes": 85080,
+      "gzipBytes": 23321,
+      "triangles": 999,
+      "cpuBytes": 81272,
+      "gpuBytes": 81272,
       "errorMeters": 1.42,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:58c0e59d66ea5b3074468c24a49fe171b272ea4dd699f61aa301223cdc6d7ef7",
-      "bytes": 291888,
-      "gzipBytes": 73175,
-      "triangles": 3798,
-      "cpuBytes": 285660,
-      "gpuBytes": 285660,
+      "hash": "sha256:eae35bfcfd789c602e4d90bfaa1b98175cee08f417a31bcceaf47a57d9b2913a",
+      "bytes": 308612,
+      "gzipBytes": 77854,
+      "triangles": 3999,
+      "cpuBytes": 302384,
+      "gpuBytes": 302384,
       "errorMeters": 0.67,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9b6753b91fa27e7dd7f0c55deb6edbe865a67577c33d7e050dc8203d13760f29",
-      "bytes": 1193204,
-      "gzipBytes": 316922,
-      "triangles": 15626,
-      "cpuBytes": 1186932,
-      "gpuBytes": 1186932,
+      "hash": "sha256:868d626eff023436f6356adf30a9c79da585bb536b07e237f8a818e59be6421d",
+      "bytes": 1222664,
+      "gzipBytes": 326114,
+      "triangles": 16000,
+      "cpuBytes": 1216392,
+      "gpuBytes": 1216392,
       "errorMeters": 0.29,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
-      "bytes": 1974656,
-      "gzipBytes": 521300,
-      "triangles": 25746,
-      "cpuBytes": 1968372,
-      "gpuBytes": 1968372,
+      "hash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
+      "bytes": 2817124,
+      "gzipBytes": 749176,
+      "triangles": 36544,
+      "cpuBytes": 2810832,
+      "gpuBytes": 2810832,
       "errorMeters": 0.115,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:579e6d16b2bca119b1b4a8945e37325c520a39e98146104543f602e80cb562ca",
+      "hash": "sha256:3805ec57836bbfcf7a7d709b4ab7c74fa29a6503e16f8ecf7e9eb822da35da0a",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:209e4492ef2efcc0f217f000c8a7a3d2e4ad8206fac19e4c4b77c1cf56dde25e",
+      "hash": "sha256:844cb00e6bbf2518d5c4c160bb5b16fa1a0c675846a21010444128acf2303219",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9ca953f91f5cf682a9a4379f7168b8ee021f550c166da146f0c29ff01156cc0c",
+      "hash": "sha256:0b39dbe2f076edf50cccee414fffc6bbe6d86eb1fed03b9112f68448a8fd018b",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:dc34f61dc696dbb5701a697ac84e1552a366debd1038634623e15a6c6c84e374",
+      "hash": "sha256:7a8b30bef86c98ffbd8452fa378f2ac881d966de9a129e7004ce2a6488a924e6",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a6dfb547d388749c10d89e4e4141d74623762de1ddaaa999000fbe1932939e44",
+      "hash": "sha256:823fb3a8110393a7b8b7f6cab2ae039840aa0f1ed9321994dc31819e127cf128",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:58c0e59d66ea5b3074468c24a49fe171b272ea4dd699f61aa301223cdc6d7ef7",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:eae35bfcfd789c602e4d90bfaa1b98175cee08f417a31bcceaf47a57d9b2913a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42808,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2cb815b583bb27cfe36e9c15606a80a752c4034a36619cc520e1b4b92b3b6eeb",
+      "hash": "sha256:9b62e5f3cb2fa581fe029091a357ea53c1d77f49fa4966345cfe104ffcfaba99",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:58c0e59d66ea5b3074468c24a49fe171b272ea4dd699f61aa301223cdc6d7ef7",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:eae35bfcfd789c602e4d90bfaa1b98175cee08f417a31bcceaf47a57d9b2913a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42808,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:be1322f654ce983689fa1614db9551ec706b7cb308d026e081a3379ec2fb10ec",
+      "hash": "sha256:9b6017557b4909019a3a630c6eb41071463b83f7abd27462ea7e1dad06fa1785",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:58c0e59d66ea5b3074468c24a49fe171b272ea4dd699f61aa301223cdc6d7ef7",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:eae35bfcfd789c602e4d90bfaa1b98175cee08f417a31bcceaf47a57d9b2913a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42808,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5b991ae3e0c0269bc822d168794890c36b689540cda4c6200ef3ffd0bc38ffa7",
+      "hash": "sha256:d13158f992bc44cb98bc65c235665649bee65e2f2ba67a1169d00bfaec1c6dbb",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:58c0e59d66ea5b3074468c24a49fe171b272ea4dd699f61aa301223cdc6d7ef7",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:eae35bfcfd789c602e4d90bfaa1b98175cee08f417a31bcceaf47a57d9b2913a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42808,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c97b81ff2473653734174065fa6d6f3269624ca4742ed0d07497a155faa13c45",
+      "hash": "sha256:bfae876d758a4864076873cfb65d965d047aa9349e34a18352c27e4527b9ae2c",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40000,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:12e281b09ba12704abf77706c34350fc112f97987ee74c81898a7d2d8328a6d7",
+      "hash": "sha256:4c7bdbf4bcf3088f361b030a8d94cb4a899d3dd223c6906a2f95c7d716497b4e",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40000,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:32577e91ecb17637b65321d4f14ed8c299abf5409603c5f6256f42f4548ef1d5",
+      "hash": "sha256:a054e71945e957d6c554a3dc399fa0e50878db9fe2f2a85feadeafc6343a1a5f",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40000,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:21a0cf8f14df594936a00511d79bdb5c8bb96b62150d3682230a5e0a954de7e8",
+      "hash": "sha256:f8e592c3608e5cf15f2e9a897bec6ed4cdf35b51b67e75c82b1601031089b5ee",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40000,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:66662043200cf4bbd3ae91dbdddf9303c8652e17ff86cfc29098f71230ccecb2",
+      "hash": "sha256:20969b88970bd9dc747944f5ddcf44a85aa59f1f78605a69e2522bedd1b33582",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33760,
+        "triangles": 33769,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-lead-dome-and-side-domes.png",
-      "hash": "sha256:78cc784fc32323b863179e2f31ea143670f5b1f46912ce265524cacc68c24310",
+      "hash": "sha256:12679ab4750eb63a5ce9c9c234ebe0f356398f6fbe76279c47097a7529b5d035",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-portico-and-fountain.png",
-      "hash": "sha256:17840f835bbd8a34a4badc5448a3daa0befcb8a01737d648633acdde0becabfe",
+      "hash": "sha256:d469ed9880e6b922c4b4ec4b6911d0a8276749e0c63ebeba9404b38662aef98d",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-balconies-and-decorated-stone-shaft.png",
-      "hash": "sha256:ebb790fb9790a1e60a52b8ec89ae393ca00cf9723a89b16aa49c6922d2b91f68",
+      "hash": "sha256:8bc22c51fe40fb9542f4dd771b94fbb4e249e626089ed9d36b9612edbaa609ae",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uc-serefeli-mosque-skyline.png",
-      "hash": "sha256:4fd7357aa1c7959943e785fc3c471851e27be50ec8ce3d5be13696dd3f8fed5c",
+      "hash": "sha256:8b9d543b22df84483c4ad75d05891eb1a1f2caf452ee1ea91c6cb81e2bcc5e54",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40000,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uc-serefeli-mosque-district.png",
-      "hash": "sha256:6fc96d4583b234a48e293d21f752804da802e298cdb0787f74ed6cfca96d9b49",
+      "hash": "sha256:5894dcffadb68c184641386c8855c5bd05b2a078af44a6df069b095a02413d75",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:58c0e59d66ea5b3074468c24a49fe171b272ea4dd699f61aa301223cdc6d7ef7",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:eae35bfcfd789c602e4d90bfaa1b98175cee08f417a31bcceaf47a57d9b2913a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42808,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uc-serefeli-mosque-street.png",
-      "hash": "sha256:24f2b6cf403c20fdb2808ddedc97e09c819c32cb6b7a6f32c03768f534160aed",
+      "hash": "sha256:f04e8e70fe56974a530e0f0df8cb74349d1480e24a2956a5fd66662e2430fca4",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:9b6753b91fa27e7dd7f0c55deb6edbe865a67577c33d7e050dc8203d13760f29",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:868d626eff023436f6356adf30a9c79da585bb536b07e237f8a818e59be6421d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54636,
+        "triangles": 55010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uc-serefeli-mosque-closeup.png",
-      "hash": "sha256:515871ee78549069c5aa01efd0e413415c9631e3a14629de6ab781f22e3ff6ab",
+      "hash": "sha256:939b015d4dedf2c11aacd98be9eab4df8b967e074b0a1c54c53e8a30d96e8a60",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b61ef438f155cce231d9ed352020eef3bc232c60e092f5791dd2104d26e811de",
+      "hash": "sha256:6196f53861c8fdc403bc855d2ad584ab7c7a68efc7fd9ed792826876ed321641",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:eb01f801d43d64be14af410391634fd515120a7272016d70ec11a177418b8a36",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:b66c2ac67e5484ac38050f9debf8e7d246c7aa9879087daf004bbcf4b3e7a358",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40000,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2cb815b583bb27cfe36e9c15606a80a752c4034a36619cc520e1b4b92b3b6eeb",
+      "hash": "sha256:9b62e5f3cb2fa581fe029091a357ea53c1d77f49fa4966345cfe104ffcfaba99",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:58c0e59d66ea5b3074468c24a49fe171b272ea4dd699f61aa301223cdc6d7ef7",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:eae35bfcfd789c602e4d90bfaa1b98175cee08f417a31bcceaf47a57d9b2913a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42808,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:95c00edfa99d04455067e2bb61015b13cd567a8fdbded432263e4745a1de3d83",
+      "hash": "sha256:507c061fadaa8094e3caddc576ad4db9be96cd341f1233a7e4bd7c3b509b4d2d",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:9b6753b91fa27e7dd7f0c55deb6edbe865a67577c33d7e050dc8203d13760f29",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:868d626eff023436f6356adf30a9c79da585bb536b07e237f8a818e59be6421d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54636,
+        "triangles": 55010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1e6cded484a377b657d812898f6f18ee4521a87ae080463f1a60df3dd497120b",
+      "hash": "sha256:1e4224b59584849b1d265385770856be5e730d3103e63c35ca7260e04fec159a",
       "state": {
         "assetId": "molen.worldgen.structure.uc_serefeli_mosque",
-        "runtimeHash": "sha256:63d16cb45ed67adbb7f61b5085793621fd8dac64cb3b057fee40b8b143ea4885",
-        "lodHash": "sha256:a4ae45ea54d8b39a815c950dbedb9249531a59db7f0032fb0d5c41e50d06bd9d",
+        "runtimeHash": "sha256:8a775da26f8e711af25d9addf638e39683c6b1ffe72f6c8ee01484c07bf82554",
+        "lodHash": "sha256:47f559a1e1343400b64e2ca64ba9fd662b0ee81bce1f13655f3ffaf298970737",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64756,
+        "triangles": 75554,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

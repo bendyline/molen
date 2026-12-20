@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.china_national_film_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.china_national_film_museum",
-    "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657"
+    "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779"
   },
-  "sourceHash": "sha256:eb88575b0193348ae553449f4122a8d76271b1ac0763e34eee3a3b3507d08dce",
-  "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:0d97ebb42111fe80dab398169c568d6040b0e5a208f9f5f2a4f897f5227ebf7d",
+  "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
-      "bytes": 27784,
-      "gzipBytes": 7872,
-      "triangles": 256,
-      "cpuBytes": 19608,
-      "gpuBytes": 19608,
+      "hash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
+      "bytes": 39140,
+      "gzipBytes": 10604,
+      "triangles": 399,
+      "cpuBytes": 30948,
+      "gpuBytes": 30948,
       "errorMeters": 0.99,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:779e6f8e226a97d0dd488b9dee384e388e61886dec77f94e9c2356c8a6068594",
-      "bytes": 51180,
-      "gzipBytes": 12184,
-      "triangles": 542,
-      "cpuBytes": 41916,
-      "gpuBytes": 41916,
+      "hash": "sha256:26d30867e2652cff6c4af2e5c956b94cb8b5e99228ffb68a20269d5b797df3ac",
+      "bytes": 63000,
+      "gzipBytes": 14914,
+      "triangles": 691,
+      "cpuBytes": 53724,
+      "gpuBytes": 53724,
       "errorMeters": 0.49,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:33ef9cbe9009936c014357491f9227c070a9859145694902ec4c42baa5d1c31c",
-      "bytes": 201628,
-      "gzipBytes": 39331,
-      "triangles": 2470,
-      "cpuBytes": 192300,
-      "gpuBytes": 192300,
+      "hash": "sha256:272ef8f14c2ff472ae82fe08566cce516bab098a8d67274b6b9f85048e8458fe",
+      "bytes": 213676,
+      "gzipBytes": 42153,
+      "triangles": 2622,
+      "cpuBytes": 204340,
+      "gpuBytes": 204340,
       "errorMeters": 0.16,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
-      "bytes": 267152,
-      "gzipBytes": 48753,
-      "triangles": 3310,
-      "cpuBytes": 257820,
-      "gpuBytes": 257820,
+      "hash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
+      "bytes": 280056,
+      "gzipBytes": 51870,
+      "triangles": 3473,
+      "cpuBytes": 270720,
+      "gpuBytes": 270720,
       "errorMeters": 0.06,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4295bc73c293a805f79175111edb004a32ee42d06b140443deec76ae615773ba",
+      "hash": "sha256:e89fb39c7f247cade9cd82682265bfea95b4026dc5ecd6e8ada90ba5941bc1ed",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cec76c651f91e64d670ba0be2eb64539a9476e32ce25eb1aa55bca4ab93a403a",
+      "hash": "sha256:b74ad5084bf35cfbf16681f49a9ee0fe560c809dca8b275a40068043199c3cca",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9d471025e1bbb82d735e6192a24f00dcc4f0833facb0c3259409ca185f9011a2",
+      "hash": "sha256:70a251e1607545a834adfd0666761e14d6f13a3dbd747af4781a876dbb44088b",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:43736522c4ce3e3de0a3d17efeb84bc1e6ef9e1dc3c097baad6df305aaa222fa",
+      "hash": "sha256:426bd7ebedf8c53e1df9e600b046c1f9e3db3e7ece2084e1276d56930fc8172a",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fd5f082fc9f7c19d6ff52a75f27f8c4c3383b7263dc38a278ac763cac6727451",
+      "hash": "sha256:17cc558bea6e5cc7dde6a0f0a524b7a3092bc433eba3d9ee0259898d45c43cab",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:779e6f8e226a97d0dd488b9dee384e388e61886dec77f94e9c2356c8a6068594",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:26d30867e2652cff6c4af2e5c956b94cb8b5e99228ffb68a20269d5b797df3ac",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39552,
+        "triangles": 39701,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:acf16ef4fd3653a4881fb2c4beeeb96222a96b12e11ed5422468bf5154d29288",
+      "hash": "sha256:d49f95e731d291206e6c5eda131a70203df2778c7a56bac79fa867d882262084",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:779e6f8e226a97d0dd488b9dee384e388e61886dec77f94e9c2356c8a6068594",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:26d30867e2652cff6c4af2e5c956b94cb8b5e99228ffb68a20269d5b797df3ac",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39552,
+        "triangles": 39701,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:efa6de131e361c346046a949007367db73f5ec418fd3e38b84b6aea5e2817e77",
+      "hash": "sha256:7250c9a426bd16e59265654622f036132b789107e3cbbf047caf305df69ffe94",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:779e6f8e226a97d0dd488b9dee384e388e61886dec77f94e9c2356c8a6068594",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:26d30867e2652cff6c4af2e5c956b94cb8b5e99228ffb68a20269d5b797df3ac",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39552,
+        "triangles": 39701,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:13f99f73d8e938b0c5851edf724c06cac828b7c2192f34af6eb9124638c50450",
+      "hash": "sha256:a751c8eb12369e654bb92d9b5324f6cce367ba36457fc5876354d7f74edc2520",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:779e6f8e226a97d0dd488b9dee384e388e61886dec77f94e9c2356c8a6068594",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:26d30867e2652cff6c4af2e5c956b94cb8b5e99228ffb68a20269d5b797df3ac",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39552,
+        "triangles": 39701,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4c3907a3e1291fefd85115edddc3d5a81351a44d5d19131de90b728b84c4a7b6",
+      "hash": "sha256:47f8e3a4ebbf0f88a8188ee75ec96dab9f1f710b2274fa3da2b991bf7b9920de",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39266,
+        "triangles": 39409,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6f74c9fc7682304ae30a11a7e2336594ac0e9e3e6ba2b3fa49a9295276fb30bd",
+      "hash": "sha256:ceff87da1546463c6f6a5a5ca7d00b00284fa04579f106a17e66c41b5e01147b",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39266,
+        "triangles": 39409,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:341c4c1b6d483cc7322e502df9ed7d4cca699ae316302d7a7fd6bd3286e5b8fe",
+      "hash": "sha256:6b310f60d5407282903ad5e38a1402aa8fd90f5e8d8fa57e0bc18adf4896c970",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39266,
+        "triangles": 39409,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:46d2d30ce1c1ade0ec5e53ba91a45441fbf85a5eb998e2879616df8eb9e4c8ee",
+      "hash": "sha256:86c13d396074f6db7c65e57efbdd6348db94829b8e4613605b747596d9e9ca35",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39266,
+        "triangles": 39409,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bb477b78676445d26ef958ab0262207076e2c8cd9147214806a09c152cde3034",
+      "hash": "sha256:48b7151cb50dd821aa7325554d78d3476737edd046cec5bf03e88f5525e8c5c3",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33026,
+        "triangles": 33169,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/folded-metal-entry.png",
-      "hash": "sha256:a99fe070fc83504b32b193465961d950c2f88085e715c65df30ba7fb87d48bad",
+      "hash": "sha256:56fea6f21fbcc55ab92bed6a8335fdfbb46c69c361aad7892d14df6f44ce9ed1",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/recessed-glazing-and-inscription.png",
-      "hash": "sha256:42286fe5801d2c1a6bf3ecfde147f053589267dcd55b0f21169a83795ed18422",
+      "hash": "sha256:4f79321cfa59791ca329a6818786e5d5a56a1d93371f850d708916da8ccfc1b4",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/clapperboard-walls-and-plaza.png",
-      "hash": "sha256:a47727ebc0d5a36f3d140938b41ddff92d4dd7dc1db4cc08abdf2121a7c1bde7",
+      "hash": "sha256:7d177aafd3f0bafc0baf9b1becab23b9be9f2ffd31a9fe8754539f451d1ab374",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/angular-side-and-back.png",
-      "hash": "sha256:76d9b3ce6f711e0e15d3b5e642536055f69e62b1c2c38ae5ec58602dc1eadbdb",
+      "hash": "sha256:eb3a68719926cf370646f28a615fbf9ff7634dff3281b45b523d394843e5f7be",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/china-national-film-museum-skyline.png",
-      "hash": "sha256:7bc3ffb159df3f7c0f077fced3e1786559c7822aa37592406fb0560e7ecdb090",
+      "hash": "sha256:9413ba46c596ed2c0202898df87b8a24d94881c24e2e76a981386b5b09c2ed80",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39266,
+        "triangles": 39409,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/china-national-film-museum-district.png",
-      "hash": "sha256:cc9ea71a56558bd1e34bd7c8baef5134c56c107be75c24fd0f275299509e9d12",
+      "hash": "sha256:2a15bf380849ee1b0b0c8d78516393865908316499a66d24934f5f5f348f7492",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:779e6f8e226a97d0dd488b9dee384e388e61886dec77f94e9c2356c8a6068594",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:26d30867e2652cff6c4af2e5c956b94cb8b5e99228ffb68a20269d5b797df3ac",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39552,
+        "triangles": 39701,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/china-national-film-museum-street.png",
-      "hash": "sha256:d48a453d64246235bda9f4aaff77df4e7bf8d68b28b17818aad50793c0c28561",
+      "hash": "sha256:f9fd3f7ad2430f646267589139a5cd6d0adfd8c73718d1738089ad30e7802d7c",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:33ef9cbe9009936c014357491f9227c070a9859145694902ec4c42baa5d1c31c",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:272ef8f14c2ff472ae82fe08566cce516bab098a8d67274b6b9f85048e8458fe",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41480,
+        "triangles": 41632,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/china-national-film-museum-closeup.png",
-      "hash": "sha256:6c40ffcfc7d6166d403b56a826b6e1df6aaa9b8d9a47122f895c92e87adfd42e",
+      "hash": "sha256:163aedf4825019743f3f41a25877a4fcc64b27066e4a12a220764b5a115c46b3",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:99fb5b449a4bb38463563dfd1ece0938118b05d1448c76ff34f8fcdd9b35e4ae",
+      "hash": "sha256:ced85a83426251f1e40923dd5c38e0fc1a9d3d354824efee40149d50470ee078",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:d6795f89e044d15cf94c3fe80af6325bdb744a732691a639b4a53b9bd9c9e73b",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:82e280a746a0072052cfdbfa1ea454ab0d928dcdd4de7e08b2834170d09fca71",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39266,
+        "triangles": 39409,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:acf16ef4fd3653a4881fb2c4beeeb96222a96b12e11ed5422468bf5154d29288",
+      "hash": "sha256:d49f95e731d291206e6c5eda131a70203df2778c7a56bac79fa867d882262084",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:779e6f8e226a97d0dd488b9dee384e388e61886dec77f94e9c2356c8a6068594",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:26d30867e2652cff6c4af2e5c956b94cb8b5e99228ffb68a20269d5b797df3ac",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39552,
+        "triangles": 39701,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:702f654894fb4dc088ced3ad90e1908ef2989d98018f27312fe22e51848cc35d",
+      "hash": "sha256:d3780bb1183f5c0e427a6f59515bbe9c3c5e7e7bb7d182bdcebd09d943cd3694",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:33ef9cbe9009936c014357491f9227c070a9859145694902ec4c42baa5d1c31c",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:272ef8f14c2ff472ae82fe08566cce516bab098a8d67274b6b9f85048e8458fe",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41480,
+        "triangles": 41632,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -1292,22 +1299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f4231ab8eeb9e55d8c8d1cd562510b0eb3229468c3154f6ff116dd1b9b4fab1e",
+      "hash": "sha256:087cee562f86e15958b827b05936f6f1b36f389de11e2ac16f27535587048f9f",
       "state": {
         "assetId": "molen.worldgen.structure.china_national_film_museum",
-        "runtimeHash": "sha256:de004cea7336ca8d48b6980422ed21c4f191769928f9990bebf2eccf67771657",
-        "lodHash": "sha256:f80efb8bba1d3795fbac2dfc1d7115e44ceafbf5232018cab684ea69a93b9d46",
+        "runtimeHash": "sha256:012766ee86f714542e58a415c406329e3e78cf936a8b3cf5dbd12842f14e7779",
+        "lodHash": "sha256:c72db5a8568394a177144fd75be7454036adb5bc7e559d456feead1252c03d5e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42320,
+        "triangles": 42483,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/china_national_film_museum/terrain-review.terrain.json",
@@ -1342,7 +1349,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,4 +1,5 @@
 /** Source-authored Wembley browser geometry; the detailed component master is preserved. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   cross,
@@ -7,6 +8,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { curve, face } from '../../../../../../../../packages/worldgen/scripts/stadium-models.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['metal'];
 
 export const outerPlan = [
   [-54.70776, -142.93134],
@@ -692,7 +697,7 @@ export function buildWembleyBrowser(o, level = 'skyline') {
   perimeterTruss(o, S);
   arch(o, S);
 }
-export const buildWembleySkyline = (o) => buildWembleyBrowser(o, 'skyline');
-export const buildWembleyDistrict = (o) => buildWembleyBrowser(o, 'district');
-export const buildWembleyStreet = (o) => buildWembleyBrowser(o, 'street');
-export const buildWembleyCloseup = (o) => buildWembleyBrowser(o, 'closeup');
+export const buildWembleySkyline = layered(outward((o) => buildWembleyBrowser(o, 'skyline'), { maxTriangles: 1000 }), { over: LAYERS });
+export const buildWembleyDistrict = layered(outward((o) => buildWembleyBrowser(o, 'district'), { maxTriangles: 4000 }), { over: LAYERS });
+export const buildWembleyStreet = layered(outward((o) => buildWembleyBrowser(o, 'street'), { maxTriangles: 16000, dropUnseen: true, bowl: true }), { over: LAYERS });
+export const buildWembleyCloseup = layered(outward((o) => buildWembleyBrowser(o, 'closeup'), { maxTriangles: 64000, dropUnseen: true, bowl: true }), { over: LAYERS });

@@ -101,7 +101,7 @@ it('preserves the original master, signed mapped identity and retained public he
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   branStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(158348);
+  expect(m.triangleCount).toBe(160331);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),

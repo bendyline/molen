@@ -1,1142 +1,1192 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.pakistan_monument",
-  "inputHash": "sha256:21fb61a0bea003f937aac2a5177bada64d3fb2e9b43721040caa4994165e3bab",
-  "sourceHash": "sha256:7efe99134f1ce1ef4074a7e5c8e063465dbde53f4340c17d4512d866c6787185",
-  "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.pakistan_monument",
     "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b"
   },
-  "nativeIntegration": {
-    "format": "molen/structure-native-review@1",
-    "assetId": "molen.worldgen.structure.pakistan_monument",
-    "status": "passed",
-    "fit": {
-      "ownedBuildings": 9,
-      "independentBuildings": 2,
-      "roads": 68,
-      "largePetals": 4,
-      "smallPetals": 3,
-      "shellProbes": 14,
-      "plazaProbes": 6,
-      "stairProbes": 15,
-      "landingProbes": 3,
-      "approachPillars": 4,
-      "museumRoofProbes": 3,
-      "museumThresholdProbes": 4,
-      "gardenProbes": 12,
-      "shellProfileMaxErrorMeters": {
-        "skyline": 0.4836123912533416,
-        "district": 0.12042594866410736,
-        "street": 0.01381939309458382,
-        "closeup": 0.005992830234659048
-      },
-      "minLowerLandingClearanceMeters": 0.14517363405104788
+  "sourceHash": "sha256:7efe99134f1ce1ef4074a7e5c8e063465dbde53f4340c17d4512d866c6787185",
+  "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
-    "retention": {
-      "ownedBuildings": 9,
-      "independentBuildings": 2,
-      "roads": 68,
-      "changedIndependentRoads": [],
-      "changedIndependentBuildings": [],
-      "originalTerrainWaterAndLandcoverRetained": true
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "fixtureHash": "sha256:2bc31d81e98969a3a47f8cb3133bab3d86eb4dfc5564186c741fc615245879f1",
-    "frozenDistInputs": {
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/assets/site-DF4hNpca.js": "sha256:baa1d072803e7169550d120717c630c3c0d727105afd5f1a25240d504a501eca",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/data.json": "sha256:af6d9167af7ef8288235e058804e9050311ac210154c4ff38c950b26c3a205ea",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/materials.json": "sha256:4aab386e02ce124735dc73dedb817b5b68dcb15d2c39060be860eac62b6f952e",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/models/pakistan_monument/closeup.glb": "sha256:cea7b03ec54d8c0ae9e1154ccf296c4621ebf1feb43944d60b3b3e1633467b01",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/models/pakistan_monument/district.glb": "sha256:a8ac17983748b295c77586ecf80521e7aed1ddb696e04bc960ae7e2186c2efa7",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/models/pakistan_monument/master.glb": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/models/pakistan_monument/skyline.glb": "sha256:958566fd33803aea1c9b38255ce9a3c764bd4b061fa8663605c98e2421576f09",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/models/pakistan_monument/street.glb": "sha256:b82a256595fccf6dfc1038642dd4071456ebde147385c717644627f110b431a4",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/pack.json": "sha256:31256c7d582a71b656652c64b1d8df0af9890e2e062d61db4cd58c4602a70de6",
-      "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/dist/site.html": "sha256:5e1aad4f52d957ea1eccc85c347b3d48a35fd04d7b02991605e4c79bb1b52a52"
-    },
-    "lifecycle": [
-      {
-        "level": "skyline",
-        "loaded": 1,
-        "fallbackFootprints": [],
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      },
-      {
-        "level": "district",
-        "loaded": 1,
-        "fallbackFootprints": [],
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      },
-      {
-        "level": "street",
-        "loaded": 1,
-        "fallbackFootprints": [],
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      },
-      {
-        "level": "closeup",
-        "loaded": 1,
-        "fallbackFootprints": [],
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      },
-      {
-        "level": "failure",
-        "loaded": 0,
-        "fallbackFootprints": [
-          35184844136300,
-          35184844136301,
-          35184844136303,
-          52776568125189,
-          35184844136305,
-          35184844136283,
-          35184844136284,
-          35184844136285,
-          35184844136286
-        ],
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      }
-    ],
-    "frames": [
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-skyline-main-transition-skyline.png",
-        "hash": "sha256:285b5cbe07f0c87d65445dbb994ae4a25511ebca415bf74260fcc9ad1db9b28f",
-        "camera": "main-transition-skyline",
-        "level": "skyline"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-skyline-main-skyline-noon-economy.png",
-        "hash": "sha256:fd00b0661c81a33237e888a84f7bbb7a8e30f8b089c0f98f1f6f7517dc71690f",
-        "camera": "main-skyline-noon-economy",
-        "level": "skyline"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-skyline-main-skyline-noon-high.png",
-        "hash": "sha256:d4a85c2273fc5dfdcc6af350a6c52db9a5fbf23b2ca2eb8ed2985048283a5574",
-        "camera": "main-skyline-noon-high",
-        "level": "skyline"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-skyline-main-skyline-late-economy.png",
-        "hash": "sha256:9f8c54b26fcc035474a4f9a32c830752c1ee83a0f886ab2b9348bb1bb50aa687",
-        "camera": "main-skyline-late-economy",
-        "level": "skyline"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-skyline-main-skyline-late-high.png",
-        "hash": "sha256:7d327888394b2ff7b5e3b029498146c25ccfa8f6b6ccb0e4b6384a66d9cf17f0",
-        "camera": "main-skyline-late-high",
-        "level": "skyline"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-district-main-transition-district.png",
-        "hash": "sha256:da9b3182b63d3e0bea5129df9ce431f3148f58138e9ba1c167cffd07bd6af430",
-        "camera": "main-transition-district",
-        "level": "district"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-district-main-block-noon-economy.png",
-        "hash": "sha256:ad346d6ff541f78d63e9501035c0f24c312bee7979181a1aa66826b670894b53",
-        "camera": "main-block-noon-economy",
-        "level": "district"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-district-main-block-noon-high.png",
-        "hash": "sha256:23e69e310a962b9e5f09314ae9844fc7aaec4856465480439f32c64d2dbd027f",
-        "camera": "main-block-noon-high",
-        "level": "district"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-district-main-block-late-economy.png",
-        "hash": "sha256:c82ccc1309b916e1bd4352f60f940a10ef19e935ed899fbf233ce5b5af6fb1f0",
-        "camera": "main-block-late-economy",
-        "level": "district"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-district-main-block-late-high.png",
-        "hash": "sha256:22eb77c5efd23ca63ecf44ba11810dee7c9e6efe6b93140b1711bd419e6e6cbc",
-        "camera": "main-block-late-high",
-        "level": "district"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-street-main-transition-street.png",
-        "hash": "sha256:a52150f015fd864af901ee3d5033bf206b2d18b854a6ca56dfafbdf98125c559",
-        "camera": "main-transition-street",
-        "level": "street"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-street-main-street-noon-economy.png",
-        "hash": "sha256:8888ad2b927310b2b785f6040d7057c70dff29015440978fa40c9ef960f12af5",
-        "camera": "main-street-noon-economy",
-        "level": "street"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-street-main-street-noon-high.png",
-        "hash": "sha256:681b3465f11040705d649da0c1040d7fe8397d83d4783b798b59dfdeaf7b47cb",
-        "camera": "main-street-noon-high",
-        "level": "street"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-street-main-street-late-economy.png",
-        "hash": "sha256:ca4ba26ba46bda145d732e995af16ee6e0a998fed2c523fe33609e81c7b42993",
-        "camera": "main-street-late-economy",
-        "level": "street"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-street-main-street-late-high.png",
-        "hash": "sha256:9f126652e03d7e0607ffad5b120909a68e075d25bc02e16079030e8d9000110f",
-        "camera": "main-street-late-high",
-        "level": "street"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-main-transition-closeup.png",
-        "hash": "sha256:05f6c915e0537d06b2e7d856164a8ca2b1fd1311c96b1ae779a60f9b0d9dab7c",
-        "camera": "main-transition-closeup",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-main-silhouette.png",
-        "hash": "sha256:9f7dd503221b95d528e1d3c2c72d2eed0a8778518e74dc89247fa1a66d0a4757",
-        "camera": "main-silhouette",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-shakarparian-and-the-complete-complex.png",
-        "hash": "sha256:4898ba2cbef7ca45f95bd6de7bafc44d3494992d70b0043a6c764200cf4874d8",
-        "camera": "detail-shakarparian-and-the-complete-complex",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-monument-from-the-main-stair.png",
-        "hash": "sha256:cec7f62d575374de68afa0e541485c26c907e640a549d61652f0710389a6ea60",
-        "camera": "detail-monument-from-the-main-stair",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-plaza-star-and-interior-petals.png",
-        "hash": "sha256:a328596c4e5c41cf36074d2393640bc3726c9ab3c78a193257395f98b2a5ff3a",
-        "camera": "detail-plaza-star-and-interior-petals",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-relief-and-shell-ribs.png",
-        "hash": "sha256:5d95237465c2442d55908fb84d7ab0e8b27722853f36de2b93ac2e09cb7dfa88",
-        "camera": "detail-relief-and-shell-ribs",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-outer-podium-and-overlook.png",
-        "hash": "sha256:29f0d7fe2dd6ee6d6e140f6faf37bb512bd9b6ae96bad3303696c5595d88d8eb",
-        "camera": "detail-outer-podium-and-overlook",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-museum-forecourt.png",
-        "hash": "sha256:94bd079c12aedceef336f2aecf6d4c1a7fd43c0ae58c5786f13d3deedc433d06",
-        "camera": "detail-museum-forecourt",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-unity-faith-discipline-pillars.png",
-        "hash": "sha256:70132110031837d28796a239a91037c439af760d135f38fb3b2503931eba613e",
-        "camera": "detail-unity-faith-discipline-pillars",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-closeup-detail-openings-between-the-petals.png",
-        "hash": "sha256:9ee97866022f720fbaddb875a8e1a09e94711b1ed13ce7d55fa00def293d63ab",
-        "camera": "detail-openings-between-the-petals",
-        "level": "closeup"
-      },
-      {
-        "path": "D:\\gh\\molen\\.artifacts\\pakistan-monument-review/native/shots/accepted-failure-shakarparian-and-the-complete-complex.png",
-        "hash": "sha256:f501fa35d4da78c9832f9b620caebac99002fc9fd6ad9f0e7e551db5a16c0d13",
-        "camera": "shakarparian-and-the-complete-complex",
-        "level": "failure"
-      }
-    ],
-    "limitations": "PMTiles places the large petal bases, pillars, approach, lookout and museum footprint on the standard terrain. Shell heights, relief likenesses, smaller petals and architectural details are estimated from photos. Museum interiors and readable inscriptions are outside the modeled scope. The native land-cover overlay visually flattens parts of the planted terraces. Physical-device timings remain unmeasured."
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:958566fd33803aea1c9b38255ce9a3c764bd4b061fa8663605c98e2421576f09",
-      "bytes": 62516,
-      "gzipBytes": 20420,
-      "triangles": 638,
-      "cpuBytes": 56284,
-      "gpuBytes": 56284,
+      "hash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+      "bytes": 88964,
+      "gzipBytes": 27000,
+      "triangles": 983,
+      "cpuBytes": 82724,
+      "gpuBytes": 82724,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a8ac17983748b295c77586ecf80521e7aed1ddb696e04bc960ae7e2186c2efa7",
-      "bytes": 335964,
-      "gzipBytes": 108578,
-      "triangles": 3664,
-      "cpuBytes": 328492,
-      "gpuBytes": 328492,
+      "hash": "sha256:0c131d79b07c1f1998cb8c561e7887b25f0542179f1bc10f4088767ad78af593",
+      "bytes": 369016,
+      "gzipBytes": 117666,
+      "triangles": 4000,
+      "cpuBytes": 361540,
+      "gpuBytes": 361540,
       "errorMeters": 0.85,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b82a256595fccf6dfc1038642dd4071456ebde147385c717644627f110b431a4",
-      "bytes": 767992,
-      "gzipBytes": 270878,
-      "triangles": 7963,
-      "cpuBytes": 759432,
-      "gpuBytes": 759432,
+      "hash": "sha256:bb1bc70ef5594b0fc58dc20a56c9a53a7efff06dbd9790beb3c7b3df893654bf",
+      "bytes": 909816,
+      "gzipBytes": 317241,
+      "triangles": 9605,
+      "cpuBytes": 901256,
+      "gpuBytes": 901256,
       "errorMeters": 0.31,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cea7b03ec54d8c0ae9e1154ccf296c4621ebf1feb43944d60b3b3e1633467b01",
-      "bytes": 1703520,
-      "gzipBytes": 669930,
-      "triangles": 16790,
-      "cpuBytes": 1694932,
-      "gpuBytes": 1694932,
+      "hash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+      "bytes": 1875476,
+      "gzipBytes": 721701,
+      "triangles": 18772,
+      "cpuBytes": 1866876,
+      "gpuBytes": 1866876,
       "errorMeters": 0.11,
       "drawCalls": 7
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:29263b07110d5f2bb19a4fb93289a64f1f2208c5a1472454cd0c6d5556f4e69b"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:b2fb442fa1e82ef142e88e34eaad4f01db0b68a30b3989b26c8afb479082c105"
+    }
   },
-  "fixtureHash": "sha256:2bc31d81e98969a3a47f8cb3133bab3d86eb4dfc5564186c741fc615245879f1",
+  "focus": {
+    "center": [
+      45,
+      4,
+      28
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:285b5cbe07f0c87d65445dbb994ae4a25511ebca415bf74260fcc9ad1db9b28f",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          184,
-          114,
-          190
-        ],
-        "lookAt": [
-          38,
-          0,
-          24
-        ],
-        "fov": 61,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:958566fd33803aea1c9b38255ce9a3c764bd4b061fa8663605c98e2421576f09",
-        "level": "skyline",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 230837,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fd00b0661c81a33237e888a84f7bbb7a8e30f8b089c0f98f1f6f7517dc71690f",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          214,
-          148,
-          201
-        ],
-        "lookAt": [
-          31,
-          5.2,
-          28
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:958566fd33803aea1c9b38255ce9a3c764bd4b061fa8663605c98e2421576f09",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 230837,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d4a85c2273fc5dfdcc6af350a6c52db9a5fbf23b2ca2eb8ed2985048283a5574",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          214,
-          148,
-          201
-        ],
-        "lookAt": [
-          31,
-          5.2,
-          28
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:958566fd33803aea1c9b38255ce9a3c764bd4b061fa8663605c98e2421576f09",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 230837,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9f8c54b26fcc035474a4f9a32c830752c1ee83a0f886ab2b9348bb1bb50aa687",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          214,
-          148,
-          201
-        ],
-        "lookAt": [
-          31,
-          5.2,
-          28
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.65,
-          0.55,
-          -0.58
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:958566fd33803aea1c9b38255ce9a3c764bd4b061fa8663605c98e2421576f09",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 230837,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7d327888394b2ff7b5e3b029498146c25ccfa8f6b6ccb0e4b6384a66d9cf17f0",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          214,
-          148,
-          201
-        ],
-        "lookAt": [
-          31,
-          5.2,
-          28
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.65,
-          0.55,
-          -0.58
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:958566fd33803aea1c9b38255ce9a3c764bd4b061fa8663605c98e2421576f09",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 230837,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:da9b3182b63d3e0bea5129df9ce431f3148f58138e9ba1c167cffd07bd6af430",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          184,
-          114,
-          190
-        ],
-        "lookAt": [
-          38,
-          0,
-          24
-        ],
-        "fov": 61,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:a8ac17983748b295c77586ecf80521e7aed1ddb696e04bc960ae7e2186c2efa7",
-        "level": "district",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 6
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 233863,
-        "visibleMemberDraws": {
-          "pakistan.monument": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ad346d6ff541f78d63e9501035c0f24c312bee7979181a1aa66826b670894b53",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          132,
-          76,
-          143
-        ],
-        "lookAt": [
-          29,
-          5.2,
-          23
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:a8ac17983748b295c77586ecf80521e7aed1ddb696e04bc960ae7e2186c2efa7",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 6
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 233863,
-        "visibleMemberDraws": {
-          "pakistan.monument": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:23e69e310a962b9e5f09314ae9844fc7aaec4856465480439f32c64d2dbd027f",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          132,
-          76,
-          143
-        ],
-        "lookAt": [
-          29,
-          5.2,
-          23
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:a8ac17983748b295c77586ecf80521e7aed1ddb696e04bc960ae7e2186c2efa7",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 6
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 233863,
-        "visibleMemberDraws": {
-          "pakistan.monument": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c82ccc1309b916e1bd4352f60f940a10ef19e935ed899fbf233ce5b5af6fb1f0",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          132,
-          76,
-          143
-        ],
-        "lookAt": [
-          29,
-          5.2,
-          23
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.65,
-          0.55,
-          -0.58
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:a8ac17983748b295c77586ecf80521e7aed1ddb696e04bc960ae7e2186c2efa7",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 6
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 233863,
-        "visibleMemberDraws": {
-          "pakistan.monument": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:22eb77c5efd23ca63ecf44ba11810dee7c9e6efe6b93140b1711bd419e6e6cbc",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          132,
-          76,
-          143
-        ],
-        "lookAt": [
-          29,
-          5.2,
-          23
-        ],
-        "fov": 56,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.65,
-          0.55,
-          -0.58
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:a8ac17983748b295c77586ecf80521e7aed1ddb696e04bc960ae7e2186c2efa7",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 6
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 233863,
-        "visibleMemberDraws": {
-          "pakistan.monument": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a52150f015fd864af901ee3d5033bf206b2d18b854a6ca56dfafbdf98125c559",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          184,
-          114,
-          190
-        ],
-        "lookAt": [
-          38,
-          0,
-          24
-        ],
-        "fov": 61,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pakistan_monument",
-        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:b82a256595fccf6dfc1038642dd4071456ebde147385c717644627f110b431a4",
-        "level": "street",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 238162,
-        "visibleMemberDraws": {
-          "pakistan.monument": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8888ad2b927310b2b785f6040d7057c70dff29015440978fa40c9ef960f12af5",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          39,
-          8.3,
-          28.5
-        ],
-        "lookAt": [
-          0,
-          11.3,
-          1.4
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:d58560182a1a880925760e3ce6853be9242fdb6a4cfe80718317c061e513d3cc",
       "state": {
         "assetId": "molen.worldgen.structure.pakistan_monument",
         "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:b82a256595fccf6dfc1038642dd4071456ebde147385c717644627f110b431a4",
-        "level": "street",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 235603,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
+        "drawCalls": 13,
+        "triangles": 130814,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          93,
+          30,
+          111
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:681b3465f11040705d649da0c1040d7fe8397d83d4783b798b59dfdeaf7b47cb",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          39,
-          8.3,
-          28.5
-        ],
-        "lookAt": [
-          0,
-          11.3,
-          1.4
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:d0fc2e4dbe5a4d481254b68c0d36b05aac87e3ea12e95252bc67aadf1291c5e0",
       "state": {
         "assetId": "molen.worldgen.structure.pakistan_monument",
         "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:b82a256595fccf6dfc1038642dd4071456ebde147385c717644627f110b431a4",
-        "level": "street",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 235603,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
+        "drawCalls": 13,
+        "triangles": 130814,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          93,
+          30,
+          111
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ca4ba26ba46bda145d732e995af16ee6e0a998fed2c523fe33609e81c7b42993",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          39,
-          8.3,
-          28.5
-        ],
-        "lookAt": [
-          0,
-          11.3,
-          1.4
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.65,
-          0.55,
-          -0.58
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:7b0dac1c13025e2402ab1973f9bf85cea6059f6637f50dacdf87f00cae29e63a",
       "state": {
         "assetId": "molen.worldgen.structure.pakistan_monument",
         "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:b82a256595fccf6dfc1038642dd4071456ebde147385c717644627f110b431a4",
-        "level": "street",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 235603,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
+        "drawCalls": 13,
+        "triangles": 130814,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          93,
+          30,
+          111
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9f126652e03d7e0607ffad5b120909a68e075d25bc02e16079030e8d9000110f",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          39,
-          8.3,
-          28.5
-        ],
-        "lookAt": [
-          0,
-          11.3,
-          1.4
-        ],
-        "fov": 58,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.65,
-          0.55,
-          -0.58
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:18b99cb4c1a9c05169d7568ac715c5e10925faf5ed98090acf626c7e672bc16d",
       "state": {
         "assetId": "molen.worldgen.structure.pakistan_monument",
         "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:b82a256595fccf6dfc1038642dd4071456ebde147385c717644627f110b431a4",
-        "level": "street",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 235603,
-        "visibleMemberDraws": {
-          "pakistan.monument": 5
+        "drawCalls": 13,
+        "triangles": 130814,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          93,
+          30,
+          111
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:05f6c915e0537d06b2e7d856164a8ca2b1fd1311c96b1ae779a60f9b0d9dab7c",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          184,
-          114,
-          190
-        ],
-        "lookAt": [
-          38,
-          0,
-          24
-        ],
-        "fov": 61,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:7c745b8fb5018f7d3a5805d86ee9ab217c7eaa9bb76a3cc1f8f11917f4c95170",
       "state": {
         "assetId": "molen.worldgen.structure.pakistan_monument",
         "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:cea7b03ec54d8c0ae9e1154ccf296c4621ebf1feb43944d60b3b3e1633467b01",
-        "level": "closeup",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 246989,
-        "visibleMemberDraws": {
-          "pakistan.monument": 7
+        "lodHash": "sha256:0c131d79b07c1f1998cb8c561e7887b25f0542179f1bc10f4088767ad78af593",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 116042,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:ad5b8dc62575cc50e5033dc234c95d934a44fcec6c2ff3f63bdb3b48849367ec",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:0c131d79b07c1f1998cb8c561e7887b25f0542179f1bc10f4088767ad78af593",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 116042,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:44838a74f0a77037e95fcd9caa486ad62e6e2052e49cf2395a8108925e62be0b",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:0c131d79b07c1f1998cb8c561e7887b25f0542179f1bc10f4088767ad78af593",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 116042,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:96d9ab6ef26af2dbcea0ef591f6f21c4fafe0babc04b877b1ce11d58b4e28616",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:0c131d79b07c1f1998cb8c561e7887b25f0542179f1bc10f4088767ad78af593",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 116042,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:f11d8e650536280d2a25e81b3ea2184f569fb3c45c85209ea225c9918c7a278b",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 113025,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          239,
+          104,
+          364
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:7bfb389ef29eee84905ae2d7a2a73e3573b1abccc9bd64607c869f372115b7a8",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 113025,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          239,
+          104,
+          364
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:19995b82cb09459ef9b43c92e054df68d20b5bc00cc1f9e7aa75e99206ba0c56",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 113025,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          239,
+          104,
+          364
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:f29f0de06d3e1ebbeeb2d03f1e4ee4c838c9d97709d232b617a1ff21e6836914",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 113025,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          239,
+          104,
+          364
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9f7dd503221b95d528e1d3c2c72d2eed0a8778518e74dc89247fa1a66d0a4757",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:9ffec45510d827d89fa60e678d601ba4d365cdece31d87ac3c06f5d68f30fb10",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 106785,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          239,
+          104,
+          364
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/monument-from-the-main-stair.png",
+      "hash": "sha256:8bacf87acfb26734e146e24615ab9ca531b50f33ecad1d99430d2622225bba1c",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 130312,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          46,
+          6.25,
+          29
+        ],
+        "lookAt": [
+          2,
+          10.1,
+          1.8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/plaza-star-and-interior-petals.png",
+      "hash": "sha256:b3195455b71ddff6247ce921c91d2e5b46c29bdfd648b4d81c46528b86c39aa8",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 130312,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          24,
+          7.55,
+          10.7
+        ],
+        "lookAt": [
+          0,
+          10.4,
+          -1.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/relief-and-shell-ribs.png",
+      "hash": "sha256:565bc717eb517a560026cf2ad4ec209fe221bbcc97fda0633ad518fe0e24ec6d",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 130312,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          6,
+          7,
+          -4.6
+        ],
+        "lookAt": [
+          14.4,
+          10.5,
+          -9.7
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/outer-podium-and-overlook.png",
+      "hash": "sha256:e0bba577817dca1a9c1c89d4c305ea04a15b96c79bf0d0d10997df826616eeb9",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 130814,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          -68,
+          20,
+          -48
+        ],
+        "lookAt": [
+          -11,
+          4.2,
+          -1.2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/museum-forecourt.png",
+      "hash": "sha256:10b3e3481e0b76482518035b148d5f102ea0a70e270280e9fd1e4a15c7ab77d8",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 130220,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          68,
+          6,
+          57
+        ],
+        "lookAt": [
+          90.4,
+          4.5,
+          70.4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/unity-faith-discipline-pillars.png",
+      "hash": "sha256:7c1ddc4037b7a7150f910f5b5eb9d9d68596d06991f9ef77aef6c5773546b630",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 130312,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          95,
+          8,
+          -1
+        ],
+        "lookAt": [
+          69,
+          5.7,
+          1.9
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/openings-between-the-petals.png",
+      "hash": "sha256:9870267e6369bc101449888fe108ab906dcf2e73ecc78a58dc7c1b46aedfba5e",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 130312,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          40,
+          23,
+          21
+        ],
+        "lookAt": [
+          -2.7,
+          12.4,
+          0.3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pakistan_monument-skyline.png",
+      "hash": "sha256:2974d568f4bfc4b86af7dab66a0b86e57fa891e5fee6c8ebcd8828c6466d2cfc",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 113025,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
         "position": [
           184,
           114,
@@ -1147,37 +1197,402 @@
           0,
           24
         ],
-        "fov": 61,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.71,
-          1,
-          0.68
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
         ],
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pakistan_monument-district.png",
+      "hash": "sha256:91ea45b3e16ab776665653c768c14fa2cde658fef3ee26151c7cfb37070dc6fe",
       "state": {
         "assetId": "molen.worldgen.structure.pakistan_monument",
         "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
-        "lodHash": "sha256:cea7b03ec54d8c0ae9e1154ccf296c4621ebf1feb43944d60b3b3e1633467b01",
-        "level": "closeup",
-        "placementId": "pakistan.monument",
-        "visibleMemberDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 246989,
-        "visibleMemberDraws": {
-          "pakistan.monument": 7
+        "lodHash": "sha256:0c131d79b07c1f1998cb8c561e7887b25f0542179f1bc10f4088767ad78af593",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 116042,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          184,
+          114,
+          190
+        ],
+        "lookAt": [
+          38,
+          0,
+          24
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pakistan_monument-street.png",
+      "hash": "sha256:cf6d8ca13deaa54efcda7dd6244efb9617f9b046a0e6faf6f3a2d648a29fcab9",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:bb1bc70ef5594b0fc58dc20a56c9a53a7efff06dbd9790beb3c7b3df893654bf",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 121647,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          184,
+          114,
+          190
+        ],
+        "lookAt": [
+          38,
+          0,
+          24
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pakistan_monument-closeup.png",
+      "hash": "sha256:01c49b4c05999c22c82f9efbe2b01cb7793c6ebdb57404b7afd078553382b257",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 130814,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          184,
+          114,
+          190
+        ],
+        "lookAt": [
+          38,
+          0,
+          24
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:a7c4237b7ebf5ecabfe972632114b67c9082ca0c02a50e8ace170cd579b49171",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:3ef6fb9ebc77dfc1021e00ee7a3d86da6ee59b1a08e650f7e2672761543d81ed",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 113025,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:ad5b8dc62575cc50e5033dc234c95d934a44fcec6c2ff3f63bdb3b48849367ec",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:0c131d79b07c1f1998cb8c561e7887b25f0542179f1bc10f4088767ad78af593",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 116042,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:fd6f3eed4b7c290798be2ae48ee1c5478ed801435c0ff17f229c36417fd122dd",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:bb1bc70ef5594b0fc58dc20a56c9a53a7efff06dbd9790beb3c7b3df893654bf",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 121647,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:3c735640026aedb2a79782a9b6113f10324b8dbb5258415ac9bc9399e1773380",
+      "state": {
+        "assetId": "molen.worldgen.structure.pakistan_monument",
+        "runtimeHash": "sha256:0705ef4646d5e054247421c59d4fe85f0f11e8fc6b792ac5c4fedd18e724119b",
+        "lodHash": "sha256:4fe0e5a9cfe2167d61da941ad3c39569aa0bfb7fdb0fb45ee1b2873c77a20ccf",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 130814,
+        "groundY": -46,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tt/ttg/pakistan_monument/terrain-review.height.png"
+        },
+        "position": [
+          142,
+          66,
+          196
+        ],
+        "lookAt": [
+          45,
+          15,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          45,
+          4,
+          28
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Three distances, two lighting directions, Economy and High render settings, four LOD views and one flat silhouette from the native site."
+  "errors": []
 }

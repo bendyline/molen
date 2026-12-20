@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.preston_mill",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.preston_mill",
-    "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851"
+    "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4"
   },
-  "sourceHash": "sha256:053f68af10fa31a6ed715971781a169b10eb0453c14649939cd6004516804820",
-  "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:744ed197e47e24a8a172fcc82f80136287bcfa2616fa250a8ccd78436659950f",
+  "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
-      "bytes": 49384,
-      "gzipBytes": 12231,
-      "triangles": 570,
-      "cpuBytes": 43236,
-      "gpuBytes": 43236,
+      "hash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
+      "bytes": 62668,
+      "gzipBytes": 15278,
+      "triangles": 742,
+      "cpuBytes": 56512,
+      "gpuBytes": 56512,
       "errorMeters": 0.18,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:dab384939fe961c65bec452c877b0b9cfe2de279abd8fd6705e57f43087f0e6d",
-      "bytes": 87468,
-      "gzipBytes": 19670,
-      "triangles": 1060,
-      "cpuBytes": 81312,
-      "gpuBytes": 81312,
+      "hash": "sha256:394750dc962ce6d93a6c4ea31d7ae0b90001c1284f19e859d7b5011f6f34b1f8",
+      "bytes": 107904,
+      "gzipBytes": 24179,
+      "triangles": 1320,
+      "cpuBytes": 101740,
+      "gpuBytes": 101740,
       "errorMeters": 0.11,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3544ed2e3c77984c7950debe8af9025fec685a667a2bbd98b2ea513cdc1e1367",
-      "bytes": 142600,
-      "gzipBytes": 34709,
-      "triangles": 1772,
-      "cpuBytes": 136416,
-      "gpuBytes": 136416,
+      "hash": "sha256:6fd73ae64eea7a2c5bb9c21d873b502a213165d0173a89b0be1fe067e9be97de",
+      "bytes": 169064,
+      "gzipBytes": 40927,
+      "triangles": 2113,
+      "cpuBytes": 162872,
+      "gpuBytes": 162872,
       "errorMeters": 0.044,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
-      "bytes": 179132,
-      "gzipBytes": 43416,
-      "triangles": 2244,
-      "cpuBytes": 172944,
-      "gpuBytes": 172944,
+      "hash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
+      "bytes": 209000,
+      "gzipBytes": 50424,
+      "triangles": 2630,
+      "cpuBytes": 202804,
+      "gpuBytes": 202804,
       "errorMeters": 0.016,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6a908ffbd703f568972ce56f374d22f6587bd1683235292c233fb60aa0fb0d5d",
+      "hash": "sha256:3e0a90f53014206b9ae8d7c8b39196fc4b9ab9a09a7c5fe9f25d206c3ecbaf63",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -134,8 +141,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -151,17 +166,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:29a14290503ad2d37683bf00be6efb86c14a8e9fa32c439eafbd5c91662cd0b6",
+      "hash": "sha256:4c37ef1ea0fa9326462463f5da55f5097f65f63ce2d4f78c3b6741d19519b155",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -188,8 +203,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -205,17 +228,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a0204b947bff8e925e1985a91db0fbdad114910b76f953c633faeb94dd137841",
+      "hash": "sha256:4cbbbc720d1ca34ed47db3a0a1f06c2e00d4e6cecb1094d86b2ae83d1dc59eb8",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -242,8 +265,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -259,17 +290,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a59e0135721813da1cb7e26b59e3315506538a28ade28543e9094b7230681650",
+      "hash": "sha256:0c19824b5a58949ee6ff397678022017131ed3e5d0509891e0356b9d67f1e52a",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -296,8 +327,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -313,17 +352,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a0b966341c47786a408ec90872f7b00b4cb96a627d0d0ed8194dee6af3b81905",
+      "hash": "sha256:00cef6dca0b7121eef274f7fb76fd569494ed60356fb179267c6ccff5cc646c1",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:dab384939fe961c65bec452c877b0b9cfe2de279abd8fd6705e57f43087f0e6d",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:394750dc962ce6d93a6c4ea31d7ae0b90001c1284f19e859d7b5011f6f34b1f8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40123,
+        "triangles": 40383,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -350,8 +389,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -367,17 +414,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f1be9e2588ee6f4ca28058a5a8e545bdba3930de02e9a2281434d3893babdac4",
+      "hash": "sha256:c2688e174eda970efbb550257292724237907d071f5cdbec76048a01bd0c4038",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:dab384939fe961c65bec452c877b0b9cfe2de279abd8fd6705e57f43087f0e6d",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:394750dc962ce6d93a6c4ea31d7ae0b90001c1284f19e859d7b5011f6f34b1f8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40123,
+        "triangles": 40383,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -404,8 +451,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -421,17 +476,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a75dbe92950248445e9b69e0e2a64925c1d1608773485daf0229cf585f8714e1",
+      "hash": "sha256:dc9a91c36286c6736a3efa1d910a538341d356af6d6380a09ba7c2a96bd6bb69",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:dab384939fe961c65bec452c877b0b9cfe2de279abd8fd6705e57f43087f0e6d",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:394750dc962ce6d93a6c4ea31d7ae0b90001c1284f19e859d7b5011f6f34b1f8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40123,
+        "triangles": 40383,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -458,8 +513,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -475,17 +538,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a1a3863bbce7916b205f1582277531ddad013346f1e77a5e03bf56bcc46728dc",
+      "hash": "sha256:bf5299f98ca829bf1f2e254757a5b633b4b52369ed81a08630d104c60badce9d",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:dab384939fe961c65bec452c877b0b9cfe2de279abd8fd6705e57f43087f0e6d",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:394750dc962ce6d93a6c4ea31d7ae0b90001c1284f19e859d7b5011f6f34b1f8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40123,
+        "triangles": 40383,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -512,8 +575,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -529,17 +600,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cc274a1d4debe88c397ff10e83ca28f1e819c1e1015cf98203503350e9a5e31b",
+      "hash": "sha256:06d4b0a66988378de71bedc9d47a3e908f1beb635c6dbcdcc360532200eb7e5a",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39633,
+        "triangles": 39805,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -566,8 +637,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -583,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:68927fe24fd343fb2e9a77624c5d10d37a012a0953b79a567ab49ef726c1d523",
+      "hash": "sha256:d522bd72848ad76e06425b0961c2b4645744807f557f64829595feef2be4bb7a",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39633,
+        "triangles": 39805,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -620,8 +699,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -637,17 +724,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a60f6ab7f454d597686d63acd198ec3bd5be47c7f02cb50ce17d6a0a480dbd7c",
+      "hash": "sha256:f5ffee58229bd9a18cbd68bf639e6e5859ae327f26cc82ecc9e9409f0a66f567",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39633,
+        "triangles": 39805,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -674,8 +761,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -691,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b0842f65a72919139b7692acc4d9c03facaedf7c667cbab999bb5069a6362e72",
+      "hash": "sha256:cadd0c0d92c862620113d286fa616ec0f1321f15ed856e35bdf343e582b11197",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39633,
+        "triangles": 39805,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -728,8 +823,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -745,17 +848,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2d3f3d809677a343345b0208254102b3518749ec8efdcdcb097348705263cc46",
+      "hash": "sha256:69a9eb1c6aaabc890b8e3e26a091995d78c984406343c2a4217be402f34c6b3b",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33393,
+        "triangles": 33565,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -782,8 +885,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -799,17 +910,17 @@
     },
     {
       "path": "medium-fi/leaning-kiln-and-linked-mill.png",
-      "hash": "sha256:9a572fc09fb836ec754cd30cacf6ad17b827b513b4b45aa4a00a1addd1521818",
+      "hash": "sha256:20b7b70dab2cc2868db87a562d31f5f0acdd428ad53c4744c853cd038c7612ca",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -836,8 +947,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -853,17 +972,17 @@
     },
     {
       "path": "medium-fi/undershot-wheel-and-lade.png",
-      "hash": "sha256:3fd047956eb0ba759bb5b8be9f6ffc048326544d3d4ece7f2685f55757651231",
+      "hash": "sha256:acb5ef7db03017d334edd0be3a1bed2d55507c97bb9688eb0da2198c90068ed3",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -890,8 +1009,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -907,17 +1034,17 @@
     },
     {
       "path": "medium-fi/pantiles-and-kiln-cap.png",
-      "hash": "sha256:00a671efc594d85a3c2989a82cbb9ec1f541f193c974aeec69e76fe68e776b02",
+      "hash": "sha256:cc45177ca1aadc2c74e93d6c31c92380a04b6ae889c17eee7fc917b233e23098",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -944,8 +1071,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -961,17 +1096,17 @@
     },
     {
       "path": "medium-fi/whole-preston-mill-skyline.png",
-      "hash": "sha256:0d8d9496c144459918e728be21a49ded79590f8d76a2bb5c290041c7dc1e2f82",
+      "hash": "sha256:72a57eadda2d668e06db440d237f6d652b5733551a38383548863effdc4b1601",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39633,
+        "triangles": 39805,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -998,8 +1133,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -1015,17 +1158,17 @@
     },
     {
       "path": "medium-fi/whole-preston-mill-district.png",
-      "hash": "sha256:89b008546b0cefaee4222d050dc8ff596cafa1067c7a2909eab5eccb7c927232",
+      "hash": "sha256:5c4b9f6f7cbc9bc1193da84ba47872bec015989512e0094211d7118c7119d18c",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:dab384939fe961c65bec452c877b0b9cfe2de279abd8fd6705e57f43087f0e6d",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:394750dc962ce6d93a6c4ea31d7ae0b90001c1284f19e859d7b5011f6f34b1f8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40123,
+        "triangles": 40383,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -1052,8 +1195,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -1069,17 +1220,17 @@
     },
     {
       "path": "medium-fi/whole-preston-mill-street.png",
-      "hash": "sha256:74ced84ae598f936e8ca7e95dc66641687346ab89a1af5abed1e5bf97cb1e1ce",
+      "hash": "sha256:b9eed27bfb211a4ae1ab8b5ef35dcdceafa090c6d1f8cfbc5aa96fee3d352729",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:3544ed2e3c77984c7950debe8af9025fec685a667a2bbd98b2ea513cdc1e1367",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:6fd73ae64eea7a2c5bb9c21d873b502a213165d0173a89b0be1fe067e9be97de",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40835,
+        "triangles": 41176,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -1106,8 +1257,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -1123,17 +1282,17 @@
     },
     {
       "path": "medium-fi/whole-preston-mill-closeup.png",
-      "hash": "sha256:322c35626531c30797c450db5d2565ae0639c2828a33c993ccb5b277695f2823",
+      "hash": "sha256:ced5f2042a64f072eb32961b287b1a26b5393b69092a3be3f10cdde467f81aa7",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -1160,8 +1319,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -1177,17 +1344,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fb01d5f52bbfb4926ee08d3f1136ee6ca7b4709413508f414d4d89d3d8afb84a",
+      "hash": "sha256:55f1b82cfd012f5f0ad1a316c5b1cb4a3ed85ded4b2c4b80fe9e27dd9c349b68",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:4b13dcc3772ac91d158208e2b18d184b3f66344c998abf10b6a337a479e944ba",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:a92c88c4b1b51d21788483eea235ccd4574c00db64cd03b5a05b333d259cc8fa",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39633,
+        "triangles": 39805,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -1214,8 +1381,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -1231,17 +1406,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f1be9e2588ee6f4ca28058a5a8e545bdba3930de02e9a2281434d3893babdac4",
+      "hash": "sha256:c2688e174eda970efbb550257292724237907d071f5cdbec76048a01bd0c4038",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:dab384939fe961c65bec452c877b0b9cfe2de279abd8fd6705e57f43087f0e6d",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:394750dc962ce6d93a6c4ea31d7ae0b90001c1284f19e859d7b5011f6f34b1f8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40123,
+        "triangles": 40383,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -1268,8 +1443,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -1285,17 +1468,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8ddc82cc24b8ba796dcf61769e776d1526a36e0b5b578ddbc0851e8de86812ab",
+      "hash": "sha256:37f9a03e34c5a71c30a8d13f380510ca8e03d4753c658b6323235191bc769998",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:3544ed2e3c77984c7950debe8af9025fec685a667a2bbd98b2ea513cdc1e1367",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:6fd73ae64eea7a2c5bb9c21d873b502a213165d0173a89b0be1fe067e9be97de",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40835,
+        "triangles": 41176,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -1322,8 +1505,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,
@@ -1339,17 +1530,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:15deb46a61f194cc4353c48bdd4bad04815d61302c44dc14b4dce17f099dcc4d",
+      "hash": "sha256:90fcca772eb212d1fa88ddba7cdf02386bda5fa17dbd2c29e38243aee77e4594",
       "state": {
         "assetId": "molen.worldgen.structure.preston_mill",
-        "runtimeHash": "sha256:f0ea1c016d3535bf39476e4d413ec058f415255e7d2c43c50342c569d19cd851",
-        "lodHash": "sha256:95faaf692511bfe12348adf64f6657fd869236fa8020f3191696669e2d60106b",
+        "runtimeHash": "sha256:88ab5b024619ded2ab3a9f7c7b94487be61247ee2129b717c0dc07710eafa0f4",
+        "lodHash": "sha256:43bdad5d37db8a0461c446c10a9982ad3f1db66ae43bcc78877101d4af620163",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41307,
+        "triangles": 41693,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/preston_mill/terrain-review.terrain.json",
@@ -1376,8 +1567,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          1.6049,
+          3.701,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 6,
           "outlines": 1,

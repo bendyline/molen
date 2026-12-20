@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:1f9145441bf7223493722ee7df59038975025dbef19cb30825aefc283f106c9f",
   "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -88,7 +95,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:882b8483794ce3e7403393b691a0085d8a87d22c9f8fc38e05d770d4f74157a1",
+      "hash": "sha256:7b9aca8c7a62c58ab5ee568b84a8388ee65f2a14266f83dc7a37c6ddeeb4437f",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -134,7 +141,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0b5ce0215402306043352466687b34c35347ce413da7693c33d0fe59b32593b4",
+      "hash": "sha256:5b2a4ba1abd913b47c890abde011c608a2ad374e603e20df42a69a39f4455e18",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -180,7 +187,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cd7c3101c9e520961ef9ab63c3a4ea17b3997a9e322c80a3f2896c28d6cabab2",
+      "hash": "sha256:394a0bbb1ef0b476886b0db19ecba754302461aba9d6fc282ac94d885b912916",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -226,7 +233,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a7b20c8eb68f74c5fddb684eb4b464aae341134ee2e7cacd5581a0766a68a61c",
+      "hash": "sha256:8a27ae0fe6feb2edf0c7546b849a62d9ee0cfcb3f8dc662738bd2ea159036bc0",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -272,7 +279,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0f0a5abfe277d0d29d8ef0d95d84362903d7309fb8dc37cc7f95cc9a8f56279a",
+      "hash": "sha256:fd9e0eaf3fded13786179073b28dfff8d534f9bcb287a3a2c015e8ab45d3cb40",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -318,7 +325,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:11a32795630e835b6bab88fdda1ac3079d1d28f01165253b60d84e51cd56c99b",
+      "hash": "sha256:f779fca6de663ecaae861827e5785c1eda9e0289937b55cc673f862240587da5",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -364,7 +371,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bda6f05fa518a10fd08512fbd5803e726af3db1663bff9bc2f8cb6b10a1cc9d6",
+      "hash": "sha256:1f3e41ddb3dcd4a24369492fddbee0d27e1a79a9f31507ec68474b1b27003e3f",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -410,7 +417,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ea41af7b80305215e56e35fd0aac00d469c0932a3efe558a425127324213901e",
+      "hash": "sha256:bbdf010edaccb8bc652068a1762eba443362c6de7e176c788aaccd069e85675c",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -456,7 +463,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1ae3a93420b9a87a24c86edb1081bc07bf6c0b703c573ae4c6b4d3f9cfcc2ef2",
+      "hash": "sha256:41d285246b1292113cb11bd5b98b9f391e6f1faa04919cebbb71f550bb182033",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -502,7 +509,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4d77113723f471cdd079a089cbdaf4d36f6be2894c954f6c6f2526a9fc97cf81",
+      "hash": "sha256:389ec1cdeab6c5aa6954ef8cd34900c9b1a724e0630e5e1de54cac453971b4a6",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -548,7 +555,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9bdaa4961d04ad4421082d192a8f8b1358c9c095cfe884cad7645e18ddfb9b44",
+      "hash": "sha256:60b0d6f2b082009c235ff56c1e39dabf740ddabddaf5ec6e46b13b5b15c5e404",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -594,7 +601,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c95a0774c96e4dc1c3765e1878fa0b6fee007c956523f1f065ca5266ea7448c8",
+      "hash": "sha256:cb5c69e66bd65efd041819ada3680cf0c2c41c467dc712f258c4ca2b22e0a9f5",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -640,7 +647,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:49efa628462355002857dd4a678bc5dfd77a9dc2390a66c647ad83b79440c615",
+      "hash": "sha256:c95e2f3aee58fb18fb5543971f795058270286292e9936e93211463b76df507e",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -686,7 +693,7 @@
     },
     {
       "path": "medium-fi/glacial-basins.png",
-      "hash": "sha256:f59895a2ac01d8df212e491b57132bdf60828e7db5e930811ec3e11be0af59a2",
+      "hash": "sha256:19a7b4862a7b841f31ea8e73d06daa179335d26a35bbfd517aba9e898d565449",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -732,7 +739,7 @@
     },
     {
       "path": "medium-fi/shoreline-and-islands.png",
-      "hash": "sha256:b69f866cc43036e32967367d6152d1bc6d18b6eea3587cf15064ef4640f02f9f",
+      "hash": "sha256:2962852caa377d3a417ffc572c679380ff9a38e647c70bb6cf1d85e076836672",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -778,7 +785,7 @@
     },
     {
       "path": "medium-fi/terrain-above-the-lake.png",
-      "hash": "sha256:84dec2fa39a48c723b3a9c0355ea628839a2fc103272623858df98be1667576f",
+      "hash": "sha256:887b0aa1c5f68b0a6f156780132617fbaccd9b6624647fbf697cadc41e636d13",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:74785e6d2aefa0bf9c53f3c10f39f1981a7c6ea24bec6dea0e13e3b1fcbb10e8",
+      "hash": "sha256:467631c40068866e496f0e52a58f6ea0ea250ffff83b5ba9ce705d9c6f8973ac",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -870,7 +877,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:11a32795630e835b6bab88fdda1ac3079d1d28f01165253b60d84e51cd56c99b",
+      "hash": "sha256:f779fca6de663ecaae861827e5785c1eda9e0289937b55cc673f862240587da5",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -916,7 +923,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6bf0ec68d2cbba8efbc4f56af4f1c773b1666255ed326ff7c78b0e9a0dc0af06",
+      "hash": "sha256:e022434d6ac076f99c7e03693e68a8278866c2c043b241fa18f6d7f22f34f84b",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",
@@ -962,7 +969,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:dfa0f53a15b0e026a10acbdaebdb25dd75aad198611007a4afe684b67beb4464",
+      "hash": "sha256:8e724325764ebe6e8250eac744a89ec0e9a1af8f9ff5bc9c2f7dee03b0ae41b6",
       "state": {
         "assetId": "molen.worldgen.structure.sanabria_lake",
         "runtimeHash": "sha256:8b7734f0a0fe24e6548eb5c79167afba6d67cf1ad42c295d1aaee1e6838c0b79",

@@ -41,6 +41,28 @@ const steel = rgb('a7aeaa'),
   cream = rgb('c4c2ad');
 const navy = rgb('536f85'),
   blue = rgb('6c8ba0');
+/**
+ * The Bob Lord Stand's way holds the stand and, behind it along Harry Potts Way, a lower two-storey
+ * brick range of offices with a flat roof. Both share the stand's back wall line.
+ */
+const bobLord = site.stands.find(({ side }) => side === 'v+');
+const BACK_WALL = 54.65;
+const standRing = (stand) => {
+  if (stand !== bobLord) return stand.ring;
+  const { ring } = stand;
+  const at = (u) => field.xy(u, BACK_WALL);
+  return [ring[0], at(-53.8), at(52.82), ...ring.slice(6)];
+};
+const offices = {
+  ring: [
+    field.xy(-31.2, BACK_WALL + 0.03),
+    ...bobLord.ring.slice(3, 6),
+    field.xy(52.84, 52.14),
+    field.xy(52.84, BACK_WALL + 0.03),
+  ],
+  grade: bobLord.grade,
+  height: 8.1,
+};
 const seats = [claret, lightClaret, claret, claret, blue, navy, claret, lightClaret, claret];
 
 function stands(out, level) {
@@ -99,7 +121,24 @@ function stands(out, level) {
         }
       }
     }
-    canopy(out, level, p, a, b, near, far, front, back, tint);
+    // The roof runs on to the back wall, which the map puts up to 0.4 m behind its measured edge.
+    const { normal, origin } = section.face;
+    const wall = Math.max(
+      ...standRing(stand).map((q) =>
+        q.reduce((sum, x, i) => sum + (x - origin[i]) * normal[i], 0),
+      ),
+    );
+    // Walkways behind each tier: to the glazed boxes, and from the last row to the back wall.
+    const walkways = low
+      ? [[stand.depth[1], wall - 0.03, stand.heights[1]]]
+      : [
+          [stand.depth[1], stand.depth[2] + 0.2, stand.heights[1]],
+          [stand.depth[3], wall - 0.03, stand.heights[3]],
+        ];
+    for (const [d0, d1, y] of walkways)
+      quad4(out, 'concrete', p(a, y, d1), p(b, y, d1), p(b, y, d0), p(a, y, d0), concrete);
+    const eave = back + ((back - front) * (wall - far)) / (far - near);
+    canopy(out, level, p, a, b, near, wall - 0.02, front, eave, tint);
     exterior(out, stand, section, level, tint);
   }
 }
@@ -159,10 +198,10 @@ function canopy(out, level, p, a, b, near, far, front, back, tint) {
 
 function exterior(out, stand, section, level, tint) {
   const { normal, origin } = section.face,
-    ring = outwardRing(stand.ring);
+    ring = outwardRing(standRing(stand));
   const depth = (p) => p.reduce((v, x, i) => v + (x - origin[i]) * normal[i], 0);
   const bottom = stand.grade - 0.73,
-    top = h(stand.endHeight),
+    top = stand === bobLord ? h(stand.roofY[1] - 0.12) : h(stand.endHeight),
     start = stand.depth[0] - 0.93;
   for (const [i, a] of ring.entries()) {
     const b = ring[(i + 1) % ring.length],
@@ -260,6 +299,41 @@ function corners(out, mesh, level) {
   }
 }
 
+function officeRange(out, mesh, level) {
+  const { ring, grade, height } = offices;
+  const top = grade + height;
+  extrude(mesh, 'brick', ring, grade - 0.73, top, brick, { topSlot: 'roof', topColor: steel });
+  if (level === 0) return;
+  const walls = outwardRing(ring);
+  const start = field.xy(0, BACK_WALL + 0.5);
+  const behind = ([x, z]) => (x - start[0]) * site.cross[0] + (z - start[1]) * site.cross[1] > 0;
+  for (const [i, a] of walls.entries()) {
+    const b = walls[(i + 1) % walls.length];
+    if (!behind(a) && !behind(b)) continue;
+    const f = wallFace(a, b);
+    if (f.length < 4) continue;
+    const bays = Math.max(1, Math.round(f.length / (level === 1 ? 13 : 6.1)));
+    for (let j = 0; j < bays; j++) {
+      const u = (f.length * j) / bays,
+        v = (f.length * (j + 1)) / bays;
+      fbox(
+        out,
+        'glass',
+        f,
+        mix(u, v, 0.28),
+        mix(u, v, 0.72),
+        grade + 4.5,
+        grade + 6.4,
+        0.019,
+        0.047,
+        shadow,
+      );
+      if (level >= 2 && j % 4 === 1)
+        fbox(out, 'frame', f, u + 0.62, u + 1.96, grade - 0.5, grade + 2.14, 0.014, 0.1, navy);
+    }
+  }
+}
+
 function floodlights(out, level) {
   for (const [u, v] of [
     [-85.4, -40.13],
@@ -300,6 +374,7 @@ function build(out, level) {
   const mesh = withFootprintCaps(out);
   markedFootballPitch(out, mesh, field, site, level);
   stands(out, level);
+  officeRange(out, mesh, level);
   corners(out, mesh, level);
   floodlights(out, level);
 }

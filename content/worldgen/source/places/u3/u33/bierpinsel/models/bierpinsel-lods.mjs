@@ -994,8 +994,8 @@ function components(level) {
   return { build: buildBierpinsel, distant };
 }
 export const bierpinselDistrict = outward((out) => components('district').build(out), { maxTriangles: 4000 });
-export const bierpinselStreet = outward((out) => components('street').build(out));
-export const bierpinselCloseup = outward((out) => components('closeup').build(out));
+export const bierpinselStreet = outward((out) => components('street').build(out), { maxTriangles: 16000 });
+export const bierpinselCloseup = outward((out) => components('closeup').build(out), { maxTriangles: 64000 });
 export const bierpinselSkyline = outward(function bierpinselSkyline(out) {
   const target = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [

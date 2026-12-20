@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:95c660eba9227a92a0526aed54eddf2513434ac8c80c7e1bbe66a6ee8055529d",
   "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f5102549c539327de090b76a77c9806c7954eb7037e1f3be2f8861fbe0877967",
+      "hash": "sha256:06193253632a8b84d59adeae3c3b22048a26814ad033daac5c70c764842af5fd",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -152,7 +159,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e129b90376ef0d325d4add00cae2070ca81d364fcf6f5b3183960e84af404b2c",
+      "hash": "sha256:d7e104f6c6d508727b60f6b9ba28908dd365eff7e58d81503902ea96d11de82e",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -200,7 +207,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:71199ab50ef1dbce3c463dc3b498d7c458b1ead4bc8360546533bf3674d9b061",
+      "hash": "sha256:875680e4d7664fb6b699c699d8deb01d27c9b211aa63dd49e432a16ef2959917",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -248,7 +255,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:afbd9bc6ae6fa15821b3fa4de3e60915f380e974085017fa98cc75c6c280b893",
+      "hash": "sha256:e034c4c401bfc73e72bf35b48164a4a753cc42b7feffb1e69b45f7245b7a2980",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -296,7 +303,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:21b282a27cf55c53ee870027a79d4b455d201d1a862b7e9ac94dcce2e5dcbb7c",
+      "hash": "sha256:467a40b48dd15208638ebf81aa1095f106cc795617eaa972dacb7c2037189e7c",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:280753bec0dde5a30f41ce502c0c341b89c3db26a0cd431f7f772f3d3d111e03",
+      "hash": "sha256:0af182dc9b7732fe2a8d900b0a5eb0f2b7511cb9ff8a00f75970c460ef9cdc2f",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -392,7 +399,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a364b757084b64de26d2f87e6ff2f9f2bd410468273495f831a4c252de4d6969",
+      "hash": "sha256:9ede02a8d106947d5f2fa9c0700daa797989778d402bdc16d33ed1483025f965",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -440,7 +447,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5f9ab1a38868aa20a58488ec6972c3706bae59d41eb5721a12f331ad839c2b43",
+      "hash": "sha256:419a6f90a8afbd304b743f1a291d66255e0da7522d28b32f546bea7a4525b741",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -488,7 +495,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1007640a4c7ac20a9124fefcc59686b7bdb70ca70dfb2d40e2f5e337ce23de13",
+      "hash": "sha256:60451594ed1dd3af66a9ddfd05967de893e7b002c010962f0456276bad1e6766",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -536,7 +543,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cc62c819835cf42d6325f45e6228a56858753a5813a744b3e4235c4a60cec218",
+      "hash": "sha256:70e5b24bc5aa991144d356156d6219b866e31687518beefbdea87be24cd943ec",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2e7a73ff65d3c94f90fc7d8a0dba932415b1e11ee72af4291809d2e21485430f",
+      "hash": "sha256:e262ffde02530347ce3e409167255110c0b4c5c356aa95e06571c628a69291f7",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -632,7 +639,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f5adc9067c88bdcb50315b5b1e8a495f7fabaf089cead2f69ce389e999db6748",
+      "hash": "sha256:fce5b6a4133c2db98eacf48d3db20dfa2b026238106c0062fe122b3227690675",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -680,7 +687,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cb426fd8729aa5ef41fa0297d4eec0cd5d32e5f08a22282384cae0c1976e0ed3",
+      "hash": "sha256:260f1193cdcd3a6b3a8e5920b0edf6fb3945bfb6edfc7d30b4b5ddbfc127e25e",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -728,7 +735,7 @@
     },
     {
       "path": "medium-fi/daylight-long-cairn-and-lichen.png",
-      "hash": "sha256:cdd4eac17854c5241cd345665c81db3abd7571fd1abcd922e3b5b6c700888a9e",
+      "hash": "sha256:7d6b6b45b49c12efa891a206e16a725fa51396a0c3d7f3f31fddb8edad3fc0d8",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -776,7 +783,7 @@
     },
     {
       "path": "medium-fi/northwest-cap-from-the-footway.png",
-      "hash": "sha256:1b9890a3b2f53177a130b1dddf74159d15fafe74ee88a213bc7a2e054cedf4c2",
+      "hash": "sha256:56314c659c842277f718007ff7d4e330af0fc35e8eee23a43d7d52af234ecec6",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/raised-stone-against-stock-terrain.png",
-      "hash": "sha256:bfea169e500a76334cd2965553407e3a5d16b75d54bfbe1d9d4cd77d44c60648",
+      "hash": "sha256:8cd081be17b3821018ea6104b0f0177e2eb490558e965161848c4f2870249bfe",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -872,7 +879,7 @@
     },
     {
       "path": "medium-fi/arched-outline-and-unmodified-trail.png",
-      "hash": "sha256:7be5c0f4099e321aa9b99d952ad24136fd988af0bc936d5a5f7640333d85cee2",
+      "hash": "sha256:61074eb60663d7b884ad30a14c4ed4eea1b86c69d749cce81921f01fd4c03455",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -920,7 +927,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a864d39bf7744001e51715bf8ca27d0ab1aa608dee5ab550d797edccd6a99f7c",
+      "hash": "sha256:8dcf83fcd7acf4e942edcb18a90f21b591daff8a93c900f43c621aab8cbfd416",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -968,7 +975,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:280753bec0dde5a30f41ce502c0c341b89c3db26a0cd431f7f772f3d3d111e03",
+      "hash": "sha256:0af182dc9b7732fe2a8d900b0a5eb0f2b7511cb9ff8a00f75970c460ef9cdc2f",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -1016,7 +1023,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a01869f5f19a38b26d678e9a212e669685260a27e0fe1ae485fd7c58cd3f486e",
+      "hash": "sha256:63f77398c32a11e1a32c10a10eb3ca1d8c3823a9e5db9849979b71adc18d47a0",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6daf58d6c244917bd49ed493c2ac014be059d907dff657f65f49dd2320f5e362",
+      "hash": "sha256:c7b9f23972625ba1d4d8302b4c71030fa0ccb2adebf678b0c95d993a7a2b3ff4",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_huilu_long_ruin",
         "runtimeHash": "sha256:1766c6b06e312182c3afd7f3a0e9e1b8b2d5e25deab4881a945734dc84511631",

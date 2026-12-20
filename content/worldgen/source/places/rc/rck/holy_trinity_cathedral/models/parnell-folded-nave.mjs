@@ -177,7 +177,8 @@ function greatWindow(out, detail) {
 
 function wingHeight([x, z]) {
   if (z > -46.55) return 3.96;
-  if (z > -70.7) return x < -0.8 ? 20.62 : 12.96;
+  // Only the tall transept rises to 20.62; the link between it and the nave leans on the lower wall.
+  if (z > -70.7) return x < -0.8 && z < -57 ? 20.62 : 12.96;
   return 17.2;
 }
 
@@ -190,9 +191,8 @@ function eastWestWalls(out, detail) {
     if (l < 0.021) continue;
     const rail = Math.max(a[1], b[1]) > -46.57,
       p = f.P;
-    let A = wingHeight(a),
+    const A = wingHeight(a),
       B = wingHeight(b);
-    if (rail && Math.min(a[1], b[1]) > -46.81) A = B = 3.96;
     const stained = rail && Math.abs(f.normal[0]) > 0.85 && l > 4.3;
     face(out, 'base', f, 0, l, site.foundationBottom, floor, 0, ash);
     quad4(

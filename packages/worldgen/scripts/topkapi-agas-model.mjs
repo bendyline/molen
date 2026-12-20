@@ -2,7 +2,11 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildTopkapiAgas } from './topkapi-agas-geometry.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['inner', 'trim', 'brick', 'roof'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/sx/sxk/mosque_of_the_agas_topkapi_palace/',
@@ -149,10 +153,10 @@ function build(out, detail) {
   };
   buildTopkapiAgas(emit, detail, r);
 }
-export const buildTopkapiAgasSkyline = (o) => build(o, 0),
-  buildTopkapiAgasDistrict = (o) => build(o, 1),
-  buildTopkapiAgasStreet = (o) => build(o, 2),
-  buildTopkapiAgasCloseup = (o) => build(o, 3);
+export const buildTopkapiAgasSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildTopkapiAgasDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildTopkapiAgasStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildTopkapiAgasCloseup = layered((o) => build(o, 3), { over: LAYERS });
 export const topkapiAgasStudy = {
   id: 'mosque_of_the_agas_topkapi_palace',
   key: 'agas',

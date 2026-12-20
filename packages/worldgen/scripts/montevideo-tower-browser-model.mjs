@@ -1,4 +1,5 @@
 /** montevideo complete browser exteriors; historical detailed recipe stays unchanged. */
+
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -7,6 +8,7 @@ import {
   radialRing,
   torus as sourceTorus,
 } from './authored-structure-mesh.mjs';
+import { outward as outwardFaces } from './outward-faces.mjs';
 import { box, quad, tube as sourceTube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -867,12 +869,18 @@ function near(out, mode) {
   ground(out);
   crown(out);
 }
-export function buildMontevideoStreet(o) {
-  near(o, 'street');
-}
-export function buildMontevideoCloseup(o) {
-  near(o, 'closeup');
-}
+export const buildMontevideoStreet = outwardFaces(
+  function buildMontevideoStreet(o) {
+    near(o, 'street');
+  },
+  { open: ['clear_glass'], maxTriangles: 16000 },
+);
+export const buildMontevideoCloseup = outwardFaces(
+  function buildMontevideoCloseup(o) {
+    near(o, 'closeup');
+  },
+  { open: ['clear_glass'], maxTriangles: 64000 },
+);
 function farModel(out, skyline) {
   const brick = [0.43, 0.12, 0.055],
     pale = [0.79, 0.81, 0.78],
@@ -1161,21 +1169,27 @@ function farModel(out, skyline) {
   box(out, 'metal', [-18.2, 137.4, -6.5], [-16, 137.53, -4.7], silver);
 }
 
-export function buildMontevideoDistrict(o) {
-  farModel(o, false);
-}
-export function buildMontevideoSkyline(out) {
-  const color = (s, c) => c.map((v, i) => v * (means[s]?.[i] ?? 1));
-  const sink = {
-    addQuad(s, _r, p, n, u, c) {
-      out.addQuad('far', 'palette:#ffffff', p, n, u, color(s, c));
-    },
-    addTriangle(s, _r, p, n, u, c) {
-      out.addTriangle('far', 'palette:#ffffff', p, n, u, color(s, c));
-    },
-    addConvexPolygon(s, _r, p, n, u, c) {
-      out.addConvexPolygon('far', 'palette:#ffffff', p, n, u, color(s, c));
-    },
-  };
-  farModel(sink, true);
-}
+export const buildMontevideoDistrict = outwardFaces(
+  function buildMontevideoDistrict(o) {
+    farModel(o, false);
+  },
+  { open: ['clear_glass'], maxTriangles: 4000 },
+);
+export const buildMontevideoSkyline = outwardFaces(
+  function buildMontevideoSkyline(out) {
+    const color = (s, c) => c.map((v, i) => v * (means[s]?.[i] ?? 1));
+    const sink = {
+      addQuad(s, _r, p, n, u, c) {
+        out.addQuad('far', 'palette:#ffffff', p, n, u, color(s, c));
+      },
+      addTriangle(s, _r, p, n, u, c) {
+        out.addTriangle('far', 'palette:#ffffff', p, n, u, color(s, c));
+      },
+      addConvexPolygon(s, _r, p, n, u, c) {
+        out.addConvexPolygon('far', 'palette:#ffffff', p, n, u, color(s, c));
+      },
+    };
+    farModel(sink, true);
+  },
+  { maxTriangles: 1000 },
+);

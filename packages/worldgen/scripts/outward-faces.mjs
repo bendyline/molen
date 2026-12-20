@@ -21,7 +21,8 @@
  * (`BEHIND`) were seen only because it was not drawn, so its new side stands just behind them; and a
  * sheet with another surface close behind it, a soffit a hand above the tiles, gets no back.
  * A ray going down ends on the ground (`grade`), and counts only if that spot is itself in the
- * open, so a hollow building's inside stays as it is and an eave's underside is found.
+ * open, so a hollow building's inside stays as it is and an eave's underside is found. In a level seen
+ * from nearby it may also end on the model's own floor: one can stand in a portico and look up.
  *
  * Wrap the function a generator or `runtimeLodOverlay` calls; wrapped builders may call each other
  * (only the outermost one repairs). Faces on see-through or two-sided surfaces neither need this nor
@@ -35,6 +36,10 @@
  * or one with `dropUnseen`, first gives up faces nothing outside can see, such as undersides and
  * walls pressed together: not for a model one can walk into. Only +, -, *, / and square roots are
  * used, so the result is the same on every machine.
+ *
+ * The seats of a stadium see the sky only low over the far stand, under the edge of the roof. A few
+ * rays miss it, and rows of seats were turned over or given up. With `bowl`, a face that sees any of
+ * the sky, looked for in every direction, stays as it is drawn.
  *
  * `check-outward-faces.mjs --ids=<id>` says whether a recipe needs it. Detail levels are not keyed
  * on this file: after changing what it draws, rebuild the recipes that import it with
@@ -57,8 +62,16 @@ const BEHIND_DETAIL = 0.02;
 const EDGE_STRIP = 0.08;
 /** A sheet looking down at least this much is a ceiling; a leaning wall is not. */
 const CEILING = -0.75;
+/** A face looking up at least this much is a floor someone may stand on. */
+const FLOOR = 0.7;
+/** About how many points of a face are looked at before it is turned, or left out up close. */
+const CLOSE_LOOK = 60;
+/** What a back counts for that shows only to someone standing under it, when triangles are short. */
+const OVERHEAD = 0.3;
 /** The share of a ceiling that comes out over its roof before it counts as more than a touch. */
 const POKES_THROUGH = 0.08;
+/** The share of a ceiling that has its roof close over or under it; less, and it is no ceiling. */
+const UNDER_ITS_ROOF = 0.5;
 /** How far a ceiling may come out over its roof, meters. */
 const POKES_BY = 0.25;
 /** A ceiling with something this close above it is under a roof, whatever lies below it, meters. */
@@ -112,6 +125,14 @@ const SKYWARD = [
   [0.02, 0.8, 1],
   [-0.02, 0.8, -1],
 ].map(([x, y, z]) => unit(x, y, z));
+
+/** A finer look at the sky, low over the horizon too: what is left of it under a stadium's roof. */
+const SKY = [0.4, 0.7, 1.1, 1.8, 3, 6, 16].flatMap((y) =>
+  COMPASS.flatMap(([x, z], i) => {
+    const [nextX, nextZ] = COMPASS[(i + 1) % COMPASS.length];
+    return [unit(x, y, z), unit((x + nextX) / 2, y, (z + nextZ) / 2)];
+  }),
+);
 
 /** The triangles of a set of faces in a bounding volume tree, for "does this ray hit anything". */
 class Occluders {
@@ -295,44 +316,72 @@ class Occluders {
   }
 }
 
-/** The first triangle a ray meets nearer than `far`, and how far off; -1 when there is none. */
-function firstHit({ t, nodes, boxes, order }, [ox, oy, oz], [dx, dy, dz], far) {
-  let [triangle, distance] = [-1, far];
-  const inverse = [1 / (dx || 1e-12), 1 / (dy || 1e-12), 1 / (dz || 1e-12)];
-  const from = [ox, oy, oz];
-  const stack = nodes.length ? [0] : [];
-  while (stack.length) {
-    const node = stack.pop();
-    let [near, exit] = [0, distance];
-    for (let axis = 0; axis < 3; axis++) {
-      const a = (boxes[node * 6 + axis] - 1e-6 - from[axis]) * inverse[axis];
-      const b = (boxes[node * 6 + axis + 3] + 1e-6 - from[axis]) * inverse[axis];
-      near = Math.max(near, Math.min(a, b));
-      exit = Math.min(exit, Math.max(a, b));
-    }
+/**
+ * The first triangle a ray meets nearer than `far`, and how far off; -1 when there is none. Of two
+ * at one distance it is the one earlier in the tree, whichever way the ray comes.
+ */
+function firstHit({ t, nodes, boxes, axes, order, stack }, [ox, oy, oz], [dx, dy, dz], far) {
+  let at = -1;
+  let distance = far;
+  const ix = 1 / (dx || 1e-12);
+  const iy = 1 / (dy || 1e-12);
+  const iz = 1 / (dz || 1e-12);
+  let depth = 0;
+  if (nodes.length) stack[depth++] = 0;
+  while (depth) {
+    const node = stack[--depth];
+    const box = node * 6;
+    const x0 = (boxes[box] - 1e-6 - ox) * ix;
+    const x1 = (boxes[box + 3] + 1e-6 - ox) * ix;
+    const y0 = (boxes[box + 1] - 1e-6 - oy) * iy;
+    const y1 = (boxes[box + 4] + 1e-6 - oy) * iy;
+    const z0 = (boxes[box + 2] - 1e-6 - oz) * iz;
+    const z1 = (boxes[box + 5] + 1e-6 - oz) * iz;
+    const near = Math.max(0, Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1));
+    const exit = Math.min(distance, Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1));
     if (near > exit) continue;
-    if (nodes[node * 3 + 2] >= 0) {
-      stack.push(nodes[node * 3 + 2], node + 1);
+    const right = nodes[node * 3 + 2];
+    if (right >= 0) {
+      const axis = axes[node];
+      const upward = (axis === 0 ? dx : axis === 1 ? dy : dz) > 0;
+      stack[depth++] = upward ? right : node + 1;
+      stack[depth++] = upward ? node + 1 : right;
       continue;
     }
     for (let i = nodes[node * 3]; i < nodes[node * 3 + 1]; i++) {
       const k = order[i] * 9;
-      const [a, b, c] = [0, 3, 6].map((at) => [t[k + at], t[k + at + 1], t[k + at + 2]]);
-      const [e, f] = [b, c].map((p) => p.map((value, axis) => value - a[axis]));
-      const p = [dy * f[2] - dz * f[1], dz * f[0] - dx * f[2], dx * f[1] - dy * f[0]];
-      const det = e[0] * p[0] + e[1] * p[1] + e[2] * p[2];
+      const ax = t[k];
+      const ay = t[k + 1];
+      const az = t[k + 2];
+      const ex = t[k + 3] - ax;
+      const ey = t[k + 4] - ay;
+      const ez = t[k + 5] - az;
+      const fx = t[k + 6] - ax;
+      const fy = t[k + 7] - ay;
+      const fz = t[k + 8] - az;
+      const px = dy * fz - dz * fy;
+      const py = dz * fx - dx * fz;
+      const pz = dx * fy - dy * fx;
+      const det = ex * px + ey * py + ez * pz;
       if (det > -1e-12 && det < 1e-12) continue;
-      const s = [ox - a[0], oy - a[1], oz - a[2]];
-      const u = (s[0] * p[0] + s[1] * p[1] + s[2] * p[2]) / det;
+      const sx = ox - ax;
+      const sy = oy - ay;
+      const sz = oz - az;
+      const u = (sx * px + sy * py + sz * pz) / det;
       if (u < 0 || u > 1) continue;
-      const q = [s[1] * e[2] - s[2] * e[1], s[2] * e[0] - s[0] * e[2], s[0] * e[1] - s[1] * e[0]];
-      const v = (dx * q[0] + dy * q[1] + dz * q[2]) / det;
+      const qx = sy * ez - sz * ey;
+      const qy = sz * ex - sx * ez;
+      const qz = sx * ey - sy * ex;
+      const v = (dx * qx + dy * qy + dz * qz) / det;
       if (v < 0 || u + v > 1) continue;
-      const at = (f[0] * q[0] + f[1] * q[1] + f[2] * q[2]) / det;
-      if (at > 0 && at < distance) [triangle, distance] = [order[i], at];
+      const reach = (fx * qx + fy * qy + fz * qz) / det;
+      if (reach > 0 && (reach < distance || (reach === distance && i < at))) {
+        at = i;
+        distance = reach;
+      }
     }
   }
-  return { triangle, distance };
+  return { triangle: at < 0 ? -1 : order[at], distance };
 }
 
 /**
@@ -352,7 +401,15 @@ function comesOutBy(face, triangles, { occluders, owners, looks }) {
     // The ribs of the same tiles may stand over it.
     return !above || above.slot === owners[triangle].slot ? [distance] : [];
   });
-  return depths.length < samples.length * POKES_THROUGH ? 0 : Math.max(...depths);
+  if (depths.length < samples.length * POKES_THROUGH) return 0;
+  // A bank drawn from beneath crosses a kerb or a band of paving; a ceiling has its roof all along.
+  const roofed = samples.filter(({ point, normal }) =>
+    [normal, normal.map((value) => -value)].some((way) => {
+      const { triangle } = firstHit(occluders, from(point, way), way, ROOFED);
+      return triangle >= 0 && owners[triangle].slot !== face.slot && looks[triangle][1] > 0.3;
+    }),
+  );
+  return roofed.length < samples.length * UNDER_ITS_ROOF ? 0 : Math.max(...depths);
 }
 
 /**
@@ -615,15 +672,38 @@ function samplesOf(triangles, { edges = true } = {}) {
   return samples;
 }
 
+/** Points closer together than `samplesOf` takes them, for a face about to be turned or left out. */
+function closelyOver(triangles) {
+  const samples = samplesOf(triangles);
+  const total = triangles.reduce((sum, { area: size }) => sum + size, 0);
+  for (const { a, b, c, normal, area: size } of triangles) {
+    const rows = Math.min(16, Math.ceil(Math.sqrt((size / total) * CLOSE_LOOK * 2)));
+    for (let u = 0; u < rows; u++)
+      for (let v = 0; u + v < rows; v++) {
+        const [s, t] = [u, v].map((step) => (step + 1 / 3) / rows);
+        samples.push({
+          point: [0, 1, 2].map((axis) => a[axis] * (1 - s - t) + b[axis] * s + c[axis] * t),
+          normal,
+        });
+      }
+  }
+  return samples;
+}
+
 /**
  * Which sides of each face the open air reaches. `faces` are convex polygons with a normal each;
  * returns, for each, `back` (0 to 1, how much of it is open behind), `front` (1 when it is open in
  * front at all; told apart for a closed back only with `unseen`). A back is not open where another
  * face on its plane already looks that way: the recipe drew the sheet from both sides. A base that
- * shingles or flags are laid on counts as open in front, as it shows between them. Faces in `aside`
- * hide nothing; with `only`, the others are not judged.
+ * shingles or flags are laid on counts as open in front, as it shows between them. With `floors`, a
+ * visitor may also stand on the model's own floors, under its ceilings; `overhead` says that a back
+ * shows only from there. With `bowl`, a face that sees any of the sky is open in front. Faces in
+ * `aside` hide nothing; with `only`, the others are not judged.
  */
-export function openSides(faces, { grade = 0, unseen = false, aside = new Set(), only } = {}) {
+export function openSides(
+  faces,
+  { grade = 0, unseen = false, floors = false, bowl = false, aside = new Set(), only } = {},
+) {
   const drawn = faces.map(({ points, normal }) => drawnTriangles(points, normal));
   const triangles = [];
   const looks = [];
@@ -641,9 +721,18 @@ export function openSides(faces, { grade = 0, unseen = false, aside = new Set(),
     SKYWARD.some(([dx, dy, dz], i) => {
       return !occluders.hits(x, y, z, dx, dy, dz, Infinity, DIRECTIONS.length + i);
     });
+  /** Whether what a ray comes down on is a floor of the model, with room under the face, in the open. */
+  const onFloor = (from, way, { triangle, distance }) => {
+    if (looks[triangle][1] < FLOOR) return false;
+    if (distance * -way[1] < UNDERSIDE_CLEARANCE) return false;
+    return inTheOpen(...from.map((value, axis) => value + way[axis] * (distance - OFFSET)));
+  };
   let turn = 0;
-  /** The share of a side's samples that are open; with `any`, 1 as soon as one is. */
-  const openShare = (samples, sign, any = false) => {
+  /**
+   * The share of a side's samples that are open; with `any`, 1 as soon as one is; with `standing`,
+   * also where someone on the model's own floors sees it.
+   */
+  const openShare = (samples, sign, { any = false, standing = false } = {}) => {
     let opened = 0;
     for (const { point, normal: n } of samples) {
       const normal = [n[0] * sign, n[1] * sign, n[2] * sign];
@@ -657,8 +746,15 @@ export function openSides(faces, { grade = 0, unseen = false, aside = new Set(),
         if (dy < 0 && y - grade < UNDERSIDE_CLEARANCE) continue;
         rays++;
         const far = dy < 0 ? (y - grade - 0.02) / -dy : Infinity;
-        if (occluders.hits(x, y, z, dx, dy, dz, far, way)) continue;
-        if (dy < 0 && !inTheOpen(x + dx * far, y + dy * far, z + dz * far)) continue;
+        const onGround = () => inTheOpen(x + dx * far, y + dy * far, z + dz * far);
+        if (standing && dy < 0) {
+          // Most are stopped close by: no room to stand under there, whatever it is.
+          const low = Math.min(far, UNDERSIDE_CLEARANCE / -dy);
+          if (occluders.hits(x, y, z, dx, dy, dz, low, way)) continue;
+          const hit = firstHit(occluders, [x, y, z], DIRECTIONS[way], far);
+          if (!(hit.triangle < 0 ? onGround() : onFloor([x, y, z], DIRECTIONS[way], hit))) continue;
+        } else if (occluders.hits(x, y, z, dx, dy, dz, far, way) || (dy < 0 && !onGround()))
+          continue;
         if (sign > 0 || !occluders.under(point).some((k) => dot(looks[k], normal) > 0.9)) opened++;
         break;
       }
@@ -667,9 +763,18 @@ export function openSides(faces, { grade = 0, unseen = false, aside = new Set(),
     }
     return opened / samples.length;
   };
+  const seesSky = (samples) =>
+    samples.some(({ point, normal }) => {
+      const [x, y, z] = point.map((value, axis) => value + normal[axis] * OFFSET);
+      return SKY.some(([dx, dy, dz], i) => {
+        if (dx * normal[0] + dy * normal[1] + dz * normal[2] < 0.08) return false;
+        const way = DIRECTIONS.length + SKYWARD.length + i;
+        return !occluders.hits(x, y, z, dx, dy, dz, Infinity, way);
+      });
+    });
   const seen = new Map();
   const isSeen = (i) => {
-    if (!seen.has(i)) seen.set(i, openShare(samplesOf(drawn[i]), 1, true) > 0);
+    if (!seen.has(i)) seen.set(i, openShare(samplesOf(drawn[i]), 1, { any: true }) > 0);
     return seen.get(i);
   };
   /** Whether what shuts a face's front is laid on it: it looks the same way, and is itself seen. */
@@ -683,13 +788,36 @@ export function openSides(faces, { grade = 0, unseen = false, aside = new Set(),
     if (only && !only.has(faces[i])) return undefined;
     if (!own.length) return { front: 1, back: 0 };
     const samples = samplesOf(own);
-    const back = openShare(samples, -1);
-    const front = back || unseen ? openShare(samples, 1, true) : 1;
-    return { front: !front && back && isUnderLayer(samples) ? 1 : front, back };
+    let back = openShare(samples, -1);
+    let front = back || unseen ? openShare(samples, 1, { any: true }) : 1;
+    const isRoof = own.some(({ normal }) => normal[1] > -CEILING);
+    const overhead = floors && back === 0 && isRoof;
+    const next = turn;
+    if (overhead) back = openShare(samples, -1, { standing: true });
+    // A closer look before a face is turned, or left out where one can stand close: a strip of it may
+    // show past another roof.
+    if (!front && (back || floors))
+      front = openShare(closelyOver(own), 1, { any: true, standing: floors });
+    // The faces after this one are judged as if it had not been looked at again.
+    turn = next;
+    if (!front && back && isUnderLayer(samples)) front = 1;
+    if (bowl && !front && seesSky(samples)) front = 1;
+    return { front, back, overhead };
   });
 }
 
 const RECORDING = Symbol('outward faces');
+/**
+ * A recipe's normal at unit length, as glTF asks; one that already is stays the very same. A face
+ * without a normal or an area has none to give, and nothing to draw.
+ */
+function unitNormal(normal, points) {
+  const size = dot(normal, normal);
+  // What the glTF validator lets pass: normals typed with two decimals are fine as they are.
+  if (Math.abs(size - 1) < 0.0134) return normal;
+  if (size > 1e-12) return unit(...normal);
+  return drawnTriangles(points, normal)[0]?.normal;
+}
 const triangleCount = (points) => points.length - 2;
 /** A flat polygon's area. */
 export const area = ([a, ...rest]) => {
@@ -736,25 +864,28 @@ function textureOf({ points, normal, uv }) {
  * Which recorded faces look the wrong way, and which need a back; what `outward` acts on. With
  * `unseen`, also the faces that nothing outside can see from either side.
  */
-export function facesToMend(faces, { grade = 0, open = [], ground = [], unseen = false } = {}) {
+export function facesToMend(
+  faces,
+  { grade = 0, open = [], ground = [], unseen = false, floors = false, bowl = false } = {},
+) {
   const solid = faces.filter((face) => face.points.length > 2 && !open.includes(face.slot));
   // A roof drawn upside down over its walls looks like a ceiling too, but no one can look up at it.
   const ceilings = ceilingsOverRoofs(solid);
-  const ofCeilings = ceilings.size ? openSides(solid, { grade, only: ceilings }) : [];
+  const ofCeilings = ceilings.size ? openSides(solid, { grade, floors, only: ceilings }) : [];
   const aside = new Set(solid.filter((_, i) => ofCeilings[i]?.back && ofCeilings[i].front));
-  const sides = openSides(solid, { grade, unseen, aside }).map((side, i) =>
+  const sides = openSides(solid, { grade, unseen, floors, bowl, aside }).map((side, i) =>
     aside.has(solid[i]) ? ofCeilings[i] : side,
   );
   const turned = new Set();
   const backs = [];
   const hidden = [];
   solid.forEach((face, i) => {
-    const { front, back } = sides[i];
+    const { front, back, overhead } = sides[i];
     if (ground.includes(face.slot)) return;
     if (back === 0) {
       if (front === 0) hidden.push(face);
     } else if (front === 0) turned.add(face);
-    else backs.push({ face, shows: back * area(face.points) });
+    else backs.push({ face, shows: back * area(face.points) * (overhead ? OVERHEAD : 1) });
   });
   const through = showsThrough(solid, turned, new Set(backs.map(({ face }) => face)));
   const { depths, covered, kept, normals } = through;
@@ -798,7 +929,14 @@ export function facesToMend(faces, { grade = 0, open = [], ground = [], unseen =
 /** `build` with its faces looking out; see the file comment. */
 export function outward(
   build,
-  { grade = 0, open = [], ground = [], maxTriangles = Infinity, dropUnseen = false } = {},
+  {
+    grade = 0,
+    open = [],
+    ground = [],
+    maxTriangles = Infinity,
+    dropUnseen = false,
+    bowl = false,
+  } = {},
 ) {
   return (out, ...rest) => {
     if (out[RECORDING]) return build(out, ...rest);
@@ -833,7 +971,8 @@ export function outward(
     const result = build(recorder, ...rest);
     if (!faces.length) return result;
     const budget = Array.isArray(maxTriangles) ? maxTriangles[rest[0]] : maxTriangles;
-    const options = { grade, open, ground, unseen: dropUnseen || budget <= FAR_BUDGET };
+    const afar = budget <= FAR_BUDGET;
+    const options = { grade, open, ground, unseen: dropUnseen || afar, floors: !afar, bowl };
     const { turned, backs, hidden, behind } = facesToMend(faces, options);
     const trianglesIn = (list) => list.reduce((sum, { points }) => sum + triangleCount(points), 0);
     const needsOf = ({ face, pieces }) =>
@@ -852,7 +991,9 @@ export function outward(
       // A polygon's texture may be looked up by the very corner it was given.
       const given = new Map(points.map((p, i) => [p, face.points[i]]));
       const uv = typeof face.uv === 'function' ? (p) => face.uv(given.get(p) ?? p) : face.uv;
-      out[face.method](face.slot, face.ref, points, normal, uv, face.color, ...face.more);
+      const way = unitNormal(normal, points);
+      if (!way) return;
+      out[face.method](face.slot, face.ref, points, way, uv, face.color, ...face.more);
     };
     const drawOther = (face) =>
       draw(
@@ -869,7 +1010,7 @@ export function outward(
           // Corners of a cut may fall in one line, or together.
           if (area(three) < SMALLEST_PIECE) continue;
           const uv = uvOf ? three.map(uvOf) : face.uv;
-          out.addTriangle(face.slot, face.ref, three, normal, uv, face.color);
+          out.addTriangle(face.slot, face.ref, three, unitNormal(normal, three), uv, face.color);
         }
     };
     for (const face of faces) {

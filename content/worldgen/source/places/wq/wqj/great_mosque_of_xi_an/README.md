@@ -16,7 +16,7 @@ Six existing shared256² brick,lime plaster,continuous limestone,plain wood,barr
 
 ## Model and axes
 
-24,190 triangles; 72,570 vertices; 7 material groups; 2,907,000 bytes. Native bounds: -115.490, -1.745, -25.200 to 109.000, 17.581, 31.314. Source hash: `sha256:34183ea9c216f5f2fb8ff90e56833a5d0a0dc15d8c602967c0460f6168da7c1a`.
+24,542 triangles; 73,626 vertices; 7 material groups; 2,949,240 bytes. Native bounds: -115.490, -1.745, -25.200 to 109.000, 17.581, 31.344. Source hash: `sha256:b6c976bf68049c8813b400bb2a45a660280028510968b71c76c63784132f1883`.
 
 {"x":"east entrances;negative west prayer hall","y":"up","z":"south side wings"}
 

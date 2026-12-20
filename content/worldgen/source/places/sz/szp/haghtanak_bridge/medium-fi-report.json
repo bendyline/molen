@@ -1,63 +1,77 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.haghtanak_bridge",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.haghtanak_bridge",
+    "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61"
+  },
   "sourceHash": "sha256:ed9986a8558a2f7f2c75eb6a75c7c8ec86709fcbab3a579ed08290f68a3948d8",
   "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5312,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dee10168ed5e0932f05a64979fed0921733adcf5522dfcaedc767826bfc0335a",
-      "bytes": 56328,
-      "gzipBytes": 9392,
-      "triangles": 696,
-      "cpuBytes": 54972,
-      "gpuBytes": 54972,
+      "hash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
+      "bytes": 62856,
+      "gzipBytes": 10594,
+      "triangles": 782,
+      "cpuBytes": 61500,
+      "gpuBytes": 61500,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5168978d5f477049c1db0d7c5eea8567fb7824cedbf0667e487c9daa36a19ba0",
-      "bytes": 219952,
-      "gzipBytes": 36484,
-      "triangles": 2784,
-      "cpuBytes": 213012,
-      "gpuBytes": 213012,
+      "hash": "sha256:8a2fa9ac3ac478b207497581d12f61dd9fd14e9fb9f6f1ef37b8c85d9ecbf6f5",
+      "bytes": 234148,
+      "gzipBytes": 38497,
+      "triangles": 2984,
+      "cpuBytes": 227208,
+      "gpuBytes": 227208,
       "errorMeters": 1.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:556a8a74b314098c579a9b3150d53406f3d97df6351f2b8de1d4736145376319",
-      "bytes": 1227992,
-      "gzipBytes": 210523,
-      "triangles": 15216,
-      "cpuBytes": 1220940,
-      "gpuBytes": 1220940,
+      "hash": "sha256:ab8048ad0237e70f9495e5bd335b70309febdbd36b58a888c9ee0c52e1b72fbc",
+      "bytes": 1272788,
+      "gzipBytes": 215195,
+      "triangles": 15848,
+      "cpuBytes": 1265736,
+      "gpuBytes": 1265736,
       "errorMeters": 0.8,
       "drawCalls": 6
     },
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:88bcdc33aabdea96d086d36f60cc75de7e53e3e4f9142f801c97e2218b8e9ccf",
+      "hash": "sha256:7ccbc5e7af5a9d0fa409d3c4e56871a983a0d3facf135ed352d991cde8d20c0a",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -124,19 +141,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e8408416ad756969b03de6e3604a748d8770cb3c0a3108aac8ccdf5320746941",
+      "hash": "sha256:5a78cf6d721826bd79312128b1380e4f40dddadf27810e47c13977e158aa010f",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -163,19 +203,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:80502d98675b680f18b540782d7c13b84512e716d9ed565735ff111be817e06e",
+      "hash": "sha256:d59369812b862642b47fab70474c8248fc2d2d56faf7d63a9456f974dd8dd483",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -202,19 +265,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b60478cd1017580aae377f8abe04379f419caac2f1244d9aaf9079a1d8392653",
+      "hash": "sha256:10e5c4b746707aa69b9cd4ab7b77041f0e2b2f9403cb8a85ac0cec393e0842a3",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -241,19 +327,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f7b8733052449dd72b1c974e7da6cd08dfb9eae66d5fcf9c7ac2fff3dbd99731",
+      "hash": "sha256:8239d344ffbf4ada447c86c92066b94ce4a2504173b5155d5c6a649e33297212",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8a2fa9ac3ac478b207497581d12f61dd9fd14e9fb9f6f1ef37b8c85d9ecbf6f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60578,
+        "triangles": 58294,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -280,19 +389,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:38854ffefd8cf969079ca8c25e7a202eaf62287f860ad21bade62f44e96fbf1c",
+      "hash": "sha256:da6afdf80560dbaca1404a50ea1322c51cf7961d23c14d00dbf8e0df50f333d3",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8a2fa9ac3ac478b207497581d12f61dd9fd14e9fb9f6f1ef37b8c85d9ecbf6f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60578,
+        "triangles": 58294,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -319,19 +451,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2c1e5898a5cc6ac85e3a2edb714d02ca5fdc60429e517d8a784e1b8b0d9b0bac",
+      "hash": "sha256:1ff8b810a7d84b3d534a64e8c32ad6bf0f321bfb7f371863ff33e58b8cf63eab",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8a2fa9ac3ac478b207497581d12f61dd9fd14e9fb9f6f1ef37b8c85d9ecbf6f5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60578,
+        "triangles": 58294,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -358,19 +513,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9a1e439bcff87d9d290f6cc5fcaeb4384aca1e822e9b1653c57c7982cacdac6d",
+      "hash": "sha256:68c6003a458bab3235a458a75dc1d7d4d1a0f314e08a1320b2aca38b0def3efb",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8a2fa9ac3ac478b207497581d12f61dd9fd14e9fb9f6f1ef37b8c85d9ecbf6f5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60578,
+        "triangles": 58294,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -397,19 +575,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:391240f14849181de9fccf83719486bd65667359a9c0e2125fa83ba979b519b4",
+      "hash": "sha256:8c5718c293aac3a78b31cccb6b2ff3882ed53f8b1a4efc897c1dc2fab3561119",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 58490,
+        "triangles": 56092,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -436,19 +637,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f63d42e31989e183609db20399f396192f892804b756f6b233e9bdf7a16e9f0f",
+      "hash": "sha256:6eaa00b0577942ba89b571e26b9e44cd9cca768646b9dc91243dfb07b8f2e1da",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58490,
+        "triangles": 56092,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -475,19 +699,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5cfb16e49586d00a0b35fc7c532ed9169140ada2fa455617a35bec8485cbc2e7",
+      "hash": "sha256:2dcbb6023af113fa303c5ebb6b400a94a2380ec636b8c1c30b5bf76356e76f0a",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 58490,
+        "triangles": 56092,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -514,19 +761,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1a2e802844e7913e74b64edc1cddae3b43ba7cdfe82b4aaa4c1bf64b56b03395",
+      "hash": "sha256:c40a308622da7826a9ca9f571b49a3edaa64263bb3e481cf99357d90e89c1dd8",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58490,
+        "triangles": 56092,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -553,19 +823,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f18315fff34e10252a23379a428fc71abaeb78df590acbe54f44fae9db3d1e78",
+      "hash": "sha256:b55c96179cff9fb18cc16b7ba35f666c09b1a8c285d0c8fe4c92c93e81a05d7b",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53178,
+        "triangles": 50780,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -592,19 +885,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/main-arches.png",
-      "hash": "sha256:e92dc495ede124892fae277d3c02183352459dff48bcb4060c454de8c5b2b165",
+      "hash": "sha256:fdd5919ea15d2c757292e4a9a305cd5cc0aac2f6bef56d99e307b8deea6be998",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -631,19 +947,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-spandrels.png",
-      "hash": "sha256:eaa9ec8de0581b2cf6c2fa454d74ca2760b39b3a99bee011650300bb53288b76",
+      "hash": "sha256:9395db18fbc1d2bdace80f34d76de6bf5677072776de5e5f94a9009617885496",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -670,19 +1009,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gorge-pier.png",
-      "hash": "sha256:f0716d6a54096295eb838ae2f52c005732f0e51cee6f86a5894974ab71f24544",
+      "hash": "sha256:3225b97aeb2d97f58fd1026bd419a989d335e72baef4411db6c3d1303f976194",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -709,19 +1071,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/soffit.png",
-      "hash": "sha256:7265cb27e918fe15bedabbd5182b7aabb25921dd34218304d1243e05f6e30766",
+      "hash": "sha256:6f973c7ab7cb02b3f6a3b4d5013dedf95c84587cb93c267aa8d2573aaa35cf8a",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -748,19 +1133,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/iron-railing.png",
-      "hash": "sha256:86f8d7578a3b6b27229abce643aef444fa3ab8ed2056cf77277d7609b7a5be99",
+      "hash": "sha256:dc61c0046bdc14fd16e42f3c0b76b22c9ab9c3ff9e747cfa5a2a09c2fdd055da",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -787,19 +1195,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/three-globe-lamp.png",
-      "hash": "sha256:dc7c5556ca6df145824ec94c157b9491e4f8905b42340654d4c0cb2fff3d1fe2",
+      "hash": "sha256:9527e77b0d0a9ac2c4295645a63809598b0ab1bae0975ad2bf12ea772b44a372",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -826,19 +1257,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/approach-passages.png",
-      "hash": "sha256:0ff83c2f6eeb262f3e56e2d6fccbe92c8e4c867f71935b63001bfc86c7ba4cbc",
+      "hash": "sha256:f1b7c56fd4ecc19e26602bb6902b02024580f9b8a38e3f920a3f05cf4dddfa58",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -865,19 +1319,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/road-deck.png",
-      "hash": "sha256:03f876cf768b8316b3bad6b5b86073800215ee389fdc311b04ad49834c5afb53",
+      "hash": "sha256:fd5307dcb2be8bf4e4292ea91b3202faa34cd756e246982006ab38d38d1c207e",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -904,19 +1381,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-victory-skyline.png",
-      "hash": "sha256:f78df3713ec5dcd88989ac7d6679924996066ade77961862ee2efb81e535ec4f",
+      "hash": "sha256:f7aa9ee6ff53ab6f44cf13b3cbb528b8f6b4d9ca50b72f03ccee1e30889916cd",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58490,
+        "triangles": 56092,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -943,19 +1443,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-victory-district.png",
-      "hash": "sha256:c1ac525ef49371603a2d6ea9201977cae7b995aad1e056fb7d74f636e6c6d668",
+      "hash": "sha256:eae1479a0a21312e4f5fb163d07cc3a06906e0fcbde8af25620420e3c9ed61bd",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8a2fa9ac3ac478b207497581d12f61dd9fd14e9fb9f6f1ef37b8c85d9ecbf6f5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60578,
+        "triangles": 58294,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -982,19 +1505,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-victory-street.png",
-      "hash": "sha256:b58eba65c1c5e79ddda2ea6d89e5d59d34e38fd400303563c1de6bdb49d53e2f",
+      "hash": "sha256:4a2ee6d87016b3e485b025a686872034205cb92e878480e585c4744443d9a166",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:ab8048ad0237e70f9495e5bd335b70309febdbd36b58a888c9ee0c52e1b72fbc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73010,
+        "triangles": 71158,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -1021,19 +1567,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-victory-closeup.png",
-      "hash": "sha256:8c807167a2aa72d53cdcfedd7af8a02d511ceab2e13884c90973c101d76a407d",
+      "hash": "sha256:39cd5649250255bf5de0454df522de7f21a60de67275c24e7d3a2b9a7f6f2543",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -1060,19 +1629,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:989790d224fa01052b8527396a24658260c233da141b4f93c8806a1196f1bdad",
+      "hash": "sha256:599ba829020fb9126f3162a3095164914d4ae9e5349c4bcc3f5ee1cc4a02b364",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8534f90f0a889815e60651453c74a17f63a4666b63d03bf4dcf0183d69c4e035",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58490,
+        "triangles": 56092,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -1099,19 +1691,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:38854ffefd8cf969079ca8c25e7a202eaf62287f860ad21bade62f44e96fbf1c",
+      "hash": "sha256:da6afdf80560dbaca1404a50ea1322c51cf7961d23c14d00dbf8e0df50f333d3",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:8a2fa9ac3ac478b207497581d12f61dd9fd14e9fb9f6f1ef37b8c85d9ecbf6f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60578,
+        "triangles": 58294,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -1138,19 +1753,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:61e06581965b5b39321f5000d56e52e4edbd78ff6f52e96d2402bb5324b7f8eb",
+      "hash": "sha256:55af9c786823a22891c2657b493df8de31ecef93009ffc912052d1a72592435d",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:ab8048ad0237e70f9495e5bd335b70309febdbd36b58a888c9ee0c52e1b72fbc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73010,
+        "triangles": 71158,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -1177,19 +1815,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6b4ef990f0da8cd054a564134786682727d25b3b24e0ae9b9eea742fdaba4ff9",
+      "hash": "sha256:ab898447f2d307e18118392370c9006228deaab1cc159321520027fd77cc59bb",
       "state": {
+        "assetId": "molen.worldgen.structure.haghtanak_bridge",
+        "runtimeHash": "sha256:982ab03844323c99e14fa71c763a51a140cc274cdc8a22ddce0f3d843ee6fd61",
+        "lodHash": "sha256:f85f634108e60d368713ff9e75a4354f2e94f95b1f23fc10561766b9aa5e81ce",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 110042,
+        "triangles": 107558,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/haghtanak_bridge/terrain-fit.terrain.json",
@@ -1216,7 +1877,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0375,
+          21.1,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

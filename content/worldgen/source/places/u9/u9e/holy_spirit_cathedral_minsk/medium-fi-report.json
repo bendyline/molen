@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-    "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00"
+    "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d"
   },
-  "sourceHash": "sha256:b819aaa9362ccf877c1f6e8c28a8703afe05a1a1794bbce0a152dda5682204a3",
-  "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:74ffef98577e6c4ff835f8acb83e0a0590a9c60d508092a4984c9f3eabbe43e1",
+  "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
-      "bytes": 79016,
-      "gzipBytes": 20696,
-      "triangles": 943,
-      "cpuBytes": 74024,
-      "gpuBytes": 74024,
+      "hash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
+      "bytes": 83460,
+      "gzipBytes": 22087,
+      "triangles": 1000,
+      "cpuBytes": 78468,
+      "gpuBytes": 78468,
       "errorMeters": 0.42,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ed78cb72f7ca0ca287e32b4d7e724a78c8aa4fbeee5f23fe2718b1a71d2ff58d",
-      "bytes": 219068,
-      "gzipBytes": 57355,
-      "triangles": 2876,
-      "cpuBytes": 214036,
-      "gpuBytes": 214036,
+      "hash": "sha256:89b00bbf8b1d703ba68a26e8148f53e728dae8dd0bfdf8ba259cec1e36de19f0",
+      "bytes": 262580,
+      "gzipBytes": 67169,
+      "triangles": 3461,
+      "cpuBytes": 257540,
+      "gpuBytes": 257540,
       "errorMeters": 0.22,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d89a0fabc1e82c8664a5cceb72274346bbe6c98046d35936cbfeea65a4172604",
-      "bytes": 333888,
-      "gzipBytes": 87739,
-      "triangles": 4414,
-      "cpuBytes": 328852,
-      "gpuBytes": 328852,
+      "hash": "sha256:bbe4a18e67b009615a0d8570de6e7d3012a57c0572f58738b2adc69edbfaa819",
+      "bytes": 380468,
+      "gzipBytes": 97427,
+      "triangles": 5037,
+      "cpuBytes": 375428,
+      "gpuBytes": 375428,
       "errorMeters": 0.08,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
-      "bytes": 339816,
-      "gzipBytes": 89309,
-      "triangles": 4490,
-      "cpuBytes": 334780,
-      "gpuBytes": 334780,
+      "hash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
+      "bytes": 386396,
+      "gzipBytes": 99156,
+      "triangles": 5113,
+      "cpuBytes": 381356,
+      "gpuBytes": 381356,
       "errorMeters": 0.03,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3bf549960647609513d63a9d5b751ee006ac37ad8f14787876d1cefa79c41d3f",
+      "hash": "sha256:a0b660dca1d1ba85ff9f7e2e131bd9adf2ea6320e3ec3677da81b31b78c3e443",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 43500,
+        "triangles": 44123,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7a916c1cdd2fd6b3ccf04056fbeee64970b06f7771baf05b30d275d1cdeff5c0",
+      "hash": "sha256:785b5c45e423a5c114eb8cb21a5c7a72bd368f59cd3d0ec059a4258de767d91d",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43500,
+        "triangles": 44123,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b7882f78d05b53b1a582438ede0b536b57246d2852172ee7b7e60b385eab5e1b",
+      "hash": "sha256:d06e9da5e65e1424377be561732ce8ee36dc0b80719ab2e5661aa92c88252648",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 43500,
+        "triangles": 44123,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ba872d48a23de3ba71f23d3e8d816745e17a4f9887116b146d2965b3c12ea2d2",
+      "hash": "sha256:7ebba9136f7e3d6389623ac02af194163c5ec455220353ae5d0e8cf7f3e1a5d4",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43500,
+        "triangles": 44123,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b95acf5e5b709ac0404ad559f3f1e8c7fd4743a27636501f09c16855ef6b3a02",
+      "hash": "sha256:218c7751c517d1b1adbeeb529d962a834e8798e333b44cfb8d165e2a25d8d7b9",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:ed78cb72f7ca0ca287e32b4d7e724a78c8aa4fbeee5f23fe2718b1a71d2ff58d",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:89b00bbf8b1d703ba68a26e8148f53e728dae8dd0bfdf8ba259cec1e36de19f0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41886,
+        "triangles": 42471,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b6a3d8d7ee3156acd54f08665066dad6f21e1f172293dc2a647c96a151b10518",
+      "hash": "sha256:a37d6de962d20c915a64d7f59787ca65cb7ceec0eea5fe356ac0a70c513369d9",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:ed78cb72f7ca0ca287e32b4d7e724a78c8aa4fbeee5f23fe2718b1a71d2ff58d",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:89b00bbf8b1d703ba68a26e8148f53e728dae8dd0bfdf8ba259cec1e36de19f0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41886,
+        "triangles": 42471,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f1eb70e3ee5b1c35e3565ca09c6cc15c2918cf3606f08b478a32c02f7689b7c1",
+      "hash": "sha256:e41c6aa006fd58dd7b32790ad40e43608a84a5a41ea7f8edfde51395bd84f00b",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:ed78cb72f7ca0ca287e32b4d7e724a78c8aa4fbeee5f23fe2718b1a71d2ff58d",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:89b00bbf8b1d703ba68a26e8148f53e728dae8dd0bfdf8ba259cec1e36de19f0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41886,
+        "triangles": 42471,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:01cb9261b7a8ce75734871a8b332c9675ebfa636f19b45308862aa5dd7ea2181",
+      "hash": "sha256:a68e3a05408064aca9653171ea12f8a5edec4e9452cca9a46246fb8265c83999",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:ed78cb72f7ca0ca287e32b4d7e724a78c8aa4fbeee5f23fe2718b1a71d2ff58d",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:89b00bbf8b1d703ba68a26e8148f53e728dae8dd0bfdf8ba259cec1e36de19f0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41886,
+        "triangles": 42471,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:986b7c0da0c161510363102cca72a89d9b900ff56188f91f86caa8356785f578",
+      "hash": "sha256:58a89a92910a1266a1ec4406e7fdc1bc1ea9204416e287a37c14b45715c3e7f3",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39953,
+        "triangles": 40010,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7c08231b9fd73c4ff580627bb7707d9f361f9f8b948569ee12a3fb309119934c",
+      "hash": "sha256:3f7e6b9b8b4cb97c1dab300ccc174001e64689d7ec23b040996bcd8974152101",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39953,
+        "triangles": 40010,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0c67faeee5116feb32622601429f3d7b9aa173f453693239c4e5d5685fe5cc23",
+      "hash": "sha256:73e766599e40472810218221af0b1c3bad6f541b4f165c9373802c14545072b3",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39953,
+        "triangles": 40010,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ca6b2f72ea064f726544b5cd042e9366897703c83a18c550034244ddc737326f",
+      "hash": "sha256:c15b13c10a303a5a65feb1055f88a22b6c62a37152580e2d119d1c749b67486f",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39953,
+        "triangles": 40010,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e23fe3e0bd46690036ab12ef6c0d25302ef66c8a0c25e48940ce06cee519a6f3",
+      "hash": "sha256:c7c7576208ee6acb54f0a29c280575c2459e409f981b7c245a5445089c81bb20",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33713,
+        "triangles": 33770,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-portal-and-twin-towers.png",
-      "hash": "sha256:4bf62fae2b1b21f86646a4ff101b8c9650b752428687519f63996f11a4c04b4a",
+      "hash": "sha256:d4c70ee65d45bc6fb075d3ceee2a29d758dd4995bf5c0c0cf66ba79bddf46a12",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 37260,
+        "triangles": 37883,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nave-roofs-and-polygonal-apse.png",
-      "hash": "sha256:2a31d39cb69937b3f1efdbfa834609aef974fcf9ab161d7bf36b41f7a56ec6da",
+      "hash": "sha256:2a580e05bfbe19aa263cdf0a6ebe568ba653cdc85c75ca4ce2c1395a9efb3ae7",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43500,
+        "triangles": 44123,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stepped-belfry-and-spire-details.png",
-      "hash": "sha256:6dfea5731bc79875281036c07b5a53fcc6b117a336f33bdd550be78790309220",
+      "hash": "sha256:8dbe18eae10af0ea99e5e92fa198c1ae4317bc5609af2a5ab784ecc041b7e83d",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 37260,
+        "triangles": 37883,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-minsk-cathedral-skyline.png",
-      "hash": "sha256:4c42fb4266d7c4edb0773d0beed3b39b9a5e33120b32d0c7d2877f5630f22ad3",
+      "hash": "sha256:bb992a46b94a462b88d0bb20204396d02b4d31d4059df583645190f3085a7b0e",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39953,
+        "triangles": 40010,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-minsk-cathedral-district.png",
-      "hash": "sha256:f613065590cc0a811fbb12ca95af09f65d0a37621d03b9d4519a2f82e788dc7b",
+      "hash": "sha256:96ee0393a577267bb81f84171e7ccda61e1b9cf0e1a00350bd4c8e796690356c",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:ed78cb72f7ca0ca287e32b4d7e724a78c8aa4fbeee5f23fe2718b1a71d2ff58d",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:89b00bbf8b1d703ba68a26e8148f53e728dae8dd0bfdf8ba259cec1e36de19f0",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41886,
+        "triangles": 42471,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-minsk-cathedral-street.png",
-      "hash": "sha256:c4289a29070e21aea8993b7c5e0144973bc22b36be9b12751b81462e1fe83dea",
+      "hash": "sha256:79c875340d053014f0408f4454c2987bd8f184ec771245205f1b0dbaf4dca48b",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:d89a0fabc1e82c8664a5cceb72274346bbe6c98046d35936cbfeea65a4172604",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:bbe4a18e67b009615a0d8570de6e7d3012a57c0572f58738b2adc69edbfaa819",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43424,
+        "triangles": 44047,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-minsk-cathedral-closeup.png",
-      "hash": "sha256:a840ba81dae9584f4d92b35ad3786868037647df1d7e031b2a0d315b0cc3523e",
+      "hash": "sha256:0a1d401fddb8cff3e559dc9ac10ea3b8d637106f34c043a8e765f469af14156d",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43500,
+        "triangles": 44123,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f659c37dd03ec88e703bb4ec15e4db7382faec590f2145a429bb364705761e15",
+      "hash": "sha256:adab7516971d976cb0716400aade2c3c6c8d59d57a8c8a7894e96081485b2e72",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:7411f5b1dd61a351e39a061c68dea6bfb10d58c5019885f5a38a5b0691b315e0",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:c3247f43fa4757d96be815348ef3bec9ff77bb177189e090ea0b778f329f4a54",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39953,
+        "triangles": 40010,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b6a3d8d7ee3156acd54f08665066dad6f21e1f172293dc2a647c96a151b10518",
+      "hash": "sha256:a37d6de962d20c915a64d7f59787ca65cb7ceec0eea5fe356ac0a70c513369d9",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:ed78cb72f7ca0ca287e32b4d7e724a78c8aa4fbeee5f23fe2718b1a71d2ff58d",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:89b00bbf8b1d703ba68a26e8148f53e728dae8dd0bfdf8ba259cec1e36de19f0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41886,
+        "triangles": 42471,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:314815931f632167dcfb6e49cb4c21a7817cc4a9a0bfd8550c3f64e6c1f548a8",
+      "hash": "sha256:569701ff2dcd40bf47b3c154749a81748535bfd577d8a134f036801baf20a19c",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:d89a0fabc1e82c8664a5cceb72274346bbe6c98046d35936cbfeea65a4172604",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:bbe4a18e67b009615a0d8570de6e7d3012a57c0572f58738b2adc69edbfaa819",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43424,
+        "triangles": 44047,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e0d46ef26149aaccc2d86bb7147710a21a0323702481da4791dabb57a7570a8e",
+      "hash": "sha256:432aae10218b38fa78d9b26723f52f3e29f3a73b24dadbfba21b44da2d90b391",
       "state": {
         "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
-        "runtimeHash": "sha256:da4cc59117b2f63fcdbff7716d2cb39c31da1331eef0e9b8c9cddf3a7ea7fc00",
-        "lodHash": "sha256:0b0ad2eeb3aa6bbedbd746950279a5f62556294945ba2f881a915924d69465eb",
+        "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+        "lodHash": "sha256:0306ae11342f6245a9f6e82eb7c3cab8781632dfcd4fdd4049d0c69595531cbb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43500,
+        "triangles": 44123,
         "groundY": -220,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/terrain-review.terrain.json",
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.2509,
+          15.675,
+          -3.0868
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

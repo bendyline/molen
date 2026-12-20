@@ -12,4 +12,4 @@ Wall heights, minor terrace arrangement, material hues and stone loss vary acros
 
 The interior is represented by the entrance passage, open court, aboveground room walls and the exterior of the museum wing.
 
-Build: `node content/worldgen/source/places/sy/sy1/citadel_of_tripoli/models/generate-citadel-of-tripoli.mjs`. Add `--check` to verify exact regeneration. 9196 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sy/sy1/citadel_of_tripoli/models/generate-citadel-of-tripoli.mjs`. Add `--check` to verify exact regeneration. 9210 triangles; 6 materials; no embedded photographs.

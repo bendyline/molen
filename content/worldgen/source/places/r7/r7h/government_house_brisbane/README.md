@@ -22,4 +22,4 @@ Historic plans establish an open rear court, retained instead of inventing a sol
 
 Fixed independent16641value field/raw tile/heightPNG frozen before geometry and unchanged. Floor/basement contacts estimated, geographic preview only/replacementfalse; no flattening/fitting of source terrain or certified construction contact. Full architecture/four LODs/current material/context/native-outline views reviewed in same pass.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=government_house_brisbane`. Add `--check` to verify exact regeneration. 27790 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=government_house_brisbane`. Add `--check` to verify exact regeneration. 24349 triangles; 6 materials; no embedded photographs.

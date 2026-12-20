@@ -12,6 +12,10 @@ import {
 } from '../../../../../structure-catalog/olympic-stadium-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['concrete', 'glass', 'frame'];
 
 export const surfaces = seatingSurfaces;
 const blue = rgb('4c748d'),
@@ -124,8 +128,8 @@ function build(out, level) {
   entrance(out, mesh, level);
 }
 
-export const buildSkyline = outward((out) => build(out, 0));
-export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
-export const buildStreet = outward((out) => build(out, 2));
-export const buildCloseup = outward((out) => build(out, 3));
+export const buildSkyline = layered(outward((out) => build(out, 0)), { over: LAYERS });
+export const buildDistrict = layered(outward((out) => build(out, 1), { maxTriangles: 4000 }), { over: LAYERS });
+export const buildStreet = layered(outward((out) => build(out, 2)), { over: LAYERS });
+export const buildCloseup = layered(outward((out) => build(out, 3)), { over: LAYERS });
 export const buildMaster = buildCloseup;

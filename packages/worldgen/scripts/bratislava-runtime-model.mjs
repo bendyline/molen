@@ -2,8 +2,12 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['glass'];
 
 const map = JSON.parse(
   readFileSync(
@@ -1572,23 +1576,42 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildBratislavaReviewedMaster = outward(
-  (o) => buildBratislavaRuntime(translated(o), 'closeup'),
-  { ground: ['aggregate'], grade: -33 },
+export const buildBratislavaReviewedMaster = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'closeup'), {
+    ground: ['aggregate'],
+    grade: -33,
+  }),
+  { over: LAYERS },
 );
-export const buildBratislavaReviewedCloseup = outward(
-  (o) => buildBratislavaRuntime(translated(o), 'closeup'),
-  { ground: ['aggregate'], grade: -33, maxTriangles: 64000 },
+export const buildBratislavaReviewedCloseup = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'closeup'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 64000,
+  }),
+  { over: LAYERS },
 );
-export const buildBratislavaReviewedStreet = outward(
-  (o) => buildBratislavaRuntime(translated(o), 'street'),
-  { ground: ['aggregate'], grade: -33, maxTriangles: 16000 },
+export const buildBratislavaReviewedStreet = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'street'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 16000,
+  }),
+  { over: LAYERS },
 );
-export const buildBratislavaReviewedDistrict = outward(
-  (o) => buildBratislavaRuntime(translated(o), 'district'),
-  { ground: ['aggregate'], grade: -33, maxTriangles: 4000 },
+export const buildBratislavaReviewedDistrict = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'district'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 4000,
+  }),
+  { over: LAYERS },
 );
-export const buildBratislavaReviewedSkyline = outward(
-  (o) => buildBratislavaRuntime(translated(o, true), 'skyline'),
-  { ground: ['aggregate'], grade: -33, maxTriangles: 1000 },
+export const buildBratislavaReviewedSkyline = layered(
+  outward((o) => buildBratislavaRuntime(translated(o, true), 'skyline'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 1000,
+  }),
+  { over: LAYERS },
 );

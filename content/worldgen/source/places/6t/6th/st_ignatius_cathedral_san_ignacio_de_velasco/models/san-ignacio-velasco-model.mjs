@@ -14,6 +14,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['wood'];
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -635,10 +639,10 @@ function build(out, lod) {
   rearRange(out, lod);
 }
 
-export const cathedralSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
-export const cathedralDistrict = outward((out) => build(out, 1), { grade: -4 });
-export const cathedralStreet = outward((out) => build(out, 2), { grade: -4 });
-export const cathedralCloseup = outward((out) => build(out, 3), { grade: -4 });
+export const cathedralSkyline = layered(outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 }), { over: LAYERS });
+export const cathedralDistrict = layered(outward((out) => build(out, 1), { grade: -4 }), { over: LAYERS });
+export const cathedralStreet = layered(outward((out) => build(out, 2), { grade: -4 }), { over: LAYERS });
+export const cathedralCloseup = layered(outward((out) => build(out, 3), { grade: -4 }), { over: LAYERS });
 
 const recipe = 'san-ignacio-velasco-model.mjs';
 const camera = [66, 47, 106],

@@ -24,6 +24,5 @@ Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs aon
 
 - Individual office blind states and reflections are dynamic and not baked into the asset. Rooftop service equipment and aerials use visible owner photographs rather than an as-built mechanical schedule.
 - The 62-story owner description takes precedence over the conflicting 67-floor map tag. The adjacent garage and other independently mapped buildings are outside this tower asset.
-- Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending.
 
 Named near/far cameras are included for lit visual review. A valid export is not maximum-fidelity certification.

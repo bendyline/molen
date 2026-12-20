@@ -12,4 +12,4 @@ The standing and restored theatre is represented as a ruin. Stone fractures, ang
 
 The associated archaeological precinct and inaccessible spaces below the stands are outside scope.
 
-Build: `node content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/models/generate-roman-theatre-of-dougga.mjs`. Add `--check` to verify exact regeneration. 21746 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sn/snq/roman_theatre_of_dougga/models/generate-roman-theatre-of-dougga.mjs`. Add `--check` to verify exact regeneration. 21760 triangles; 4 materials; no embedded photographs.

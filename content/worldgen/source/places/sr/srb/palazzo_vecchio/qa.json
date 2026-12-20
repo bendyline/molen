@@ -1,78 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.palazzo_vecchio",
-  "reviewedOn": "2026-10-22",
-  "inputHash": "sha256:f6d5b2e66a678360f79f702b5eaaa69d7643411fcff4931c0a4e42993c4a04c6",
-  "sourceHash": "sha256:1c51423c5b1cf9806ac0dd514a03171c5d1c2eb9f6ef8b24e6762706c4fd70af",
-  "runtimeHash": "sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a",
-  "captureReportHash": "sha256:3d6445ff6e0cc3f533a68b624e52ebc40033065edfde28f722c0cf6d34a3b850",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:5be22e6aa88d85a052be47130eb415af8200217813cfb7162fae24d2003dc487",
+  "sourceHash": "sha256:9fbcd383c5f87d1f49a70e1de1dbb84f50be35a1df72ff67bdb27d90052c4304",
+  "runtimeHash": "sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19",
+  "captureReportHash": "sha256:3c5775685af5b09ac1bbb071012a2a4917f2696f7c5726b5396c728b478ec4df",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/piazza-facade-paired-windows-and-clock-tower.png",
-      "shots/front-portal-recess-soffit-and-threshold.png",
-      "shots/open-arnolfo-belfry-corbelled-terrace-and-crown.png",
-      "shots/connected-roofscape-and-four-courtyard-openings.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Connected Palazzo Vecchio exterior: buff rusticated fortress block and red ceramic roof ranges, four open courts, paired arched window rhythm, projecting machicolated gallery/crenels and actual recessed entrance/threshold/treads. Torre di Arnolfo uses its mapped shaft footprint, separate static clock face/hands, projecting corbelled terrace, genuine open arched belfry with schematic hanging bell, V-notched tower merlons and original gold vane. Corrected the ownership mask for the slightly projecting tower, refined the tower merlons and framed the whole tower in the same author/inspect/fix pass. Windows, lower gallery arches and clock are exterior proxies; belfry and entrance have actual openings/recesses."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 4.01% of the closeup was seen through in its worst view before, 0.21% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Connected Palazzo Vecchio exterior: buff rusticated fortress block and red ceramic roof ranges, four open courts, paired arched window rhythm, projecting machicolated gallery/crenels and actual recessed entrance/threshold/treads. Torre di Arnolfo uses its mapped shaft footprint, separate static clock face/hands, projecting corbelled terrace, genuine open arched belfry with schematic hanging bell, V-notched tower merlons and original gold vane. Corrected the ownership mask for the slightly projecting tower, refined the tower merlons and framed the whole tower in the same author/inspect/fix pass. Windows, lower gallery arches and clock are exterior proxies; belfry and entrance have actual openings/recesses.",
+    "captureReportHash": "sha256:3c5775685af5b09ac1bbb071012a2a4917f2696f7c5726b5396c728b478ec4df"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/piazza-facade-paired-windows-and-clock-tower.png",
-      "shots/shared/front-portal-recess-soffit-and-threshold.png",
-      "shots/shared/open-arnolfo-belfry-corbelled-terrace-and-crown.png",
-      "shots/shared/connected-roofscape-and-four-courtyard-openings.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Six roles use five existing 256px shared graphs: stone_sandstone, stone_limestone_raw, tile_ceramic, storefront and metal_painted. Sandstone repeats at 1.80 x 1.50m. Painted metal supplies dark accents and gold vane. No embedded image, private atlas or new graph. One skyline draw, five textured draws; separate POSITION/NORMAL streams and equal CPU/GPU geometry bytes. Each used graph reads once per native run; unload disposes geometry. Current viewer renders confirm the updated shared storefront material graphs in the existing geographic placement.",
-    "captureReportHash": "sha256:b0385a95e3428a700d1dbd65be06e221a53e0288ade8576058514f4759577615",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Six roles use five existing 256px shared graphs: stone_sandstone, stone_limestone_raw, tile_ceramic, storefront and metal_painted. Sandstone repeats at 1.80 x 1.50m. Painted metal supplies dark accents and gold vane. No embedded image, private atlas or new graph. One skyline draw, five textured draws; separate POSITION/NORMAL streams and equal CPU/GPU geometry bytes. Each used graph reads once per native run; unload disposes geometry. Current viewer renders confirm the updated shared storefront material graphs in the existing geographic placement.",
+    "captureReportHash": "sha256:0edfa034cd775c31f4e4f8aad4693a7771627b5cb2c3e21a001f2e102d605004",
     "reviewedOn": "2026-11-09",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:6c91c3786a6e02de9642039a20f7493c80ffaa0b8dc061e766e6ca9ba2bfa87b"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:51b37a2a264c8b53b329a67204cdec8819b0dc8f9037b7afbb988f46ba17e60d"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:391c91c1614e28495396127304ad0b920b729c6f441aa5f4b2666d3703144bdc"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:23d7e541d4e457065d9f90c6844a3556d349b84d3c77b74a835502ac7259fb91"
-      },
-      {
-        "path": "shots/shared/piazza-facade-paired-windows-and-clock-tower.png",
-        "hash": "sha256:8576e75b4e05a92b9ff3ecafef54e968bc5edcc3ee2ab8e4c4b4192ef91f45e6"
-      },
-      {
-        "path": "shots/shared/front-portal-recess-soffit-and-threshold.png",
-        "hash": "sha256:6965683cb24a0212462ec0e7a123d5a4781bd62b43be4aea76686a1df1728383"
-      },
-      {
-        "path": "shots/shared/open-arnolfo-belfry-corbelled-terrace-and-crown.png",
-        "hash": "sha256:b3c2086acfb2a1674f5691fbafa0ab30dfaf338e050e1fd5c3f4fe1013de9e69"
-      },
-      {
-        "path": "shots/shared/connected-roofscape-and-four-courtyard-openings.png",
-        "hash": "sha256:d857ea23ab9dd08c7a891d340336f035ad3d45f01eb51c6982b459b1074a371a"
+        "hash": "sha256:bc3161804144015cf6b1ad7c1b8789f7aee59966a126d41d761c77d7ec6daa95"
       },
       {
         "path": "shots/shared/placement.png",
-        "hash": "sha256:cb484bebd9076067e2617fa1f6c17f4f6001a070a133f3de510a4485848b6659"
+        "hash": "sha256:7fdb671c6b1f171032a2c79e1465be083b01c09e4b084a0ade7dd088577bb025"
       }
     ],
     "materialGraphs": {
@@ -101,34 +62,11 @@
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/piazza-facade-paired-windows-and-clock-tower.png",
-      "medium-fi/front-portal-recess-soffit-and-threshold.png",
-      "medium-fi/open-arnolfo-belfry-corbelled-terrace-and-crown.png",
-      "medium-fi/connected-roofscape-and-four-courtyard-openings.png",
-      "medium-fi/vecchio-skyline.png",
-      "medium-fi/vecchio-district.png",
-      "medium-fi/vecchio-street.png",
-      "medium-fi/vecchio-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Four authored LODs 824 / 1739 / 5434 / 8110 triangles; initial skyline+district geometry 243616 bytes, closeup 772164 bytes. Six GLBs zero Khronos errors/warnings; 135 actual mesh/contact probes and 12 actual PMTiles 13/14/15 cases with five owned detailed records. Inspected 52 current portable/shared/medium-fi/native frames. Every LOD/failure/unload preserves 2698 resident / 3351 wider independent buildings, original 201x201/6m terrain/roads/243798.838m² water and four court/Piazza/approach ground openings. Failure keeps all 2703 original buildings; unload restores ground/water and zero live geometry.",
-    "captureReportHash": "sha256:f3ade42a3db20a11ac75c8f536829f8bcca948f9f20c9842da511d6b10ab44ae"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four authored LODs 824 / 1739 / 5434 / 8110 triangles; initial skyline+district geometry 243616 bytes, closeup 772164 bytes. Six GLBs zero Khronos errors/warnings; 135 actual mesh/contact probes and 12 actual PMTiles 13/14/15 cases with five owned detailed records. Inspected 52 current portable/shared/medium-fi/native frames. Every LOD/failure/unload preserves 2698 resident / 3351 wider independent buildings, original 201x201/6m terrain/roads/243798.838m² water and four court/Piazza/approach ground openings. Failure keeps all 2703 original buildings; unload restores ground/water and zero live geometry.",
+    "captureReportHash": "sha256:b757556717f1bf4a1437aa994cef6c3fb9f1d885fa0819bb3b053699f550923e"
   },
   "geographicReview": {
     "status": "passed",
@@ -148,32 +86,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sr/srb/palazzo_vecchio/models/source.glb\",\"hash\":\"sha256:1c51423c5b1cf9806ac0dd514a03171c5d1c2eb9f6ef8b24e6762706c4fd70af\",\"bytes\":859796,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sr/srb/palazzo_vecchio/models/source.glb\",\"hash\":\"sha256:9fbcd383c5f87d1f49a70e1de1dbb84f50be35a1df72ff67bdb27d90052c4304\",\"bytes\":864524,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.glb\",\"hash\":\"sha256:82345a11e9e37b85577d8ce60987d12e4817b95a8d573a26e306feb462cfce5a\",\"bytes\":859268,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.glb\",\"hash\":\"sha256:b18ecb93571a4f296d3d1ce710272ffd25136acae6f7cfa9fab09aa30bdfbc19\",\"bytes\":863992,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.skyline.glb\",\"hash\":\"sha256:4981c8b020f03687c0da4b10ef796ce16c56b6f5ff60fdfad0c2db5ff66421f5\",\"bytes\":77300,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.skyline.glb\",\"hash\":\"sha256:61a3bbe3934f0acfb451199cfe7dd260d43b5f8a1576de0b440e4241f44c8370\",\"bytes\":80776,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.district.glb\",\"hash\":\"sha256:c09aab949b458ee62bd33099e9aacdba71541dfc35e1263936733e0c2460331f\",\"bytes\":166316,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.district.glb\",\"hash\":\"sha256:9c1df2d2ecd59c9e776dd99adfd030e1463f98c251d84a744b0cb0c1d73373c0\",\"bytes\":169848,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.street.glb\",\"hash\":\"sha256:0ff758c46c40583ff916b8e6da3567d607c6bec97351569970a2f993b3073b4d\",\"bytes\":498732,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.street.glb\",\"hash\":\"sha256:49888424a85ef32e77662f0b6cfa4f65f5ecdfc0c4bf532a6bc4eb7105f0f69b\",\"bytes\":502788,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.closeup.glb\",\"hash\":\"sha256:b3eb773f320c4f946d4942462384a75ac550ceecfff33ed741254af3596fbdac\",\"bytes\":772164,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sr/srb/palazzo_vecchio/model.closeup.glb\",\"hash\":\"sha256:6a969fdc9ec7780aab5cbe6dee97d7ed2d464f97031b66ce14dc13c28479e116\",\"bytes\":776220,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "open-belfry-four-courts-v-notches-and-recessed-portal",

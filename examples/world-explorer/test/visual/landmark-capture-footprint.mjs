@@ -22,7 +22,9 @@ export function sourceLocalFootprint(spec, bytes) {
   assert(frame.anchor?.length === 2 && Number.isFinite(frame.heading));
   assert(frame.anchor.every(Number.isFinite));
   const polygon = frame.geometry?.outline;
-  const polygons = frame.geometry?.polygons;
+  // A ruin's frame may give the outlines of its standing walls instead of one footprint.
+  const polygons =
+    frame.geometry?.polygons ?? frame.geometry?.standingFabric?.map(({ rings }) => rings[0]);
   const centerlines = frame.geometry?.centerlines;
   const point = frame.geometry?.point;
   assert(

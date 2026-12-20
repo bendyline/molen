@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildHermannRuntime } from './hermann-castle-model.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const grade = JSON.parse(
@@ -66,11 +67,21 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildHermannReviewedMaster = outward((o) => reviewed(o, 'closeup'), { grade: -14 });
-export const buildHermannReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
-  grade: -14,
-  maxTriangles: 1000,
-});
-export const buildHermannReviewedDistrict = outward((o) => reviewed(o, 'district'), { grade: -14 });
-export const buildHermannReviewedStreet = outward((o) => reviewed(o, 'street'), { grade: -14 });
-export const buildHermannReviewedCloseup = outward((o) => reviewed(o, 'closeup'), { grade: -14 });
+export const buildHermannReviewedMaster = layered(
+  outward((o) => reviewed(o, 'closeup'), { grade: -14 }),
+);
+export const buildHermannReviewedSkyline = layered(
+  outward((o) => reviewed(o, 'skyline'), {
+    grade: -14,
+    maxTriangles: 1000,
+  }),
+);
+export const buildHermannReviewedDistrict = layered(
+  outward((o) => reviewed(o, 'district'), { grade: -14 }),
+);
+export const buildHermannReviewedStreet = layered(
+  outward((o) => reviewed(o, 'street'), { grade: -14 }),
+);
+export const buildHermannReviewedCloseup = layered(
+  outward((o) => reviewed(o, 'closeup'), { grade: -14 }),
+);

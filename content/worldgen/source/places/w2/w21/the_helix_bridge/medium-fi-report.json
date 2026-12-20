@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:c9e015fbb26a90ea3d137691971ff4df2e375d8b9d159a80d5130e0aad41a68b",
   "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,65 +17,73 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
   },
-  "neighborTriangles": 7404,
+  "neighborTriangles": 8772,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
-      "bytes": 96412,
-      "gzipBytes": 31552,
-      "triangles": 988,
-      "cpuBytes": 94992,
-      "gpuBytes": 94992,
+      "hash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
+      "bytes": 97852,
+      "gzipBytes": 32064,
+      "triangles": 1000,
+      "cpuBytes": 96432,
+      "gpuBytes": 96432,
       "errorMeters": 6,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072",
-      "bytes": 400440,
-      "gzipBytes": 155849,
-      "triangles": 3980,
-      "cpuBytes": 394248,
-      "gpuBytes": 394248,
+      "hash": "sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a",
+      "bytes": 403332,
+      "gzipBytes": 158517,
+      "triangles": 4000,
+      "cpuBytes": 397144,
+      "gpuBytes": 397144,
       "errorMeters": 1,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:27eba958ac3635809d728fd0acc1efa97e4bcbd193e42b8e907ee279769a9e68",
-      "bytes": 1692600,
-      "gzipBytes": 618174,
-      "triangles": 15968,
-      "cpuBytes": 1686360,
-      "gpuBytes": 1686360,
+      "hash": "sha256:5caef8183083511000969a556bd9db10bd8c028bf1bdff2d01f8af17753f751a",
+      "bytes": 1696248,
+      "gzipBytes": 619157,
+      "triangles": 16000,
+      "cpuBytes": 1690008,
+      "gpuBytes": 1690008,
       "errorMeters": 1,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
-      "bytes": 7137608,
-      "gzipBytes": 2699447,
-      "triangles": 62900,
-      "cpuBytes": 7131348,
-      "gpuBytes": 7131348,
+      "hash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
+      "bytes": 7168844,
+      "gzipBytes": 2708468,
+      "triangles": 63174,
+      "cpuBytes": 7162584,
+      "gpuBytes": 7162584,
       "errorMeters": 0.5,
       "drawCalls": 5
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3309280f518733002ae433a277c323830be91457156a6ffd8cc64a6bf73369a7",
+      "hash": "sha256:8daa9b770ad8cc938d6d30a7fc0dc1649677b6285faf3727eea7628dcfba1ed0",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -121,8 +129,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -138,17 +154,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:38b9ce958cc213e1b95e9360fdaed95fbcb37a3281144d313ca23886fb931503",
+      "hash": "sha256:bc1f93657afae2cb3fcf38cfb860f203e62e08dbe43f2fdd7f5f220d74de657f",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -172,8 +188,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -189,17 +213,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:bca79fb310907b32daf18207fa10072686a8654807b65beb22f8a15238103dda",
+      "hash": "sha256:e7e7c7954cb8b2ba0cc7ee65d82f0e9b9c226d38ec555f46c458099761ae62b4",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -223,8 +247,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -240,17 +272,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e29056ef8e83141ad054d05bb7d16cd8cf9a0fef02ccdbf4ded1c45ac33c0c13",
+      "hash": "sha256:adef3a7c3b376f122dd40651ae8018509481871461061ef1c7d09b0bac28e3c4",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -274,8 +306,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -291,17 +331,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:513689b7510033b6ef79dae52a492436f371a3a29f429631bc94546f9bca2483",
+      "hash": "sha256:e1e40c540e1a634b0a0d626c8eb1eada626fc9d1e99b7ada938786049ee22f6a",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072",
+        "lodHash": "sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 13499,
+        "triangles": 14583,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -325,8 +365,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -342,17 +390,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6d0ef867c8f8b97aff8665a9310b69d73f7c9b2bdf0cba2e71eecb2235d9de92",
+      "hash": "sha256:6f061fb28fbe6442e4a0fa08279f17031ff43e215e14afbd40bd9e17bd5aa78f",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072",
+        "lodHash": "sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13499,
+        "triangles": 14583,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -376,8 +424,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -393,17 +449,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e4b3ba915b09d4da2dca4f39510c696f1eef70098ca1477639e7122f4a79e33a",
+      "hash": "sha256:eb1e7022ec000b682d0d26fbf1722677aef5ba0d47f995df5c84c21576f69c63",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072",
+        "lodHash": "sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 13499,
+        "triangles": 14583,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -427,8 +483,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -444,17 +508,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:95dafdc564b194e99ff4e41df2a7a9d5acb4de7d1e824fe776661e2dd6acb6cf",
+      "hash": "sha256:470807cc70b196d43e614856334f6469796aee487240d01aee2d81f36fb9d9cb",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072",
+        "lodHash": "sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13499,
+        "triangles": 14583,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -478,8 +542,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -495,17 +567,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:166d34a666abcc754fe4f87ee382c489914dc3db8d674554daf8a9222c3de79f",
+      "hash": "sha256:5ea86455c2a6be3810b6a9f4330bb7efd50bca1d37cc91705054849c862d0328",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
+        "lodHash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 10451,
+        "triangles": 11527,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -529,8 +601,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -546,17 +626,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4aa785c48a4d3647153a3535516f8c5d7b21209b816f8de85fa7af9cd3f27250",
+      "hash": "sha256:206aa0a216b8e06691e54f5c7ec5eb69aa33b20302567e1d4b2088c5d10ee067",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
+        "lodHash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 10451,
+        "triangles": 11527,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -580,8 +660,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -597,17 +685,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4ee97994bd85a3b4eac508df16ac71bb413703329fdaf926218106b6928554cf",
+      "hash": "sha256:2aa11826148963c0df129cb9a9cf0b24930999b0a8e9b776558dca38d1baab91",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
+        "lodHash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 10451,
+        "triangles": 11527,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -631,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -648,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:281a52aa0bc40c11168397a20cace1f13fbb2f264da6ff970580d5ed1424aebf",
+      "hash": "sha256:cfb8e4728e2bb55b2370efa47de6f6e5b0c9960209573f953c6a044d4349194b",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
+        "lodHash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 10451,
+        "triangles": 11527,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -682,8 +778,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -699,17 +803,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8f819faae65c06aa68346db6314dd71ac55bebce7c78b8556508b98934933cdb",
+      "hash": "sha256:5fb80468c6382445ee17f5741ab1fb94b7c5518312f2669e965cf6f5b4298e17",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
+        "lodHash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 3047,
+        "triangles": 2755,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -733,8 +837,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -750,17 +862,17 @@
     },
     {
       "path": "medium-fi/walkway.png",
-      "hash": "sha256:5c3d4bad5369b8385abb76aea7fc42a3069e49ff35598d0b88d9db07d2f0bc5f",
+      "hash": "sha256:2a642325d636973da8e1da87fda47323c8332d2abef7bd06ef7d1e5bac0d8d32",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -784,8 +896,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -801,17 +921,17 @@
     },
     {
       "path": "medium-fi/helix-joints.png",
-      "hash": "sha256:c7472a1dea21cf5297be9c5a39e78ce5b410b6ee90813dd1e8adf598ad94f454",
+      "hash": "sha256:ba178262eeece35c252ff829d57a7afa3705c94823b9d30f6cba0ece1e55ed20",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -835,8 +955,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -852,17 +980,17 @@
     },
     {
       "path": "medium-fi/viewing-pod.png",
-      "hash": "sha256:31cc39a0ff2457656ec6387aaf9b969d9b7272fae7ebacaa6ccf0315ddb7ecc4",
+      "hash": "sha256:beeb2ff15a789cef3a179e06145e3ac6a0e4da435363c39a9f481a952d9ea6c0",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -886,8 +1014,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -903,17 +1039,17 @@
     },
     {
       "path": "medium-fi/under-deck.png",
-      "hash": "sha256:32cc9f05da62ee57b12c20f01eef8a2b6f395d7c60ec8101db3b25c05443927a",
+      "hash": "sha256:1ef4b01e5efa300a9e3e39e8df7dfb0611201bf34af2c8a7439c073f644f0dc3",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -937,8 +1073,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -954,17 +1098,17 @@
     },
     {
       "path": "medium-fi/far-crossing.png",
-      "hash": "sha256:502964cae1cb63cb7d85200f4c0eec5ebf284210acab3cf2619d28978351ad63",
+      "hash": "sha256:b2f92ce104414e73c03558e944702bcbc4333e75089ad7f7dd4208327b52baf7",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -988,8 +1132,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1005,17 +1157,17 @@
     },
     {
       "path": "medium-fi/shore-entrance.png",
-      "hash": "sha256:47d7bd7faa2f3e3fc43281a49ad343c42b04c2d5bb77607258ba5ab1ee11edc7",
+      "hash": "sha256:9f436b531fbe7676ae40008b2e70f383210f228c88dd5f08c284ace3d988fd32",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1039,8 +1191,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1056,17 +1216,17 @@
     },
     {
       "path": "medium-fi/whole-helix-skyline.png",
-      "hash": "sha256:79db78c93c259f260e9224466c3a09fa853e12c2b5e0b51a609801d2e1f88996",
+      "hash": "sha256:7725cc3c93f57e783b387dc242e7c3df520cd146d96477ac35ac855e1a345a83",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
+        "lodHash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 10451,
+        "triangles": 11527,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1090,8 +1250,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1107,17 +1275,17 @@
     },
     {
       "path": "medium-fi/whole-helix-district.png",
-      "hash": "sha256:504f02ce73f5b800143243cb2b47a8ad0ad7ddb0d9165779b84afc07f340ed50",
+      "hash": "sha256:e5751ca32416872aef267925268476ba224b43554be2de505c8eae872fd62f0a",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072",
+        "lodHash": "sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13499,
+        "triangles": 14583,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1141,8 +1309,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1158,17 +1334,17 @@
     },
     {
       "path": "medium-fi/whole-helix-street.png",
-      "hash": "sha256:09c524788a1f8fe3c7ce8145311f8611dc42fe0840bf10570211a1ae8770caa0",
+      "hash": "sha256:c70314bc9184fc9f6939a21df1eb94b16ffa7d83c35150dc80e57541e952d810",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:27eba958ac3635809d728fd0acc1efa97e4bcbd193e42b8e907ee279769a9e68",
+        "lodHash": "sha256:5caef8183083511000969a556bd9db10bd8c028bf1bdff2d01f8af17753f751a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25887,
+        "triangles": 26983,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1192,8 +1368,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1209,17 +1393,17 @@
     },
     {
       "path": "medium-fi/whole-helix-closeup.png",
-      "hash": "sha256:db8fed4d063e0a385094f183e6fb88d47692fb9098d504ebf20a2067bc6bb850",
+      "hash": "sha256:b27eac6470f4b65ef7ff02c2b4bbb06d74f833d51f98d3796c2073f29291bc73",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1243,8 +1427,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1260,17 +1452,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fd17c7f16351af0255c48366b175cc31277c7de8a496ffae123f0e39e9e262f8",
+      "hash": "sha256:b1aece2e4dfa168cb233d6bbe2a4e2ac2e79b5aafd7b540b9764f1f5aa45140e",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7",
+        "lodHash": "sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 10451,
+        "triangles": 11527,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1294,8 +1486,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1311,17 +1511,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6d0ef867c8f8b97aff8665a9310b69d73f7c9b2bdf0cba2e71eecb2235d9de92",
+      "hash": "sha256:6f061fb28fbe6442e4a0fa08279f17031ff43e215e14afbd40bd9e17bd5aa78f",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072",
+        "lodHash": "sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13499,
+        "triangles": 14583,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1345,8 +1545,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1362,17 +1570,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e6c21b7c3e882a2222e447c080744b1cb6eedada3f6b00d0c836d75d3a82323e",
+      "hash": "sha256:0c8ce58768a497f9674d3abd0955aee436605e00791f84775e7475df8ebca8ad",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:27eba958ac3635809d728fd0acc1efa97e4bcbd193e42b8e907ee279769a9e68",
+        "lodHash": "sha256:5caef8183083511000969a556bd9db10bd8c028bf1bdff2d01f8af17753f751a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25887,
+        "triangles": 26983,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1396,8 +1604,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,
@@ -1413,17 +1629,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:74c86ba1741347617fbea503616bbe74e600e95ca6d59bbc877bd3c5fb8e6a12",
+      "hash": "sha256:0b853663ecb797c4efe998e8b13bbd4582174cb64c0e5318546cc0ef8494a497",
       "state": {
         "assetId": "molen.worldgen.structure.the_helix_bridge",
         "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-        "lodHash": "sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df",
+        "lodHash": "sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 73731,
+        "triangles": 75069,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1447,8 +1663,16 @@
         },
         "neighborStyle": "molen.worldgen.japan.house",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 265,
           "outlines": 5,

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.london_bridge_station",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.london_bridge_station",
-    "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca"
+    "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0"
   },
-  "sourceHash": "sha256:3eb68c8b58bd0dfde9fb776aa04316959e8dcc3dda6f696d3ddfeba8c7eaff30",
-  "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:e277c618a200bd89f01a164faa59befd184b18007e57a31d0aa2ff0297c95772",
+  "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
-      "bytes": 43872,
-      "gzipBytes": 13606,
-      "triangles": 570,
-      "cpuBytes": 42444,
-      "gpuBytes": 42444,
+      "hash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
+      "bytes": 72960,
+      "gzipBytes": 21004,
+      "triangles": 942,
+      "cpuBytes": 71532,
+      "gpuBytes": 71532,
       "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3bd45d3a56d205bea51f69d86f6ba955cc29aa64f8f5580b875074e4bcae85a8",
-      "bytes": 361044,
-      "gzipBytes": 105756,
-      "triangles": 3658,
-      "cpuBytes": 354808,
-      "gpuBytes": 354808,
+      "hash": "sha256:c835c69393bc611da2e808a0698e0a217d3d06965e33bb30e105be97e7116a11",
+      "bytes": 391288,
+      "gzipBytes": 115140,
+      "triangles": 4000,
+      "cpuBytes": 385048,
+      "gpuBytes": 385048,
       "errorMeters": 1.2,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3cadbf2d32cbbbe962290c8cbaf6dcfeeec24236963d31a42566ce15c591c12f",
-      "bytes": 1615316,
-      "gzipBytes": 484604,
-      "triangles": 15915,
-      "cpuBytes": 1606668,
-      "gpuBytes": 1606668,
+      "hash": "sha256:49dd340209177477dd5b35001975490029737e5e2f133721c30a0e3f4ebe4e1c",
+      "bytes": 1624576,
+      "gzipBytes": 488424,
+      "triangles": 16000,
+      "cpuBytes": 1615924,
+      "gpuBytes": 1615924,
       "errorMeters": 0.5,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
-      "bytes": 5761796,
-      "gzipBytes": 1808796,
-      "triangles": 59061,
-      "cpuBytes": 5753072,
-      "gpuBytes": 5753072,
+      "hash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
+      "bytes": 6440384,
+      "gzipBytes": 2045441,
+      "triangles": 64000,
+      "cpuBytes": 6431652,
+      "gpuBytes": 6431652,
       "errorMeters": 0.18,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:134910ad21d050e41566587ed715be26b5cac5d84bf4e399b15bb8f4f3321c34",
+      "hash": "sha256:763132932bbfcca77396ff9591f712814a2bbcf17f14e294766f1134a82b6a8a",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -137,8 +144,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -154,17 +169,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:33d2188aca98ead477e827eb5231157c443a9eb3204a23464482d3b230f84dcb",
+      "hash": "sha256:7c573dd486a25c41600458ec9a48d15a8d130d3c9dbf05d7889a5e7e77585766",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -194,8 +209,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -211,17 +234,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d3d928155ac76badff14625ad75e313135d1e3418870066f3f7b4c9608494c10",
+      "hash": "sha256:6ce83222c9d90affc527f5d71dbe83750eccf6fd8164700db9c2f52312e41b05",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -251,8 +274,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -268,17 +299,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:40c38d9a4449965f09bd3637e9bdb0e0de97052dd19787a6f72d0adb83079d1b",
+      "hash": "sha256:31b46830a65520d8028054cfc42b2ac8c71bc69a9cdb8837b47bab42d04d412e",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -308,8 +339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -325,17 +364,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:25f0e19151ce1e936f2b7adecd8093cc731755805c0751a255fe3cac50e6782f",
+      "hash": "sha256:f53502b3f0259c3b132325c2475a64dcbb169ecd0067c255fe27104ddb169ba1",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3bd45d3a56d205bea51f69d86f6ba955cc29aa64f8f5580b875074e4bcae85a8",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:c835c69393bc611da2e808a0698e0a217d3d06965e33bb30e105be97e7116a11",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 139963,
+        "triangles": 140278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -365,8 +404,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -382,17 +429,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fb824886eb7eb533bcff1dd5db177525cb9a0b5f307c000849e6d3649dfdbf1e",
+      "hash": "sha256:57ebd192658dc3df484419a36ff6c9f4d55041212d0f4b5a44c084e4e09f7aa5",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3bd45d3a56d205bea51f69d86f6ba955cc29aa64f8f5580b875074e4bcae85a8",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:c835c69393bc611da2e808a0698e0a217d3d06965e33bb30e105be97e7116a11",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139963,
+        "triangles": 140278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -422,8 +469,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -439,17 +494,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2bdae09bcd8cf1e5850fe82f604dc69a6215da2f68954c74a22d2a2c07988dbd",
+      "hash": "sha256:cefc781864c5207fd9e9b89b38553f2b53803d2ae51545890722b176523a3eaf",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3bd45d3a56d205bea51f69d86f6ba955cc29aa64f8f5580b875074e4bcae85a8",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:c835c69393bc611da2e808a0698e0a217d3d06965e33bb30e105be97e7116a11",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 139963,
+        "triangles": 140278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -479,8 +534,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -496,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a6cda6d381310fc0a0d1a733ea0b922b997a96cafe20aeffcadc0e4894f8bb45",
+      "hash": "sha256:f0776f21a340cff57b83c78a14434ff4afeaadb7b20f4bddce6e991d691d4c25",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3bd45d3a56d205bea51f69d86f6ba955cc29aa64f8f5580b875074e4bcae85a8",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:c835c69393bc611da2e808a0698e0a217d3d06965e33bb30e105be97e7116a11",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139963,
+        "triangles": 140278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -536,8 +599,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -553,17 +624,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:975b717b62baf5b6cd184ccdea30d7807e41fe367a5235d5153da520046b7e15",
+      "hash": "sha256:39d406544c81d25bc42051e2e35db378d2629db1da6c3f6944a7a1874524d188",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 136875,
+        "triangles": 137220,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -593,8 +664,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -610,17 +689,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c3793069dec90f7dd063aca47ad98af088b6f5468dddf06f70fe1145dbc9e181",
+      "hash": "sha256:2da79652bf9634939dc67d3297f8d6267f351a420696f7ecf5fdd734e8e5ec7c",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136875,
+        "triangles": 137220,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -650,8 +729,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -667,17 +754,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:730676fb1d9910d6a038ce581be1d5f3a380d8dec9a397a503eccce6906a35a5",
+      "hash": "sha256:54f47fe1d1e96b890a7a703f553790b53038134ff7b0ea54aea36eaaac9eb9c4",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 136875,
+        "triangles": 137220,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -707,8 +794,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -724,17 +819,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:749b4ad1c9fedd298daa2f9ad5869e6224eba1f192b37c99bc01ebcca1e79b41",
+      "hash": "sha256:d9ebed4094d1bc4bc7743d92c57573290a606df959e43ea5b0cf477195910033",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136875,
+        "triangles": 137220,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -764,8 +859,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -781,17 +884,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c20e0f1f72b7027b23fa8e0445f4d1f9ade80b74418ab8d3b1b0e908e009d3ee",
+      "hash": "sha256:9f4406b001eff8171b8bbbdd738cc2943aeaf3a928be574bc6f7a425cf53136c",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 131179,
+        "triangles": 131524,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -821,8 +924,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -838,17 +949,17 @@
     },
     {
       "path": "medium-fi/modern-tooley-street-front.png",
-      "hash": "sha256:bbe645a56fd8dc620fe7c1103032013c25f6b105ab591bc5c11dbde86f4734de",
+      "hash": "sha256:b4fdab6997541201c906b5ce65e775e61ed1f5c29fd3df731e9c7cb0011dab0e",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -878,8 +989,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -895,17 +1014,17 @@
     },
     {
       "path": "medium-fi/western-headhouse-and-rail-approach.png",
-      "hash": "sha256:a5bdcd59676ba413f3c1b2404bd56d8fa14b2fabdeae0131105abd5ac267b95d",
+      "hash": "sha256:f0755415b3f9485edda2cd0d2f0ecf9b856cfd2b8987b62978ed49d22eaa17d5",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -935,8 +1054,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -952,17 +1079,17 @@
     },
     {
       "path": "medium-fi/all-fanned-southeast-ribbons.png",
-      "hash": "sha256:8e5ec5e4c106c388b13e274dbb5d09e13f043bab0880ca7be4205d4e8e4d016f",
+      "hash": "sha256:fb255abdb3db6c13fcf0f5a3d6c73f64eae5e89c34bc52951b87432fd46d5d74",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -992,8 +1119,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1009,17 +1144,17 @@
     },
     {
       "path": "medium-fi/native-bermondsey-passage.png",
-      "hash": "sha256:eede7f51b3d4edb7952cff019ef8d724553d3ffcd676e44a5e807dc72a258707",
+      "hash": "sha256:cca772ffd744927d82839bca6dd7010e36356e650e31917d4763c59bb8532c45",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1049,8 +1184,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1066,17 +1209,17 @@
     },
     {
       "path": "medium-fi/whole-london-bridge-station-skyline.png",
-      "hash": "sha256:f6e984da6bb1d3fa8861f56556c13ea31d328e549f0c322cbc44c0930f4619f8",
+      "hash": "sha256:3bc8ea08c6f9cf9af51ce9b02bd809d22dae1cb06ac58e2db4ceb3a5922d0fd7",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136875,
+        "triangles": 137220,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1106,8 +1249,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1123,17 +1274,17 @@
     },
     {
       "path": "medium-fi/whole-london-bridge-station-district.png",
-      "hash": "sha256:f925f46321c323ef5d7d4cbedaf61f101ec4e7750015ba4a0d982d8969f46884",
+      "hash": "sha256:96053f5d4b8b6ea9aa633e5248d22c4e4a75e11f304e5b3d4c340acd467cc52d",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3bd45d3a56d205bea51f69d86f6ba955cc29aa64f8f5580b875074e4bcae85a8",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:c835c69393bc611da2e808a0698e0a217d3d06965e33bb30e105be97e7116a11",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139963,
+        "triangles": 140278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1163,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1180,17 +1339,17 @@
     },
     {
       "path": "medium-fi/whole-london-bridge-station-street.png",
-      "hash": "sha256:aa8249a6968a162fbbb95e728e504fd50c9bc0d37189d261e83e933f6e1a0f9b",
+      "hash": "sha256:d9aef1f8422777102c7476ef7f82a8eb34a4b5f33c91136982844c15fcb35086",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3cadbf2d32cbbbe962290c8cbaf6dcfeeec24236963d31a42566ce15c591c12f",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:49dd340209177477dd5b35001975490029737e5e2f133721c30a0e3f4ebe4e1c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 152220,
+        "triangles": 152278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1220,8 +1379,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1237,17 +1404,17 @@
     },
     {
       "path": "medium-fi/whole-london-bridge-station-closeup.png",
-      "hash": "sha256:10549dca54ec630cd75bd4a02be68d96d6bf319c43b9f3bb211fbe216741f157",
+      "hash": "sha256:a578a7afd23c78a187210c2b6106775101db1492f35b7dc7e0ceabd1983bb697",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1277,8 +1444,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1294,17 +1469,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:afe86dea6d762666b533ab327575bcc253232693c6912d1d2e03edb5091d8510",
+      "hash": "sha256:06b5f32af71a1a11c563b4f72078dfe9de399012301c5f2e7f7a3b86c7e83f9e",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:702b80ffe5105805de4acdeca08b820ceed5b1de65067b6181a46e3b0be97e3d",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:427d8179b3d38cd4acb90e6af1af10bf15063a890ff42127565bae4faab44d99",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136875,
+        "triangles": 137220,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1334,8 +1509,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1351,17 +1534,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fb824886eb7eb533bcff1dd5db177525cb9a0b5f307c000849e6d3649dfdbf1e",
+      "hash": "sha256:57ebd192658dc3df484419a36ff6c9f4d55041212d0f4b5a44c084e4e09f7aa5",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3bd45d3a56d205bea51f69d86f6ba955cc29aa64f8f5580b875074e4bcae85a8",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:c835c69393bc611da2e808a0698e0a217d3d06965e33bb30e105be97e7116a11",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139963,
+        "triangles": 140278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1391,8 +1574,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1408,17 +1599,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ca845c9fb1658110571a2939c850cd7af531e5910774ce53be33af96338d1c54",
+      "hash": "sha256:899b0ced24e7f607b73e0e33b93b16531a0504db842bd9a8c0dab17f987b3513",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:3cadbf2d32cbbbe962290c8cbaf6dcfeeec24236963d31a42566ce15c591c12f",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:49dd340209177477dd5b35001975490029737e5e2f133721c30a0e3f4ebe4e1c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 152220,
+        "triangles": 152278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1448,8 +1639,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,
@@ -1465,17 +1664,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ac82f5123cc50912034196cd17d977568a16e34ba0b7808d385fbd036e689707",
+      "hash": "sha256:839167de87e252b7789a8c60a7ce4a7bb1e2968ee9396b53950f290b613d4060",
       "state": {
         "assetId": "molen.worldgen.structure.london_bridge_station",
-        "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
-        "lodHash": "sha256:ad4ea5a7fb4e0e09afe24920e93f390d24d690a2d471972140a7bcc22b86accc",
+        "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
+        "lodHash": "sha256:041bd0b6479f492ffc20664ea2fa0296ca6e18f683e2bd0a98cc693bef5611c8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 195366,
+        "triangles": 200278,
         "groundY": -7.715097,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_bridge_station/terrain-review.terrain.json",
@@ -1505,8 +1704,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0.0221,
+          5.5,
+          -0.2063
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 21,
           "outlines": 1,

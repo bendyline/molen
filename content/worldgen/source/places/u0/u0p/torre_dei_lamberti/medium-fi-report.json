@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:b741403ffec1690b3a0b8c29847dc72f2fe58fffc447627e6d0d8739c2793dd3",
   "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
-      "bytes": 62084,
-      "gzipBytes": 9859,
-      "triangles": 790,
-      "cpuBytes": 60684,
-      "gpuBytes": 60684,
+      "hash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
+      "bytes": 79328,
+      "gzipBytes": 12388,
+      "triangles": 1000,
+      "cpuBytes": 77928,
+      "gpuBytes": 77928,
       "errorMeters": 0.7,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a75137d017f5743afa2f3bad0dd41d7b636c2f639c45ac8236d8fed8b645b945",
-      "bytes": 303064,
-      "gzipBytes": 53894,
+      "hash": "sha256:d3b6c9750d5c965bc53a62f2f56c0fedf27daa2297f24f4d7b51c83ef5d9ea3b",
+      "bytes": 300400,
+      "gzipBytes": 54330,
       "triangles": 4000,
-      "cpuBytes": 293424,
-      "gpuBytes": 293424,
+      "cpuBytes": 290760,
+      "gpuBytes": 290760,
       "errorMeters": 0.6,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:472b78b705ec679c2308e798a34bb010bc8015f14a25372a2bfc92a3be33a03f",
-      "bytes": 1180796,
-      "gzipBytes": 201153,
-      "triangles": 15940,
-      "cpuBytes": 1171104,
-      "gpuBytes": 1171104,
+      "hash": "sha256:fe4cb2aafc312c09929360886c75b4c9dfc82da35342d3b992d48a11bdc32908",
+      "bytes": 1185044,
+      "gzipBytes": 201818,
+      "triangles": 16000,
+      "cpuBytes": 1175352,
+      "gpuBytes": 1175352,
       "errorMeters": 0.18,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
-      "bytes": 1897460,
-      "gzipBytes": 348414,
-      "triangles": 28254,
-      "cpuBytes": 1887732,
-      "gpuBytes": 1887732,
+      "hash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
+      "bytes": 2405784,
+      "gzipBytes": 451500,
+      "triangles": 36840,
+      "cpuBytes": 2396052,
+      "gpuBytes": 2396052,
       "errorMeters": 0.15,
       "drawCalls": 8
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4d4c24e173cf76d896abe92944f6bf94633116325bb61eeb68ffbbc63d4955f1",
+      "hash": "sha256:522b0b4364fd482833ef6795d765606e6e9ea365a05cf257f53b08f301434674",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 32644,
+        "triangles": 40342,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -125,23 +132,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:23733f32d0ab1aefa2ea89325dbb1ae835b522d7f30eb5b0f0cf27a764a0a677",
+      "hash": "sha256:9ae6399f7e88e5a2924cabe1ac129eb1e5d3583a26e74bddb1f50e2f24396128",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 32644,
+        "triangles": 40342,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -168,23 +183,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:59b265889df1a37bed3d5b7f93660e7c7eddb63318878c421fe5e6cc61878372",
+      "hash": "sha256:3482936b7355e3687a691d99becb4c97240293c9cd0e763fa2e34f7739b9bf7c",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 32644,
+        "triangles": 40342,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -211,23 +234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0bf4665e6cf96de39a36bd97883d9c4cabef10fcdd1171994dbc54cc36e314f1",
+      "hash": "sha256:c028be2ca8f0bad9f6d6b6d475818e2e64490410c9d545cd58c0a059792ecffe",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 32644,
+        "triangles": 40342,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -254,17 +285,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:af8f106cbe8d3b5cbdc90108bc06409f64741957db4b50086d34377fa97249d1",
+      "hash": "sha256:5042b98bdb7f1c03382e2a817ef8dc7d017d963925b471b4c6b3d375e26c0721",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:a75137d017f5743afa2f3bad0dd41d7b636c2f639c45ac8236d8fed8b645b945",
+        "lodHash": "sha256:d3b6c9750d5c965bc53a62f2f56c0fedf27daa2297f24f4d7b51c83ef5d9ea3b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -297,17 +336,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a436ef3cf1eb71973d097596d8a3c20d6ee178091d78f40e8f405d5e02afd3c1",
+      "hash": "sha256:5b463279bbd7f3e6333a956c0dd73d4c8592ece246379f7406740327ef972828",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:a75137d017f5743afa2f3bad0dd41d7b636c2f639c45ac8236d8fed8b645b945",
+        "lodHash": "sha256:d3b6c9750d5c965bc53a62f2f56c0fedf27daa2297f24f4d7b51c83ef5d9ea3b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -340,17 +387,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:071d5f7604b70b605570a21545b73604a4af2715054c95164c5bf9266fce43c5",
+      "hash": "sha256:8c2627e91f2512ec43beea6466e3c50116748d77bd484963746e1589430f05a7",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:a75137d017f5743afa2f3bad0dd41d7b636c2f639c45ac8236d8fed8b645b945",
+        "lodHash": "sha256:d3b6c9750d5c965bc53a62f2f56c0fedf27daa2297f24f4d7b51c83ef5d9ea3b",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -383,17 +438,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:82afc968328733aaa100b47368d5fbde06d40c15a77338942ed65132ffeba310",
+      "hash": "sha256:2ff020bf0ad74a83b6145e29ed7981b7362b1345437debd54ebd62202a53429e",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:a75137d017f5743afa2f3bad0dd41d7b636c2f639c45ac8236d8fed8b645b945",
+        "lodHash": "sha256:d3b6c9750d5c965bc53a62f2f56c0fedf27daa2297f24f4d7b51c83ef5d9ea3b",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -426,23 +489,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:64fa7df1a8cf214247eb02e8d5b62eee0d96d09fbe7963f18f9e25b744c55506",
+      "hash": "sha256:f30e30d4b9360ac73803d84614da4a1e580d2fd5d6f4fdbc640b48523754a803",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
+        "lodHash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6488,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0f25c83a82b123634d8a9ab271c55262616f7836bba8c585b67505cb181282ed",
+      "hash": "sha256:4ad1ff906f10608caf89fd2ee571b69ca9f675fd67fb0c22a611c44431c33888",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
+        "lodHash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6488,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -512,23 +591,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:94ddd1bbba6e6b9b36e5395b23851c87feaf79f8f2a199743e5b8b4748c7c4b7",
+      "hash": "sha256:ac999cf75177e5ff852b292ca0c6477f6a4905f128552e51990cc9a5cca74d07",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
+        "lodHash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6488,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -555,23 +642,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cae758f5c3106ccd5fdbb156d309f5f22929ddd5bf92c3656300f5cfdf713f6f",
+      "hash": "sha256:e566dc0a6ee747087b739f7329dd60eea38553ac0c85e86ba9280c7bb283acba",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
+        "lodHash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6488,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -598,23 +693,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fe0cda70bf37ca4baccba01de613f60ab2c1f55da0edaa6f7855c4414154335d",
+      "hash": "sha256:2e07c8fb05246cafa918e6fcc1472fa12f854dfa56855d45125f3b04d9d7903a",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
+        "lodHash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 792,
+        "triangles": 1002,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -641,23 +744,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwest-clock.png",
-      "hash": "sha256:083f779286f5823de0b519f020c5be561fa53a54df25148f652feff49ecb1811",
+      "hash": "sha256:e3469246a5d0893a849672252f4118f2e53adfc85f3193378906300e859fc679",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33952,
+        "triangles": 42538,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -684,23 +795,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northeast-rear.png",
-      "hash": "sha256:10e39d75476db18e5b66429ddeb08dfa2042841387d9d79ec68bf1c2b80ddb39",
+      "hash": "sha256:93d0f3fb1bedcdce83be1c32b2a8bb837130b10f9b9550a8564c9d55213972cb",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33952,
+        "triangles": 42538,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -727,23 +846,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/clock-and-trifora.png",
-      "hash": "sha256:fc700ee012786741650147cc08848f2954bf58d23d61c3358c166a84e80c32ab",
+      "hash": "sha256:595d8291c2ac614ba8fb8fbdfc3f8f50d2efe5a7de4d06da2d50ae2005424019",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32740,
+        "triangles": 40438,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -770,23 +897,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-marble-belfry.png",
-      "hash": "sha256:8b1744b85704078c742b6b3d706fe3a8b73c9adb4c2f8808f470447759f24077",
+      "hash": "sha256:857b2fbe7d2e231205b6c0027ea87d0000df910b9d951423935974f494aae673",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 33240,
+        "triangles": 41566,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -813,23 +948,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-plan.png",
-      "hash": "sha256:503bcca182e595bd123ebb4d1e82d0cc2a0932366f97c7621c16eb8e9ab26606",
+      "hash": "sha256:043e0313a5bc1e9269aacfc3cb2c46b829a0b86caf9c5a3abbb57106c41f50a6",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33952,
+        "triangles": 42538,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -856,23 +999,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:ff5384cf974260f110b36c2d280b894ad4be645301a4c2245e5aaf925392e29d",
+      "hash": "sha256:51323ea76dd52efbeeb9f3ec8f4b5b6497d44ea150edf0b743feb9282097b07d",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33952,
+        "triangles": 42538,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -899,23 +1050,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-complete-clock-and-belfry.png",
-      "hash": "sha256:f9cc37136e5900f8b825ed077b882d44c69fb72511ead8ee271af44595afe413",
+      "hash": "sha256:6f10928716c0de32f65cc4d5ac9401908ff839690e9ec4c96d2fcb3e19dd8f1f",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
+        "lodHash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6488,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -942,23 +1101,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/district-trifora-and-octagonal-gallery.png",
-      "hash": "sha256:bb4227556226345cdbea2cf63d154a72959a834d6b087ad522dd911825f3746c",
+      "hash": "sha256:031a180067878e2ddd247b1717402baa64f4c83832129ae1777cff5b2dc7b817",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:a75137d017f5743afa2f3bad0dd41d7b636c2f639c45ac8236d8fed8b645b945",
+        "lodHash": "sha256:d3b6c9750d5c965bc53a62f2f56c0fedf27daa2297f24f4d7b51c83ef5d9ea3b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9570,
+        "triangles": 9562,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -985,23 +1152,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-clock-and-corbels.png",
-      "hash": "sha256:1c623f4588d02b27e75822eaf1c3c3fa2b8a21319e823df8d37812f96807c980",
+      "hash": "sha256:f765d43b107ec6e2dc8b9bc3172747b639e4d52c78dec1705e83183d2b02e24c",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:472b78b705ec679c2308e798a34bb010bc8015f14a25372a2bfc92a3be33a03f",
+        "lodHash": "sha256:fe4cb2aafc312c09929360886c75b4c9dfc82da35342d3b992d48a11bdc32908",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20954,
+        "triangles": 21014,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1028,23 +1203,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c22f72a35cf6280f70d24c6fa5f130fddbb1ab053a8051cf2cbf63f88510be6e",
+      "hash": "sha256:e4f60adbf4182006b6e8164aa4a01ad89fd5cbc34fc5738ae7062d3492dfabfe",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:d230ba3e4f3cff46e1af497cdb0cd6a45418809d4f755a29530b6c3f7d1947ac",
+        "lodHash": "sha256:c2e27be654e6b99bbc696c4559ee5cb839d64dcbb91112ddefb67cd2567a5335",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6488,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1071,17 +1254,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a436ef3cf1eb71973d097596d8a3c20d6ee178091d78f40e8f405d5e02afd3c1",
+      "hash": "sha256:5b463279bbd7f3e6333a956c0dd73d4c8592ece246379f7406740327ef972828",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:a75137d017f5743afa2f3bad0dd41d7b636c2f639c45ac8236d8fed8b645b945",
+        "lodHash": "sha256:d3b6c9750d5c965bc53a62f2f56c0fedf27daa2297f24f4d7b51c83ef5d9ea3b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1114,23 +1305,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c3849a96075468444402d77b45ace4930dbb35deab7dd4c22a7e369001b997cc",
+      "hash": "sha256:615cfb61caaea3aeef3dd3fcecca43fc85cbc88bcbab94a1dd990421b837d851",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:472b78b705ec679c2308e798a34bb010bc8015f14a25372a2bfc92a3be33a03f",
+        "lodHash": "sha256:fe4cb2aafc312c09929360886c75b4c9dfc82da35342d3b992d48a11bdc32908",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 21638,
+        "triangles": 21698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1157,23 +1356,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2a461cd0be8fa00b65961ca3d2f2768d4d3163ff0917f6c570c04660beb65d8a",
+      "hash": "sha256:cf63377512140ddcd91cb2d251b02e171faabdfc691ae6cdfcfe76f600870d60",
       "state": {
         "assetId": "molen.worldgen.structure.torre_dei_lamberti",
         "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
-        "lodHash": "sha256:1deb074cbc92692ac3362cc19cf68a44158a06cefafb181f51eebaa40961f5e8",
+        "lodHash": "sha256:0cec871526c33db700a8852ba3681295ddde2c41c8aba65c47387fe87f3a3cc5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33952,
+        "triangles": 42538,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1200,6 +1407,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

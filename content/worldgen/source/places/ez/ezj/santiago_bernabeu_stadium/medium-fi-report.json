@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:919bbed8d4912b405a5b52658a71bf4fc8dc3ca85826e76f3ef9c2ecd2880bf3",
   "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,65 +18,72 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
   },
-  "neighborTriangles": 6284,
+  "neighborTriangles": 11498,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
-      "bytes": 67940,
-      "gzipBytes": 24404,
-      "triangles": 976,
-      "cpuBytes": 65328,
-      "gpuBytes": 65328,
+      "hash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
+      "bytes": 69452,
+      "gzipBytes": 24803,
+      "triangles": 1000,
+      "cpuBytes": 66840,
+      "gpuBytes": 66840,
       "errorMeters": 8,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
-      "bytes": 272812,
-      "gzipBytes": 87758,
-      "triangles": 3672,
-      "cpuBytes": 264528,
-      "gpuBytes": 264528,
+      "hash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
+      "bytes": 290056,
+      "gzipBytes": 93922,
+      "triangles": 4000,
+      "cpuBytes": 281760,
+      "gpuBytes": 281760,
       "errorMeters": 4,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4519970b56fc4abe7c2e27574897f34612b75ec9940d2dc5ad59a63f3ec1ec47",
-      "bytes": 936804,
-      "gzipBytes": 302065,
-      "triangles": 14528,
-      "cpuBytes": 928488,
-      "gpuBytes": 928488,
+      "hash": "sha256:3c5bf69408e382936cba95d8d7cefbd6890f2c5d50cc2c8c096fd7e634a59525",
+      "bytes": 1044724,
+      "gzipBytes": 357709,
+      "triangles": 16000,
+      "cpuBytes": 1036392,
+      "gpuBytes": 1036392,
       "errorMeters": 2,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
-      "bytes": 3843140,
-      "gzipBytes": 1301701,
-      "triangles": 62816,
-      "cpuBytes": 3834768,
-      "gpuBytes": 3834768,
+      "hash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
+      "bytes": 3932984,
+      "gzipBytes": 1341721,
+      "triangles": 64000,
+      "cpuBytes": 3924600,
+      "gpuBytes": 3924600,
       "errorMeters": 1,
       "drawCalls": 7
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:aa6d5d058151f5fd7ad7b24192a6ea37ea23696ce7561aa3af1d5b52eccbcddb",
+      "hash": "sha256:3805902109c208412aced0fa3f844a056040c2e128f9f083bb42810f0ddbd0ea",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -112,17 +119,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -138,17 +155,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ea261c103e5e52123d8666f5fdaeb5a4981ad13f646f62baf61d16a5fb2b3f05",
+      "hash": "sha256:ddf96e002772d9b08b9d4e203d8582a07a7eb9c9c2db3a9b54ce36e7cec5e57f",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -162,17 +179,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -188,17 +215,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:379db71946fddcbeaa40bfd3157110ed8beb5b8f5d6cb204bb29983fa1f2ced0",
+      "hash": "sha256:f95dfe6008123d805f4dc0e53c347eebe7d109fedad7436b016998af5705887e",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -212,17 +239,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -238,17 +275,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:074dcdc7b283da928c3d63eb64563a26fd0267f9e68f4f3461a58e84dccbb364",
+      "hash": "sha256:878b74919f7885c4c1fbfb5ba20ad9b114da6d865ff2d1d16c26282ee1992f1d",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -262,17 +299,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -288,17 +335,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6182f9c9b5801e79ab421c3fe6cec560379f5e2bd46c09344f0ebb1cee772a11",
+      "hash": "sha256:2dcaee31618c69838d3402c8f719ba61050abc8849f6bbc3d4b7988c6191080c",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
+        "lodHash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 11047,
+        "drawCalls": 13,
+        "triangles": 16415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -312,17 +359,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -338,17 +395,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:88d0eb6c0aad5c73524ad01bb475f8e419c60423f89b2df4bbe6538bc3d38753",
+      "hash": "sha256:e85d100acf28d05e1684786a05c33acf3747e34da4185fecfc2ac1d7d560c8bd",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
+        "lodHash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 11047,
+        "drawCalls": 13,
+        "triangles": 16415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -362,17 +419,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -388,17 +455,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:fe4889380944d4e9ad5103cfea2165f3c505c9d10160e3d166568c6a0ce30e06",
+      "hash": "sha256:ff18876763542d8d7d0c19b0eb442b9dbcee00723b0000da7e840fc5ac2af8e2",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
+        "lodHash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 11047,
+        "drawCalls": 13,
+        "triangles": 16415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -412,17 +479,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -438,17 +515,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e4b58a96f2e34c3a899a62a24adef663d5c224aa75df1cb165eeaf8f94a8ed90",
+      "hash": "sha256:1221fc1882437c2fc0c8fdc53ba3ba82eaa23050519ce547fdf3aed219fa4984",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
+        "lodHash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 11047,
+        "drawCalls": 13,
+        "triangles": 16415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -462,17 +539,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -488,17 +575,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b20770d3ba791447b55640fa99d4ba6f3181751ea444991acb95b8e28d20d8b2",
+      "hash": "sha256:8f5895defda7c19a0f0e297e56fcfb69182e3d25a999d7aaa663e7aaa7a8d7a4",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
+        "lodHash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 8351,
+        "drawCalls": 8,
+        "triangles": 13415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -512,17 +599,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -538,17 +635,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4a7dfbe886744b68003cf1c8351e2c85df3c44f1b630545ca59ac90926cde481",
+      "hash": "sha256:037d6ec58588a1a7a25b81e1bf671a491d708789a3cca19e4692a218b4a8d4c2",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
+        "lodHash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 8351,
+        "drawCalls": 8,
+        "triangles": 13415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -562,17 +659,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -588,17 +695,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:61038f0ccd88cc0a2b1332b74bfd087196db0173797f1a089a5812e30f64118f",
+      "hash": "sha256:33b988bdc00bcf2c028403972344bc59a08a03be37349c8bf80e46c2f4d04445",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
+        "lodHash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 8351,
+        "drawCalls": 8,
+        "triangles": 13415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -612,17 +719,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -638,17 +755,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b2b9cd7a23c2cecead45dcf3ce7aeb379719e345caf5cd82e1747689dd5dd17b",
+      "hash": "sha256:48f6152188ac343371f3f523bb0b3fbc4eefb3e1c5c61e25784f1748f92117ca",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
+        "lodHash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 8351,
+        "drawCalls": 8,
+        "triangles": 13415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -662,17 +779,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -688,17 +815,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:49b92bb5eb74df1ccff7e8e9389f39b3677cfd1033da00da5c053fffd22706b5",
+      "hash": "sha256:701b9fd34c35758bf2e4f789410941c726b014561bb0261265dd4fc5fd8cc99e",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
+        "lodHash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 2067,
+        "triangles": 1917,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -712,17 +839,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -738,17 +875,17 @@
     },
     {
       "path": "medium-fi/near-steel-louvres.png",
-      "hash": "sha256:d924a413ee6e59b965c25f3490adb87d3d7de172e1d873dbbf0d6a4ee134f812",
+      "hash": "sha256:b2130ecca87e6b433312d86b3e9ba111859ec2f0057faf858d1025792c84ae11",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -762,17 +899,27 @@
           30
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -788,17 +935,17 @@
     },
     {
       "path": "medium-fi/near-west-entrance.png",
-      "hash": "sha256:11baf1bc2d6045a498d38c14db2564cbf6daed21b74b0fe3782ec012946019c4",
+      "hash": "sha256:6c5d84d4941ba5877ab754c1359b2660cfbeee8e6c28bd73106dddab9c816026",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -812,17 +959,27 @@
           33
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -838,17 +995,17 @@
     },
     {
       "path": "medium-fi/near-roof-skywalk.png",
-      "hash": "sha256:736b58b91475a88f4b48651e829967112733ecded88de3478f1430346f70a022",
+      "hash": "sha256:06878c0583391bbd9a9a2399bde337e63a4f8dc100bdda17040ccde5993ba06b",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -862,17 +1019,27 @@
           69
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -888,17 +1055,17 @@
     },
     {
       "path": "medium-fi/near-four-tiers.png",
-      "hash": "sha256:e656d888e76dc9eee3c431a2bcb06636703b1f89752b920623584a4b086fe5dc",
+      "hash": "sha256:ac9b9fcc353e2de63bb924da85bcff9c82f4fb61e775fdf8f6afa9cdbda21de3",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -912,17 +1079,27 @@
           -5
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -938,17 +1115,17 @@
     },
     {
       "path": "medium-fi/near-roof-truss.png",
-      "hash": "sha256:f7ab8871594bf84ad01835cdae12b22e49b9f408b04ba1b6169b9aeebb2968ec",
+      "hash": "sha256:86d0af6ef7c76979efbf845c1bee091d13ac7c7438db72a84b7c7aa9baa5b8f9",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -962,17 +1139,27 @@
           18
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -988,17 +1175,17 @@
     },
     {
       "path": "medium-fi/far-open-roof.png",
-      "hash": "sha256:1fa57f2a387686fca4b02ea8099b73e8fa7e78a54f0516e3c56b636e2429836b",
+      "hash": "sha256:1528651c26fe35f91aee6bd7dc54f01a13be29e9c66a64841a16b7230f929f81",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1012,17 +1199,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1038,17 +1235,17 @@
     },
     {
       "path": "medium-fi/whole-bernabeu-skyline.png",
-      "hash": "sha256:be552c62b498ef810a37eeaee9e360466fcbebb6343c7433e70e3f01830d8e3e",
+      "hash": "sha256:653551f8fd60395992fe5c6be0bfc0e351dd1bd43a1489a8a2888ffed353e36a",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
+        "lodHash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 8351,
+        "drawCalls": 8,
+        "triangles": 13415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1062,17 +1259,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1088,17 +1295,17 @@
     },
     {
       "path": "medium-fi/whole-bernabeu-district.png",
-      "hash": "sha256:1c54ea7f637c4837b9ae8da837c692683e02e273a4a8ab829051e672529734a0",
+      "hash": "sha256:0693fb454d8861917979b54dba43a655d8620d9a56c4c69af00f7d3b3d1983c8",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
+        "lodHash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 11047,
+        "drawCalls": 13,
+        "triangles": 16415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1112,17 +1319,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1138,17 +1355,17 @@
     },
     {
       "path": "medium-fi/whole-bernabeu-street.png",
-      "hash": "sha256:d6711d221aaaece1b7879d22dd3bf8348ee7feb6512a1ccbb0206896f2c755a5",
+      "hash": "sha256:0fabaaa55fc8ff01e07adc6e67fa1ab4a977c984dda81b3fe7ece9fb0331d7b2",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:4519970b56fc4abe7c2e27574897f34612b75ec9940d2dc5ad59a63f3ec1ec47",
+        "lodHash": "sha256:3c5bf69408e382936cba95d8d7cefbd6890f2c5d50cc2c8c096fd7e634a59525",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 21903,
+        "drawCalls": 13,
+        "triangles": 28415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1162,17 +1379,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1188,17 +1415,17 @@
     },
     {
       "path": "medium-fi/whole-bernabeu-closeup.png",
-      "hash": "sha256:dc0e706d08e4699bbb22f077eee2570ab5a078473abdeda8ae4e8b240e89dc66",
+      "hash": "sha256:81d882062b8ec1fa3804e23be7b5ed731c072c9a214c55549b626c41ae117737",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1212,17 +1439,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1238,17 +1475,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8337fe861423d2ee18301d3500fb27772c7bd5c78a1e801cddb39c8ef31b0a6e",
+      "hash": "sha256:6361b41774f532a5800aa400a8ca16b2ef8d49d2781835eb609a87ecc4b6c158",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
+        "lodHash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 8351,
+        "drawCalls": 8,
+        "triangles": 13415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1262,17 +1499,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1288,17 +1535,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:88d0eb6c0aad5c73524ad01bb475f8e419c60423f89b2df4bbe6538bc3d38753",
+      "hash": "sha256:e85d100acf28d05e1684786a05c33acf3747e34da4185fecfc2ac1d7d560c8bd",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
+        "lodHash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 11047,
+        "drawCalls": 13,
+        "triangles": 16415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1312,17 +1559,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1338,17 +1595,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:66e5db3591c5803e0b0667e67ba558765a597b33728841ccbd5481fa14bf041c",
+      "hash": "sha256:cfdad7efdc165a263259ec3275a3d3f31e0da21ea0abf8d3ae727b6c14df9325",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:4519970b56fc4abe7c2e27574897f34612b75ec9940d2dc5ad59a63f3ec1ec47",
+        "lodHash": "sha256:3c5bf69408e382936cba95d8d7cefbd6890f2c5d50cc2c8c096fd7e634a59525",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 21903,
+        "drawCalls": 13,
+        "triangles": 28415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1362,17 +1619,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1388,17 +1655,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:43776be20dec75342d451b0ebf3a50440f601221e29f6ca5d430fb3ea3245b49",
+      "hash": "sha256:83ba078d5468f1e50314289e236b7215369c24e66d0355658fb447d3f433415e",
       "state": {
         "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
         "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-        "lodHash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
+        "lodHash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 70191,
+        "drawCalls": 13,
+        "triangles": 76415,
         "groundY": -10,
         "terrainFixture": null,
         "position": [
@@ -1412,17 +1679,27 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 85,
           "outlines": 1,
@@ -1437,17 +1714,5 @@
       }
     }
   ],
-  "errors": [],
-  "unchangedGeometryRebinding": {
-    "reason": "Owner merge reordered named imports only. Named-import mappings and normalized executable body match the previous Git source. Reconstructing the entire previous model-input inventory exactly reproduces the accepted input hash;all six GLBs are unchanged. Retained actual inspected images are not newly rendered.",
-    "previousInputHash": "sha256:382454e7f9950ba67c8d99da056ff002cfdebabc46c122aea9b4f12b07687c94",
-    "inputHash": "sha256:527214b896c11827bc3d10a386f42cd887cb66720e5ad5f3e03127b6d5044e2d",
-    "sourceRevision": "aae127659",
-    "outputHashes": [
-      "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
-      "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
-      "sha256:4519970b56fc4abe7c2e27574897f34612b75ec9940d2dc5ad59a63f3ec1ec47",
-      "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89"
-    ]
-  }
+  "errors": []
 }

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sarvestan_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sarvestan_palace",
-    "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909"
+    "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44"
   },
-  "sourceHash": "sha256:1283515ce76ec80ab0b4571fa50ac3d406fb6a35423ad171c89a780f58ad498f",
-  "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:9186dd900f938f6f748c68dbeacd2ee2ed73c3e83a068d96289bd08b718704b0",
+  "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
-      "bytes": 66940,
-      "gzipBytes": 23505,
-      "triangles": 682,
-      "cpuBytes": 58308,
-      "gpuBytes": 58308,
+      "hash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
+      "bytes": 86112,
+      "gzipBytes": 29283,
+      "triangles": 900,
+      "cpuBytes": 77472,
+      "gpuBytes": 77472,
       "errorMeters": 2.2,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0e8a73424ce92252fcf07c9f2379a4db71f310a71a94774065b29921519c3865",
-      "bytes": 155056,
-      "gzipBytes": 49772,
-      "triangles": 1824,
-      "cpuBytes": 146376,
-      "gpuBytes": 146376,
+      "hash": "sha256:b716e722861632ea800ff1eb2efb01380ea2fc1cc7aa2a62cb12bc2aa6c2eace",
+      "bytes": 174824,
+      "gzipBytes": 55881,
+      "triangles": 2052,
+      "cpuBytes": 166140,
+      "gpuBytes": 166140,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1c0a08388fdfa44a087d6adb939fbfd58a1b47ea1c779e627746a251410202f9",
-      "bytes": 310140,
-      "gzipBytes": 104912,
-      "triangles": 3788,
-      "cpuBytes": 301440,
-      "gpuBytes": 301440,
+      "hash": "sha256:5b11b8ed880a2344a34b1d999fbbaf17b77bf9a7f002d43a6310d6b218961421",
+      "bytes": 337324,
+      "gzipBytes": 113794,
+      "triangles": 4100,
+      "cpuBytes": 328620,
+      "gpuBytes": 328620,
       "errorMeters": 0.36,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
-      "bytes": 421372,
-      "gzipBytes": 138900,
-      "triangles": 5164,
-      "cpuBytes": 412656,
-      "gpuBytes": 412656,
+      "hash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
+      "bytes": 446208,
+      "gzipBytes": 147460,
+      "triangles": 5475,
+      "cpuBytes": 437492,
+      "gpuBytes": 437492,
       "errorMeters": 0.12,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9722670cb46ce47f33c4200d7004c59cd36d93c39915305e5cd5a9c573ecc17d",
+      "hash": "sha256:a7004b2112e1c6682edeee646191678928da175d899cc67a08359e7957f27744",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:946c633ab9db0c50acef68f79f7578db8dd40fb80c67a175fae64a9635c52e1b",
+      "hash": "sha256:75bcd9143ac56a104b778cf10294d073a11e1bdf9de70a8fe02127fe07d740cb",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:abad79abcbd3022963d19f156fef0b8960878a05e2252c6376ba8bef5eaa6ec4",
+      "hash": "sha256:eeadf32ff17ed4884c45cca5195276c2e5aa9f61e81202462cdc6797aa693822",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:110369e1d3e64299aa83c15c13b4775f536d63babc337861a2cfa92b6a62efba",
+      "hash": "sha256:5710152f782bdef2568357521524d8c75a11e44dcd507cf9c79031518b63959d",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d5698ac1bc0ae17c7d2bdd4b951c7d1112ddf2731130eb662e3212f9188b1235",
+      "hash": "sha256:1e161b9c699ac3b0369c525306407abb5f961f2c298525cc2ac215d254eaf9dc",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:0e8a73424ce92252fcf07c9f2379a4db71f310a71a94774065b29921519c3865",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:b716e722861632ea800ff1eb2efb01380ea2fc1cc7aa2a62cb12bc2aa6c2eace",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 80266,
+        "triangles": 80494,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f0b286d1f5420b56c19f9ad7799f3066e8205a541602f740218a5332cfe90131",
+      "hash": "sha256:0e9c23073e5c4a997342b26ef922b353e0b4ddde3a23c1a7099927c7fc6b8b74",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:0e8a73424ce92252fcf07c9f2379a4db71f310a71a94774065b29921519c3865",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:b716e722861632ea800ff1eb2efb01380ea2fc1cc7aa2a62cb12bc2aa6c2eace",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80266,
+        "triangles": 80494,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ff03d50018d8e3f4b9afb48ce25692098610b034ec6febaca14e7f9cd0e95b2f",
+      "hash": "sha256:9b265af39767ae8671efb997a2af44b8ac3a75a987a43b6efe59d919fee841a1",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:0e8a73424ce92252fcf07c9f2379a4db71f310a71a94774065b29921519c3865",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:b716e722861632ea800ff1eb2efb01380ea2fc1cc7aa2a62cb12bc2aa6c2eace",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 80266,
+        "triangles": 80494,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cbb12775fd99861252a5a6fd5baa466d609389835ecd629b9979d83e3f0feaa2",
+      "hash": "sha256:4cb84646f0b04a34a067fb192af86a8dec889af1bcc8cb5f498ca5603b4434a0",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:0e8a73424ce92252fcf07c9f2379a4db71f310a71a94774065b29921519c3865",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:b716e722861632ea800ff1eb2efb01380ea2fc1cc7aa2a62cb12bc2aa6c2eace",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80266,
+        "triangles": 80494,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:756d9d4dec4fa980bccbc07e208ba1b26f07f7165343676e3508f4dede248ce0",
+      "hash": "sha256:12efa20c22eae2d6da3ad00cad87ca0f1e4535f16a4428274eb44301de7c9f2c",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 79124,
+        "triangles": 79342,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:490c220e5f44078f54884d231bc482246388758b91dc8251dde824205c532d47",
+      "hash": "sha256:f27610295c3b68af30f5be004850bc1b272428fa49ed110b68013b304aa47332",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79124,
+        "triangles": 79342,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fbf9a9a6b96236f67489f35a0d508881983028bcd1113669d7d185011d9cae1d",
+      "hash": "sha256:2e0548d8996e4a52dc9078efc5008990e012febf120dd1a5bff1ecb20cee6b64",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 79124,
+        "triangles": 79342,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:40f6756fcba1919b41388bca0bef9613911584498e43f3cc81cbb8ac60a5c708",
+      "hash": "sha256:932d32bd776d338952ecbe2d700924cc640a1d7a809f80286e1a3566a4149fb9",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79124,
+        "triangles": 79342,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0ff47389914b893b2faebe2773762fb605f2454031c78795db70050c91163839",
+      "hash": "sha256:0eeb192a5a1f541d7946da203602c024bae74c82180d13ded8bd3137e01793ab",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 72884,
+        "triangles": 73102,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwestern-iwans-and-base.png",
-      "hash": "sha256:ac091c31d6dd7fea113c2094f0c06a5e2b421e66e57f25324fa065d4fa39ff69",
+      "hash": "sha256:c09f30199bc383c605511d60690bd4b05d9dd79c60fe1e93cbd43bb295412f6b",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/surviving-cupola-and-portals.png",
-      "hash": "sha256:2a1d159edce0390f40f97153b11c0887cc171527984542dccd4659a048b8ccc2",
+      "hash": "sha256:d708e48de460f1c9469de2ce94cbee3ea59edd5ae50755f1bdb98bc447842ebb",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-and-vaults.png",
-      "hash": "sha256:4fb707e68ecafb4e241db4a826fff04d1efc1dd89f8d299039bda8c9d87ac730",
+      "hash": "sha256:96f78209d53bbbe0915d4be35273933be5d56a3db84904dc966123b8a854551b",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/small-domes-and-flank.png",
-      "hash": "sha256:b936fb043d15ee140e005c99909a3f1639e131b3b906a93736e54a1eaad87200",
+      "hash": "sha256:a2d69c1a91d6a659477e756bf457ad3fbb66300d3a4a1d6f71cf04594a4b64b3",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sarvestan-palace-skyline.png",
-      "hash": "sha256:8ef13241413942ea9e7d55b66946be8033f78e19d6969e386759c4dbe5b71df0",
+      "hash": "sha256:f4222a27f7891026bf9cb0365324b38f6d0ba7d1d56c86f95fb7ba3c43083873",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79124,
+        "triangles": 79342,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sarvestan-palace-district.png",
-      "hash": "sha256:0f96bc49e5387f4e37d0b9672c28a1a3dc60247b7a29a2f57dd1bff159bb9465",
+      "hash": "sha256:1604764e3a0bdaac254936bef4c98c10fcf83197333a9877c7707334e56dd246",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:0e8a73424ce92252fcf07c9f2379a4db71f310a71a94774065b29921519c3865",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:b716e722861632ea800ff1eb2efb01380ea2fc1cc7aa2a62cb12bc2aa6c2eace",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80266,
+        "triangles": 80494,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sarvestan-palace-street.png",
-      "hash": "sha256:db8ab381b2dbcecb651febf723182615b539f7e6939429e5210287fd15fc5200",
+      "hash": "sha256:9d0fa842ee02d1289f68108e5da74e97764f8af9db836049f4661cdd18bd4caa",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:1c0a08388fdfa44a087d6adb939fbfd58a1b47ea1c779e627746a251410202f9",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:5b11b8ed880a2344a34b1d999fbbaf17b77bf9a7f002d43a6310d6b218961421",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 82230,
+        "triangles": 82542,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sarvestan-palace-closeup.png",
-      "hash": "sha256:f824000ccc8e88f76c89a6c78334e42b151d27ea4650941759398f6d634a2fad",
+      "hash": "sha256:b3b23a47869fef3c2e7048278afa6efc59b08a3531d4d024a93bebcbb75a49b9",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a274d117bd7017e33d2e7b217519d0ebad9ae59973cf6a56bedb8fb6cf1e30b2",
+      "hash": "sha256:6ece2d64db09e50a73fb6483512f2f4aab3d2e2756f374db44044227bb92b29f",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:5271df8f5354fb13088dc48d2b54ac6104ddc1d7a0e3b5439e16ac50e7a5d97e",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:238e43895ddc7b97dc3188e1cc3b589603556acf8c44b28013e15001663c0fae",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79124,
+        "triangles": 79342,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f0b286d1f5420b56c19f9ad7799f3066e8205a541602f740218a5332cfe90131",
+      "hash": "sha256:0e9c23073e5c4a997342b26ef922b353e0b4ddde3a23c1a7099927c7fc6b8b74",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:0e8a73424ce92252fcf07c9f2379a4db71f310a71a94774065b29921519c3865",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:b716e722861632ea800ff1eb2efb01380ea2fc1cc7aa2a62cb12bc2aa6c2eace",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80266,
+        "triangles": 80494,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:12f826868694003bffd570668b6bfbc1816ef73d469e2b8e4dada68f639b6f69",
+      "hash": "sha256:a317b6caeb21c284cb5df0f4394a1b451b417629d250851738464bfff5e04a86",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:1c0a08388fdfa44a087d6adb939fbfd58a1b47ea1c779e627746a251410202f9",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:5b11b8ed880a2344a34b1d999fbbaf17b77bf9a7f002d43a6310d6b218961421",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 82230,
+        "triangles": 82542,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:33838a642ce8db6d1fbeb47b271f747854e3c61c2a25a60c168227bf43255a86",
+      "hash": "sha256:7e9ad8b1e45c0e42a9369dabda1b7259038a64d9b337191d7bb422a612892310",
       "state": {
         "assetId": "molen.worldgen.structure.sarvestan_palace",
-        "runtimeHash": "sha256:1da1809be42afaeec18cb3ed1f6c5ba4e5a6acd2539fcdecd97198373b4bc909",
-        "lodHash": "sha256:e20badb6b338df97da96af4f9e6634dcd5251a2e20992dca9124061e70125e03",
+        "runtimeHash": "sha256:a4e7e4f43d67c0bcec795738c63cd5a318ce282d4d755d90df874025cc807b44",
+        "lodHash": "sha256:3d4fc123498a2a3b31f8041116f64dd6e21800b404bb283d5b948d9f339714c7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83606,
+        "triangles": 83917,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjj/sarvestan_palace/terrain-review.terrain.json",
@@ -1399,7 +1406,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.15,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

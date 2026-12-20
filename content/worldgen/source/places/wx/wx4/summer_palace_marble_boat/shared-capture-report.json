@@ -1,41 +1,457 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.summer_palace_marble_boat",
-  "inputHash": "sha256:c21f75d99ddd6d36b4e0eb844381ca1a35966d8db146a664bb19e8ae3a53ec26",
+  "inputHash": "sha256:597ef0e5545e6ca536ec20fed10f2d652340d3280efe2d0e6e3b9734f48b6edf",
   "sourceHash": "sha256:29582aea74c4c518cfa0ba44c19228f28f9dcd9ca4df7be3fc78d64dfb3d407e",
   "runtimeHash": "sha256:8ca036f13bbb6f5f07363ff76ca4694ba16d91d9e0c391858024147ace7f0980",
-  "fixtureHash": "sha256:ee2c4ab7077a1655e38c5909486505b8e2cd13d663d2f6ee6b0711b549cb0de7",
+  "reviewGroundY": null,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:6b12d41749176723700231dcbafb765f8e0a02462896680204d7a5069c347333",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:d4995795d6e32cfeb6cc64a2e114f38f39a1442e56a33125c4677fca4e61278a",
   "materialGraphs": {
-    "molen.worldgen.material.tile_ceramic": {
+    "matgraph:molen.worldgen.material.tile_ceramic": {
       "path": "materials/tile_ceramic.matgraph.json",
       "hash": "sha256:67f822c99e4585bf4c19fc42e5015f9a2a8ac056e8b581a6ee4b7caad394515e"
     },
-    "molen.worldgen.material.stone_marble": {
-      "path": "materials/stone_marble.matgraph.json",
-      "hash": "sha256:e6034ab9ef8375ec8f3a57c697aa21e059e2953742b15ce3b3e486c2f71af7cf"
-    },
-    "molen.worldgen.material.window_grid": {
-      "path": "materials/window_grid.matgraph.json",
-      "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
-    },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "molen.worldgen.material.wood_plain": {
+    "matgraph:molen.worldgen.material.stone_marble": {
+      "path": "materials/stone_marble.matgraph.json",
+      "hash": "sha256:e6034ab9ef8375ec8f3a57c697aa21e059e2953742b15ce3b3e486c2f71af7cf"
+    },
+    "matgraph:molen.worldgen.material.wood_plain": {
       "path": "materials/wood_plain.matgraph.json",
       "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
     },
-    "molen.worldgen.material.stone_ashlar": {
+    "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
       "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
+    },
+    "matgraph:molen.worldgen.material.window_grid": {
+      "path": "materials/window_grid.matgraph.json",
+      "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
     }
   },
   "frames": [
     {
-      "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9ec8abf8693088790ca142b723ef1b3e0417b94d7579c6c700e3cdae2929e9ff",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:c6cf114424cbb807600462fbce5b17cae67238dec9d7552fbe15a1c5f96426e7",
+      "camera": {
+        "name": "angle-0",
+        "angle": 0.6
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:b5f7bff2d48dd6e535eb24692307ee7b453b01e05b782ff30eac31518506d9ec",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:8a690c13fa6b0c3e08b7294afb694b95b45c6193e3835ce3c9bbaeb32cf1aa45",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:9412246b1caaea9a36f168fe34c540f6f5a9b699140044bcebc114661db1da94",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/site.png",
+      "hash": "sha256:f418de758304c0d44ead4e63725e5a3e184f99d30badc84d8f6b6c243fdfab80",
+      "camera": {
+        "name": "site",
+        "position": [
+          -34,
+          16,
+          -26
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ],
+        "fov": 48
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/detail.png",
+      "hash": "sha256:14db9b6b6f692f24c4a4e67b8724e93bf0a83836d62d085438b1ea5476beb1ae",
       "camera": {
         "name": "detail",
         "position": [
@@ -48,220 +464,354 @@
           6,
           0
         ],
-        "fov": 68,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 127129,
-        "visibleMemberDraws": {
-          "summer.palace.marble.boat": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "fov": 68
       },
       "state": {
-        "level": "closeup",
-        "time": "noon",
-        "mode": "high",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.summer_palace_marble_boat",
-        "runtimeHash": "sha256:8ca036f13bbb6f5f07363ff76ca4694ba16d91d9e0c391858024147ace7f0980",
-        "lodHash": "sha256:56890a785f1066ed3fb7db7ec2d8355024dbc646a7c1674dd1c6576922ec5eda"
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/reverse.png",
+      "hash": "sha256:161074340304abc71fc92102a5f563ade4148496f5296cf81ae72c79ff3ba322",
+      "camera": {
+        "name": "reverse",
+        "position": [
+          -30,
+          18,
+          32
+        ],
+        "lookAt": [
+          0,
+          5,
+          0
+        ],
+        "fov": 49
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/elevated.png",
+      "hash": "sha256:5bec42a801d2a6b3002a68eda8ab8dd565307071d4135e5da7a6037292ea4e7c",
+      "camera": {
+        "name": "elevated",
+        "position": [
+          18,
+          43,
+          -21
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ],
+        "fov": 52
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 5538
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:8635d1e84b4a713b2111f600091233567797b8a61442b3bdc4c9805fb7345348",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.summer_palace_marble_boat",
+        "mode": "geographic-flat-terrain",
+        "placementId": "summer.palace.marble.boat",
+        "position": [
+          0,
+          50,
+          0
+        ],
+        "heading": 1.76,
+        "meshes": 6,
+        "triangles": 5536,
+        "bounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -7.059882015096216,
+            48.799999952316284,
+            -21.963276053583574
+          ],
+          "max": [
+            7.092160247853112,
+            64.14000034332275,
+            18.387944512715052
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "d8f36298-1f55-4a91-9633-a70923593c08",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fe796284-0aa4-47a9-9f1c-fb23863a8e85",
+          "worldgen:matgraph:molen.worldgen.material.stone_marble": "21953375-9500-4d87-b183-da82739682ac",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b1342193-c096-4ce6-b1dc-77aa8800caa4",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d58d31d0-533a-458d-9745-d6f178e0fa8e",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "a79ef8b2-802c-419a-aee4-b93bbc6492df"
+        },
+        "loads": [
+          "molen.worldgen.structure.summer_palace_marble_boat"
+        ],
+        "selectionBounds": [
+          116.2629305829042,
+          39.99616095713497,
+          116.2644315253264,
+          39.997310800698614
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "summer.palace.marble.boat"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": true,
+        "groundCutoutProbes": 1,
+        "surfaceReads": {
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 8,
+        "renderedTriangles": 5538
       }
     }
   ],
+  "eviction": {
+    "disposed": true,
+    "liveModelGeometries": 0,
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": false,
+    "visibleCapped": true,
+    "unchanged": true
+  },
   "errors": [],
-  "placementChecks": [
-    {
-      "level": "skyline",
-      "replacedBuildings": 0,
-      "retainedBuildings": 42,
-      "buildingSamples": [],
-      "localShoreCutout": true,
-      "unchangedNativeHeightSamples": true,
-      "retainedWater": true,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "landcoverRetained": true,
-        "liveGeometries": 0,
-        "liveSupportGeometries": 0
-      }
-    },
-    {
-      "level": "district",
-      "replacedBuildings": 0,
-      "retainedBuildings": 42,
-      "buildingSamples": [],
-      "localShoreCutout": true,
-      "unchangedNativeHeightSamples": true,
-      "retainedWater": true,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "landcoverRetained": true,
-        "liveGeometries": 0,
-        "liveSupportGeometries": 0
-      }
-    },
-    {
-      "level": "street",
-      "replacedBuildings": 0,
-      "retainedBuildings": 42,
-      "buildingSamples": [],
-      "localShoreCutout": true,
-      "unchangedNativeHeightSamples": true,
-      "retainedWater": true,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "landcoverRetained": true,
-        "liveGeometries": 0,
-        "liveSupportGeometries": 0
-      }
-    },
-    {
-      "level": "closeup",
-      "replacedBuildings": 0,
-      "retainedBuildings": 42,
-      "buildingSamples": [],
-      "localShoreCutout": true,
-      "unchangedNativeHeightSamples": true,
-      "retainedWater": true,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "landcoverRetained": true,
-        "liveGeometries": 0,
-        "liveSupportGeometries": 0
-      }
-    },
-    {
-      "level": "failure",
-      "replacedBuildings": 0,
-      "retainedBuildings": 42,
-      "buildingSamples": [],
-      "localShoreCutout": false,
-      "unchangedNativeHeightSamples": true,
-      "retainedWater": true,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "landcoverRetained": true,
-        "liveGeometries": 0,
-        "liveSupportGeometries": 0
-      }
-    },
-    {
-      "level": "master",
-      "replacedBuildings": 0,
-      "retainedBuildings": 42,
-      "buildingSamples": [],
-      "localShoreCutout": true,
-      "unchangedNativeHeightSamples": true,
-      "retainedWater": true,
-      "unload": {
-        "groundRetained": true,
-        "waterRetained": true,
-        "landcoverRetained": true,
-        "liveGeometries": 0,
-        "liveSupportGeometries": 0
-      }
-    }
-  ],
-  "siteFrames": [
-    {
-      "name": "summer_palace_marble_boat-skyline-site.png",
-      "hash": "sha256:1685567aa3b0756ee20fbe3cdf6c9d31f579b980c723ab3cd21e944aff646aee"
-    },
-    {
-      "name": "summer_palace_marble_boat-skyline-detail.png",
-      "hash": "sha256:6fdcb284772fbb282a6df1b357f784c8a8cb86ed909045521d0b09a360d1fd6d"
-    },
-    {
-      "name": "summer_palace_marble_boat-skyline-reverse.png",
-      "hash": "sha256:95de4f9bafe9705689f7ea82e6be6aa536cd77c8c14c0d92d1c21df945e51de0"
-    },
-    {
-      "name": "summer_palace_marble_boat-skyline-elevated.png",
-      "hash": "sha256:a1e257685acf1cf00f50c7ce0cfa4b3b584f325ce5dc5f0dcaccf9d03ab57518"
-    },
-    {
-      "name": "summer_palace_marble_boat-district-site.png",
-      "hash": "sha256:17f6d81c96571e572193a97f9f898a00239e46e25698ea5c252b3dd56b2f0022"
-    },
-    {
-      "name": "summer_palace_marble_boat-district-detail.png",
-      "hash": "sha256:dd049c33864a1c2f3a11b49e1e9ea4417a8e749dcd1f1e5b53b8d1411c9366de"
-    },
-    {
-      "name": "summer_palace_marble_boat-district-reverse.png",
-      "hash": "sha256:c6ea8c7f407f2602a1eda2a7a342d66051d089be6b0cbc0d6868905ca5f97e76"
-    },
-    {
-      "name": "summer_palace_marble_boat-district-elevated.png",
-      "hash": "sha256:68428de0f416980780cce57539e0cc1a3d77a0a69e366626dc776d80f761b0f2"
-    },
-    {
-      "name": "summer_palace_marble_boat-street-site.png",
-      "hash": "sha256:a353866850a7c0b45f231b256e0bd9a079987362eb570329953af5a5c0be66b3"
-    },
-    {
-      "name": "summer_palace_marble_boat-street-detail.png",
-      "hash": "sha256:c9b1e95588751265dee234a32a70b5db06b11e47ac4417c8080db4ac5db117f2"
-    },
-    {
-      "name": "summer_palace_marble_boat-street-reverse.png",
-      "hash": "sha256:2e6f70c593a0cb646fa13cc3717d4df2a0640bea20833ee7d232eed045140ced"
-    },
-    {
-      "name": "summer_palace_marble_boat-street-elevated.png",
-      "hash": "sha256:6292f036168bdaa447794546cd433b7596d3ff7479931ca4de03bb1ca618028b"
-    },
-    {
-      "name": "summer_palace_marble_boat-closeup-site.png",
-      "hash": "sha256:df13a844df197ba8dd9c950adb5759e4b50bcdf1ddd445fa3ffe60c07d804540"
-    },
-    {
-      "name": "summer_palace_marble_boat-closeup-detail.png",
-      "hash": "sha256:1bdf7252511bb492b4582b882b76e737f8b1b8c88e531e211d012f87c619c5ab"
-    },
-    {
-      "name": "summer_palace_marble_boat-closeup-reverse.png",
-      "hash": "sha256:408f876f26e09604873be21a22bb7d3de0104a3c5d8739627742ef965720e3ce"
-    },
-    {
-      "name": "summer_palace_marble_boat-closeup-elevated.png",
-      "hash": "sha256:5cf7c2c9e88f5b621a7fefa4231acf7cf74ecd96a8af768d9556c760fcc05f85"
-    },
-    {
-      "name": "summer_palace_marble_boat-failure-detail.png",
-      "hash": "sha256:d78829222d0c935dc41e7d4b266738a13336e7c89860c13a42d71b1e5f31ad43"
-    },
-    {
-      "name": "summer_palace_marble_boat-master-site.png",
-      "hash": "sha256:61245539cf10d8b1c8ed186e276f3522fd183cf9856c3e40467be920e87b8601"
-    },
-    {
-      "name": "summer_palace_marble_boat-master-detail.png",
-      "hash": "sha256:9429b0652df90adf7a97cd6f365bdc0db10d95787294cbca8d72779267b0d011"
-    },
-    {
-      "name": "summer_palace_marble_boat-master-reverse.png",
-      "hash": "sha256:2f6ec1b88f3c7bdc1f0d14fdf2ebb3e395487c7cd8f16d8745ba120d7e07eee9"
-    },
-    {
-      "name": "summer_palace_marble_boat-master-elevated.png",
-      "hash": "sha256:7ad2bab398301611b0d0aecdb58685e868e277e115cb394fc5eb8b7e9cd14c68"
-    }
-  ],
-  "notes": "The reviewed mesh binds shared material graphs and releases its geometry on unload. Deliberately failed loads preserve the original map."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

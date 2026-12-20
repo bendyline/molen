@@ -9,6 +9,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const surfaces = {
   stone: surface('wall', 'stone_ashlar', 0.94),
@@ -175,7 +176,7 @@ const dam = pavilion(
       { name: 'reservoir-shoulders-and-shoreline', position: [17, 57, -43], lookAt: [0, -2, 1] },
     ],
   },
-  draw,
+  layered(draw),
 );
 export const { model, skyline, district, street, closeup } = dam;
 model.category = 'industrial';

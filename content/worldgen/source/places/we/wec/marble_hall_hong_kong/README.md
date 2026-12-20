@@ -14,4 +14,4 @@ Geographic registration and rotation are approximate within the documented lot. 
 
 The separate 1906 residence uses modern bare-earth heights as a geographic reference.
 
-Build: `node content/worldgen/source/places/we/wec/marble_hall_hong_kong/models/generate-marble-hall-hong-kong.mjs`. Add `--check` to verify exact regeneration. 47206 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/marble_hall_hong_kong/models/generate-marble-hall-hong-kong.mjs`. Add `--check` to verify exact regeneration. 47576 triangles; 7 materials; no embedded photographs.

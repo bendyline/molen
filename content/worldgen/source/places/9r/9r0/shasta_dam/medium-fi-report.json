@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.shasta_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.shasta_dam",
-    "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4"
+    "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f"
   },
-  "sourceHash": "sha256:ec50f669e7ea362addae7cf2b1e641d5df1e9ed432eafcdee62ff7eee7b9dd9d",
-  "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:2ccc6357af22f6adc01cefb6c557bb9778410c1d6d173b7cc1bb92567e436892",
+  "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
-      "bytes": 66988,
-      "gzipBytes": 21073,
-      "triangles": 918,
-      "cpuBytes": 60804,
-      "gpuBytes": 60804,
+      "hash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
+      "bytes": 67396,
+      "gzipBytes": 21323,
+      "triangles": 926,
+      "cpuBytes": 61212,
+      "gpuBytes": 61212,
       "errorMeters": 4,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6beba4cc7c0a275bfee1be5ec84d696d2c85fd43a1d686f0b2376a6428563ee3",
-      "bytes": 234080,
-      "gzipBytes": 71700,
-      "triangles": 3220,
-      "cpuBytes": 227832,
-      "gpuBytes": 227832,
+      "hash": "sha256:0ed86ac58dfa47567dad3fbc53f283dd20c008c37255422b82d4f50528d36f51",
+      "bytes": 234740,
+      "gzipBytes": 71812,
+      "triangles": 3234,
+      "cpuBytes": 228492,
+      "gpuBytes": 228492,
       "errorMeters": 1.6,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:fa414ac2f4a9f1e25b9ab80ac39aafb6b4e6982ed372609173527affa343424a",
-      "bytes": 743956,
-      "gzipBytes": 163042,
-      "triangles": 9956,
-      "cpuBytes": 737688,
-      "gpuBytes": 737688,
+      "hash": "sha256:17b0e12f87b4b897088e4c79d9ee9c8e3fada7a3654ab02dc2947d76fbf5cb56",
+      "bytes": 744616,
+      "gzipBytes": 163187,
+      "triangles": 9970,
+      "cpuBytes": 738348,
+      "gpuBytes": 738348,
       "errorMeters": 0.6,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
-      "bytes": 823828,
-      "gzipBytes": 182629,
-      "triangles": 10980,
-      "cpuBytes": 817560,
-      "gpuBytes": 817560,
+      "hash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
+      "bytes": 824488,
+      "gzipBytes": 182716,
+      "triangles": 10994,
+      "cpuBytes": 818220,
+      "gpuBytes": 818220,
       "errorMeters": 0.2,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:be02abd411447ec53362fce85e66c1b2e5c54e9129fc663fb3a3c257876c28d2",
+      "hash": "sha256:3096b55e635658641fb2b2107f22237f8f1dca2ffbccb8ae6ae58f2b71867f8c",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 121944,
+        "triangles": 123065,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -163,10 +170,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -182,17 +189,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a7d76465998d643dd3637d196bba2c6199d67cffb5a217df7fa84c13f818929e",
+      "hash": "sha256:97af951ee7edecf3519f0f26c8cb171ccde743fd7aae4c8ad0824ef58589aa0d",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 121944,
+        "triangles": 123065,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -237,10 +244,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -256,17 +263,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8f276f45202e2f70719253c9f8856d0267e1fe80a17964cee5d0f325f4dfac1d",
+      "hash": "sha256:d04512dc50d6afd12d1e39d88976b2fed419fbbf7c3abb556626223661e9f265",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 121944,
+        "triangles": 123065,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -311,10 +318,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -330,17 +337,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:986855788d3c56b6c01f26fab9d5d411fae304c2a7ab31a859ffa86f61f07c67",
+      "hash": "sha256:b6818db7bd5a627fcf121ed6e0f921417866b95f36a2ede4be76c3391d2c0947",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 121944,
+        "triangles": 123065,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -385,10 +392,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -404,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:99fd3109f42539cf7a65b677b3f2372ec7584376e7ed8f88fa46159849e7bd8c",
+      "hash": "sha256:48bb2d1129d0c25d9e4aa17996e03c1e4f1e7e7a462774b0d97d3f849708cee9",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:6beba4cc7c0a275bfee1be5ec84d696d2c85fd43a1d686f0b2376a6428563ee3",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:0ed86ac58dfa47567dad3fbc53f283dd20c008c37255422b82d4f50528d36f51",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 114278,
+        "triangles": 115399,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -459,10 +466,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -478,17 +485,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9e4fd6fa468da16e2c887cc6fb243a3f4c49a51dc58eba2e918633543b4d6997",
+      "hash": "sha256:b6dae18610d0bc489743ee6e8aabfc34854a58e79bec115a952f6e234cff3d9c",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:6beba4cc7c0a275bfee1be5ec84d696d2c85fd43a1d686f0b2376a6428563ee3",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:0ed86ac58dfa47567dad3fbc53f283dd20c008c37255422b82d4f50528d36f51",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 114278,
+        "triangles": 115399,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -533,10 +540,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -552,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e8117bb7c9db8fd48bae06477a18db1c19eeda9bd852047e3c05311ba62dba25",
+      "hash": "sha256:b91c270292cd9dca5e558041f40be368e4169d70b6067870fb6da10085e3ad69",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:6beba4cc7c0a275bfee1be5ec84d696d2c85fd43a1d686f0b2376a6428563ee3",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:0ed86ac58dfa47567dad3fbc53f283dd20c008c37255422b82d4f50528d36f51",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 114278,
+        "triangles": 115399,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -607,10 +614,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -626,17 +633,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8d096d6c380132deb8aeeace3cf71ce67b6221a044ac5062a4b0905f12108f7b",
+      "hash": "sha256:ac7eb3c17647413467bc1333c6cd644b63e3f8c27e4e53cefe138aa0062e42d4",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:6beba4cc7c0a275bfee1be5ec84d696d2c85fd43a1d686f0b2376a6428563ee3",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:0ed86ac58dfa47567dad3fbc53f283dd20c008c37255422b82d4f50528d36f51",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 114278,
+        "triangles": 115399,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -681,10 +688,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -700,17 +707,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ecaa4cdc8cfd0a34613c048f685888e7371c91a4e1a4860d9fb2534d0755fab5",
+      "hash": "sha256:8504be34162727d3cb098264c570ad36335fe687af9a191b7512453acda1fb39",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 111976,
+        "triangles": 113091,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -755,10 +762,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -774,17 +781,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:406d4263c4fab520c89e4b1f66fdfaa6001d64a0c8a15141a846cb8cb43307d6",
+      "hash": "sha256:d64d2b11962e5cd81cdd005d1e4bd00d2d4e7dc904e5f97c4f7329fb333cf042",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 111976,
+        "triangles": 113091,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -829,10 +836,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -848,17 +855,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ef43dfe0864745c817fff8970f849ec23d868f9e1bb59f280e1fd4dda1620699",
+      "hash": "sha256:88126bd33eedc3fd152387dc380b8534cf32d7b9b9dd64e0904f111276532a00",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 111976,
+        "triangles": 113091,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -903,10 +910,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -922,17 +929,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0d50e67ccef54caf55c8ded5f561f2cda00c182f67f5dda3bd62c53a68864bf0",
+      "hash": "sha256:624bbc7dd5bcb3304ef24ccc57af4fca3e1fa863b5126db737eb38ce0e0f9555",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 111976,
+        "triangles": 113091,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -977,10 +984,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -996,17 +1003,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9dd92c25aefff94fddda93fb96db60f49331c08c2f8c14eae473d437e9e7ecb1",
+      "hash": "sha256:2978f598f58598334928571460eab11bffe54f09108b9a45f533d8018679d719",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 106280,
+        "triangles": 107395,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1051,10 +1058,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1070,17 +1077,17 @@
     },
     {
       "path": "medium-fi/drum-gates.png",
-      "hash": "sha256:7d982d3a3a445974d8464af83ade4a970a1a4700d6d15ca3783df1e21e660b2a",
+      "hash": "sha256:948d0a1e52d71cfec5565cc12a600152a66a5bf942bca1ba79e30263db760164",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 121944,
+        "triangles": 123065,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1125,10 +1132,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1144,17 +1151,17 @@
     },
     {
       "path": "medium-fi/chute-outlets.png",
-      "hash": "sha256:a4b0763c630c57370e407ea84d792dd34a45ef34a464fce053b63d5b54568927",
+      "hash": "sha256:97e0fb7c6bd43dd1018be2bb05c08e43c2dec383c5e4aeb3fc75263bac0aa4d7",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 121944,
+        "triangles": 123065,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1199,10 +1206,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1218,17 +1225,17 @@
     },
     {
       "path": "medium-fi/penstocks-and-powerhouse.png",
-      "hash": "sha256:8d606baddfefe8487be0deef02bead8784b68d53688eea57f32dc30f72527391",
+      "hash": "sha256:45c991b8bc374aac6bedc98bc47a3256b7841010021dc3df44ba9bf989c38043",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 122038,
+        "triangles": 123159,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1273,10 +1280,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1292,17 +1299,17 @@
     },
     {
       "path": "medium-fi/reservoir-and-crest.png",
-      "hash": "sha256:71c4ae3f79c43c5e3e7e9347162e964e32257cf0824df9a7c3a7f476ad820414",
+      "hash": "sha256:0df9e37dc04f06df06be231fc8d964f457cabc1d9c6f6bea689120e521b6ba9d",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 122038,
+        "triangles": 123159,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1347,10 +1354,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1366,17 +1373,17 @@
     },
     {
       "path": "medium-fi/shasta-skyline.png",
-      "hash": "sha256:101db94a02f8f5d885a79818dfaa34a484fb6f476097ed5c4b422542ff316ae4",
+      "hash": "sha256:b60f7bd811232d7fe597f74ab4634872e471bcb3e68c875365c29513fbcd2781",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 111976,
+        "triangles": 113091,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1421,10 +1428,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1440,17 +1447,17 @@
     },
     {
       "path": "medium-fi/shasta-district.png",
-      "hash": "sha256:aa656b73b5c2d480d55da4b81e0cc6fe21e3a68b32cccede34e61729ca9f6a44",
+      "hash": "sha256:a67dd7f734889a7c66ee7df3fee22ec9fbc05ce844f67eee4e655647da29ba83",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:6beba4cc7c0a275bfee1be5ec84d696d2c85fd43a1d686f0b2376a6428563ee3",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:0ed86ac58dfa47567dad3fbc53f283dd20c008c37255422b82d4f50528d36f51",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 114278,
+        "triangles": 115399,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1495,10 +1502,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1514,17 +1521,17 @@
     },
     {
       "path": "medium-fi/shasta-street.png",
-      "hash": "sha256:9ad4aa910e11f9542144907fdc52f34e976b93150da39109502ffb307a5d5ec1",
+      "hash": "sha256:eec106b9d9656accba0581ffee385e696dbf53600d38c2b11b810d99d088448b",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:fa414ac2f4a9f1e25b9ab80ac39aafb6b4e6982ed372609173527affa343424a",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:17b0e12f87b4b897088e4c79d9ee9c8e3fada7a3654ab02dc2947d76fbf5cb56",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 121014,
+        "triangles": 122135,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1569,10 +1576,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1588,17 +1595,17 @@
     },
     {
       "path": "medium-fi/shasta-closeup.png",
-      "hash": "sha256:fa2967e0ac8e0c06e3e62690031098d02a28d9b8ae481706c12368a68188e2fa",
+      "hash": "sha256:3ed4ae6749a181caca1cd290f7dea2a2c067c10b731678aba6a70eb0c1b15b70",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 122038,
+        "triangles": 123159,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1643,10 +1650,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1662,17 +1669,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3393fd9e5523318a9fd06ebbf1273b3d3dc15d533dbd3f3efe2819d6eb4e0df1",
+      "hash": "sha256:c85ac34a9371f2942301ef5bba32f977deccab1294011a61bfd80259ab12225a",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:f5a5a7d0792b8ca1a37b733bb3d8ac26d752df5de680fcfde9969bb5c2b5f318",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:fba6093815422471b18735a913b5718ff0d8dd1e7e19de8ebf1149ffe501516a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 111976,
+        "triangles": 113091,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1717,10 +1724,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1736,17 +1743,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9e4fd6fa468da16e2c887cc6fb243a3f4c49a51dc58eba2e918633543b4d6997",
+      "hash": "sha256:b6dae18610d0bc489743ee6e8aabfc34854a58e79bec115a952f6e234cff3d9c",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:6beba4cc7c0a275bfee1be5ec84d696d2c85fd43a1d686f0b2376a6428563ee3",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:0ed86ac58dfa47567dad3fbc53f283dd20c008c37255422b82d4f50528d36f51",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 114278,
+        "triangles": 115399,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1791,10 +1798,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1810,17 +1817,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a377bbcec86698bb703553ceb992b5940968e3c4281690962f0bbfd909b2b64d",
+      "hash": "sha256:7c0f65ac99968da81928b5cb816ff8d583d77e16d1bc140e5f3c628d13fe9225",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:fa414ac2f4a9f1e25b9ab80ac39aafb6b4e6982ed372609173527affa343424a",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:17b0e12f87b4b897088e4c79d9ee9c8e3fada7a3654ab02dc2947d76fbf5cb56",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 121014,
+        "triangles": 122135,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1865,10 +1872,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1884,17 +1891,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3edc2017ac3f6ba879cb5c68fd3e7d2937c1bcfbd5ad7da90a59f3daffb54ab3",
+      "hash": "sha256:260016ceecb68717800b9b771c05a8b58a5830425810a2bb8ae7b47ccd0d9177",
       "state": {
         "assetId": "molen.worldgen.structure.shasta_dam",
-        "runtimeHash": "sha256:3cdf0156b9347bc12694182d738159d24adbed9696816837b49d460038afb0d4",
-        "lodHash": "sha256:aa467d4f66830a04204414f3bab786001ef3c56bbeca180ae787eec171068658",
+        "runtimeHash": "sha256:f98fe2542340b4505d3d4b09ce5eb4605fab043da543436024e77782bedc3e8f",
+        "lodHash": "sha256:9b51b9b7538f18d685675e823dc11920a3bf882e0260e0609b31c25a52f39ba9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 122038,
+        "triangles": 123159,
         "groundY": -153.421875,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9r/9r0/shasta_dam/terrain-review.terrain.json",
@@ -1939,10 +1946,10 @@
           "holes": 0,
           "triangles": 467,
           "shorelineCutouts": true,
-          "bankTriangles": 4242
+          "bankTriangles": 6478
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,

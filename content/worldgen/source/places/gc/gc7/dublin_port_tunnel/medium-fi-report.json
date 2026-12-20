@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:21aa297583ed8c8d004dfaf2f32c3635aa68843aaba8325855cb4b8470825d62",
   "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
-      "bytes": 116468,
-      "gzipBytes": 46922,
-      "triangles": 998,
-      "cpuBytes": 111468,
-      "gpuBytes": 111468,
+      "hash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
+      "bytes": 116628,
+      "gzipBytes": 46812,
+      "triangles": 1000,
+      "cpuBytes": 111628,
+      "gpuBytes": 111628,
       "errorMeters": 7,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1721b8972214ddbf3212025f731e9691e9e1cd6bc578c59542065bc1d71aec58",
-      "bytes": 401760,
-      "gzipBytes": 147403,
-      "triangles": 3710,
-      "cpuBytes": 396732,
-      "gpuBytes": 396732,
+      "hash": "sha256:6dc96ab4ac55d1621ee40695672aa36d184d8110c2a50196aaf143888d2c75da",
+      "bytes": 431260,
+      "gzipBytes": 151224,
+      "triangles": 4000,
+      "cpuBytes": 426232,
+      "gpuBytes": 426232,
       "errorMeters": 2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:dc250473aa875a8ab85c36019a33f9554e11fb24d93a31c9894eaa442df3e48b",
-      "bytes": 1029500,
-      "gzipBytes": 381460,
-      "triangles": 9570,
-      "cpuBytes": 1024452,
-      "gpuBytes": 1024452,
+      "hash": "sha256:92ce09e7691e50dc9790c7821693396595731d904daeee80c17147849ed96a66",
+      "bytes": 1132708,
+      "gzipBytes": 428813,
+      "triangles": 10574,
+      "cpuBytes": 1127648,
+      "gpuBytes": 1127648,
       "errorMeters": 0.7,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
-      "bytes": 1989040,
-      "gzipBytes": 743307,
-      "triangles": 19058,
-      "cpuBytes": 1983972,
-      "gpuBytes": 1983972,
+      "hash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
+      "bytes": 2129324,
+      "gzipBytes": 790914,
+      "triangles": 20453,
+      "cpuBytes": 2124252,
+      "gpuBytes": 2124252,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ba4df9596a9a69a3b596a7fa636a60d4446ca6f59f0fff8b68d7b2c1646d35ad",
+      "hash": "sha256:3a287e4d2e8e6e692e79d1369272bfffe374a5d0f7a34010b6a0c33263261bc2",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -120,23 +128,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:31b60789e95ed0f954475948f9b8603bbc40c9c8d7cdf2f01e4dfd3df50f84f9",
+      "hash": "sha256:38c0b10292b2c029798662be697afa757714811882b248125757d90af5a4c574",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -159,23 +175,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f4b508d3a7f800f150c65bf0672a5c30f9d83dede0f8916424f44dfb19e8ea84",
+      "hash": "sha256:eeb49227b5eb6a6e5bafd1e6ccf0c5023dc272a8ebcba03796c2bbb6434b56e8",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -198,23 +222,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2ee5b3349120a59e77d983f67fdf5492ffb845eb32d1acf4659b483bec4f704a",
+      "hash": "sha256:9e2f7ed99a50e0c007ffc5bb08c37a70dc5d83377357e10597e9130efaa8337b",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -237,23 +269,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:515fe36b2ce1666d7dc3dc63f1a9e3afaa7b3becd9f15f1af7e2de4d87e07a46",
+      "hash": "sha256:856a9ec31ad7ab93d37fd933f4317a132f766e045978424d8816a3dc02745025",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:1721b8972214ddbf3212025f731e9691e9e1cd6bc578c59542065bc1d71aec58",
+        "lodHash": "sha256:6dc96ab4ac55d1621ee40695672aa36d184d8110c2a50196aaf143888d2c75da",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 9952,
+        "triangles": 10242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -276,23 +316,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f49b6e42ed7ae84c049ea6153df3638fa6ba66ed01385e969b63efde03079852",
+      "hash": "sha256:01e71159c28d7a3b491bbbd3fbf5653826e06d68d1b8e40cb13c8ff3f4bcec03",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:1721b8972214ddbf3212025f731e9691e9e1cd6bc578c59542065bc1d71aec58",
+        "lodHash": "sha256:6dc96ab4ac55d1621ee40695672aa36d184d8110c2a50196aaf143888d2c75da",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 9952,
+        "triangles": 10242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -315,23 +363,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9d11a6efb749eb13f2992f818a11f1f394477b4dfb3bcd2a7bc6267f4544f238",
+      "hash": "sha256:a386992c6e178d4d637dc457ebfdccb2344f1db11a50b1b0c415be5c8037b866",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:1721b8972214ddbf3212025f731e9691e9e1cd6bc578c59542065bc1d71aec58",
+        "lodHash": "sha256:6dc96ab4ac55d1621ee40695672aa36d184d8110c2a50196aaf143888d2c75da",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 9952,
+        "triangles": 10242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -354,23 +410,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a866a430555fe3b79e25ca779d3b2b464eb2b061e8fe1211e43c65c7fa31b48d",
+      "hash": "sha256:1d6fff426aa00846253571f1cc80203ab65879c04c2164917934a91df3b527b1",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:1721b8972214ddbf3212025f731e9691e9e1cd6bc578c59542065bc1d71aec58",
+        "lodHash": "sha256:6dc96ab4ac55d1621ee40695672aa36d184d8110c2a50196aaf143888d2c75da",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 9952,
+        "triangles": 10242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -393,23 +457,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d6ed3b5f70e589e6a12973a6bcd769c5d2ce2c07d0945ad2159f4b0cce8f755e",
+      "hash": "sha256:5c186a734c15d8ad61f1f75bd0aad86e5734daac047a6e1886911fac9d265f1e",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
+        "lodHash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7240,
+        "triangles": 7242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -432,23 +504,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d6241882257f14900fdbe83ea61c908952b8a00f7d2990d6c9800fd1d77e3783",
+      "hash": "sha256:8dbc91d64af28c6b34862cd20e5d8c22625377417bdf988dd59a8fdd2eb1941c",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
+        "lodHash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7240,
+        "triangles": 7242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -471,23 +551,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a22cbc3e94a3e494a663de1cc5e0aa841fb2468950bef1280fffe63393361613",
+      "hash": "sha256:84ea7b7a82adcdc975f7fb2082b743eb5512a1d7f5d5f00098279731c5f1d2e7",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
+        "lodHash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7240,
+        "triangles": 7242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -510,23 +598,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a545eb13a23ca2411aa9008891545877671d2c8af3180c4e57cbd07d8e58c580",
+      "hash": "sha256:7ccb6575d30d8870522be297920598592f3b7dd719f376a5c31958400bcb708b",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
+        "lodHash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7240,
+        "triangles": 7242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -549,23 +645,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9e7e90e70a016f5959a3f202a255b536d71818cdb35c6c071afb6895437a3cd6",
+      "hash": "sha256:83b86e30b423dd5717a93a1f29890842d6b210ab0708f6da764ad7c813b2c936",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
+        "lodHash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 1000,
+        "triangles": 1002,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -588,23 +692,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-twin-route-and-all-four-portal-ends.png",
-      "hash": "sha256:cbfd17297d88e6c22a50967b0a96fb7baaa8e249ccc3086bda8e67cc46b69f6e",
+      "hash": "sha256:7c52be5ae8e904686e9addae5beb647310b95dc077f41b79e5999d169fba92ea",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -627,23 +739,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-southbound-open-silver-canopy.png",
-      "hash": "sha256:227b76b7c69d818e5a13442baac4e13758618efe0f58abc9f686bebe5ea48de2",
+      "hash": "sha256:26430bf07a375894d95e0062b39e14f7d5afc06fd28ae3f18c8a61fc51b4de63",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -666,23 +786,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-northbound-open-silver-canopy.png",
-      "hash": "sha256:e2f449337413c952a510d7335d6cd4f5ae1800b1246cf65c947ca2a724f8a6bc",
+      "hash": "sha256:8bff6a1e99903d500f0d0f52d8831e4407d461acbb60418b8c20568441ab5936",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -705,23 +833,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-southbound-whole-open-portal.png",
-      "hash": "sha256:87e7b4da749550bf038f0d68113faa53becdbdc95a69d60da7fa6bd596a062ce",
+      "hash": "sha256:0d7bf12615c8a488a1c43f49eb8f69b5f6337ff9ec2fb315d0684660d5ba06fc",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -744,23 +880,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-northbound-whole-open-portal.png",
-      "hash": "sha256:5f2e8c9d45aac6409e8154212c4637ac1a8c49bd387e3b88abb5c90f7b356363",
+      "hash": "sha256:c6137ec1b1295771c4d586878d33f98e1a7f24048f1b1368a8a659dfc9b16991",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -783,23 +927,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-open-portal-skyline.png",
-      "hash": "sha256:5aa7fa159e3a9568349d861559fc444078a7e69cfb9636cef589921f27b5d84e",
+      "hash": "sha256:1108bf411910c8d02c69d3489517ec8ee737e25233d4dc876eb0b3e04f08f67d",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
+        "lodHash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7240,
+        "triangles": 7242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -822,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-open-portal-district.png",
-      "hash": "sha256:914c4cf9e169b0e17fb6e1538c96a61b97447f667d77287e3c5a02c94cf05a1d",
+      "hash": "sha256:fde67148755ba15430123fe251d9e6efdbbe0d35e6abe6c48c54ba88cd412a8a",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:1721b8972214ddbf3212025f731e9691e9e1cd6bc578c59542065bc1d71aec58",
+        "lodHash": "sha256:6dc96ab4ac55d1621ee40695672aa36d184d8110c2a50196aaf143888d2c75da",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 9952,
+        "triangles": 10242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -861,23 +1021,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-open-portal-street.png",
-      "hash": "sha256:030039548c59cceabadad3601aef21d8c39ba2932f823b58c9ec6eddf7907789",
+      "hash": "sha256:e5fa709bdee9293781e9c9c3d6083a53042deb7673ea2fb5c5dbe7254d0d2302",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:dc250473aa875a8ab85c36019a33f9554e11fb24d93a31c9894eaa442df3e48b",
+        "lodHash": "sha256:92ce09e7691e50dc9790c7821693396595731d904daeee80c17147849ed96a66",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 15812,
+        "triangles": 16816,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -900,23 +1068,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-open-portal-closeup.png",
-      "hash": "sha256:227b76b7c69d818e5a13442baac4e13758618efe0f58abc9f686bebe5ea48de2",
+      "hash": "sha256:26430bf07a375894d95e0062b39e14f7d5afc06fd28ae3f18c8a61fc51b4de63",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -939,23 +1115,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:528dd34580a870b8eef6b133d59fcd2435983b38f748f0908a8de1f88cab94e6",
+      "hash": "sha256:834f669447f6838d4dd832e1ac63f93a3ba9d69118bc7124de9b4bb320fd8a9e",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:d465b4c8694df46f526d86fcd4c6c1f96a40c077b3ed686cac5b93aaaf800ffb",
+        "lodHash": "sha256:83f2528e925215c38b9e24b7dd5e8b3119d575a1ea4c7795310c759c1936c07a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7240,
+        "triangles": 7242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -978,23 +1162,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f49b6e42ed7ae84c049ea6153df3638fa6ba66ed01385e969b63efde03079852",
+      "hash": "sha256:01e71159c28d7a3b491bbbd3fbf5653826e06d68d1b8e40cb13c8ff3f4bcec03",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:1721b8972214ddbf3212025f731e9691e9e1cd6bc578c59542065bc1d71aec58",
+        "lodHash": "sha256:6dc96ab4ac55d1621ee40695672aa36d184d8110c2a50196aaf143888d2c75da",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 9952,
+        "triangles": 10242,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -1017,23 +1209,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:914fdeb52f4759dd7203d25bcf9cc4cd180850fb0ab5a950a93c6acef4571e53",
+      "hash": "sha256:7bd45bb255dbda71881cb176f40bbcb29e243e58f6213469b66b495dfe6aa3a1",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:dc250473aa875a8ab85c36019a33f9554e11fb24d93a31c9894eaa442df3e48b",
+        "lodHash": "sha256:92ce09e7691e50dc9790c7821693396595731d904daeee80c17147849ed96a66",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 15812,
+        "triangles": 16816,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -1056,23 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:459a6d59dc5caba0032144edc3b675d5bd99ffef6015e1dff78de6df0b414d5f",
+      "hash": "sha256:c42064d38cc33461ae8ffb1c7b6a843af3965af65c395f15ae047a474fc715ec",
       "state": {
         "assetId": "molen.worldgen.structure.dublin_port_tunnel",
         "runtimeHash": "sha256:86d66f11d54239b6c78cf28987436fcc4850606e5813e93771e34ea9175e0282",
-        "lodHash": "sha256:2d7e5db1912c0543ff4cb9aaac69e21a5153caae9d411b861613e8ec5980d6e2",
+        "lodHash": "sha256:186635a264f238e4bdeb42628e59fe3e06793908a9ce56900aa7a303819635e8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 25300,
+        "triangles": 26695,
         "groundY": -19.138514114113395,
         "terrainFixture": null,
         "position": [
@@ -1095,6 +1303,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 18,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -1,
         "reflections": "none"
       }

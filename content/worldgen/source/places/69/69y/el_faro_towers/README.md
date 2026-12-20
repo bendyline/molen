@@ -15,7 +15,7 @@ Specific connected El Faro compound: both individually angled mapped 160m shafts
 
 ## Model and axes
 
-36,068 triangles; 108,204 vertices; 4 material groups; 4,331,108 bytes. Native bounds: -14.028, -1.008, -34.968 to 26.816, 162.310, 43.717. Source hash: `sha256:a8c06f3c6044c723560fc2bed60439a18b4ddf12c4fd7bbb74f493756070553b`.
+36,080 triangles; 108,240 vertices; 4 material groups; 4,332,548 bytes. Native bounds: -14.051, -1.008, -34.990 to 26.816, 162.310, 43.745. Source hash: `sha256:271bb247edfbef1192615695c949cc7e1c07589cdb0c9264726fc3a352d00768`.
 
 {"x":"east","y":"up","z":"south"}
 

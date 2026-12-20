@@ -18,4 +18,4 @@ Approximate exterior heights, roof partitions/ridge locations, rear details, shu
 
 Independent128m129x129at1m field/raw source tile/grid/PNG frozen before model. Fixed entry approach[1.8233977585460464,12.141578029876964], provider41.0421m and full relative field[-6.0421,4.6758] unchanged without fitting or flattening. Own building floors/foundations and ramp are structure geometry, not a site pad; exact threshold/host terrain contact and floor survey remain unverified. Geographic preview/replaceFootprint=false; flat review ground-3.25 exposes the actual model underside.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=sir_thomas_brisbane_planetarium`. Add `--check` to verify exact regeneration. 13179 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=sir_thomas_brisbane_planetarium`. Add `--check` to verify exact regeneration. 13198 triangles; 6 materials; no embedded photographs.

@@ -10,4 +10,4 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The 2025 aerial constrains the restored land face in plan. Heights of the post-2020 restoration and fine monument sculpture are approximate.
 
-Build: `node content/worldgen/source/places/dq/dq0/fort_fisher/models/generate-fort-fisher.mjs`. Add `--check` to verify exact regeneration. 9324 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dq/dq0/fort_fisher/models/generate-fort-fisher.mjs`. Add `--check` to verify exact regeneration. 9331 triangles; 5 materials; no embedded photographs.

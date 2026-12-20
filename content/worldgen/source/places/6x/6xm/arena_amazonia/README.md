@@ -14,7 +14,7 @@ Specific completed-reference Arena Amazônia: own native rounded body/central ro
 
 ## Model and axes
 
-48,686 triangles; 146,058 vertices; 5 material groups; 5,845,724 bytes. Native bounds: -101.650, -5.557, -122.058 to 99.412, 45.700, 122.082. Source hash: `sha256:9cfe2825273ae10d5a4a442a8864cfcb3de8bb763170924bd4157daf57b72446`.
+48,687 triangles; 146,061 vertices; 5 material groups; 5,845,844 bytes. Native bounds: -101.650, -5.557, -122.058 to 99.412, 45.700, 122.082. Source hash: `sha256:968252a581ad4ca8db002c21da15fe49e59b6791dbb939e9a9adff2244e7c99d`.
 
 {"x":"east","y":"up","z":"south"}
 

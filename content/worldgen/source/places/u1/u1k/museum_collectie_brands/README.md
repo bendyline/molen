@@ -12,4 +12,4 @@ The building represents August 2024 at the verified Herenstreek address. The sto
 
 The museum exterior is based on a cleared Qualla rendition of the photographer’s CC0 original. The original elevation field is preserved and individual entrance heights are approximate.
 
-Build: `node content/worldgen/source/places/u1/u1k/museum_collectie_brands/models/generate-museum-collectie-brands.mjs`. Add `--check` to verify exact regeneration. 796 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u1k/museum_collectie_brands/models/generate-museum-collectie-brands.mjs`. Add `--check` to verify exact regeneration. 798 triangles; 5 materials; no embedded photographs.

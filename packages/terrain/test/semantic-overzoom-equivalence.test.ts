@@ -17,6 +17,8 @@ import {
 /**
  * The overzoom as it was first written: every point rescaled into a new array, then clipped. The
  * rewrite allocates only what a descendant keeps, and must give the same tile, number for number.
+ * Areas cut by the descendant's edge are the exception: they are joined along it in another order
+ * (polygon-box-clip.ts), so those must cover the same ground.
  */
 type Box = [number, number, number, number];
 const point = (p: TerrainSemanticPoint, scale: number, ox: number, oy: number) =>
@@ -223,6 +225,33 @@ function busyTile(seed: number): TerrainSemanticTile {
   return tile;
 }
 
+/** The same features; the same polygons number for number where the edge cuts none of them. */
+function expectSameAreas(
+  got: readonly { polygons?: TerrainSemanticPolygon[] }[],
+  expected: readonly { polygons?: TerrainSemanticPolygon[] }[],
+  box: Box,
+): void {
+  const net = (polygons: TerrainSemanticPolygon[] = []) =>
+    polygons.reduce(
+      (sum, { outer, holes = [] }) =>
+        sum + ringArea(outer) - holes.reduce((inner, hole) => inner + ringArea(hole), 0),
+      0,
+    );
+  const uncut = (polygons: TerrainSemanticPolygon[] = []) =>
+    polygons.every(({ outer }) =>
+      outer.every(([u, v]) => u > box[0] && u < box[2] && v > box[1] && v < box[3]),
+    );
+  expect(got).toHaveLength(expected.length);
+  for (const [index, feature] of expected.entries()) {
+    const mine = got[index] as { polygons?: TerrainSemanticPolygon[] };
+    if (uncut(feature.polygons)) expect(mine).toEqual(feature);
+    else {
+      expect({ ...mine, polygons: 0 }).toEqual({ ...feature, polygons: 0 });
+      expect(net(mine.polygons)).toBeCloseTo(net(feature.polygons), 4);
+    }
+  }
+}
+
 describe('semantic overzoom, against the first implementation', () => {
   it('clips a line to the same pieces', () => {
     const next = random(7);
@@ -250,8 +279,9 @@ describe('semantic overzoom, against the first implementation', () => {
               };
               const got = overzoomTerrainSemanticTile(tile, parent, to, { buffer });
               const expected = referenceOverzoom(tile, depth, ox, oy, buffer);
-              expect(got.landcover).toEqual(expected.landcover);
-              expect(got.water).toEqual(expected.water);
+              const box: Box = [-buffer, -buffer, 1 + buffer, 1 + buffer];
+              expectSameAreas(got.landcover, expected.landcover, box);
+              expectSameAreas(got.water, expected.water, box);
               expect(got.transportation).toEqual(expected.transportation);
               expect(got.buildings).toEqual(expected.buildings);
               expect(got.pois).toEqual(expected.pois);

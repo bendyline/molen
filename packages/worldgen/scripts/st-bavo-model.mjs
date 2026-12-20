@@ -722,6 +722,21 @@ function leanRoof(face, p, role) {
     );
   }
 }
+/**
+ * The low porch in the corner of the south transept and the aisle. Its map cut runs on as a thread along
+ * the whole aisle, which left a hip over it with one slope standing on its own; so it is roofed over the
+ * walls as they are drawn, with a ledge where they pass in front of the transept.
+ */
+function porchRoof(face) {
+  const walls = coarse(rec.wallLayers[0].polygons[0].outline),
+    i = walls.findIndex(([x, z]) => x < 0 && z > 23.5),
+    [west, front, corner] = [walls[i], walls[i + 1], walls[i + 2]],
+    tr = edge(transept, [0, 1]),
+    [left, right] = [tr.a, tr.b].sort((a, b) => a[0] - b[0]),
+    meet = along({ a: west, b: front }, right[0]);
+  hip(face, [[right[0], corner[1]], corner, front, meet], 10, 14);
+  cap(face, [left, west, meet, right], 9.98, 'roof');
+}
 function build(target, d) {
   const limit = d === 0 ? 36 : d === 1 ? 24 : 16,
     out = {
@@ -777,7 +792,11 @@ function build(target, d) {
   else sides(face, coarse(transept), 18, 34, 'wall');
   hip(face, coarse(rec.highPlans[0].outline), 34, 43);
   gable(face, transept, 34, 43, 'roof', 1);
-  for (const p of rec.lowRoofPlans) hip(face, withoutSpikes(coarse(p.outline)), 10, 14);
+  for (const p of rec.lowRoofPlans) {
+    const b = bounds(p.outline);
+    if (b[1] > 18 && b[2] - b[0] > 30) porchRoof(face);
+    else hip(face, withoutSpikes(coarse(p.outline)), 10, 14);
+  }
   for (const [role, ps] of Object.entries(rec.aisleRoofs))
     for (const p of ps) {
       if (role === 'westChapels') hip(face, coarse(p.outline), 18, 26, 'roof', 1);

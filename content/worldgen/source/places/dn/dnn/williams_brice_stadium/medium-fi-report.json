@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.williams_brice_stadium",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.williams_brice_stadium",
-    "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c"
+    "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62"
   },
-  "sourceHash": "sha256:c8f2221252f4237598efef3c8a2cda0a475b001646ce4c43af99bacfc810fe26",
-  "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:909bdb28de8e6e291b2e566100075c3b3a0460a2222fdf6f0a5a8d15105063fe",
+  "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
-      "bytes": 74984,
-      "gzipBytes": 14340,
-      "triangles": 950,
-      "cpuBytes": 70068,
-      "gpuBytes": 70068,
+      "hash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
+      "bytes": 75920,
+      "gzipBytes": 14487,
+      "triangles": 962,
+      "cpuBytes": 71004,
+      "gpuBytes": 71004,
       "errorMeters": 1.45,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1e77934e349fa1e6b9b4a6f62a050b449a6c6c8b8abd1718c1b3d7a4eeb317f0",
-      "bytes": 188728,
-      "gzipBytes": 32938,
-      "triangles": 2470,
-      "cpuBytes": 183732,
-      "gpuBytes": 183732,
+      "hash": "sha256:adcd4e24e9fbaf987117701acca7019b5c60ab7e466f4411dfd8fef6fc6abf91",
+      "bytes": 190912,
+      "gzipBytes": 33269,
+      "triangles": 2498,
+      "cpuBytes": 185916,
+      "gpuBytes": 185916,
       "errorMeters": 0.68,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:68ef6ebc7381752db3436a26bb2cd9444c3cb21c1fae17700b54fcc330e1ca5f",
-      "bytes": 607184,
-      "gzipBytes": 113820,
-      "triangles": 8694,
-      "cpuBytes": 602172,
-      "gpuBytes": 602172,
+      "hash": "sha256:70b52f6444a48a4e1f79deea937c5611ad6600715a5e949b28299e0e4358a241",
+      "bytes": 615608,
+      "gzipBytes": 116221,
+      "triangles": 8802,
+      "cpuBytes": 610596,
+      "gpuBytes": 610596,
       "errorMeters": 0.27,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
-      "bytes": 1029884,
-      "gzipBytes": 203396,
-      "triangles": 15290,
-      "cpuBytes": 1024860,
-      "gpuBytes": 1024860,
+      "hash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
+      "bytes": 1041428,
+      "gzipBytes": 205847,
+      "triangles": 15438,
+      "cpuBytes": 1036404,
+      "gpuBytes": 1036404,
       "errorMeters": 0.082,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d328fcf8bdfa50213d3d23f170905a47c0a3b6b31be9b3f93893a706b9c7cdc3",
+      "hash": "sha256:1c5c10790bd8b7042d6ac077a3a2ec4264ec53592754fee14a4f1d73ef0f38d9",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:91bf68faac0abe8d27f5823f1d95dfd70c81a2db385135e50541178643f2c434",
+      "hash": "sha256:a5eb405940ef5c2abce7cb64a54419de18a013246dcc3c18408b93d44f253dc7",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:15799e6d6721b15c70b317303930d851392eaeb0cc7dc8a2e4f267d0f7a3a0ba",
+      "hash": "sha256:04ff6faf64e466f34530c5556283b726330eb6dfbfac376e44b8254f2a847e99",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:48671b757690331ed54df3fa053efcbd885713e415eb0e432b602429803e040b",
+      "hash": "sha256:cfc2ff9572bfbb6ee60da14691863ca0c61830928835503cf652887412df45e7",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:dc900858439dcfe0df18a975fd397f0d54c612f59c426b08ac93f77e9ab0062d",
+      "hash": "sha256:7ae97f10902506363f8c0767722b578bc6301fd2396aeaa7949762434b66f182",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:1e77934e349fa1e6b9b4a6f62a050b449a6c6c8b8abd1718c1b3d7a4eeb317f0",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:adcd4e24e9fbaf987117701acca7019b5c60ab7e466f4411dfd8fef6fc6abf91",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41480,
+        "triangles": 41508,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a62c0fb3fc21fee13274651644a30e29e9fdc02851e6169d767a6d3d824bdbb4",
+      "hash": "sha256:7a72a63329a69594ef736080c66a42462c872f371fe801e1bb466b7434d3eec0",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:1e77934e349fa1e6b9b4a6f62a050b449a6c6c8b8abd1718c1b3d7a4eeb317f0",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:adcd4e24e9fbaf987117701acca7019b5c60ab7e466f4411dfd8fef6fc6abf91",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41480,
+        "triangles": 41508,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9ca2754754dc13559e6eaecd02f722cd0f92722ad8521d006676883647f856b7",
+      "hash": "sha256:7383ff033430d7bd93e4bb61eb751723d2df1b2147c6054cfa7128b8ada191b0",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:1e77934e349fa1e6b9b4a6f62a050b449a6c6c8b8abd1718c1b3d7a4eeb317f0",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:adcd4e24e9fbaf987117701acca7019b5c60ab7e466f4411dfd8fef6fc6abf91",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41480,
+        "triangles": 41508,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f31cee6c8accff76755981cd37655712c7ef9c0afda675c2aba44224999c5d9f",
+      "hash": "sha256:a7e91d3bfafbe72b305dea79f9065665c69ff996290f1851e7d5c233220b40cf",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:1e77934e349fa1e6b9b4a6f62a050b449a6c6c8b8abd1718c1b3d7a4eeb317f0",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:adcd4e24e9fbaf987117701acca7019b5c60ab7e466f4411dfd8fef6fc6abf91",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41480,
+        "triangles": 41508,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b6beae522143250f960fda3bb63546257c2e30f4b213fa72368176744ae20104",
+      "hash": "sha256:09ca8d23af97013672543cb885d74faf2b51bc764664c2313ec70524ec6abb4d",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39972,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:047b05f88bb0bcbbfbfad18c2c5ec39b73638835a1f690e374fc0cbf85128008",
+      "hash": "sha256:eb0bd1a728772619e530ad59297abbcd97beed705d1db0a9ae215b130ece45fb",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39972,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2beaa7b007f2e19fc8251cf41c61eb4dc8ec64357c2fe22c37666da6aff767d0",
+      "hash": "sha256:b808166c9be806d328593643bce3afdb5f148697ced7903846b8cc8fe6142c8b",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39972,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4868900cc8557fbd381cf649452420349492a398066ab8bac0ba7b06df5d93f2",
+      "hash": "sha256:d8eb79e1a1b2cb44d53d952f02a6d333a209e777eda0b2ed15815be06c960e4a",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39972,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5b9a422b8b1cd329516b8445fa7943eab8f2e0199eaa78472dbf6f942bf81b9a",
+      "hash": "sha256:a6cd2c76ecf3d6c01676818a348721b3bbf48054de9bc12b5fcf343802fb9a86",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33720,
+        "triangles": 33732,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-deck-and-south-entrance.png",
-      "hash": "sha256:8605c7399c63eaca13e31ceb3928ffe4b80e3038c1648c96a1279d07ee7ce5c3",
+      "hash": "sha256:62d128e7d9c5a44b7f434e6963b6d700e77b8f3e2b08bd05a8c6dabafb5a1095",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-scoreboard-and-lower-bowl.png",
-      "hash": "sha256:46e7ea3a809ab83f1d62b871caeefe3505be6f42556d1fd2180b254104a39732",
+      "hash": "sha256:e827613173e8b8f4824120f8f7d2043ec38a7c2a4b3cfb82a4cca9c12919a7fe",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-cantilevers-and-light-bars.png",
-      "hash": "sha256:ac1d7c3a7c524e444fa30210cf5e5fd23caf02f3141a8f14d1358a1bbbb62d25",
+      "hash": "sha256:f9cb242f09ffbce241511cc889fc7af0887b05761f1b30731f9f5f6ba5c5fdb4",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/williams-brice-stadium-skyline.png",
-      "hash": "sha256:784330a872fd2dbb635093dddafcb44afe2bc244ae59283226b9c72cb7b0d4ec",
+      "hash": "sha256:486b167b225f5b63f5033ccfd2336b016dabecd85578568b8f63853ce7b49141",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39972,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/williams-brice-stadium-district.png",
-      "hash": "sha256:0dcc408e00d4a241cc1e7df6f714d96550acde3c9eae7f7ec809614bb2cb6219",
+      "hash": "sha256:d37563055c97582c1f79218d454a30d877791c03790aa15c2807c0a95b8831d4",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:1e77934e349fa1e6b9b4a6f62a050b449a6c6c8b8abd1718c1b3d7a4eeb317f0",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:adcd4e24e9fbaf987117701acca7019b5c60ab7e466f4411dfd8fef6fc6abf91",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41480,
+        "triangles": 41508,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/williams-brice-stadium-street.png",
-      "hash": "sha256:6a6f719d9261ff9e89a32cf1467e758b6dc3a4a9c7c0834adb517d165536bbfa",
+      "hash": "sha256:320fd8b7730f1f8672a4a2979bcfe3357b0dcab266ff67e500532f81bea0f9d1",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:68ef6ebc7381752db3436a26bb2cd9444c3cb21c1fae17700b54fcc330e1ca5f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:70b52f6444a48a4e1f79deea937c5611ad6600715a5e949b28299e0e4358a241",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 47704,
+        "triangles": 47812,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/williams-brice-stadium-closeup.png",
-      "hash": "sha256:6c0f2a81d8209900135a56db5ddff9ac8e14db2f85a9e6cae0cd59f240bf6dfa",
+      "hash": "sha256:200415ad8b992e428690f5329ff8ef0977a19f95af0912862ea98d18f105398c",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:872176fb9d5b4cf8e221201dc0f0e4bd7a8d644cf581e2276c751db7e4b34ced",
+      "hash": "sha256:befc1015186dfed4ad3b03f337dc984752e76ed9ac6de1e6a3456e8dd5a4b83d",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:ef3dbe8891d2b67ab566641a88c24dbf25110d4a8aad7948095ed06a97defc4b",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:279a95f6612b9648b4a171d16953c039f79c1c0991155a1e106ce2c3451e18fa",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39972,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a62c0fb3fc21fee13274651644a30e29e9fdc02851e6169d767a6d3d824bdbb4",
+      "hash": "sha256:7a72a63329a69594ef736080c66a42462c872f371fe801e1bb466b7434d3eec0",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:1e77934e349fa1e6b9b4a6f62a050b449a6c6c8b8abd1718c1b3d7a4eeb317f0",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:adcd4e24e9fbaf987117701acca7019b5c60ab7e466f4411dfd8fef6fc6abf91",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41480,
+        "triangles": 41508,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:345b2137c4c9628f006c58c8bbc6ef22b6435608b329ac4a0cf6c49b0f7f39c2",
+      "hash": "sha256:185f955aa976509ef47034d246912044cbeeafac7689d98c99ecd7361b17ec8c",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:68ef6ebc7381752db3436a26bb2cd9444c3cb21c1fae17700b54fcc330e1ca5f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:70b52f6444a48a4e1f79deea937c5611ad6600715a5e949b28299e0e4358a241",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 47704,
+        "triangles": 47812,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b88e3659fff4493f9eda75ec6cbcad87bf9e5b7ac8be01aa9bbdbf21e28f8c67",
+      "hash": "sha256:f2b11e19671e30c27a22cdf64438ea4bd828fc367862c5c69761f3f3e627e07d",
       "state": {
         "assetId": "molen.worldgen.structure.williams_brice_stadium",
-        "runtimeHash": "sha256:868b5a8472fea97e22c620771d6f85e74ddb63bbd14a57c8a939410a7989eb7c",
-        "lodHash": "sha256:d1de97fb144e66ea938a3ea6f1e3af9cfef71407196d0e747bfc87fa8ac3585f",
+        "runtimeHash": "sha256:d2c3c514277db282963dc74305844816b06887e0623623d0feaf21704777ea62",
+        "lodHash": "sha256:cec6547973a69eb05a48baf56a65e9af20c5b135662341670008ed82817a143c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54300,
+        "triangles": 54448,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnn/williams_brice_stadium/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

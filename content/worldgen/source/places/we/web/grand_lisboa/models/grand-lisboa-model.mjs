@@ -12,6 +12,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url))),
@@ -873,7 +874,7 @@ export function buildLisboaLevel(builder, level = 'master') {
   crown(o, cfg);
   casino(o, cfg);
 }
-export const buildLisboaSkyline = (o) => buildLisboaLevel(o, 'skyline');
-export const buildLisboaDistrict = (o) => buildLisboaLevel(o, 'district');
-export const buildLisboaStreet = (o) => buildLisboaLevel(o, 'street');
-export const buildLisboaCloseup = (o) => buildLisboaLevel(o, 'closeup');
+export const buildLisboaSkyline = layered((o) => buildLisboaLevel(o, 'skyline'));
+export const buildLisboaDistrict = layered((o) => buildLisboaLevel(o, 'district'));
+export const buildLisboaStreet = layered((o) => buildLisboaLevel(o, 'street'));
+export const buildLisboaCloseup = layered((o) => buildLisboaLevel(o, 'closeup'));

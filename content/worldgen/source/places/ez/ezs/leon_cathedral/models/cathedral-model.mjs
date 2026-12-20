@@ -826,7 +826,7 @@ function cloister(out, tier) {
   }
 }
 
-export function buildCathedralLevel(out, level = 'master') {
+export const buildCathedralLevel = outward((out, level = 'master') => {
   const tier = tierOf[level];
   if (tier === undefined) throw Error(`Unknown León Cathedral tier ${level}`);
   lower(out, tier);
@@ -834,7 +834,7 @@ export function buildCathedralLevel(out, level = 'master') {
   for (const t of layout.towers) tower(out, t, tier);
   flying(out, tier);
   cloister(out, tier);
-}
+}, { grade: -3 });
 export const buildCathedralSkyline = outward((out) => buildCathedralLevel(out, 'skyline'), { grade: -3, maxTriangles: 1000 });
 export const buildCathedralDistrict = outward((out) => buildCathedralLevel(out, 'district'), { grade: -3, maxTriangles: 4000 });
 export const buildCathedralStreet = outward((out) => buildCathedralLevel(out, 'street'), { grade: -3, maxTriangles: 16000 });

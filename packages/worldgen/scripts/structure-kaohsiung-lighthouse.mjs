@@ -271,7 +271,8 @@ function station(o, d) {
     // The shared internal partition is hidden; roof levels remain different, with a real exposed high endwall.
     if (hi) {
       const f = F(r, 2);
-      rect(o, 'wall', f, 0, 4.75, f.len, 7.72);
+      // From just under the low roof (4.57 m), so no slit is left at its edge.
+      rect(o, 'wall', f, 0, 4.5, f.len, 7.72);
     }
   }
 }

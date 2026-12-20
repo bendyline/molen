@@ -8,6 +8,10 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['base', 'metal', 'glass'];
 
 const controlsBytes = readFileSync(new URL('../layout.json', import.meta.url));
 if (
@@ -870,7 +874,7 @@ function domes(o, c) {
     }
   }
 }
-export function buildKremlinLevel(output, level = 'master') {
+function drawLevel(output, level = 'master') {
   const c = configs[level];
   if (!c) throw Error('Unknown Kremlin tier ' + level);
   const o = safe(output);
@@ -880,6 +884,7 @@ export function buildKremlinLevel(output, level = 'master') {
   crown(o, c);
   domes(o, c);
 }
+export const buildKremlinLevel = layered(drawLevel, { over: LAYERS });
 export const buildKremlinSkyline = (o) => buildKremlinLevel(o, 'skyline'),
   buildKremlinDistrict = (o) => buildKremlinLevel(o, 'district'),
   buildKremlinStreet = (o) => buildKremlinLevel(o, 'street'),

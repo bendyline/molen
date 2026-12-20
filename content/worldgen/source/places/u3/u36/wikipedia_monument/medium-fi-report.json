@@ -1,863 +1,1063 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.wikipedia_monument",
-  "inputHash": "sha256:310f5edf3a8f77d4d3df2de15e72da9ce8d03c18ce1914083896facb937f701a",
-  "sourceHash": "sha256:4d085564a39c81acafe850711020dff4c565f807d3cef07852986d32ce14dc91",
-  "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.wikipedia_monument",
     "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe"
   },
+  "sourceHash": "sha256:4d085564a39c81acafe850711020dff4c565f807d3cef07852986d32ce14dc91",
+  "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b6de867265017cd2f3e02a36668f1c96b9faa21f53e5f136a99be76e5ac4c001",
-      "bytes": 82036,
-      "gzipBytes": 34476,
-      "triangles": 724,
-      "cpuBytes": 79332,
-      "gpuBytes": 79332,
+      "hash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+      "bytes": 96288,
+      "gzipBytes": 38327,
+      "triangles": 849,
+      "cpuBytes": 93584,
+      "gpuBytes": 93584,
       "errorMeters": 0.18,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f9a7fbaecbe971c19b9238e6328028008de780513b488f75326ac1f8c833d427",
-      "bytes": 364384,
-      "gzipBytes": 146111,
-      "triangles": 3400,
-      "cpuBytes": 361644,
-      "gpuBytes": 361644,
+      "hash": "sha256:f36ceafa8aee26e2208b1179e55cce78440d3bc2b16a6eded638796d3def6c3b",
+      "bytes": 438328,
+      "gzipBytes": 182722,
+      "triangles": 4000,
+      "cpuBytes": 435588,
+      "gpuBytes": 435588,
       "errorMeters": 0.085,
       "drawCalls": 2
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f8ed921250413073e78c18403246f4f6b4e7045d6f88c942f74569637994c392",
-      "bytes": 1329776,
-      "gzipBytes": 534626,
-      "triangles": 13546,
-      "cpuBytes": 1327020,
-      "gpuBytes": 1327020,
+      "hash": "sha256:fab3e240d2535d6612e3b262c8ab654c4467e4c30948c29fd620cc458cb3498f",
+      "bytes": 1566832,
+      "gzipBytes": 647601,
+      "triangles": 15825,
+      "cpuBytes": 1564076,
+      "gpuBytes": 1564076,
       "errorMeters": 0.028,
       "drawCalls": 2
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ed79c01cf8e97412f4b1af59fd8d27aa856ea49a1f669f72d285acb862483b6f",
-      "bytes": 5259932,
-      "gzipBytes": 2206995,
-      "triangles": 47176,
-      "cpuBytes": 5257164,
-      "gpuBytes": 5257164,
+      "hash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+      "bytes": 6287084,
+      "gzipBytes": 2672207,
+      "triangles": 55978,
+      "cpuBytes": 6284316,
+      "gpuBytes": 6284316,
       "errorMeters": 0.008,
       "drawCalls": 2
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:e5a0780832e84289893f89fa6e0286b9dda3c14e1638190e00ee6fda8bcc328e"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:1e2d2f27354b93be86df8d5a29fe599c6b4a82dbc2e6aca31e502a5f199a4650"
+    }
   },
-  "fixtureHash": "sha256:7c18d25f2eab407c380756b837987b105d97eed89de888751fb10962373b50ff",
+  "focus": {
+    "center": [
+      0,
+      1.27,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2e6270b6c7885dbe18c5f6ee83f7b8c7f7bcae5dac427ea71afd158a94058ef1",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          5.2,
-          3.05,
-          -3.65
-        ],
-        "lookAt": [
-          0,
-          1.22,
-          0
-        ],
-        "fov": 38,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:b6de867265017cd2f3e02a36668f1c96b9faa21f53e5f136a99be76e5ac4c001",
-        "level": "skyline",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 463870,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:38aa8fb4724a0aec383f5710ae5c025a4ada8c82acd492a93b63f3c910b0f1fc",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          17.8,
-          10.5,
-          12.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 37,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:b6de867265017cd2f3e02a36668f1c96b9faa21f53e5f136a99be76e5ac4c001",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 463870,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2c8e0fc3e85a4fd7e48c4c411fefdda5b9d758f5e990b104b0101e87af5572fc",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          17.8,
-          10.5,
-          12.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 37,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:b6de867265017cd2f3e02a36668f1c96b9faa21f53e5f136a99be76e5ac4c001",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 463870,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:166804b1121256f040dc442276e028da7cc62c18fed0a578bdf7da41a725faf1",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          17.8,
-          10.5,
-          12.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 37,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.7,
-          0.43,
-          0.48
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:b6de867265017cd2f3e02a36668f1c96b9faa21f53e5f136a99be76e5ac4c001",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 463870,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d00792bcbb55fe8e5115df3d3a505425dbace040b7caced92be3bfb1f3d60cee",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          17.8,
-          10.5,
-          12.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 37,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.7,
-          0.43,
-          0.48
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:b6de867265017cd2f3e02a36668f1c96b9faa21f53e5f136a99be76e5ac4c001",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 463870,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b8e0ca936d363539fb9f82266ae6b495a9ca9b59d93c7050639dd7562c2dc275",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          5.2,
-          3.05,
-          -3.65
-        ],
-        "lookAt": [
-          0,
-          1.22,
-          0
-        ],
-        "fov": 38,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f9a7fbaecbe971c19b9238e6328028008de780513b488f75326ac1f8c833d427",
-        "level": "district",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 466546,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:28c38143fd9c4f172bb03d5c00a081b0123479fceeb4f4f4a132a910ae3d2256",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          7.8,
-          3.5,
-          4.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f9a7fbaecbe971c19b9238e6328028008de780513b488f75326ac1f8c833d427",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 466546,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:155e2305740630caf556104cac41e232b225c1ef30de4e49040e5cdd0e40edc6",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          7.8,
-          3.5,
-          4.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f9a7fbaecbe971c19b9238e6328028008de780513b488f75326ac1f8c833d427",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 466546,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:70320d4ab9e0eac80971a9ec7eb6c50dc6aedd60cd030a7df786617548b382ca",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          7.8,
-          3.5,
-          4.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.7,
-          0.43,
-          0.48
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f9a7fbaecbe971c19b9238e6328028008de780513b488f75326ac1f8c833d427",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 466546,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4abb3acefc4d9427b813915bf17927f045780be6f74798363937cd13d1ae6544",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          7.8,
-          3.5,
-          4.8
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.7,
-          0.43,
-          0.48
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f9a7fbaecbe971c19b9238e6328028008de780513b488f75326ac1f8c833d427",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 466546,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e675a1496a2dbf476af093141ba195faa82a4681a7e57717cb2c3c06e171365a",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          5.2,
-          3.05,
-          -3.65
-        ],
-        "lookAt": [
-          0,
-          1.22,
-          0
-        ],
-        "fov": 38,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wikipedia_monument",
-        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f8ed921250413073e78c18403246f4f6b4e7045d6f88c942f74569637994c392",
-        "level": "street",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 476692,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f6517cf6f810888d313597b94e4eaf1b0aa69721457c924256532c0505591e3c",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          3.6,
-          1.87,
-          -1.6
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:ce80f58274048c2ae66ff757bb9332792e777b239658bcae3a7666ec3d7919d9",
       "state": {
         "assetId": "molen.worldgen.structure.wikipedia_monument",
         "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f8ed921250413073e78c18403246f4f6b4e7045d6f88c942f74569637994c392",
-        "level": "street",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 476692,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          27.27,
+          83
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bf091fc07ee1edb3f4f5b3eca3aecc187056d8e600b71d9f1670b3227c733c01",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          3.6,
-          1.87,
-          -1.6
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:f08c0cc838b1ac37231dca3e4c1b316365d7f6c09cdf1a0831a08f011a11ca54",
       "state": {
         "assetId": "molen.worldgen.structure.wikipedia_monument",
         "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f8ed921250413073e78c18403246f4f6b4e7045d6f88c942f74569637994c392",
-        "level": "street",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 476692,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          27.27,
+          83
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:955adb62a12c1bc214546b9390097abd7ef97e8b8d75aa13f5031023ac777c77",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          3.6,
-          1.87,
-          -1.6
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.7,
-          0.43,
-          0.48
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:dfcbf48e6fad1cf4c16e95305663a58a07e3cedea2266667e9a36de11bd4469b",
       "state": {
         "assetId": "molen.worldgen.structure.wikipedia_monument",
         "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f8ed921250413073e78c18403246f4f6b4e7045d6f88c942f74569637994c392",
-        "level": "street",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 476692,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          27.27,
+          83
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6baaf255fd01c3b274058c4fd63e64510109840aa4b55029e93f1d5b0b463990",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          3.6,
-          1.87,
-          -1.6
-        ],
-        "lookAt": [
-          0,
-          1.3,
-          0
-        ],
-        "fov": 40,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.7,
-          0.43,
-          0.48
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:1632a6c068ab6f234e917a8bfa08c532b3e81b2dda1f6fd1c408e8046de7ae7d",
       "state": {
         "assetId": "molen.worldgen.structure.wikipedia_monument",
         "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:f8ed921250413073e78c18403246f4f6b4e7045d6f88c942f74569637994c392",
-        "level": "street",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 476692,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          27.27,
+          83
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1ea91e50caab0cdac367135fbd31efb0007c0049a87046adb53886e2927e95bf",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          5.2,
-          3.05,
-          -3.65
-        ],
-        "lookAt": [
-          0,
-          1.22,
-          0
-        ],
-        "fov": 38,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:a8e5fdec5ce08643faccc573b75d9263879a486e96368ab6002acc3c6d0d52b3",
       "state": {
         "assetId": "molen.worldgen.structure.wikipedia_monument",
         "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:ed79c01cf8e97412f4b1af59fd8d27aa856ea49a1f669f72d285acb862483b6f",
-        "level": "closeup",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 510322,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
+        "lodHash": "sha256:f36ceafa8aee26e2208b1179e55cce78440d3bc2b16a6eded638796d3def6c3b",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 110594,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:1a9ba26856bdc1ebb3c9481fee858349c07217b124ada2d677cdb4ebdcc56ea2",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:f36ceafa8aee26e2208b1179e55cce78440d3bc2b16a6eded638796d3def6c3b",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 110594,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:9b201e29a1db9d83bfce0c8041f5802e9ade65a31d201eb6ddf3584357b96041",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:f36ceafa8aee26e2208b1179e55cce78440d3bc2b16a6eded638796d3def6c3b",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 110594,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:22108528936cf7d0b157d10df5ea4d07dcf83b7e625b02160e61ac1f54534980",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:f36ceafa8aee26e2208b1179e55cce78440d3bc2b16a6eded638796d3def6c3b",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 110594,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:ef63a7f8f7a44c16afc3b42d56451409fbb190402445ff362d7623950e24aabb",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 107443,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          101.27,
+          336
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:45750ab1c5a97d09b68cba9da7efa479848e91f832d46f565a6bc9f12b8615a0",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 107443,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          101.27,
+          336
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:4fdeaa7228e9c26729c54dd86c2045febabb1d39e3010ba8db70f5795ca484a7",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 107443,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          101.27,
+          336
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:7e695780a0d4b0f33bc001bec595750596cfe246f107e52742d8eb34c5f6f61d",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 107443,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          101.27,
+          336
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:095f6ef53b0e4dd67fd81c5d2eb7b663ab0d6976061fae8b343e1d9dd37e4598",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:5ee6b343188097f5295afb3b9050dc7a54dc94ccd986f040d522d255cdce5cf3",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 101203,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          101.27,
+          336
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/plaque-and-layered-pages.png",
+      "hash": "sha256:173cb8fde22740cf41e10c10f84a1314c0ff3ddc34a3124c44a244d19d116f4e",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          2.6,
+          1.2,
+          0.4
+        ],
+        "lookAt": [
+          0.37,
+          0.63,
+          0.055
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/four-figures-and-globe.png",
+      "hash": "sha256:8d69b346a0f783206b4ee8aa1b342b771f989543df05d4ec0b74db963aa13c84",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          2.58,
+          1.69,
+          -1.74
+        ],
+        "lookAt": [
+          0,
+          1.57,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/puzzle-crown.png",
+      "hash": "sha256:c2d3bad71caf814b4a47871bcaf52bee3251951f0d045b736e3acfeb93583dee",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 161414,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          1.45,
+          3.28,
+          1.29
+        ],
+        "lookAt": [
+          0,
+          2.105,
+          0.035
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/side-poses.png",
+      "hash": "sha256:ac6774b5a9154fc1e464a6d8b2b60d7dbf51180edfd9f6321bcf743576ae1b2b",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          -1.84,
+          1.57,
+          2.6
+        ],
+        "lookAt": [
+          0,
+          1.37,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/grounded-plinth.png",
+      "hash": "sha256:9582d8cf49624432b784dd692791cb7329a073c0dc03ee30cd40ea56f983d876",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          2.62,
+          0.53,
+          -1.5
+        ],
+        "lookAt": [
+          0,
+          0.55,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/rear-globe-and-steps.png",
+      "hash": "sha256:46d89c09bd4764f06063d7327fefdff9c4f2782b913f520b435b659b7c245606",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          -3.34,
+          2.07,
+          -1.83
+        ],
+        "lookAt": [
+          0,
+          1.38,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/wikipedia_monument-skyline.png",
+      "hash": "sha256:a5ddc7aa953a6affa6e9286282cfa873b15531b8230824860d0103fcdab80167",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 107443,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
         "position": [
           5.2,
           3.05,
@@ -868,37 +1068,370 @@
           1.22,
           0
         ],
-        "fov": 38,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.59,
-          0.91,
-          -0.54
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
         ],
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/wikipedia_monument-district.png",
+      "hash": "sha256:71bd95ef6de3636fb97990023d769ae6241857e1422d44906d6a9f8cfd6b898c",
       "state": {
         "assetId": "molen.worldgen.structure.wikipedia_monument",
         "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
-        "lodHash": "sha256:ed79c01cf8e97412f4b1af59fd8d27aa856ea49a1f669f72d285acb862483b6f",
-        "level": "closeup",
-        "placementId": "wikipedia.monument",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 510322,
-        "visibleMemberDraws": {
-          "wikipedia.monument": 2
+        "lodHash": "sha256:f36ceafa8aee26e2208b1179e55cce78440d3bc2b16a6eded638796d3def6c3b",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 110594,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          5.2,
+          3.05,
+          -3.65
+        ],
+        "lookAt": [
+          0,
+          1.22,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/wikipedia_monument-street.png",
+      "hash": "sha256:20161fdc207f25b24edf0bac01fecf8716d0804391f31deefd79ccfad3d3d100",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:fab3e240d2535d6612e3b262c8ab654c4467e4c30948c29fd620cc458cb3498f",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 122419,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          5.2,
+          3.05,
+          -3.65
+        ],
+        "lookAt": [
+          0,
+          1.22,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/wikipedia_monument-closeup.png",
+      "hash": "sha256:b16cc13705573af5cd2c7477c4574d9167a76b98859bc2bc1cba43b3f2cd24d7",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          5.2,
+          3.05,
+          -3.65
+        ],
+        "lookAt": [
+          0,
+          1.22,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:a0d3383b1f290f893b89bff0faa790ce8410d38c2ac6c1c87f7c908c1a20c6ba",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:9a166f5acec7f377f031ad9e94524ebe2c2872cb8c6437d3ce7e0518c677d706",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 107443,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:1a9ba26856bdc1ebb3c9481fee858349c07217b124ada2d677cdb4ebdcc56ea2",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:f36ceafa8aee26e2208b1179e55cce78440d3bc2b16a6eded638796d3def6c3b",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 110594,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:0e5e1c25faba7867d6bdaa5a6c27290fc63ceeaabd27a2a876a017621f16796c",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:fab3e240d2535d6612e3b262c8ab654c4467e4c30948c29fd620cc458cb3498f",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 122419,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:abcc8ceb5c10f0d87d814efdd542526d35d575d8276ab97055ac1b269e3725ec",
+      "state": {
+        "assetId": "molen.worldgen.structure.wikipedia_monument",
+        "runtimeHash": "sha256:84118fb757622bd6716bccf721326f944fbfa48d6f25ba08021dec325ca6ddfe",
+        "lodHash": "sha256:e6159a8828c8e8c27beaf859d0925a988f869100736613db73e8618564ecc7a9",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 162572,
+        "groundY": -4.845946999999999,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u36/wikipedia_monument/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          63.27,
+          168
+        ],
+        "lookAt": [
+          0,
+          12.27,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.27,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Four figures, the puzzle crown and the layered pedestal read across all four tiers. Near tiers add separately shaped fingers, hair, page edges and inscription marks."
+  "errors": []
 }

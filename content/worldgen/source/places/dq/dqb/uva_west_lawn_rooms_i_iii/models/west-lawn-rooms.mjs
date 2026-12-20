@@ -389,7 +389,8 @@ function supports(out, lod) {
       box(
         out,
         'plaster',
-        inner(z) + 0.013,
+        // Past the last room the deck is narrower, and its beam with it.
+        apronInner(z) + 0.013,
         outer(z) - 0.093,
         hi - 0.041,
         hi + 0.058,

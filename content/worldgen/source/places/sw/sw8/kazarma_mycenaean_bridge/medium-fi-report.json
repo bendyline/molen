@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
-  "sourceHash": "sha256:a128c2ada15a1b85cbfa1e66ddc4fc6a8a04c50b73168e8baf6b879689359fc2",
-  "runtimeHash": "sha256:207ccfcd8247e4606fd5894803f2558215de80901dc886591ea2a098c9d0a886",
-  "fixtureHash": "sha256:f55930ad1e6f65444be9b7980501d0eef3dc3c6d3706028226a99cf0509c2cb6",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+    "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac"
+  },
+  "sourceHash": "sha256:dd54944b83e5a0347661e23fdc0b94819e103da5302bce70826368ce539d624c",
+  "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5312,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c039a9ab1905f48ca99ba53c7fc98ce60273a8092eeeb03c84234ef5e65bcc60",
-      "bytes": 85400,
-      "gzipBytes": 22132,
-      "triangles": 790,
-      "cpuBytes": 84012,
-      "gpuBytes": 84012,
+      "hash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
+      "bytes": 95660,
+      "gzipBytes": 24228,
+      "triangles": 880,
+      "cpuBytes": 94272,
+      "gpuBytes": 94272,
       "errorMeters": 0.3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:be80198f67ea254af96e9c19b54e45e82cca875f340324392156e07e97eb5e11",
-      "bytes": 198124,
-      "gzipBytes": 69106,
-      "triangles": 2234,
-      "cpuBytes": 195456,
-      "gpuBytes": 195456,
+      "hash": "sha256:c96edeba7d6f086cf4935ae4a27831ed02625c11e6600b7c6d2631f339d59f07",
+      "bytes": 205680,
+      "gzipBytes": 71056,
+      "triangles": 2311,
+      "cpuBytes": 203012,
+      "gpuBytes": 203012,
       "errorMeters": 0.2,
       "drawCalls": 2
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:467f4fd8f7e56037ba3debcb6a53cb9de50f62b47ec4a00d9a19cc4939fa8e1c",
-      "bytes": 312656,
-      "gzipBytes": 121580,
-      "triangles": 3742,
-      "cpuBytes": 309984,
-      "gpuBytes": 309984,
+      "hash": "sha256:55ab94d4a843e42d9e6ad2932a1717f139a35675af4e41aca6a63efb04868197",
+      "bytes": 325884,
+      "gzipBytes": 124476,
+      "triangles": 3882,
+      "cpuBytes": 323212,
+      "gpuBytes": 323212,
       "errorMeters": 0.15,
       "drawCalls": 2
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:67149dd13958d528e002432a430c04186001e24f317140ace6038b028bb1fae5",
-      "bytes": 407484,
-      "gzipBytes": 167175,
-      "triangles": 4954,
-      "cpuBytes": 404808,
-      "gpuBytes": 404808,
+      "hash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
+      "bytes": 424328,
+      "gzipBytes": 171872,
+      "triangles": 5144,
+      "cpuBytes": 421648,
+      "gpuBytes": 421648,
       "errorMeters": 0.15,
       "drawCalls": 2
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7744fc2056a927a0f30cb03ec30c1594f00b5274b5e5aa458b63aa28fa72a8be",
+      "hash": "sha256:1bd77f4ebf50915dedf5e7f540a5b86b52c69230c692cf91a6e0a848f98a6e0d",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -121,19 +138,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9fa2f7e9fb3a35490e6b5bfa5ab3d47604f9ba29d7ff0588b8fb1ca8ca269c65",
+      "hash": "sha256:d88bccb2c5c0705e3ffdd465b9ded43a7d290de16a1d4297eb2b071760fce9b8",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -157,19 +198,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c80d8b22c5d2f44ba1f18b621a8547c0001734c18f40f2901af4b895a241e98a",
+      "hash": "sha256:bf67ba8bada05cfc1b53caf18d824a441b8de6dfa4ee6b17b1dcbf1506017519",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -193,19 +258,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b57ce626b0d0a8757efc7bc5bd3b52c49ccf5d65ab2b3de956eb960d8cdfae2e",
+      "hash": "sha256:c098620006bf1d86e3b75977453887f763a6dcf79fbb63d1f657cead47d57727",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -229,19 +318,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3820863192bc0801f579b627d677a2ad4c7e0c6a039794e6ac5f8db2d6d7bc12",
+      "hash": "sha256:3faa1728116f971d971e85a84329860e5725c4e254abe446c0f468f7c3e3340c",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:c96edeba7d6f086cf4935ae4a27831ed02625c11e6600b7c6d2631f339d59f07",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 40316,
+        "triangles": 40345,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -265,19 +378,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fccc86e08d2a1b2a7f8521d1154ae966ddc907fe4d665524c4cedd2ec0d03516",
+      "hash": "sha256:a4868b02318b578872bd01206a2871cba92a013deb3deb5411f6a8f3e1c11208",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:c96edeba7d6f086cf4935ae4a27831ed02625c11e6600b7c6d2631f339d59f07",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 40316,
+        "triangles": 40345,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -301,19 +438,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:543809640421e3272597dc1e3a6cdb691eeac36d49769369a0d65d3a140e37fe",
+      "hash": "sha256:0cd3d57e4cd66488223f72a866593cda6221e4bfe117a769bfab05835f035781",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:c96edeba7d6f086cf4935ae4a27831ed02625c11e6600b7c6d2631f339d59f07",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 40316,
+        "triangles": 40345,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -337,19 +498,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:824f287eb5bf035066ec84822b63ab4cd231e005eff6b34ec7ea61bd763bd2f8",
+      "hash": "sha256:74fd1a198b2a8bd9c4a0e6ed65a92b60c6cf8cec4e9ce6e1ecb674b85df61fd3",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:c96edeba7d6f086cf4935ae4a27831ed02625c11e6600b7c6d2631f339d59f07",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 40316,
+        "triangles": 40345,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -373,19 +558,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e4e7cc32f4e347a7798198b00261774090dd4db183df77a2a5acde5afe8427f0",
+      "hash": "sha256:d7969d5472edfa7e0beccb3714d24b2d26dd0a53f51ca090fb970e6a4256e2b5",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 38872,
+        "triangles": 38914,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -409,19 +618,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:acd4b1bb647f57d7b7aaa3b3b81e8a1fe051b048049ba928269b76e27c85636f",
+      "hash": "sha256:9f3c30d171aeba7d02a32fedc0b30bc388669edf40211ed33a3d2e83a2b3ba5c",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38872,
+        "triangles": 38914,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -445,19 +678,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:dc2b4672f964717542c0d4a193a837409acf788c8ccb5bcec3d623848048e5d1",
+      "hash": "sha256:c77599051fa78ab38462f77e9b3c20d5c225f1510c40e8c46fe4ceb647e0d511",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 38872,
+        "triangles": 38914,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -481,19 +738,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dd2661c681fd528fefb9af209ddc5427ad9dcfc6cc4600a49fc312ae84f9e086",
+      "hash": "sha256:ba04bd574b20bd400e2a3b337704f33836155ebeed3b235c0e99e239da31950d",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38872,
+        "triangles": 38914,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -517,19 +798,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2ae73ddadd9d801f56b02feee214837e3d75be017f589b62914ea9bc7240b7a3",
+      "hash": "sha256:ff618b8e8e927abb8234b07b070c24b6ccbafa18148e80cd83bb5e8480c19c0f",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33560,
+        "triangles": 33602,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -553,19 +858,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/east-face.png",
-      "hash": "sha256:6d0e1dcebf50b0a4a545ee032c47348a4f5d63743138dca300f35202409af0f3",
+      "hash": "sha256:2a48fc86436e147e572689d7a8e139e7a000a37e34bcdab9feb52f72d621adf8",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -589,19 +918,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/west-face.png",
-      "hash": "sha256:0b4080142de897684892e189b10084e97e00c941832db7221b70ab712ff19a9b",
+      "hash": "sha256:3e0058435beed13037d6508cff6c5c1a38e90930cc39f3c8cc97e49e5c305e3b",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -625,19 +978,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/corbelled-passage.png",
-      "hash": "sha256:6575d910ce716e73776ecdd6ac1604647c5788681524f61e5c4e889abc8012a5",
+      "hash": "sha256:13adc6473e47881a5e0de27d8da67db2964d6dfd7768b3e7e8efed247b89c8ad",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -661,19 +1038,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/road-top.png",
-      "hash": "sha256:eb1bfb56e08bd4b1536d85cd38c19fb24c1c434d9c1898c60eb4364e473cc55e",
+      "hash": "sha256:1c939be18dd5b0bdf0a339baa111437393b4c49dc18fb89633e1db3f824bbf29",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -697,19 +1098,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/packing-stones.png",
-      "hash": "sha256:af3d65192825f05232e8e725bf5cb6830118a289b79ac36fc73ea6a28240d1d3",
+      "hash": "sha256:fb88ffdb4f4cc6e3c80a6a85203a6bc2817f016fdf27c54ffbeeaaeae7822188",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -733,19 +1158,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/retaining-wings.png",
-      "hash": "sha256:65fc5ec34f76c493a784ddcd64fd468465e03815555c178c1a12a5d02c2061cb",
+      "hash": "sha256:2e63605d7412e30f0da511f3d12a31f7a7743d3dfda99f21f438e3da43c6df32",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -769,19 +1218,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/southwest-bank-contact.png",
-      "hash": "sha256:6186af99870de7149b85d09b2401d4c8ec05f7b814ef32ba84179542b3a9db83",
+      "hash": "sha256:7828dcf09efd279c8098d5d4353db81691d72823a1021278cbfcdd9fb220ab84",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -805,19 +1278,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/northeast-bank-contact.png",
-      "hash": "sha256:b0fc653f448e20f2e3e65d1cd40c69c1f6c63cb63119d1c85bfe30c3c9564aa1",
+      "hash": "sha256:bfcfdf575c0afb16a8af4c55f20afd997b43bbacb7a47b3f6e0473d79bc3f0b8",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -841,19 +1338,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-passage.png",
-      "hash": "sha256:f20f355f87e27b791d19da7b298ddce0f9e649bb7d9f07c51f6390a860bb9c68",
+      "hash": "sha256:e440695bb0b9fa926838807c998395f73af767f114b3c5c1e8dfe0d0d5f5f052",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38872,
+        "triangles": 38914,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -877,19 +1398,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ea9aff8ddb930a01a212d7a2cf6027d5c8c64fb22e0dcb315f2c42251a284738",
+      "hash": "sha256:14c390e1b8cb4605093f5b0b8b30b29d5483da64e651b24a3a1eeade26d5cc61",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:62f71cd7c9791b5f0d07ca0a535dde8ec50f95d6fb49db8b10ec558fdb6f7daf",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38872,
+        "triangles": 38914,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -913,19 +1458,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fccc86e08d2a1b2a7f8521d1154ae966ddc907fe4d665524c4cedd2ec0d03516",
+      "hash": "sha256:a4868b02318b578872bd01206a2871cba92a013deb3deb5411f6a8f3e1c11208",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:c96edeba7d6f086cf4935ae4a27831ed02625c11e6600b7c6d2631f339d59f07",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 40316,
+        "triangles": 40345,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -949,19 +1518,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f381c04d99390044e15c2ad749355880ea346c9a656b5e7656cb283007fe9b41",
+      "hash": "sha256:e41a18eb9c311e75d369621acf624039def0a3e69f0f075a64258092e4586b65",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:55ab94d4a843e42d9e6ad2932a1717f139a35675af4e41aca6a63efb04868197",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 41824,
+        "triangles": 41916,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -985,19 +1578,43 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1f0f852d5f68c3d20a5f85fe1999e825391bf0bb3b8b33e0d001bc7eb48395c3",
+      "hash": "sha256:6f02a0f902762e390cefdf50c60fdcbd95507714c4a7eeec8e9c0755899545f6",
       "state": {
+        "assetId": "molen.worldgen.structure.kazarma_mycenaean_bridge",
+        "runtimeHash": "sha256:420afdfdd1b6b3d88c6112afacec607831866c17a1d8290c2156e95eb2ab7aac",
+        "lodHash": "sha256:802a15a703328699710e885c59435eead649019afeac570e1aee6439be658ff8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 43036,
+        "triangles": 43178,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/sw8/kazarma_mycenaean_bridge/terrain-review.terrain.json",
@@ -1021,7 +1638,28 @@
           "molen.worldgen.material.gravel": 1
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
-        "contextScale": 1.9
+        "contextScale": 1.9,
+        "reviewCenter": [
+          0,
+          2.0517,
+          -0.0069
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

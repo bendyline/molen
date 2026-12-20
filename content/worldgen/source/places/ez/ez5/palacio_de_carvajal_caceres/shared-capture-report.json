@@ -2,13 +2,13 @@
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.palacio_de_carvajal_caceres",
   "inputHash": "sha256:f0f56dbde5acd82f2144d6811b7ff8992a07ef25ec6a0f7d0d7fd1d614b875bd",
-  "sourceHash": "sha256:3989b5b2b53f33925942ebec6661763f80508cebbc6e4c942b1bf96863a22708",
-  "runtimeHash": "sha256:1fd4aa3183fba8bf17040725e682a530fb6bd930a8abe9f45fff815183fd5703",
+  "sourceHash": "sha256:77fe0ce1300ac844a6c3c37cd3873c20bbea7531f8e1194c422e4b24c9834359",
+  "runtimeHash": "sha256:74d35aba90b4dce0c9559ac2763bd673813367bc2ed38f1fa5cc79832a89743c",
   "reviewGroundY": 446.37756347623235,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:a9951a0ca3e4a16fd5e4a109a576b3c7f861c8d59a418cf9f3c64459ac703216",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:066fbf52e4392f48cf38c2fb20bb89305149d8702d9a9e85d3265ab11da876c2",
@@ -45,7 +45,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:90b01f6432753aba31cbaafc488cda06285e0c014b766ab53034f4f65a441b93",
+      "hash": "sha256:7bccb47b4ec330b32b6b7e366f15cf6ace5e4bc8455e401a742fbad6fb7f1784",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -88,13 +88,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -113,12 +113,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -127,7 +133,7 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b1e6fb8219f2fd07062d855e3936cf89d06e68c89f05e3e6d7276bdf6f26933a",
+      "hash": "sha256:d0e2814295e03aee81d089abefa37870849d0795dec5135fb8ab79b2416e57d4",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -170,13 +176,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -195,12 +201,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -209,7 +221,7 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:c2f03f7049f0836e5cd5698ac6ecb221709809c84568c83591845357337c3a52",
+      "hash": "sha256:d63470103f5835c9d3caad4acddd8b577b11a7882ada70f18ce382c731694f31",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -252,13 +264,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -277,12 +289,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -291,7 +309,7 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:39d081e53eba648e3fa02d14de719b56a5b1b56b54a217c8fa5eba433ee7210d",
+      "hash": "sha256:0fb56fe34d701a57da3615a4a38d98c196da767043672d55e02cff6f7d60f93a",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -334,13 +352,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -359,12 +377,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -373,7 +397,7 @@
     },
     {
       "path": "shots/shared/amargura-entrance-and-corner-balcony.png",
-      "hash": "sha256:2d845e8821a9ef58e193c794bf9f3c0d7ba399a54f537501b50c06608b5e69ef",
+      "hash": "sha256:329fc0ab34ac73a4d72e8a7894390ad7dfbf06d19f660d25c841c6a0a5ff7089",
       "camera": {
         "name": "amargura-entrance-and-corner-balcony",
         "position": [
@@ -426,13 +450,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -451,12 +475,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -465,7 +495,7 @@
     },
     {
       "path": "shots/shared/granite-door-and-carvajal-shield.png",
-      "hash": "sha256:bc7b1da82613a3ba10ed65cb91cef6a1819aa29a555577cdf42a6be4503553ab",
+      "hash": "sha256:2dc32e9d2e148b7ceaaf3917b804eee7108b04b770e2d071f881ee03c4a3d26d",
       "camera": {
         "name": "granite-door-and-carvajal-shield",
         "position": [
@@ -518,13 +548,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -543,12 +573,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -557,7 +593,7 @@
     },
     {
       "path": "shots/shared/iron-corner-balcony-and-calle-tiendas.png",
-      "hash": "sha256:f9dba455795b854eaffc6cc3a7008526bfa2295109a55d94e4a72550a518f34f",
+      "hash": "sha256:515187e714bcd0e0ca1cdc30fd29ebea0c5235f0a72f65c274a21b31dc097e3f",
       "camera": {
         "name": "iron-corner-balcony-and-calle-tiendas",
         "position": [
@@ -610,13 +646,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -635,12 +671,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -649,7 +691,7 @@
     },
     {
       "path": "shots/shared/six-column-portico-and-open-patio.png",
-      "hash": "sha256:3f8880a73d487fe75391c59c03d8c50d38e9e811e024b8f0cb2cba06da3d0614",
+      "hash": "sha256:96abeb882cabe1d480004292fa9ef320d8196f4eebab8310b00211dc41e60c09",
       "camera": {
         "name": "six-column-portico-and-open-patio",
         "position": [
@@ -702,13 +744,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -727,12 +769,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -741,7 +789,7 @@
     },
     {
       "path": "shots/shared/terracotta-wings-and-courtyard-open-to-sky.png",
-      "hash": "sha256:eddd0ace8639e04302f9c8a7ab73e6610cbaf4697600ba6b1bd58cdcc5f687ea",
+      "hash": "sha256:6633792a07c1a39d74657f3be7e2018500ff54696e6b6389040116ae96fafbb7",
       "camera": {
         "name": "terracotta-wings-and-courtyard-open-to-sky",
         "position": [
@@ -794,13 +842,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -819,12 +867,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -833,7 +887,7 @@
     },
     {
       "path": "shots/shared/arc-of-the-separate-carvajal-tower.png",
-      "hash": "sha256:804ce5b58ba1e0abc31fe7f81448ae2f511aac941cbf2802444bdb78bb6ab4c6",
+      "hash": "sha256:92f03acb63b2d7c6f80d86940ec137202ff602f0f267ca7844961a0f71a37ce9",
       "camera": {
         "name": "arc-of-the-separate-carvajal-tower",
         "position": [
@@ -886,13 +940,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -911,12 +965,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 8,
@@ -925,7 +985,7 @@
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:bfad12902f0841535225dcc9d4078bf6381b12eb9b8e17a6b0c4ff4a1d87eba3",
+      "hash": "sha256:d116d631b511a3630ff7e0e37b3bc548b5fc6c48785b500e5e579d2e5c6fec6d",
       "camera": {
         "name": "placement",
         "placement": true
@@ -968,13 +1028,13 @@
         },
         "reviewGroundY": 446.37756347623235,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "822bcec2-c567-45a7-92df-f1a3aa2c1ad9",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c5fce98d-12f8-4d17-bffb-95e67875f3d4",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b43b6abd-8261-41a3-aa53-cac086f631df",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bb0d6e4c-51ef-4cc6-b82c-4817bf512a7a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b35fa47-9afb-4191-9b7c-467852952508",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fc1570da-d92c-4182-b443-d5a685d9ef94",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "4d903cee-ed4f-4153-a972-d67b94fec941"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "322ba5c5-9e4a-4645-901a-5e9ed311538a",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ff3ffca8-c22c-4532-b7ce-ae88dc3372f7",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "559727c0-119a-44bf-90b9-ce54a12def9b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "32fb9dd5-2721-4a26-a7b1-717c9dbce5e9",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1c80e04a-d52c-47f2-93f3-b4a3e5077d06",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "812c336f-d3ad-4572-89ef-19bdc22e7e58",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "5d77e0c5-b3ba-42be-b26b-a269158df190"
         },
         "loads": [
           "molen.worldgen.structure.palacio_de_carvajal_caceres"
@@ -993,12 +1053,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.edinburgh_castle",
-  "sourceHash": "sha256:46932b0fcfc354df497b50aa6c4a1ea9a70f0cab69422daf307f9b61829baa14",
-  "runtimeHash": "sha256:9c8e3f92246e29f2683a5fa7566437c2d42ca9235040ef900ad3c65d7c49bcfc",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.edinburgh_castle",
+    "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646"
+  },
+  "sourceHash": "sha256:71311d4dc730681330f216ea715bd44f49036fbe53497315d332ad6127a3e7fb",
+  "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b176c33960f243d19ed25f8e6e2ad7e349b9e8e7dcadbf7af636b1910260d5b2",
-      "bytes": 85720,
-      "gzipBytes": 19362,
+      "hash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
+      "bytes": 85756,
+      "gzipBytes": 19709,
       "triangles": 1000,
-      "cpuBytes": 84300,
-      "gpuBytes": 84300,
+      "cpuBytes": 84336,
+      "gpuBytes": 84336,
       "errorMeters": 5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:403d89eff5c953a6df69f213e48d60f4522f11a65786b4d689fa47633534bc3e",
-      "bytes": 292396,
-      "gzipBytes": 98102,
-      "triangles": 3991,
-      "cpuBytes": 286316,
-      "gpuBytes": 286316,
+      "hash": "sha256:708325366a02c71e4e451dd020e093d9dbfb113eb1dbc09b30d0e2a00e0c1fef",
+      "bytes": 297340,
+      "gzipBytes": 101251,
+      "triangles": 4000,
+      "cpuBytes": 291268,
+      "gpuBytes": 291268,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4b076adf8e8b0c7cf02f0f0de20873863385d9fa827adba14421c2be5d581214",
-      "bytes": 1048860,
-      "gzipBytes": 296872,
-      "triangles": 13983,
-      "cpuBytes": 1042688,
-      "gpuBytes": 1042688,
+      "hash": "sha256:d44044bbd94fbca8a0f568fef7c2bef26aade8f7f7344186fbc885f38b00742d",
+      "bytes": 1194996,
+      "gzipBytes": 356379,
+      "triangles": 16000,
+      "cpuBytes": 1188820,
+      "gpuBytes": 1188820,
       "errorMeters": 0.6,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ab4da99e26fa6e457a993fefe597bbb18d14210bdae837ea1b8979f0c4146c46",
-      "bytes": 3591092,
-      "gzipBytes": 923533,
-      "triangles": 47006,
-      "cpuBytes": 3583676,
-      "gpuBytes": 3583676,
+      "hash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
+      "bytes": 3985432,
+      "gzipBytes": 1053319,
+      "triangles": 52201,
+      "cpuBytes": 3978012,
+      "gpuBytes": 3978012,
       "errorMeters": 0.2,
       "drawCalls": 6
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3dff74dfd7d1951f7460e4151bb84fccb714396c437dcacf62ff2ef25e28c61c",
+      "hash": "sha256:3a68119c1a48fb54430aa4bacb6a6a9688d341d938bf006dee7f4557daa118a2",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -113,19 +130,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e76e36f787067dd9757745910d0df5fce1a56c88dc52b7835cc04f6781714734",
+      "hash": "sha256:4e33036306a64d668131239ff2f498ef334667fac623126eb0e0db0915ddca02",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -150,19 +190,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6219e7216c6f0fa4e0adbbe67d45bd16626619d60b102621b23e3238e329d5ee",
+      "hash": "sha256:7dab5dffa0c4da5456c5e4cbaf8541c85eeacb2bf534ffcd199e61f69c3faf9d",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -187,19 +250,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:328b666540b8b91334f23f29e885f9369354eb556782a5ec630ba2337bca6376",
+      "hash": "sha256:9cc87d7974360cb0cc3c3f5cce432cca5a299dfcb7a216609d7ce484f9e00dd2",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -224,19 +310,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:851c948bb9b92af67b9dad93b36ca4ddc635c4a22d21c52979d4cf8e2d893642",
+      "hash": "sha256:76ea334eb89ff56b7105c0f1f0f18be5a1213c6f3546cfc12a1d0e7d2573d4a2",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:708325366a02c71e4e451dd020e093d9dbfb113eb1dbc09b30d0e2a00e0c1fef",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 10233,
+        "triangles": 10821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -261,19 +370,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ac2584e3003a5fee2146a09e2d0dc0d76b6d40bce464194ec4d1c369fddb3d3c",
+      "hash": "sha256:6ec7b36be5b7bb95ebe1e618a492a007a922a307de2cf60f6bedef10ee2d0d4e",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:708325366a02c71e4e451dd020e093d9dbfb113eb1dbc09b30d0e2a00e0c1fef",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10233,
+        "triangles": 10821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -298,19 +430,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b75861749df4bcb17925d43a18e6797bb22cf157cee8a91d66627e96163a6891",
+      "hash": "sha256:570b7aab9f247ea699c7a19af3fb69fe132ad7525f8b8a261b88502daa13d222",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:708325366a02c71e4e451dd020e093d9dbfb113eb1dbc09b30d0e2a00e0c1fef",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 10233,
+        "triangles": 10821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -335,19 +490,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7eb604b990606595e2fbbc455ae36555a631c203e495751bcd5d0a787aae076a",
+      "hash": "sha256:fe46268419f7ec2cfc7813c1c46ab59ba54433f8047dc9b238763765781a4509",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:708325366a02c71e4e451dd020e093d9dbfb113eb1dbc09b30d0e2a00e0c1fef",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10233,
+        "triangles": 10821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -372,19 +550,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7b513506d83a61286d81798dda467ff70713bd525411341534d7e84c90b34ea7",
+      "hash": "sha256:1c586aa9bf28a107d2723926441a5836e0f0270f1f54cc5845faa83c222f4dfd",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7242,
+        "triangles": 7821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -409,19 +610,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f1ce550c1122cffa92675eb1ceefb3ed31e4d7a8c105a43bf3f82fdfb7366fe9",
+      "hash": "sha256:1ff6954d9af18ddc8b4c19c552aafcbb8c77e3a3d54b6fa4ac23f55192781052",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7242,
+        "triangles": 7821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -446,19 +670,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2114c189e0069a14592eb6c1f2ca45bbf0f0801b410f4839aea14a4dfbc8476e",
+      "hash": "sha256:adbd2bc2d43c5e3508c6a984b7efc7a8de583d0a8bd99656c30e8183e48f8b35",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7242,
+        "triangles": 7821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -483,19 +730,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d5195e0a083abd92149f1c44a9552133ac9c2e75384638acba30371340e9d4ed",
+      "hash": "sha256:626f2229e344a973c31fcc7630815baf69560b4802b0aed37c2c8debe4b3b36e",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7242,
+        "triangles": 7821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -520,19 +790,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:49ff6a9e4f050a7cfdfebab230fa2854f34f26cea15471e7c03c66af0594a9ca",
+      "hash": "sha256:d6d5fbddf38c50a4de95738aa9ac00091077680e3acdfcab7b65c67675cf2666",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 1002,
+        "triangles": 1581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -557,19 +850,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palace-clock-crown-square.png",
-      "hash": "sha256:68b28343047f472d238cece33a761d2a738e8c1a6f31a6b85dc6d75fefbc7ddb",
+      "hash": "sha256:028249d48e46a14b012717ed57e177f206e83a5ab493b172464e55995dd39183",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -594,19 +910,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/great-hall-and-queen-anne.png",
-      "hash": "sha256:b2bd0c177fdd4067c6a624aab62d53638341c87c82aff94283849e3822ec83a3",
+      "hash": "sha256:888df37ec9ece8b50e89ab360f10f3efeb736d21828bdb6cb577a68f471e1b69",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -631,19 +970,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/memorial-crown-square.png",
-      "hash": "sha256:a4affb4484d4dadbc84f4bab87c661854b3f445fab2e8d5a89ddef5eb6a34e0d",
+      "hash": "sha256:f67bd18ffd028c2f4a24be32d7df2f737d45ebf28ef4bcbace7fc5cac166ea27",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -668,19 +1030,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/half-moon-battery-palace.png",
-      "hash": "sha256:9434061b9290b37271789a9db7a1d69bba3367197fd9ff33298be42e480465cf",
+      "hash": "sha256:c7d123b46625c86404baa42955acb376b30d25c6126fb8e232ecbbf01c5a9b98",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -705,19 +1090,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/east-gatehouse-passage.png",
-      "hash": "sha256:9d96a18878ea4041e8ac7df71b749276c722f6a4ee47729bcb4fc8acfa7f37ac",
+      "hash": "sha256:d2c43c74d42f2afe8b3d498e611ef1d0a5f9b4af6c68d1b584c85163137001f8",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -742,19 +1150,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/argyle-tower-and-chapel.png",
-      "hash": "sha256:c606380513cddae3f1898c1b7f1aff9b8aede350d78b4331d6f50da3ea03dd42",
+      "hash": "sha256:d5a90fd5f237229abb337e9ebb24940283eb1bac1a9e46b317ae464dee4e520d",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -779,19 +1210,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/hospital-square.png",
-      "hash": "sha256:d4adb854c909847da2210f807685c422260166734535dd6f434ebc51bc46ce25",
+      "hash": "sha256:55e6178530530f07b0cbc8a16aa90845d6e600b18aa4a13247fc71a052114dc2",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -816,19 +1270,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/barracks-south-exterior.png",
-      "hash": "sha256:d110c4d88df87c9d2f61c5b97dde5855a6149de9027ce8d799cfa5e05baf7cab",
+      "hash": "sha256:ab1dfe5daa9ebcd8e0acef8cdf3a3204a81291c4c9c1952463438ef7e518e300",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -853,19 +1330,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-courts-and-roof-plan.png",
-      "hash": "sha256:7e5c502fca65f6e3d75facc85748544326512ad9c900383ab87ae3e198a798f9",
+      "hash": "sha256:5ae6b0875a2516a80c72a8efa9445c34ec2000897640da10ebec8885a665e118",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -890,19 +1390,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/signed-occupied-plan.png",
-      "hash": "sha256:92bce80db85b087f73a817250ea6272524432b773073e07a900bc21f08b02b80",
+      "hash": "sha256:9aa034e362dea9a26b66908bd8803471bd0a8a31d479f6e42655d50ad20a0d2d",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -927,19 +1450,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/clock-turret-and-connecting-arch.png",
-      "hash": "sha256:710f279f649a8969019be37e1c74f1f4bf0193ba5d39a04071035cce2657f10a",
+      "hash": "sha256:8a867e07ded95206111fa3de0843ff03a248be30d4120d1f7b05512fea252c18",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -964,19 +1510,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-edinburgh-skyline.png",
-      "hash": "sha256:c9d9748b9994cab0b8773da14142739969c84f9fc9f275bd6713099ca2927b44",
+      "hash": "sha256:7e1dac8bc8b7bbb83e4670f9ead2acfb560adb7a4f58ff659adecb86d4357efc",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7242,
+        "triangles": 7821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1001,19 +1570,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-edinburgh-district.png",
-      "hash": "sha256:228e550ded31ced2b36f78b08159110628867ba09bcd835d2bc72756a39a6053",
+      "hash": "sha256:2fbfb1565639566eeee861e1f0abf0fdd424cc023eac80607d9a0743d1fe09b0",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:708325366a02c71e4e451dd020e093d9dbfb113eb1dbc09b30d0e2a00e0c1fef",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10233,
+        "triangles": 10821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1038,19 +1630,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-edinburgh-street.png",
-      "hash": "sha256:8ff0bef31a640885cb61fe710ba323124c4bf487ba5acfa239684704fd8dc229",
+      "hash": "sha256:6cc7ba31207f2c12cbaacf73addc6066467cf91230d5f09fd5e231381f2090eb",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:d44044bbd94fbca8a0f568fef7c2bef26aade8f7f7344186fbc885f38b00742d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20225,
+        "triangles": 22821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1075,19 +1690,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-edinburgh-closeup.png",
-      "hash": "sha256:55d785d1a2e1f4a5b09530760c7f942157b0da8a9625d42fe3bf637d922bd098",
+      "hash": "sha256:79aed6c2ccd23571f95af897a1319633c0ebb3c2e008fef5c0dd9bc1f5dfa4dd",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1112,19 +1750,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5cbb075cf867f9ee0b96f456b37110efc96027b0772f4bbbdd0f9ad4d87bc2d3",
+      "hash": "sha256:6d019fa75b0f7f1d938ecaa185f1ef2417931d5d9dce36296638ee9f8a879cc5",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:775711da9c6dea403186c0d1cb77dcf999e3cb30825bb2ade74dfcadee681e08",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7242,
+        "triangles": 7821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1149,19 +1810,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ac2584e3003a5fee2146a09e2d0dc0d76b6d40bce464194ec4d1c369fddb3d3c",
+      "hash": "sha256:6ec7b36be5b7bb95ebe1e618a492a007a922a307de2cf60f6bedef10ee2d0d4e",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:708325366a02c71e4e451dd020e093d9dbfb113eb1dbc09b30d0e2a00e0c1fef",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10233,
+        "triangles": 10821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1186,19 +1870,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fdc1be5cdf204d12d52b6d872701e936bcf758b957958af28ff62fcb6ccbc24a",
+      "hash": "sha256:1f1acec17dddb186415ccde900060f9d3911b9d7b962c9a48520c388525c8da6",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:d44044bbd94fbca8a0f568fef7c2bef26aade8f7f7344186fbc885f38b00742d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20225,
+        "triangles": 22821,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1223,19 +1930,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:43c01403f73ff18920483ada293ad70219aa69be1dbc04057f8bca1b287ff95f",
+      "hash": "sha256:18fdb733634fd39e3b75ea5c0c7060d0a84f2bdf302093e8e2b6b93f5fb176f3",
       "state": {
+        "assetId": "molen.worldgen.structure.edinburgh_castle",
+        "runtimeHash": "sha256:f3a5f27a720bfd8110f76cff16a5d60ab8de5c2c97262a4fd4cf7fb0133b7646",
+        "lodHash": "sha256:6368fcf18366597eb4532eba31bdb475e8928f06e89099298a125beb51b8d6e0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53248,
+        "triangles": 59022,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1260,7 +1990,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 109,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

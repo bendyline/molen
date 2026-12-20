@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tughlaqabad_fort",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-    "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94"
+    "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531"
   },
-  "sourceHash": "sha256:4fee9b800c344a6843c019cb8e05bf5c6cc591e7b61013e8a8de2ae3c049f922",
-  "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:f0bf2e3b1766c55dc7d76f3e33072299f1b8989e2af209f0a3cb1c9a90a5b09a",
+  "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
-      "bytes": 77316,
-      "gzipBytes": 29840,
-      "triangles": 929,
-      "cpuBytes": 69908,
-      "gpuBytes": 69908,
+      "hash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
+      "bytes": 82892,
+      "gzipBytes": 31964,
+      "triangles": 1000,
+      "cpuBytes": 75480,
+      "gpuBytes": 75480,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0ac58db7fe7ce1065007ed4bf1cafa1ad9c6ff4e76dc164320b01625ac3355d8",
-      "bytes": 251880,
-      "gzipBytes": 98198,
-      "triangles": 3188,
-      "cpuBytes": 244416,
-      "gpuBytes": 244416,
+      "hash": "sha256:462ae3b760d82cea3faac002c45e9c0a4134bd2f4baba2e3e978dd6041da9712",
+      "bytes": 315152,
+      "gzipBytes": 121000,
+      "triangles": 4000,
+      "cpuBytes": 307680,
+      "gpuBytes": 307680,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:cfdbe4ab1a98f3f326ea476fd0446b029fe7a034dd607caea9243e78471d9fff",
-      "bytes": 963712,
-      "gzipBytes": 298291,
-      "triangles": 12322,
-      "cpuBytes": 956220,
-      "gpuBytes": 956220,
+      "hash": "sha256:054d25ba857079a1b09ad2bdbbe44df0f3375d6269b365121aa848ceffa02597",
+      "bytes": 1250684,
+      "gzipBytes": 419059,
+      "triangles": 16000,
+      "cpuBytes": 1243176,
+      "gpuBytes": 1243176,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
-      "bytes": 1287712,
-      "gzipBytes": 375234,
-      "triangles": 16520,
-      "cpuBytes": 1280208,
-      "gpuBytes": 1280208,
+      "hash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
+      "bytes": 1666308,
+      "gzipBytes": 514127,
+      "triangles": 21392,
+      "cpuBytes": 1658784,
+      "gpuBytes": 1658784,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c9621aa262ed86ff6e6ee1bb1efab56310a3e590a3ef0ccb85a7b6540317748a",
+      "hash": "sha256:6ac5dc2048e12b494275e5a70d2800eb4715bd27d0869b189eb7411964f7bae4",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9d61d2208a47d41b10c5a49292a7ab90dd818d9184787176fc5b235fe4ff9728",
+      "hash": "sha256:6cd9601da43460dc2d23d3c485a6ccdf17c04020e4006c08c8f7218811290c42",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7390ab25fb139349dae5e13ddbaf6e879503f5e4759cc3a227a026132777adef",
+      "hash": "sha256:f6db856756bb69db0bed7d2e5cdf26d32f4b1358f98fd077a3ef2a8f12f7b95c",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:44c1a9ec5cff60ef47c1813589d04198720310d914b92f594b89a03b99f6e4d0",
+      "hash": "sha256:f39ff4dcb5d3b0dbd54a75767d94880177e8c430ecb86f3f109f60da009a0c09",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:aec42dcf2ad2287e01c824c3ebf9e41f26d30d14f7670d217d0c49c6b9be4afb",
+      "hash": "sha256:d814112e41daa8a0d855dacc0f1b606b9a55e213a1e34ba0ddcdd01eb4e3554a",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:0ac58db7fe7ce1065007ed4bf1cafa1ad9c6ff4e76dc164320b01625ac3355d8",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:462ae3b760d82cea3faac002c45e9c0a4134bd2f4baba2e3e978dd6041da9712",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 139820,
+        "triangles": 140718,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6158aa692bf8b0a289d92f6ec0b0646b09ec4c656e5e44308874473214e67f44",
+      "hash": "sha256:68398559b5d9aee1f55eb94c8fce9d986f418e30d7027580add969d544f4590c",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:0ac58db7fe7ce1065007ed4bf1cafa1ad9c6ff4e76dc164320b01625ac3355d8",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:462ae3b760d82cea3faac002c45e9c0a4134bd2f4baba2e3e978dd6041da9712",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 139820,
+        "triangles": 140718,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:97b43f145d0fbe2a4c4e33995589052a6898f6ed3b3128209e04ffcf5d5ab24d",
+      "hash": "sha256:e2e670615ca7c480a4641b60d969bc1519e13210f3d9eba6cb37069359ef8111",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:0ac58db7fe7ce1065007ed4bf1cafa1ad9c6ff4e76dc164320b01625ac3355d8",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:462ae3b760d82cea3faac002c45e9c0a4134bd2f4baba2e3e978dd6041da9712",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 139820,
+        "triangles": 140718,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c2b40d1a4c8b4d622db5a2da7e3a6e3da9a1ac84179e139ef8386e058cec7e17",
+      "hash": "sha256:04f8fb20e4205adb2771db136e2019547f8de4c69a12c35873d5b9465cb9b0f2",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:0ac58db7fe7ce1065007ed4bf1cafa1ad9c6ff4e76dc164320b01625ac3355d8",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:462ae3b760d82cea3faac002c45e9c0a4134bd2f4baba2e3e978dd6041da9712",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 139820,
+        "triangles": 140718,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:231cefcb673189b928cacd1022228e647e867590d2f779351eaa37c28b0f3457",
+      "hash": "sha256:f23da43f853b54c7a279a9b54fdbd7ac46c9183daf615aeadd3431824b8bf960",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137969,
+        "triangles": 138040,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e38ab19803f7a49483c5f7e45b5d9a20001729303b45f9ca6d586ccbf347d24d",
+      "hash": "sha256:a573ee4606e50fcf0bccda876785f818a262656e51eb22cf6efbb82496dd5be6",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137969,
+        "triangles": 138040,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:27deef30ca092ddc9909b56a534ca0cab35f46f51db47f4b38c5946e9f34d15d",
+      "hash": "sha256:8d3e3dcc36dea62d27b33f14905398335c00ff7995b7962bab55468e37c8f743",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137969,
+        "triangles": 138040,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ea51fbdadfef341666e5046fada9dc1562703081d00e8133d1b8d9338a00015d",
+      "hash": "sha256:a2d1be2f090153e899266f396bc6a510bc4f25a1112a216891c7d86c7c229b68",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137969,
+        "triangles": 138040,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e56569b898e4b57a723b3aea5d072654be67d8dcb5db086928b162467b71ae12",
+      "hash": "sha256:a5693deeb109d791b96e5eeafc7a1681c09b49acbbaa48bdb4e0ce047b9ccd0f",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 131729,
+        "triangles": 131800,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/citadel-and-south-gateway.png",
-      "hash": "sha256:cc6b6cbe027fb46540f3e75e2f2536127e370c92a2713415b791d407b0cb518e",
+      "hash": "sha256:c0c0fc8bc9d6def69f0d1cafaf6ef125229d184fec49369ea4e9fc67d95d7e25",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ruined-walls-and-bastions.png",
-      "hash": "sha256:65a041b12d05eb2ea82375a7aa41823df6a74c77fc5430b592c6585a0a55e643",
+      "hash": "sha256:2fecc7c1050a00de507c3885f86713e19e8dd791b2e53f47090758cc11eac04c",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tughluq-tomb-and-outwork.png",
-      "hash": "sha256:98f249b0b282d549f3dbb0cde4a188f97e853cd7d1675d558a61f45e8daaa35c",
+      "hash": "sha256:642cdb37e43cb124a312d0de7b49e290bbf6980fe4c8b23b5033f1d86e02be12",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 153834,
+        "triangles": 158706,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-rampart-circuit.png",
-      "hash": "sha256:db85aeef7bddcc2e7dfe1a990820138d307fe8127f7b25ea3db95ff04607c2ee",
+      "hash": "sha256:1516c4d475578705139be3038c131d9e5fc5ddbeba2a3fe81a3046b1079e7f13",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tughlaqabad-fort-skyline.png",
-      "hash": "sha256:a2000df252f2e0ebf66684a632a24c2cbfd9d8a1c3926bfc5be29527974ea739",
+      "hash": "sha256:987330ec5b5d0d0a57d6206a0280b4e342058cb880956a50e8fbd90ebd4d3c98",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 138243,
+        "triangles": 138314,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tughlaqabad-fort-district.png",
-      "hash": "sha256:278ad7367107099f5986e320967b9b9b2da42692f7814e98d48f2b74d79d1956",
+      "hash": "sha256:1ff6c336fe25d536bf5b100a41da6830ec98e8aaada2c9f3dd138a43c6a165d8",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:0ac58db7fe7ce1065007ed4bf1cafa1ad9c6ff4e76dc164320b01625ac3355d8",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:462ae3b760d82cea3faac002c45e9c0a4134bd2f4baba2e3e978dd6041da9712",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140502,
+        "triangles": 141314,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tughlaqabad-fort-street.png",
-      "hash": "sha256:e58832a528cd821c40468bd63cffd28086dc235ed18a3f57e4ffbb94c903fc1e",
+      "hash": "sha256:3775b9752365a84acd0fce4633bb41365f9101b432cda80f67c897fae6cd2862",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:cfdbe4ab1a98f3f326ea476fd0446b029fe7a034dd607caea9243e78471d9fff",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:054d25ba857079a1b09ad2bdbbe44df0f3375d6269b365121aa848ceffa02597",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 149636,
+        "triangles": 153314,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tughlaqabad-fort-closeup.png",
-      "hash": "sha256:b57ae6994a96f16f32c694117e9d7b7d1e940ff1ec0d59d03cd9b366e078f492",
+      "hash": "sha256:4baa944b0cf401564cf2ad3cb6d315b9b6f7680e8aae92ca7785451e28e86337",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 153834,
+        "triangles": 158706,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bf915706aba3002416da55cd68343a47158106e78bda8b86d57414a220307b18",
+      "hash": "sha256:77f91bac47fb5fd3cedfcdd8e3f93872354b00b8871bbcf07e522a5940acae12",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:a8b794e481a237e320d64e623238ba6e162349d579b7a7e842257e07fc2d6cb2",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:79317a42cb9fe25ae3eff7ba5c5853ff7990e24df65ec70b8acf45c1f53c27b4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137969,
+        "triangles": 138040,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6158aa692bf8b0a289d92f6ec0b0646b09ec4c656e5e44308874473214e67f44",
+      "hash": "sha256:68398559b5d9aee1f55eb94c8fce9d986f418e30d7027580add969d544f4590c",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:0ac58db7fe7ce1065007ed4bf1cafa1ad9c6ff4e76dc164320b01625ac3355d8",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:462ae3b760d82cea3faac002c45e9c0a4134bd2f4baba2e3e978dd6041da9712",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 139820,
+        "triangles": 140718,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a0f3a46d99b641d96fe64c9fb8db48630de9c4dc959f2e2b18b1022eaeb48c72",
+      "hash": "sha256:dff6d3c2fd418a61a20e06c89b8707869950b72afddb2b0952404e6ce52be664",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:cfdbe4ab1a98f3f326ea476fd0446b029fe7a034dd607caea9243e78471d9fff",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:054d25ba857079a1b09ad2bdbbe44df0f3375d6269b365121aa848ceffa02597",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 148758,
+        "triangles": 152420,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1371,22 +1378,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:899402f9dcbd75219bad9b9eb200d90beada04fbc4be6c2e5fd3f5675647d0c1",
+      "hash": "sha256:fcbff962345b7b5765e42b282b802370f6b9ac0cfa1413ad81d7c8867176d529",
       "state": {
         "assetId": "molen.worldgen.structure.tughlaqabad_fort",
-        "runtimeHash": "sha256:cc3f8d21238386147874e9a7c169958c617dbc1acf0e72ae24078e255136aa94",
-        "lodHash": "sha256:4b6262ed194a9cbddaa989e27af3db5611528b03243d417d87ffcfe20e069300",
+        "runtimeHash": "sha256:735ae9a5cdae1baa3636bad70c664dd2f373aec67e30e7e5b932eeac113b4531",
+        "lodHash": "sha256:cdc1fd6998ebed0b6c846fad3bd2e6053f5beefeaa2eb035e5a68bc103adc8cb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 152708,
+        "triangles": 157488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/tughlaqabad_fort/terrain-review.terrain.json",
@@ -1424,7 +1431,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

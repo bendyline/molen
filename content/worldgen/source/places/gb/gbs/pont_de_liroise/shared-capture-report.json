@@ -1,66 +1,986 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.pont_de_liroise",
-  "inputHash": "sha256:ec8877c30d1048ce3b55a61d8697cb274f0da6558300508bdde45f76dd2457f2",
-  "sourceHash": "sha256:225a140fd6bf6e2889a8cae7b1723b1c9efdb3c745f495e58e900ae2cedb36ea",
-  "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-  "fixtureHash": "sha256:ce054d54dd28e2344f4ab0349900c3ec768a564ee9bda40f14b947b98978830a",
+  "inputHash": "sha256:ed738077fc9f6a2e50b9c68fc308b07714cea8ab353844b9e75fb1f3618cf9e3",
+  "sourceHash": "sha256:7c77ce0afad59526ee3cf28f87ce01999f52fe0b8c11d6fe7294bec332852ade",
+  "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:75a2e1e292b14e34597fa2142bc1e6c14aa3ff1d0c05b1cd0f793ecf6bdc0113",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:ac91d1b73a0843f0cf99afbea8724f24760c5ab6233c1c8492aa2b3698f346de",
   "materialGraphs": {
-    "molen.worldgen.material.gravel": {
+    "matgraph:molen.worldgen.material.gravel": {
       "path": "materials/gravel.matgraph.json",
       "hash": "sha256:0783a09d97d73a088d929b62693d03bfb218162391774a0c0e19dd37556fe1ec"
     },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "molen.worldgen.material.metal_stainless": {
+    "matgraph:molen.worldgen.material.metal_stainless": {
       "path": "materials/metal_stainless.matgraph.json",
       "hash": "sha256:6804ba9953e040491f85ca3df60c3bbd8fa467d732f00a28612b60e0e04a88f3"
     },
-    "molen.worldgen.material.concrete_boardformed": {
+    "matgraph:molen.worldgen.material.concrete_boardformed": {
       "path": "materials/concrete_boardformed.matgraph.json",
       "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
     }
   },
   "frames": [
     {
-      "path": "shots/shared/native-pont-de-liroise.png",
-      "hash": "sha256:597e726570241ce2805fd37fb165787a6459fb3dac4bf473290ad2a5dd97e408",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:7c679967a61fd445e898de80bb50105dc69d56f629169ccfe4d09c3b993dd69f",
       "camera": {
-        "name": "detail-crossings-over-elorn",
+        "name": "angle-0",
+        "angle": 0.6
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
         "position": [
-          -92,
-          126,
-          -563
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:7c2a4950a411135ff5ed2f6f161bcd2f308691e24a3eadb7a47579823086753e",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:c6585a2e5c22f7251079f50b8d73f15492050a141853179a0f265430022697dd",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:42c7abf9a09d29316f025c3e2e14c671aff27e4e14dbb2706bfe6bf4e615817c",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/main-span-and-stay-fans.png",
+      "hash": "sha256:b9a627e0fcb6b1f39c340232ea633bde450434023cdac880ede347ad6be84174",
+      "camera": {
+        "name": "main-span-and-stay-fans",
+        "position": [
+          88,
+          53,
+          -263
+        ],
+        "lookAt": [
+          0.3,
+          49,
+          0
+        ],
+        "fov": 57
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/median-stays.png",
+      "hash": "sha256:bc8f73b70ed8fa9dd52218112c2050b33bcd5b824dc5ca21c3acd5f73f577e3e",
+      "camera": {
+        "name": "median-stays",
+        "position": [
+          -249,
+          33.9,
+          6
+        ],
+        "lookAt": [
+          -181,
+          53,
+          0
+        ],
+        "fov": 52
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/northwest-landing.png",
+      "hash": "sha256:0bb7352cc9c461ef440494c667a7533c4faa29fd8470986a272bd2a002d85f0d",
+      "camera": {
+        "name": "northwest-landing",
+        "position": [
+          -452,
+          35,
+          8
+        ],
+        "lookAt": [
+          -357,
+          35,
+          0
+        ],
+        "fov": 54
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/southeast-landing.png",
+      "hash": "sha256:41a207397d6473cb28f4a4eae79fa227292994997cb4460fd31e700b608f3e06",
+      "camera": {
+        "name": "southeast-landing",
+        "position": [
+          466,
+          32,
+          -13
+        ],
+        "lookAt": [
+          381,
+          32,
+          0
+        ],
+        "fov": 54
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/downstream-bridge-separation.png",
+      "hash": "sha256:de3c7b24e97408734bf86027458bb378be9c2ef028b20f3db6713d8678eda3b3",
+      "camera": {
+        "name": "downstream-bridge-separation",
+        "position": [
+          -85,
+          210,
+          544
         ],
         "lookAt": [
           0,
-          38,
-          32
+          28,
+          46
         ],
-        "fov": 50,
-        "group": "detail",
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ]
+        "fov": 54
       },
       "state": {
-        "mode": "native-geographic-standard-terrain",
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
         "placementId": "pont.de.liroise",
-        "visibleDraws": 4
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/tide-and-pier.png",
+      "hash": "sha256:3c28acbe53f13bafa439344a00049656f10a2fe46776d354b8ad8302e42f2c1b",
+      "camera": {
+        "name": "tide-and-pier",
+        "position": [
+          -153,
+          7,
+          -82
+        ],
+        "lookAt": [
+          -200,
+          18,
+          0
+        ],
+        "fov": 52
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 19436
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:526b9e8562f95865ced6bff9709cc49a064fe9d4128d9fc1215766e9ce7bf176",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pont_de_liroise",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pont.de.liroise",
+        "position": [
+          -374.4942467966466,
+          0,
+          -374.16043406911194
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 19434,
+        "bounds": {
+          "min": [
+            -274.63128598121693,
+            -5.199999809265137,
+            -355.31616145558655
+          ],
+          "max": [
+            274.7778479299159,
+            114.0199966430664,
+            356.1760527472943
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -274.63128243027717,
+            -5.199999809265137,
+            -355.31616221048677
+          ],
+          "max": [
+            274.7778526925464,
+            114.0199966430664,
+            356.17605354517866
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.gravel": "81612932-8441-4247-be22-0bd65f01de4f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a9beacd6-7a1d-490a-a15a-1bdeeb6b6a1e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "2a944a66-e2f2-418c-ab2f-2e39f70597ba",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "4fb9481e-1980-4284-8333-f6adb0793e40"
+        },
+        "loads": [
+          "molen.worldgen.structure.pont_de_liroise"
+        ],
+        "selectionBounds": [
+          -4.403865249289395,
+          48.385105555047424,
+          -4.393739950239561,
+          48.391829530370416
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pont.de.liroise"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 19436
       }
     }
   ],
   "eviction": {
     "disposed": true,
     "liveModelGeometries": 0,
-    "groundRestored": true,
-    "waterRestored": true
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": false,
+    "unchanged": true
   },
   "errors": [],
-  "notes": "Board-formed concrete, road aggregate, painted metal and stainless steel resolve once per required tier. The skyline uses three shared materials."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

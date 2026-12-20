@@ -2,7 +2,11 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildWinterPalace } from './winter-palace-geometry.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/ud/udt/winter_palace/',
@@ -74,10 +78,10 @@ const skyline = {
   bodyLevels: [r.bodyLevels[1]],
   portalBands: [r.portalBands[1]],
 };
-export const buildWinterSkyline = (o) => build(o, 0, skyline),
-  buildWinterDistrict = (o) => build(o, 1),
-  buildWinterStreet = (o) => build(o, 2),
-  buildWinterCloseup = (o) => build(o, 3);
+export const buildWinterSkyline = layered((o) => build(o, 0, skyline), { over: LAYERS }),
+  buildWinterDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildWinterStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildWinterCloseup = layered((o) => build(o, 3), { over: LAYERS });
 export const winterStudy = {
   id: 'winter_palace',
   key: 'winter_palace',

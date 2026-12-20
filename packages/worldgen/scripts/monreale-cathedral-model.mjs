@@ -1043,7 +1043,7 @@ function build(out, d) {
 }
 export const buildMonrealeSkyline = outward((o) => build(o, 0), { grade: -13, maxTriangles: 1000 }),
   buildMonrealeDistrict = outward((o) => build(o, 1), { grade: -13, maxTriangles: 4000 }),
-  buildMonrealeStreet = outward((o) => build(o, 2), { grade: -13 }),
+  buildMonrealeStreet = outward((o) => build(o, 2), { grade: -13, maxTriangles: 16000 }),
   buildMonrealeCloseup = outward((o) => build(o, 3), { grade: -13 });
 const cam = (name, p, look, fov = 48) => ({
   name,

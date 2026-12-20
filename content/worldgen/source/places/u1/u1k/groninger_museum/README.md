@@ -12,4 +12,4 @@ The asset shows the museum’s 2015 canal-side exterior, including four architec
 
 Pavilion heights, grades and the eastern folded panels are approximated from documented footprints and photos. Patterns are represented with procedural color and material variation. No photographic art or logos are included.
 
-Build: `node content/worldgen/source/places/u1/u1k/groninger_museum/models/generate-groninger-museum.mjs`. Add `--check` to verify exact regeneration. 4508 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u1k/groninger_museum/models/generate-groninger-museum.mjs`. Add `--check` to verify exact regeneration. 4632 triangles; 5 materials; no embedded photographs.

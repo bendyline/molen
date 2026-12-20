@@ -1,4 +1,5 @@
 /** Whole twin tunnel: native route axes, authored physical tubes and open terminal canopies. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import {
@@ -449,10 +450,10 @@ export function buildDublinTunnel(target, _frame, lod = 3) {
   }
   part('native-northern-nineteen-control-retaining-wall', () => retaining(o, lod));
 }
-export const dublinTunnelSkyline = (o) => buildDublinTunnel(o, null, 0),
-  dublinTunnelDistrict = (o) => buildDublinTunnel(o, null, 1),
-  dublinTunnelStreet = (o) => buildDublinTunnel(o, null, 2),
-  dublinTunnelCloseup = (o) => buildDublinTunnel(o, null, 3);
+export const dublinTunnelSkyline = outward((o) => buildDublinTunnel(o, null, 0), { grade: -19, maxTriangles: 1000 }),
+  dublinTunnelDistrict = outward((o) => buildDublinTunnel(o, null, 1), { grade: -19, maxTriangles: 4000 }),
+  dublinTunnelStreet = outward((o) => buildDublinTunnel(o, null, 2), { grade: -19, maxTriangles: 16000 }),
+  dublinTunnelCloseup = outward((o) => buildDublinTunnel(o, null, 3), { grade: -19, maxTriangles: 64000 });
 function camera(r, end, side = 22, dist = 60, height = 20) {
   const s = end === 'north' ? 0 : r.length,
     st = station(r, s),

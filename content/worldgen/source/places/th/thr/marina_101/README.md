@@ -21,7 +21,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-64,957 triangles; 189,091 vertices; 4 material groups; 7,589,456 bytes. Native bounds: -32.754, 0.000, -32.000 to 24.866, 425.019, 33.949. Source hash: `sha256:387b9726b1c67346b219d62e8c798e90453bc9accf1aa8c42a92a3f4d2de602c`.
+65,028 triangles; 189,304 vertices; 4 material groups; 7,597,976 bytes. Native bounds: -32.754, 0.000, -32.000 to 24.866, 425.019, 33.949. Source hash: `sha256:312adfb6884b6121c34a38b2cbd2c2fe5b70fdcbd4250d8fb3751c1e3a0ef91f`.
 
 {"up":"+Y","longAxis":"+X northeast toward Dubai","shortAxis":"+Z southeast toward Sheikh Zayed Road; -Z sea"}
 

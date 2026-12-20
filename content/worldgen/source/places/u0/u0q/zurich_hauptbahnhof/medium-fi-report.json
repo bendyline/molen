@@ -1,863 +1,1412 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-  "inputHash": "sha256:29c87c59ab8ce02bcd5758884570c9911ac16dc081998550ec181f16ff672498",
-  "sourceHash": "sha256:f42d1e3eac6bfcdfd0d91cb2f92924ed2c5b082fe35565e2a3614d57aef3c02b",
-  "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-    "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7"
+    "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994"
   },
+  "sourceHash": "sha256:c296aa1ea405a178434ae9c861ad838b59b03574ef323c26b44dd1dca7c8b5d5",
+  "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:faed71519ad132add6a9ef8ac5a654458af73d4120b74560e21151a39fd39e63",
-      "bytes": 82732,
-      "gzipBytes": 22279,
-      "triangles": 948,
-      "cpuBytes": 75240,
-      "gpuBytes": 75240,
+      "hash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+      "bytes": 89236,
+      "gzipBytes": 24206,
+      "triangles": 1000,
+      "cpuBytes": 81744,
+      "gpuBytes": 81744,
       "errorMeters": 1.6,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:21f067f45266f0dbf4a5aed03e6c3ebf850ecb7ebb2e2dcfd72b45873eb24280",
-      "bytes": 313484,
-      "gzipBytes": 82436,
-      "triangles": 3954,
-      "cpuBytes": 305932,
-      "gpuBytes": 305932,
+      "hash": "sha256:44d8b2e6dfb7d4592898983b810e601b479a67280d28eb41461edf7a55df4098",
+      "bytes": 330184,
+      "gzipBytes": 88948,
+      "triangles": 4000,
+      "cpuBytes": 322628,
+      "gpuBytes": 322628,
       "errorMeters": 0.72,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c64d8d7f2376dfbe32d5f30b7715e805941684fc6ab14ac70441f612a78134b7",
-      "bytes": 1269012,
-      "gzipBytes": 310404,
-      "triangles": 15837,
-      "cpuBytes": 1261428,
-      "gpuBytes": 1261428,
+      "hash": "sha256:4c6659bde16b3d8e78d6faebb38eb9590e1b897859003e0b784967163e4c51ea",
+      "bytes": 1297204,
+      "gzipBytes": 315378,
+      "triangles": 16000,
+      "cpuBytes": 1289620,
+      "gpuBytes": 1289620,
       "errorMeters": 0.28,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5f00ad1a23938f240ad41e9eab8982cadbafad8f45faf30594accbd5233bef3f",
-      "bytes": 2432580,
-      "gzipBytes": 575053,
-      "triangles": 30421,
-      "cpuBytes": 2424972,
-      "gpuBytes": 2424972,
+      "hash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+      "bytes": 2666332,
+      "gzipBytes": 649549,
+      "triangles": 32905,
+      "cpuBytes": 2658720,
+      "gpuBytes": 2658720,
       "errorMeters": 0.1,
       "drawCalls": 6
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:a1575b227b6b71b1f495cbf7c753201b8c8b39c0dcdf364cf00049c6933b378b"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:7edc297f69ab3b68601c27f0fbe8206b475ed58146efabd136d23f41eee2dd7f"
+    }
   },
-  "fixtureHash": "sha256:1e830d1616731490e397b3fdad4e70ba57c84b117271d0f05e746c4a49817c3e",
+  "focus": {
+    "center": [
+      -90,
+      8,
+      29
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fc0c546480249405bcd7ce993af808862f0d71a63c490cf98101bb07af806409",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          200,
-          160,
-          242
-        ],
-        "lookAt": [
-          -89,
-          5,
-          28
-        ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:faed71519ad132add6a9ef8ac5a654458af73d4120b74560e21151a39fd39e63",
-        "level": "skyline",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 629811,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:de65e7a10f5cadbec7aecf53b5f3a89ee48b3c641526145524dd211bcf8c7608",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          220,
-          228,
-          277
-        ],
-        "lookAt": [
-          -115,
-          9,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:faed71519ad132add6a9ef8ac5a654458af73d4120b74560e21151a39fd39e63",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 629811,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cf616a5cf5e3f432e241aa40f59a0e45391a7a2bb00673cd475cabf39d727eb1",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          220,
-          228,
-          277
-        ],
-        "lookAt": [
-          -115,
-          9,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:faed71519ad132add6a9ef8ac5a654458af73d4120b74560e21151a39fd39e63",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 629811,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a6d15600d928a4f8a9e59e1046729d84e1fd31d7c19acad07dc7580894f9c566",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          220,
-          228,
-          277
-        ],
-        "lookAt": [
-          -115,
-          9,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:faed71519ad132add6a9ef8ac5a654458af73d4120b74560e21151a39fd39e63",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 629811,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:614322f6fbabe66fca6603a2752f461dbf178744abe1b4cfd38117970c4667c7",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          220,
-          228,
-          277
-        ],
-        "lookAt": [
-          -115,
-          9,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:faed71519ad132add6a9ef8ac5a654458af73d4120b74560e21151a39fd39e63",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 629811,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5437778fa7937e3980a02a6095154dba8e27dbbd65bafdce3dec56fb52bd0db7",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          200,
-          160,
-          242
-        ],
-        "lookAt": [
-          -89,
-          5,
-          28
-        ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:21f067f45266f0dbf4a5aed03e6c3ebf850ecb7ebb2e2dcfd72b45873eb24280",
-        "level": "district",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 632817,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b7238230caf74dcd4126402e7a02975b7ee4b7fe638663c894f68e5420c314d5",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -5,
-          105,
-          183
-        ],
-        "lookAt": [
-          -76,
-          10.4,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:21f067f45266f0dbf4a5aed03e6c3ebf850ecb7ebb2e2dcfd72b45873eb24280",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 632817,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:98ddd6a0b9df97ec2a3f9ce6cb59a01a6fa14151972d95a0858bc5f45faf27c3",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -5,
-          105,
-          183
-        ],
-        "lookAt": [
-          -76,
-          10.4,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:21f067f45266f0dbf4a5aed03e6c3ebf850ecb7ebb2e2dcfd72b45873eb24280",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 632817,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:115fbecab4e5e2128a3d4069c1933812978e23ccce5ca7693952a04b81963a54",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -5,
-          105,
-          183
-        ],
-        "lookAt": [
-          -76,
-          10.4,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:21f067f45266f0dbf4a5aed03e6c3ebf850ecb7ebb2e2dcfd72b45873eb24280",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 632817,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e94982fda68fc64c83584ee5f675c0aa1c99deb6f3b806920e06fe2f0c95bb6a",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -5,
-          105,
-          183
-        ],
-        "lookAt": [
-          -76,
-          10.4,
-          34
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:21f067f45266f0dbf4a5aed03e6c3ebf850ecb7ebb2e2dcfd72b45873eb24280",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 632817,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ecf9669935dc56022b897ed556ea14743ca479b1050098299b0cab346e5480db",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          200,
-          160,
-          242
-        ],
-        "lookAt": [
-          -89,
-          5,
-          28
-        ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:c64d8d7f2376dfbe32d5f30b7715e805941684fc6ab14ac70441f612a78134b7",
-        "level": "street",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 644700,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7cfd7dad177a55a216387ad4b584782527244869b4a6e04d9df7d93f27e4aa5b",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          42,
-          5.3,
-          121
-        ],
-        "lookAt": [
-          23,
-          10.2,
-          90
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:06a9786d00dd9bbb1105ca6c48a3fe8bca64ab2d19d30b8d3347d61a158f9b6c",
       "state": {
         "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:c64d8d7f2376dfbe32d5f30b7715e805941684fc6ab14ac70441f612a78134b7",
-        "level": "street",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 644700,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          -42,
+          34,
+          112
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4e00daf00f4e5b30487a532acae7b1cb7a75b76484d69fad9245d660866baebd",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          42,
-          5.3,
-          121
-        ],
-        "lookAt": [
-          23,
-          10.2,
-          90
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:87a8cc328b2140193df1b897787c38db5fb3c624b7e10173d0ccd54801966dff",
       "state": {
         "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:c64d8d7f2376dfbe32d5f30b7715e805941684fc6ab14ac70441f612a78134b7",
-        "level": "street",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 644700,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          -42,
+          34,
+          112
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cd2175a0fddf4514bc5cb4dc241bec05799762b2c356a898bf1224c3cd7cfe81",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          42,
-          5.3,
-          121
-        ],
-        "lookAt": [
-          23,
-          10.2,
-          90
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:bdbc245710253f8024176ab5fb7c06ec9a2fe08035a06a326907b7c8c9efade1",
       "state": {
         "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:c64d8d7f2376dfbe32d5f30b7715e805941684fc6ab14ac70441f612a78134b7",
-        "level": "street",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 644700,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          -42,
+          34,
+          112
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:53b2390dd7a8afa0ca7da0f9d36f58f6534fd0a7e20311408a455ff6e03a2d1a",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          42,
-          5.3,
-          121
-        ],
-        "lookAt": [
-          23,
-          10.2,
-          90
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:3631e1f293aad21c12ed260d8456b518de0b7373be3a1cc6a5971c6510efea05",
       "state": {
         "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:c64d8d7f2376dfbe32d5f30b7715e805941684fc6ab14ac70441f612a78134b7",
-        "level": "street",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 644700,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          -42,
+          34,
+          112
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a8a72dff2176b7644edb2ec4334045b3e6b2c05616de578a80426fc4b998fd8d",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          200,
-          160,
-          242
-        ],
-        "lookAt": [
-          -89,
-          5,
-          28
-        ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:c91dbb98ca712d06c9357d566c6d9abbd4abae9c49ce7de1bd473ef5baa23eea",
       "state": {
         "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:5f00ad1a23938f240ad41e9eab8982cadbafad8f45faf30594accbd5233bef3f",
-        "level": "closeup",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 659284,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:44d8b2e6dfb7d4592898983b810e601b479a67280d28eb41461edf7a55df4098",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 203185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:730bb391bed1ad6a1d4c34af3689d858c95741467fd1e6a7dbaba77167e47ff6",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:44d8b2e6dfb7d4592898983b810e601b479a67280d28eb41461edf7a55df4098",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 203185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:1f987ab8da1f37e69184ebb002565b7c0e404777d757bd5eb63d8a1e02905eb8",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:44d8b2e6dfb7d4592898983b810e601b479a67280d28eb41461edf7a55df4098",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 203185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:dd0f960c20bdeea2acef1b3b4bf00af944d5fe28789fb58dbf31c05e375b4342",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:44d8b2e6dfb7d4592898983b810e601b479a67280d28eb41461edf7a55df4098",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 203185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:4a90d4385f556da0e200963ea96754ee5f15c8fd5ae28714ee50819070ef1320",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 200185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          108,
+          365
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:4c2330b0a12169b0344d0a361e764429ea3762f8d080de2c5746c5ed9a99e159",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 200185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          108,
+          365
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:91981e5e96959f72d9847bbbb08c64120747fe3a04ea394241fd50f13b61ef9d",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 200185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          108,
+          365
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:4a319ab6d8448378536adfbf11a632d642793c4807dd8b252fd7547fbf49c30d",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 200185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          108,
+          365
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d16b60e3e84cefb0974d19523b2ad53ec66b6a239e536a7df035df9ba57f0cc6",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:add44aeb05be8f318ae5adab7fd60c2a420ef4cf14da0f56c83fcda37845390c",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 193945,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          108,
+          365
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/bahnhofplatz-clock-portal.png",
+      "hash": "sha256:ba81fe36cf3d766bea6cbb7783a2fdad1041045c5831f907f9260d42dd2dd6b0",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          31,
+          6.6,
+          121
+        ],
+        "lookAt": [
+          27.6,
+          11.25,
+          87.7
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/bahnhofquai-east-front.png",
+      "hash": "sha256:2aa77c09995a71f0201711ade5b632cc31d380a7e898ad91bb839b1ef8856498",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          121,
+          5.45,
+          51
+        ],
+        "lookAt": [
+          91.8,
+          11.5,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/open-main-hall.png",
+      "hash": "sha256:1898a4fb885102b9d243b02c291f675cc2e7548c867ac9b3486b8a8080192d47",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          69,
+          3.34,
+          28
+        ],
+        "lookAt": [
+          -30,
+          12.5,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/iron-roof-trusses.png",
+      "hash": "sha256:57400aae2253d89e8d9580aac5e06a957564334bc218978526b7c3380c218081",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -25,
+          9.8,
+          25
+        ],
+        "lookAt": [
+          61,
+          18.4,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/north-sandstone-wing.png",
+      "hash": "sha256:a86bc84bf547afc3f9f2dca6834ceaff46a4861e74da9d4d6b8af9cf53506e9c",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          40,
+          7.3,
+          -47
+        ],
+        "lookAt": [
+          15,
+          9.1,
+          -30
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/west-platform-concourse.png",
+      "hash": "sha256:bb8ff89eaf7b628365fe34b64cc901426a2bf180b832ef21dba2df4fcc8ca24e",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 226885,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -69,
+          3.18,
+          19
+        ],
+        "lookAt": [
+          -235,
+          5.33,
+          19.9
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/rail-shed-and-platforms.png",
+      "hash": "sha256:1aafbf66d9a3ca65928256e265764a7c244e5529a78fa8a55078d4789162473e",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -326,
+          39,
+          100
+        ],
+        "lookAt": [
+          -179,
+          3,
+          22
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/zurich_hauptbahnhof-skyline.png",
+      "hash": "sha256:e282bab71239ad3a3000e582637436042b1601acefb65171873a087ef0deacfc",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 200185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
         "position": [
           200,
           160,
@@ -868,37 +1417,490 @@
           5,
           28
         ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
         ],
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/zurich_hauptbahnhof-district.png",
+      "hash": "sha256:84570e1d6b00cecd8db4f01e61e4469303ca471a03b31b806e1922b6125f900c",
       "state": {
         "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
-        "runtimeHash": "sha256:8f2c69f87e351bd08f10f87fea12ccca723335e09e75fe3bc487cebd56b615e7",
-        "lodHash": "sha256:5f00ad1a23938f240ad41e9eab8982cadbafad8f45faf30594accbd5233bef3f",
-        "level": "closeup",
-        "placementId": "zurich.hauptbahnhof",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 659284,
-        "visibleMemberDraws": {
-          "zurich.hauptbahnhof": 6
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:44d8b2e6dfb7d4592898983b810e601b479a67280d28eb41461edf7a55df4098",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 203185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          200,
+          160,
+          242
+        ],
+        "lookAt": [
+          -89,
+          5,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/zurich_hauptbahnhof-street.png",
+      "hash": "sha256:839c2ff7b559ad6cbd746a68deccc878d35c798419d48a325240941f3e14f423",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:4c6659bde16b3d8e78d6faebb38eb9590e1b897859003e0b784967163e4c51ea",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 215185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          200,
+          160,
+          242
+        ],
+        "lookAt": [
+          -89,
+          5,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/zurich_hauptbahnhof-closeup.png",
+      "hash": "sha256:bf0f3dca9d26a41fb7fd5d84000c7591762618d77483498b1925ff070bb163af",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          200,
+          160,
+          242
+        ],
+        "lookAt": [
+          -89,
+          5,
+          28
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:62cd7f1c2b9a0c629b27662557a43786ec8e8eed35fd63b10b9f11279ddf7fe9",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:be32c71d87051c8f8743db8739e5d57cdfb9f32af77b2be0070cd58cec46cccc",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 200185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:730bb391bed1ad6a1d4c34af3689d858c95741467fd1e6a7dbaba77167e47ff6",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:44d8b2e6dfb7d4592898983b810e601b479a67280d28eb41461edf7a55df4098",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 203185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:c5a800ae232fce1c656b5b2ed26424b3e1e718b66dd52eebf42916e818a08598",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:4c6659bde16b3d8e78d6faebb38eb9590e1b897859003e0b784967163e4c51ea",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 215185,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:321920146b71b1f01d34cdfdf64cf71ab5a280e93dcdf111fbb4eef46d98dbf8",
+      "state": {
+        "assetId": "molen.worldgen.structure.zurich_hauptbahnhof",
+        "runtimeHash": "sha256:50f475ef22ec14cce877d1f1bd3d58529236616286adc98c963243e02f891994",
+        "lodHash": "sha256:d86ac460ad06f29559b05bead4d514728607ab2655606889a36012e36bf59983",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 232090,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0q/zurich_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          7,
+          70,
+          197
+        ],
+        "lookAt": [
+          -90,
+          19,
+          29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -90,
+          8,
+          29
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 165,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 45,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],
-  "errors": [],
-  "notes": "All four levels retain the sandstone headhouse, clock pavilion, barrel roof and nine western shelters. The near tiers add the iron trusses, inset stone arches, hall clock, platform fixtures and paired rails."
+  "errors": []
 }

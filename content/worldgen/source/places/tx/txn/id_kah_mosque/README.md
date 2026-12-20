@@ -15,7 +15,7 @@ Seven existing shared256² graphs for yellow glazed brick,pale raw/coursed limes
 
 ## Model and axes
 
-11,078 triangles; 33,234 vertices; 7 material groups; 1,333,716 bytes. Native bounds: -53.660, -3.330, -67.948 to 65.317, 23.169, 72.636. Source hash: `sha256:03cb5d27a9f916c887e00a67c4420af265197a9eb776a253afc614e55de10981`.
+10,838 triangles; 32,514 vertices; 7 material groups; 1,304,916 bytes. Native bounds: -53.660, -3.330, -67.948 to 65.317, 23.169, 72.636. Source hash: `sha256:f0a8027fa402cc1a62276d4697e22607a3e8354cb65ecd1f1af34afae483e72f`.
 
 {"x":"estimated eastern gate","y":"up","z":"west edge toward southern end"}
 

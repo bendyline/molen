@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-    "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045"
+    "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0"
   },
-  "sourceHash": "sha256:7bfd65ed13f4a2732f97d2189d6b966a09c66e89d8c53f36946447520b947828",
-  "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a8fbaa05ecc76089fec2d84976be0f87f7ea4338b8bad581f34ae124148d3a3b",
+  "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
-      "bytes": 80764,
-      "gzipBytes": 20001,
-      "triangles": 950,
-      "cpuBytes": 75684,
-      "gpuBytes": 75684,
+      "hash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
+      "bytes": 82396,
+      "gzipBytes": 20508,
+      "triangles": 968,
+      "cpuBytes": 77304,
+      "gpuBytes": 77304,
       "errorMeters": 0.89,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:42313388706a5695d8a40b723c764f4a4910d2364fbf7af0715434c9be5c02ac",
-      "bytes": 236396,
-      "gzipBytes": 59246,
-      "triangles": 3186,
-      "cpuBytes": 230076,
-      "gpuBytes": 230076,
+      "hash": "sha256:2a3748f72d1fd74272a8b321778082b2361fbebf5d4d54c4ab096ec5db2a332c",
+      "bytes": 238340,
+      "gzipBytes": 58868,
+      "triangles": 3208,
+      "cpuBytes": 232008,
+      "gpuBytes": 232008,
       "errorMeters": 0.47,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:429ee5832c43858cf8206ca2517a928b0874e120deac7601fb6cd7207d8ee7f7",
-      "bytes": 824780,
-      "gzipBytes": 205850,
-      "triangles": 11184,
-      "cpuBytes": 817236,
-      "gpuBytes": 817236,
+      "hash": "sha256:39cb6efcc8b84730ff038df6e57a0c047867a3f3875875097ba585f68a9822fb",
+      "bytes": 826724,
+      "gzipBytes": 206126,
+      "triangles": 11206,
+      "cpuBytes": 819168,
+      "gpuBytes": 819168,
       "errorMeters": 0.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
-      "bytes": 949280,
-      "gzipBytes": 238431,
-      "triangles": 12860,
-      "cpuBytes": 941736,
-      "gpuBytes": 941736,
+      "hash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
+      "bytes": 951224,
+      "gzipBytes": 238846,
+      "triangles": 12882,
+      "cpuBytes": 943668,
+      "gpuBytes": 943668,
       "errorMeters": 0.06,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:db93e803bcf04468ab85b11dc9152a1250c4af5fe7e50256b9aa8b7c130b4fca",
+      "hash": "sha256:49ae0229eb6948c6a847a8f8720e512da9a08775db25b9dc1cf375647ffdf199",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e9507101aebeb20b07b8d3029a0c2535551e02aca9322e56e14e5873fb86d2a1",
+      "hash": "sha256:e273233d88a1edf0f834a5888a9c14ee772113e2315e692e94994363c503c455",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8eb870938ca7c19a06d3d4180ddea271dbdf70897868d14cc3868971a5f97300",
+      "hash": "sha256:f74818235317e652291615ed1c49d24a1f6bc137ab00c856d9983de180546e9e",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a289dabd163970db4165d2440c7570a996bbb570afc8fe04548379b7b1dc4d89",
+      "hash": "sha256:da18d7c80151d7290b8721b4a7e6694982c407f7c97c37d32bc95208e9861d27",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6189f5fb4edeb4ccddf3dfd41eae1b0cf9e7a6371fa0b82c80181621538dd217",
+      "hash": "sha256:910456643060e745b3c5584ce069cc0fd82d4074aebe732a9aa703991a618128",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:42313388706a5695d8a40b723c764f4a4910d2364fbf7af0715434c9be5c02ac",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:2a3748f72d1fd74272a8b321778082b2361fbebf5d4d54c4ab096ec5db2a332c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42196,
+        "triangles": 42218,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4f3f6a4417aa1b0086f704539460e731df4e6970c017b1e3301022c8e80019ca",
+      "hash": "sha256:20fd5fdcb88bba6180b1934fec7b83e5eeb214f5213c1f1c3eb36c806e0be5e0",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:42313388706a5695d8a40b723c764f4a4910d2364fbf7af0715434c9be5c02ac",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:2a3748f72d1fd74272a8b321778082b2361fbebf5d4d54c4ab096ec5db2a332c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42196,
+        "triangles": 42218,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:46617cc60b60d114842497b438b580a2516295d90eecf9d88b09460718abf783",
+      "hash": "sha256:e9090ab754c9d64372fec72aaf4b4822e27bc5ebce1785abced02a9d647dfbd4",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:42313388706a5695d8a40b723c764f4a4910d2364fbf7af0715434c9be5c02ac",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:2a3748f72d1fd74272a8b321778082b2361fbebf5d4d54c4ab096ec5db2a332c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42196,
+        "triangles": 42218,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:57e450038c1aae7a4a1bbceebe6ea5de25af8150a34f85ebf4f6e29c302a7225",
+      "hash": "sha256:b620f76281083ebe24f08fbc8c495d060744b5dd3c82058d88712413e139a18f",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:42313388706a5695d8a40b723c764f4a4910d2364fbf7af0715434c9be5c02ac",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:2a3748f72d1fd74272a8b321778082b2361fbebf5d4d54c4ab096ec5db2a332c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42196,
+        "triangles": 42218,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1d6ecf0e51c288744e186b93943cd0a94ec4c25607c56117c8cd067b9b2c49bf",
+      "hash": "sha256:010b36e874f9f906651225b7de499edfaf2f3ab9ef853d72ab0370c88020a537",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39978,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:dffa1507f29fa9ea42ac695236250ada560d28fd24e9a73e763a236f3b67d11c",
+      "hash": "sha256:26b08fff97247211fdb3606c37f8ea880d3723d3556a6931b47fa0fa8eb105d8",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39978,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f0faa7128e1db1814fc0ab9ae85c630adc18dca3d7f6a70a3787c58617dd46cc",
+      "hash": "sha256:67292c5f57465cc9acebb664cf3067659bf9556247c2e84fe9e76ee074f4e457",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39978,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c22113c33e2eea62831c9f7e0b55c26aebf81680f7d8f74a5d953d286df5fbb8",
+      "hash": "sha256:3a03f2c0e720a67a49e42d6afbe2054e0a3a326c5a674e309563f3c74df18554",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39978,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3b7445b2b0faa8477903e3a3cbb5c078db1ddd4a64fec2083db7fbb197ca245e",
+      "hash": "sha256:c5ff6c0e8685544a1195014609743a5ee84b8ea3fe66e258274ebd24dc4d7425",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33720,
+        "triangles": 33738,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/court-fountain-and-five-domed-portico.png",
-      "hash": "sha256:cec182f11ce75387c2f20d9d2292282ee3701c58b37ce71e6fbf89ca9a5aeef3",
+      "hash": "sha256:0de6a70bc46735e9bd60eea7c9aa6bf120ecd7f598fa88da16ab08f7adb5a339",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dome-drum-and-minaret.png",
-      "hash": "sha256:3c33feeddb77d21cf69c2379737ad52a466e96ef9cc17908e03679c2fda0b235",
+      "hash": "sha256:98079bf78961301cb798b36f2899b7e7ba9139e809cab9d1955cbb63b95ff97f",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mosque-and-open-arcade-plan.png",
-      "hash": "sha256:7e3d21e78ec414b4e88a024edba13c7c0c4d718a071d05fa7b668e2e67559ca6",
+      "hash": "sha256:0e56aa664f526d244ed4aa270134a1d36ec719e0b65f49e42bbe141a758babd3",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kara-ahmed-skyline.png",
-      "hash": "sha256:50e57d9bf70d0466ecb3ebf1e7b73d8cc55e5bea5c11a23b9e5d99fee3c7d220",
+      "hash": "sha256:6d2affb1978767a2d28ff71e29d1355b19189399df3f20354ed8b8c799a8b7ca",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39978,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kara-ahmed-district.png",
-      "hash": "sha256:42992dbc1538c9847a141bd04dae265bf856a81c5172c8306692cbc1e887e008",
+      "hash": "sha256:6198b632264628cf4cd8d0d19e83ea01a3b51da3578e09ba92ce83083fd3c6a8",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:42313388706a5695d8a40b723c764f4a4910d2364fbf7af0715434c9be5c02ac",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:2a3748f72d1fd74272a8b321778082b2361fbebf5d4d54c4ab096ec5db2a332c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42196,
+        "triangles": 42218,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kara-ahmed-street.png",
-      "hash": "sha256:ef982399ebd2ad0008cd4ffd5f71b296c001b48f50aea7c810c11fdd4c06996c",
+      "hash": "sha256:045fe7d281a63812b604686f7ac15999b86d573ce057dfbe05d85db6100e0a28",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:429ee5832c43858cf8206ca2517a928b0874e120deac7601fb6cd7207d8ee7f7",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:39cb6efcc8b84730ff038df6e57a0c047867a3f3875875097ba585f68a9822fb",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50194,
+        "triangles": 50216,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kara-ahmed-closeup.png",
-      "hash": "sha256:f06e7e8e6bd1e70c40549a90ded7e88ae93113b747e1eeb94e8b3f60b7bd748f",
+      "hash": "sha256:89e8ebe024e6d32f75039631888315e888978698096538605c6005cfd4fba851",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cd0b4764977acf3ae4a6513f42b3152ecd06847b28999523e3ecd212bb7117d8",
+      "hash": "sha256:72bf89aeb9c24aa734b3c918feac468a81ffe5d2e4c1093d4a50f7122bff5bb9",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:31527c983ea7f3ba70b88e3068b54e72c05f4d68d9df2f0302556dc16626f38b",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:1a726b398c0e21a493ce6e357a6d59e888366f57757bdb45faf9eec361690292",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39960,
+        "triangles": 39978,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4f3f6a4417aa1b0086f704539460e731df4e6970c017b1e3301022c8e80019ca",
+      "hash": "sha256:20fd5fdcb88bba6180b1934fec7b83e5eeb214f5213c1f1c3eb36c806e0be5e0",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:42313388706a5695d8a40b723c764f4a4910d2364fbf7af0715434c9be5c02ac",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:2a3748f72d1fd74272a8b321778082b2361fbebf5d4d54c4ab096ec5db2a332c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42196,
+        "triangles": 42218,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:96b58e57e66e884f4ba5d809d99f014bcddbd603e1e779a26180e5870abdd216",
+      "hash": "sha256:1b58e2be7f7db63399bfd558fb58b7f882ecc1c2a2117fe827c377f3163863b3",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:429ee5832c43858cf8206ca2517a928b0874e120deac7601fb6cd7207d8ee7f7",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:39cb6efcc8b84730ff038df6e57a0c047867a3f3875875097ba585f68a9822fb",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50194,
+        "triangles": 50216,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3267aa87f39a0345ab2d06900fd6f2b6056cabfa2082525f0b1e760165dba48a",
+      "hash": "sha256:1ef2bc299a6f81073c82d56bad7235f05fe17a5cb2729e20050f950040a8cbda",
       "state": {
         "assetId": "molen.worldgen.structure.kara_ahmed_pasha_mosque",
-        "runtimeHash": "sha256:3c66c48bddda8050071797c3b415727280733a1326829e45ef429ed03f2b1045",
-        "lodHash": "sha256:3d9e396e4bad8d5b5597be132402604c55916866310ecb6fcc275e8c1fe94fbd",
+        "runtimeHash": "sha256:1d4804e31336f0d964672312d191d7a63d3f8ea2fe0dffe93dfb817ff80442d0",
+        "lodHash": "sha256:4b13ffc5f293fce16e85ac6e29bebf088c934b56a4ef7c1d41c84564add1f3a8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51870,
+        "triangles": 51892,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

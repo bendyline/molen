@@ -133,7 +133,8 @@ function pylon(out, x) {
       }
   }
   box(out, 'wall', [x - 4.5, 55.5, -10.8], [x + 4.5, 58.85, 10.8], concrete);
-  box(out, 'trim', [x - 4.6, 213.7, -2.9], [x + 4.6, 214, 2.9], concrete);
+  // The cap plate's top stands 3 cm over the mast's.
+  box(out, 'trim', [x - 4.6, 213.7, -2.9], [x + 4.6, 214.03, 2.9], concrete);
 }
 
 function pier(out, x) {

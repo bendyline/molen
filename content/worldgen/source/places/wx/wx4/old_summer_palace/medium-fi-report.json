@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.old_summer_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.old_summer_palace",
-    "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9"
+    "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448"
   },
-  "sourceHash": "sha256:2bdece6ff19b4c48de0a2e5159a7757410183196e7adef139a425732b97c2e78",
-  "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:d607ab8cebea72c93d3b46577697746ce2fbaf1371b6e66aec75d44b61043956",
+  "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
-      "bytes": 53056,
-      "gzipBytes": 12004,
-      "triangles": 600,
-      "cpuBytes": 46836,
-      "gpuBytes": 46836,
+      "hash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
+      "bytes": 62768,
+      "gzipBytes": 14796,
+      "triangles": 724,
+      "cpuBytes": 56544,
+      "gpuBytes": 56544,
       "errorMeters": 1.37,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4c900c2916e34beb27a10f4dfee468fb81595ce9c2c9019f19a22d4b73d80c4c",
-      "bytes": 223756,
-      "gzipBytes": 51567,
-      "triangles": 2835,
-      "cpuBytes": 217496,
-      "gpuBytes": 217496,
+      "hash": "sha256:9364d616e695f218802b1fce0dbfd0d8f259014c7e6901e724fb9ceb51a5aa7c",
+      "bytes": 256692,
+      "gzipBytes": 58940,
+      "triangles": 3253,
+      "cpuBytes": 250424,
+      "gpuBytes": 250424,
       "errorMeters": 0.67,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:73129100c709c18a267b907a72ff8e1261dca4b86a8c084317ca2724082b000c",
-      "bytes": 349348,
-      "gzipBytes": 84414,
-      "triangles": 4488,
-      "cpuBytes": 343080,
-      "gpuBytes": 343080,
+      "hash": "sha256:e2d0dd135836ba7615b48644c031087c2e5d8657a8963b85d9f8cf37c4ca811d",
+      "bytes": 396788,
+      "gzipBytes": 96063,
+      "triangles": 5097,
+      "cpuBytes": 390512,
+      "gpuBytes": 390512,
       "errorMeters": 0.27,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
-      "bytes": 439972,
-      "gzipBytes": 108757,
-      "triangles": 5695,
-      "cpuBytes": 433700,
-      "gpuBytes": 433700,
+      "hash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
+      "bytes": 499088,
+      "gzipBytes": 123560,
+      "triangles": 6457,
+      "cpuBytes": 492812,
+      "gpuBytes": 492812,
       "errorMeters": 0.1,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0f0a4707fa3829f6e5b8c35bc001811bfc7479e864c3bd7047b572c319ecde3a",
+      "hash": "sha256:2835b961735850f3d003306124329ee8aae776a47510c9b683578894d9fc749d",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 44705,
+        "triangles": 45467,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b647e42cc8e25b7dc00a375c1245cafcbc88ae053158944ed7b1c94553e6ba5b",
+      "hash": "sha256:d2b8887dd5c565ceade8f738a9b8d05de8a2d351b1022719bc529a1f22e1a9c6",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44705,
+        "triangles": 45467,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e336d37eea10141d88be29f7ca75c8c923bba30a338a93467de436a2eada2ae4",
+      "hash": "sha256:07bc8be3142f1d182904e8c6a3c54748a0dd88462d3e806db455f8e2b2b10721",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 44705,
+        "triangles": 45467,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:dfddeef2aba3045963689e9f86d8bab4185ca31917085a291fbc7847bc9d7052",
+      "hash": "sha256:af3e1fd387a5013f390e1bec145f18099a91cd91bd08cce9b2514d8948b9526c",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44705,
+        "triangles": 45467,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f1bd1b535735914dfe2902c1413c10f455ea05044c717da8e59bd86935fe825f",
+      "hash": "sha256:99445800ec6fb2cdcba95eaf2626be426d1f91da3a70ac1e762709e541392691",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:4c900c2916e34beb27a10f4dfee468fb81595ce9c2c9019f19a22d4b73d80c4c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:9364d616e695f218802b1fce0dbfd0d8f259014c7e6901e724fb9ceb51a5aa7c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41845,
+        "triangles": 42263,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ac841b636a4b3d13a88078ac76b8a7ceca037c37afe3d92c8aff478bda8929da",
+      "hash": "sha256:a69829c1e3081d2807541f8ce5e54766d6759ba94fe0894239927e068524f6c8",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:4c900c2916e34beb27a10f4dfee468fb81595ce9c2c9019f19a22d4b73d80c4c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:9364d616e695f218802b1fce0dbfd0d8f259014c7e6901e724fb9ceb51a5aa7c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41845,
+        "triangles": 42263,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f0b97334291cf5c55ee521bbd73d413f7900c017ca3aa2ed05482c0850e852b0",
+      "hash": "sha256:56f8d1acca971cc4e8a5d71dda492e8e3eece4a333dc71743e09c8f308950467",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:4c900c2916e34beb27a10f4dfee468fb81595ce9c2c9019f19a22d4b73d80c4c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:9364d616e695f218802b1fce0dbfd0d8f259014c7e6901e724fb9ceb51a5aa7c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41845,
+        "triangles": 42263,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3db67c7908caa5940e297388a8cf3b41c43d6f0e431e2261d28a6a7580e52957",
+      "hash": "sha256:177b64ec2b20af23c7ed0a5950405995c2794efa766860833bf91e22424ed368",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:4c900c2916e34beb27a10f4dfee468fb81595ce9c2c9019f19a22d4b73d80c4c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:9364d616e695f218802b1fce0dbfd0d8f259014c7e6901e724fb9ceb51a5aa7c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41845,
+        "triangles": 42263,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4591fa6f63c8d26e316d3c7fe5cb1e23b596957dc95d1ac0d27705663a9521f0",
+      "hash": "sha256:56c4424a8ecc84f2332471a7ef321dae254cef1f905075dae75fd441a8d5f1bf",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39610,
+        "triangles": 39734,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0d179b202163cc6b37435fb4cf2c09485d6902402b479f2ee40866650e5dfa70",
+      "hash": "sha256:f25ed11df86776dbaa6a50317b947af3a014ddaa3ea280bceeb4f24a9a2c942d",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39610,
+        "triangles": 39734,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b578d45ea88433366f027977f41afc7655910bc834b884df531f57964bb5b74e",
+      "hash": "sha256:c766ed7e5ed07afd4c07c73c841367321baab088700cb3721b7552eca0e44dc8",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39610,
+        "triangles": 39734,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c81c665d9b29d50f860477bc82fa8a27e2eeb9a1ede1dab745dc508a6749f5e0",
+      "hash": "sha256:c12276e824c138f68cd54304a6a68a0f9694b4d44a2001754fcae193e8c14103",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39610,
+        "triangles": 39734,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:25eb73c4565a922c18dc55a0316e3ea1124d5b824f78090edc1318e5435f7ad5",
+      "hash": "sha256:d3da42562a1d4f51ae439d5e6b02cd834ef782ff38910b3c1261911aca0bba2c",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33370,
+        "triangles": 33494,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/great-fountain-broken-arch.png",
-      "hash": "sha256:fc7ab34a862fbfa2f5e16a23de3ee1b43d412a2669abc4c54722fa901f11529b",
+      "hash": "sha256:076a7058d86de51b144b66fbd0aa082b6706a3f05b1d36f6be49c26ebc4bb4a4",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 44693,
+        "triangles": 45455,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/yuanyingguan-column-fragments.png",
-      "hash": "sha256:ba74c6db4a0bcb7a141acad1d29eb87403c1cf6eb72aee648ec40f9003c17c07",
+      "hash": "sha256:825f1d6d49077d596506d9aa0b4bf73c8627d37e32fcafe0b94b5fdcdfaf13e8",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 44489,
+        "triangles": 45251,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/five-panels-and-viewing-dais.png",
-      "hash": "sha256:7fee891406e5f2acff9d6fae9d55e1fe112f14359098e747b946b1c8a1a34f59",
+      "hash": "sha256:84e06f44406e2e40ab2f367cba1c1927f97c84f671c180d9bc321cdc5bf688c9",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 44021,
+        "triangles": 44593,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-ruins-on-the-axis.png",
-      "hash": "sha256:9098694d5fdf15e60848854311e5d9d2d4c13a6a548ab53495fd2336adf0c3ba",
+      "hash": "sha256:6a2be9e29910e75705b698aae12ec921373ad02038596e61f28d085f4f043b80",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44705,
+        "triangles": 45467,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-summer-palace-skyline.png",
-      "hash": "sha256:bd02ab3c2624b5c5cd2bf526c730ca345a3be4c8aefa48302f9c46a0a7d91dd4",
+      "hash": "sha256:5a1bbf8e30ea3f849a3389dd8110ce72d4e00063cd00fd7940e9a5125d2ef31f",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39610,
+        "triangles": 39734,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-summer-palace-district.png",
-      "hash": "sha256:20d0d7a1f0e1b0c3eb157114e1fb954b267ca8bd4cdbaa6f79f229e7caab0c9e",
+      "hash": "sha256:1b99b4b7dcb7b3d517ce1c585304c0db1c07f7ec811f29907c3d7c2798a400a4",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:4c900c2916e34beb27a10f4dfee468fb81595ce9c2c9019f19a22d4b73d80c4c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:9364d616e695f218802b1fce0dbfd0d8f259014c7e6901e724fb9ceb51a5aa7c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41845,
+        "triangles": 42263,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-summer-palace-street.png",
-      "hash": "sha256:3de0489e4d1cfa8d8bfa8368568839b555bb279fac2752caf597ad1f35739df4",
+      "hash": "sha256:f347e26f946f9013c58151ecf999de2f8556a943fad682401ce8ce5370a62e2d",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:73129100c709c18a267b907a72ff8e1261dca4b86a8c084317ca2724082b000c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:e2d0dd135836ba7615b48644c031087c2e5d8657a8963b85d9f8cf37c4ca811d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43498,
+        "triangles": 44107,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-summer-palace-closeup.png",
-      "hash": "sha256:5e659304067cfec376553082bca0d5cb218f200ed1c66fd92933e47f5884159b",
+      "hash": "sha256:a6ae2922c51208a1566df13b2c39a079d35b855c6dd049c476c2201c3f790b19",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44705,
+        "triangles": 45467,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:dd2f753cffa9a32a437c2f26a2abd0d27499b8753de5be19c9b8d756e9c98c6d",
+      "hash": "sha256:76518901d5b2bb1ff3eededfa63a0f5f2cee9736caf5a1a0fa1f319c16b318ec",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:812ea3f06c55c98fca9aae56e1275514c4cfe3d347c718d53b5b08c18dcd0830",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:4ccf1807d18fb22e4fdbfa349a93ae72abc8b6de1c2b5144776a6026066ae996",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39610,
+        "triangles": 39734,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ac841b636a4b3d13a88078ac76b8a7ceca037c37afe3d92c8aff478bda8929da",
+      "hash": "sha256:a69829c1e3081d2807541f8ce5e54766d6759ba94fe0894239927e068524f6c8",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:4c900c2916e34beb27a10f4dfee468fb81595ce9c2c9019f19a22d4b73d80c4c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:9364d616e695f218802b1fce0dbfd0d8f259014c7e6901e724fb9ceb51a5aa7c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41845,
+        "triangles": 42263,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b0ed8ea53013409681a985eb27ee97e65b6786213c9e29b05852fa618a426622",
+      "hash": "sha256:ccd0dac523b4ee63552040a583c4877844b73b4fe4f767549343ec3c38470996",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:73129100c709c18a267b907a72ff8e1261dca4b86a8c084317ca2724082b000c",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:e2d0dd135836ba7615b48644c031087c2e5d8657a8963b85d9f8cf37c4ca811d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43498,
+        "triangles": 44107,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1340,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:89e15dbfea562ab894411d786ac34f7567cfe7625a2be37d22339823559e7fb2",
+      "hash": "sha256:72c823559f4713b5753411f93e6624b19b7ff86fcdd36ce040d7419382e400f4",
       "state": {
         "assetId": "molen.worldgen.structure.old_summer_palace",
-        "runtimeHash": "sha256:c7eec75568222b627d2978d8678cf8b2f62626ab0f42aece923a143f24910ba9",
-        "lodHash": "sha256:5960d2c69db3370a11e04d80afe4db8c3febe49d5dcc3142b354797939af5892",
+        "runtimeHash": "sha256:bb175875c5ea2d22a85ff8d092db9c917838dc02c586fbb908773c45a8174448",
+        "lodHash": "sha256:7184ac392fc17ada271ef91df18e40a3ec3e48c1b2d36561b2a879dd2d7aaffd",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44705,
+        "triangles": 45467,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/old_summer_palace/terrain-review.terrain.json",
@@ -1392,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,80 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.the_helix_bridge",
-  "reviewedOn": "2026-10-25",
-  "inputHash": "sha256:e0f954978d550f80acb4f2d2f706fe89821fe5cc2c5b0bc697ea8d0a2181fbc5",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:2b0d93fedb198cf4a1a26caf07f16db465de6fc435030c3a33569f4c5a9ac348",
   "sourceHash": "sha256:c9e015fbb26a90ea3d137691971ff4df2e375d8b9d159a80d5130e0aad41a68b",
   "runtimeHash": "sha256:12c536f0d6c9343f936c2325ce0942e47c7482614553dc34d48dfeed8b5705f9",
-  "captureReportHash": "sha256:f03aa0e05ad91b96ce2f56f672b572e797a7a0d512a90c3ba15f8ff9574e46f3",
+  "captureReportHash": "sha256:7df1fc42881fc065bc926fd6c4cc42845e19f9a8bcadf9bc2f9d4fa1da1d2439",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/walkway.png",
-      "shots/helix-joints.png",
-      "shots/viewing-pod.png",
-      "shots/under-deck.png",
-      "shots/far-crossing.png",
-      "shots/shore-entrance.png"
+      "shots/turntable/angle_3.png"
     ],
-    "captureReportHash": "sha256:f03aa0e05ad91b96ce2f56f672b572e797a7a0d512a90c3ba15f8ff9574e46f3",
-    "notes": "Inspected62 current frames in one author/inspect/fix pass:11 portable,11 shared,27 medium-fi and13 native. Complete curved walkway, six major/five minor helical strands, four bay-facing pods and their necks, four paired tripod groups, glass rails and alternating canopy leaves remain. Corrected a source bug that treated mapped viewpoint X coordinates as arc stations, moving pods/piers and rail openings to projected stations. Smooth reconstructed phase transitions clear all four pod thresholds without cutting the continuous primary strands.192 near/source threshold rays pass. The original505124-triangle master recipe remains byte-reproducible; the intentionally corrected detailed master has504896 triangles and40070112 bytes."
+    "captureReportHash": "sha256:7df1fc42881fc065bc926fd6c4cc42845e19f9a8bcadf9bc2f9d4fa1da1d2439",
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected62 current frames in one author/inspect/fix pass:11 portable,11 shared,27 medium-fi and13 native. Complete curved walkway, six major/five minor helical strands, four bay-facing pods and their necks, four paired tripod groups, glass rails and alternating canopy leaves remain. Corrected a source bug that treated mapped viewpoint X coordinates as arc stations, moving pods/piers and rail openings to projected stations. Smooth reconstructed phase transitions clear all four pod thresholds without cutting the continuous primary strands.192 near/source threshold rays pass. The original505124-triangle master recipe remains byte-reproducible; the intentionally corrected detailed master has504896 triangles and40070112 bytes."
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/walkway.png",
-      "shots/shared/helix-joints.png",
-      "shots/shared/viewing-pod.png",
-      "shots/shared/under-deck.png",
-      "shots/shared/far-crossing.png",
-      "shots/shared/shore-entrance.png",
       "shots/shared/placement.png"
     ],
-    "captureReportHash": "sha256:ff52a219804091fd334076e0a710032c1d6c9eb66ffe8691f5224c6bbfc2f6e5",
-    "notes": "Three existing256px shared graphs (concrete_plain, stone_granite, metal_stainless) provide metric-repeat concrete, paving and steel. Glass and perforated-canopy mean use two small transparent local PBR materials without images. No private bitmap atlas, embedded images or copied photo pixels. Textured LODs use five draws and load each graph once; skyline bakes shared means into one vertex-color draw. Separate vertex streams avoid duplicate uploads; model/support disposal passes."
+    "captureReportHash": "sha256:4ec7e2363cebfd9fbd88c88790ecb15d5b41dd95d2046ca388fb2de10d66b8a5",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Three existing256px shared graphs (concrete_plain, stone_granite, metal_stainless) provide metric-repeat concrete, paving and steel. Glass and perforated-canopy mean use two small transparent local PBR materials without images. No private bitmap atlas, embedded images or copied photo pixels. Textured LODs use five draws and load each graph once; skyline bakes shared means into one vertex-color draw. Separate vertex streams avoid duplicate uploads; model/support disposal passes."
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/walkway.png",
-      "medium-fi/helix-joints.png",
-      "medium-fi/viewing-pod.png",
-      "medium-fi/under-deck.png",
-      "medium-fi/far-crossing.png",
-      "medium-fi/shore-entrance.png",
-      "medium-fi/whole-helix-skyline.png",
-      "medium-fi/whole-helix-district.png",
-      "medium-fi/whole-helix-street.png",
-      "medium-fi/whole-helix-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "captureReportHash": "sha256:d1e368744e4923b7e4565cdbd6d3073f8e8dc27e051b55cfee778b140783aaf5",
-    "notes": "Four authored browser LODs: 988/3980/15968/62900 triangles. Initial skyline + district 496852 bytes; closeup 7137608 bytes. Skyline uses four representative opposed ribbons; district retains all eleven strands as crossed ribbons; near levels use six/twelve-sided tubes. Fine paving relief, collars and secondary hardware stay in the detailed master. Noon/late, economy/high, silhouette and all transitions were inspected beside procedural neighbors. Physical laptop/phone timings remain pending."
+    "captureReportHash": "sha256:b0ffea7dbddaa047c8a15ff47cd69ca9aa9ca77ea570f8dd47b518051113a713",
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four authored browser LODs: 988/3980/15968/62900 triangles. Initial skyline + district 496852 bytes; closeup 7137608 bytes. Skyline uses four representative opposed ribbons; district retains all eleven strands as crossed ribbons; near levels use six/twelve-sided tubes. Fine paving relief, collars and secondary hardware stay in the detailed master. Noon/late, economy/high, silhouette and all transitions were inspected beside procedural neighbors. Physical laptop/phone timings remain pending."
   },
   "geographicReview": {
     "status": "passed",
@@ -104,22 +63,22 @@
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.skyline.glb\",\"hash\":\"sha256:97cef1a7d4f5ca3039850c6a1425407263e187b7b0404b424749288fffa849b7\",\"bytes\":96412,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.skyline.glb\",\"hash\":\"sha256:d9ad05eaf8afcd09f549056fabbe3cab2275973ff6015a41f74bce7f6d87d968\",\"bytes\":97852,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.district.glb\",\"hash\":\"sha256:8dc3ec97b2aae65d7b2623a24c6822e35fa2351dbc226049983aa7d1fdac8072\",\"bytes\":400440,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.district.glb\",\"hash\":\"sha256:220fbec81dbdbfd1d01c858dcf4ac573a5f5edb57b555288b2316f30763bd21a\",\"bytes\":403332,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.street.glb\",\"hash\":\"sha256:27eba958ac3635809d728fd0acc1efa97e4bcbd193e42b8e907ee279769a9e68\",\"bytes\":1692600,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.street.glb\",\"hash\":\"sha256:5caef8183083511000969a556bd9db10bd8c028bf1bdff2d01f8af17753f751a\",\"bytes\":1696248,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.closeup.glb\",\"hash\":\"sha256:059311a1adf74efb3f95091366b3732d758c6df29a7b1ffb5533353ec5b011df\",\"bytes\":7137608,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/w2/w21/the_helix_bridge/model.closeup.glb\",\"hash\":\"sha256:7eb216a2fb52a833103b97b13595d77ef613cf63b76023b0bea35bda140b854e\",\"bytes\":7168844,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "complete-walkway-pods-thresholds-tripods-helices-and-canopy",

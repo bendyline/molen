@@ -14,4 +14,4 @@ The five dome footprints and mapped heights control the roofs. Placement and dia
 
 The independent terrain gives approximate grade. Fine paving, smaller windows and temporary structures are generalized.
 
-Build: `node content/worldgen/source/places/tn/tnh/jamkaran_mosque/models/generate-jamkaran-mosque.mjs`. Add `--check` to verify exact regeneration. 31506 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnh/jamkaran_mosque/models/generate-jamkaran-mosque.mjs`. Add `--check` to verify exact regeneration. 31518 triangles; 6 materials; no embedded photographs.

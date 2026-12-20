@@ -3,6 +3,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, prism } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'stone_limestone', slot: 'wall', roughness: 0.84, metallic: 0 },
@@ -105,12 +106,12 @@ function library(out, level) {
     box(out, 'glass', [-4.9, 1.2, 15.7], [19, 4.7, 15.9], pane);
   }
 }
-export function buildMaster(out) {
+export const buildMaster = layered(function buildMaster(out) {
   library(out, 2);
-}
-export function buildDistrict(out) {
+});
+export const buildDistrict = layered(function buildDistrict(out) {
   library(out, 1);
-}
-export function buildSkyline(out) {
+});
+export const buildSkyline = layered(function buildSkyline(out) {
   library(out, 0);
-}
+});

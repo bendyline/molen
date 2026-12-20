@@ -8,6 +8,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box as boundsBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof', 'metal'];
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url))),
@@ -775,7 +779,15 @@ export function buildBellagioLevel(o, level = 'master') {
   vault(o, c);
   plant(o, c);
 }
-export const buildBellagioSkyline = (o) => buildBellagioLevel(o, 'skyline');
-export const buildBellagioDistrict = (o) => buildBellagioLevel(o, 'district');
-export const buildBellagioStreet = (o) => buildBellagioLevel(o, 'street');
-export const buildBellagioCloseup = (o) => buildBellagioLevel(o, 'closeup');
+export const buildBellagioSkyline = layered((o) => buildBellagioLevel(o, 'skyline'), {
+  over: LAYERS,
+});
+export const buildBellagioDistrict = layered((o) => buildBellagioLevel(o, 'district'), {
+  over: LAYERS,
+});
+export const buildBellagioStreet = layered((o) => buildBellagioLevel(o, 'street'), {
+  over: LAYERS,
+});
+export const buildBellagioCloseup = layered((o) => buildBellagioLevel(o, 'closeup'), {
+  over: LAYERS,
+});

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.national_museum_of_korea",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.national_museum_of_korea",
-    "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d"
+    "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c"
   },
-  "sourceHash": "sha256:88a1cb431b6c3f44ce44be8cbd5b92659c333415fbd76acf7dd99901f5b1db19",
-  "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:50d544ea4a3f31159aa954323c2e09acc57c7cede428d91d52394f9933e4988f",
+  "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3ef0157448797f0429a1aedd60b04201b8d61ddcd78f4f8f93ea3ec575d75a2b",
+      "hash": "sha256:329ed8733951aba88b5aa58db1d1e78251f503008c7b7f0887f020b598af5fb8",
       "bytes": 160060,
-      "gzipBytes": 40489,
+      "gzipBytes": 40511,
       "triangles": 1943,
       "cpuBytes": 150332,
       "gpuBytes": 150332,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:345fa3a437aa205b808fc9600c80ba4ba2f3b866b9b2a65a93dcb45259d0bc70",
+      "hash": "sha256:078270a011e8a01b7437b849ccf70ae5c9899dd20a55c3eb7ed996c7da4ce7d5",
       "bytes": 239652,
-      "gzipBytes": 59880,
+      "gzipBytes": 59895,
       "triangles": 2967,
       "cpuBytes": 229916,
       "gpuBytes": 229916,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+      "hash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
       "bytes": 272756,
-      "gzipBytes": 66971,
+      "gzipBytes": 66976,
       "triangles": 3395,
       "cpuBytes": 263012,
       "gpuBytes": 263012,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:de2dc146c7528174f12a85d26d93fb3c51b9031dc4d0ba15dc6021c9fbcbd9ff",
+      "hash": "sha256:21fe7cec23ed5a14b001070b66d28bdf7314243d730bacdc9f3a2a60d640fde7",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -144,16 +151,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:693d47fccaa75a01eab2a94d40c97e94cb8c8756b8dd13b3fd95e61bdf779147",
+      "hash": "sha256:bf882948929710974f0da76a219e32d83786267292482b69f207805a084a5c81",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -196,16 +203,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5f2e770a0691c39289a56214c8332169951fe17d38834c84328172d1876df62e",
+      "hash": "sha256:edbc2363d216f3d672373018d71e4c57d2729afc37137449663cd2f6d7e9ca45",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -248,16 +255,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:beb244385645fe1c694ce287890079216420673f2c535cfe7da5a964b950f1cd",
+      "hash": "sha256:8db3d278b5df52f66d35629016df7b441951daf1c4a92ff99b8f5e78796811a3",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -300,16 +307,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a5d94814a8f092454a68cda433ba3e6e2d3f4d7f872c9a08b7aa26e7a5b359f2",
+      "hash": "sha256:246a58913f69e4bc9e839b24d332d0a826a53e73c9f4419bbc74dd0cde886920",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:3ef0157448797f0429a1aedd60b04201b8d61ddcd78f4f8f93ea3ec575d75a2b",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:329ed8733951aba88b5aa58db1d1e78251f503008c7b7f0887f020b598af5fb8",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -352,16 +359,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9ca3354478053a9c4ae62312b6e81c49aa9837796843a726d61725f44db6747c",
+      "hash": "sha256:5f9c7d74f395eed0209e2b1c72079b9b66b92d70db34365be7b729f1742a0c66",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:3ef0157448797f0429a1aedd60b04201b8d61ddcd78f4f8f93ea3ec575d75a2b",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:329ed8733951aba88b5aa58db1d1e78251f503008c7b7f0887f020b598af5fb8",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -404,16 +411,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:82900483ec879c5f24b72fd2bb97431dc4c3e6b976fadf425e61b5fd63051a0f",
+      "hash": "sha256:54feb145f971fe77d6cd21c6242472e4436da3eb91866b6565a4082da7f14b1b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:3ef0157448797f0429a1aedd60b04201b8d61ddcd78f4f8f93ea3ec575d75a2b",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:329ed8733951aba88b5aa58db1d1e78251f503008c7b7f0887f020b598af5fb8",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -456,16 +463,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:372093b3333fe4aa21bb710a783004add48b53bfadfce2ce8b2abb5f838d03fe",
+      "hash": "sha256:96512133e85adbfe47e97480615695e94332930ebeae317c93f9ccee963bd2fe",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:3ef0157448797f0429a1aedd60b04201b8d61ddcd78f4f8f93ea3ec575d75a2b",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:329ed8733951aba88b5aa58db1d1e78251f503008c7b7f0887f020b598af5fb8",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -508,15 +515,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ec90705d5349dd05d4d1c83b6dca6d46e73b21e1d73df8c6abf457fed8fd12fa",
+      "hash": "sha256:e45305934db3650e8cb0918844ed2836b3fd45f622b943654e89607f42cf07b5",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
         "lodHash": "sha256:56c37e71c3d5dab0a39aa785efaa213bb3efef6bb573bedbcd486d637e0991fe",
         "level": "skyline",
         "distance": "skyline",
@@ -560,15 +567,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:07fade207ccf3dfe64c426a9c85b3880d620dedba9b959f16530bc0d617e7609",
+      "hash": "sha256:aa1a3de7d097217ca7ccc49547bc420b8bb7e11f9202da4dbadb88a7fb30d4f6",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
         "lodHash": "sha256:56c37e71c3d5dab0a39aa785efaa213bb3efef6bb573bedbcd486d637e0991fe",
         "level": "skyline",
         "distance": "skyline",
@@ -612,15 +619,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fb0ab3a6fa2e52f2d522764ababc7c7c84813a874e0fa5cab1bcf41419aab96b",
+      "hash": "sha256:855f79f0e625f0fce4b3a77d72dc100341cdf31e1e1645aa88439847d9f3480d",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
         "lodHash": "sha256:56c37e71c3d5dab0a39aa785efaa213bb3efef6bb573bedbcd486d637e0991fe",
         "level": "skyline",
         "distance": "skyline",
@@ -664,15 +671,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:68b751f83617425312258f5f4e07ceeba6599f8466d0e603c3823fa28dbfc357",
+      "hash": "sha256:aa869d07affbe72a7fcfc4926aa841690f41cd69953149b6d9e1a8160a349fdd",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
         "lodHash": "sha256:56c37e71c3d5dab0a39aa785efaa213bb3efef6bb573bedbcd486d637e0991fe",
         "level": "skyline",
         "distance": "skyline",
@@ -716,15 +723,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6f69f2eb109c6590b81018b92a58613838218455756923015e66bf793f88ccfa",
+      "hash": "sha256:0d837cf08bd6ce8aa6193894e5d18e51838b0768c431a1d69e8db177f8e79a61",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
         "lodHash": "sha256:56c37e71c3d5dab0a39aa785efaa213bb3efef6bb573bedbcd486d637e0991fe",
         "level": "skyline",
         "distance": "skyline",
@@ -768,16 +775,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roofed-open-plaza-and-visitor-steps.png",
-      "hash": "sha256:29220e81a811ac3854252e30ebe5c2111cad77afa98bb8639858c77283fbd5b2",
+      "hash": "sha256:1c31ffca04b8031e3df87926546fe281e063466beb652bb5363322ba0864b18d",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -820,16 +827,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/granite-museum-and-mirror-pond-approach.png",
-      "hash": "sha256:bf8ca8a97d9e5545701464f0b18767c5a15e76c8e3f9bb648a08aa7806347827",
+      "hash": "sha256:5b444da888d0b4a16b4b58e64c5ed8c373da54b1b3625f03b5b2037f884e532a",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -872,16 +879,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-wing-and-plaza-throat.png",
-      "hash": "sha256:4200c072dd6908dd7bedfb064ac5727b94c8c0f69b6d455e80b0c6d081ecc33c",
+      "hash": "sha256:572db85cf52f05fe1bc0c76fc4d9b562802c3de502779835fd88ece261d6778b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -924,15 +931,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-korea-skyline.png",
-      "hash": "sha256:076ed7f5df8d2ab0da7c5d3f520574db92481b7df6ccd0cd99959ec7f22fa92c",
+      "hash": "sha256:fe24ecda2a9187cd2f624a31ae73204b4a26fbb0324218463cfdbd756b240741",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
         "lodHash": "sha256:56c37e71c3d5dab0a39aa785efaa213bb3efef6bb573bedbcd486d637e0991fe",
         "level": "skyline",
         "distance": "street",
@@ -976,16 +983,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-korea-district.png",
-      "hash": "sha256:9eaacc5d603a525bf7a83fbc0de5967e8afe4e62d1a7decf49edad39b7e9aca6",
+      "hash": "sha256:3b74ac05368ed6e6c3885ea8cfb867014180b57fad2ef3b9deeea2db6d32ba48",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:3ef0157448797f0429a1aedd60b04201b8d61ddcd78f4f8f93ea3ec575d75a2b",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:329ed8733951aba88b5aa58db1d1e78251f503008c7b7f0887f020b598af5fb8",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1028,16 +1035,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-korea-street.png",
-      "hash": "sha256:37af04e38d20ad1e1d25c1216e232d516afbd7b851ec053bf89340e9d21b13cf",
+      "hash": "sha256:8572a4880e371ae6b4c444d6ad9d50d1eead0f4c6b2d475a0dac9b9fe402f095",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:345fa3a437aa205b808fc9600c80ba4ba2f3b866b9b2a65a93dcb45259d0bc70",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:078270a011e8a01b7437b849ccf70ae5c9899dd20a55c3eb7ed996c7da4ce7d5",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1080,16 +1087,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-korea-closeup.png",
-      "hash": "sha256:b079a94291bd449456cc4a48e39170022e507d9f02de20067fa64e7aa70dea42",
+      "hash": "sha256:aac7e8c6637fb0ade1595cddae8d0a5a11d8962f47afa82cea1de5b34dbc0de8",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1132,15 +1139,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:914b36354adbaff6b1831e546e7ee6fba0b90962126e69eb77d9818f5de0b3b1",
+      "hash": "sha256:2815cd09aeca8e8792a15719cfe97cb519452e172731e8f5a9bd93a1da0bc911",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
         "lodHash": "sha256:56c37e71c3d5dab0a39aa785efaa213bb3efef6bb573bedbcd486d637e0991fe",
         "level": "skyline",
         "distance": "block",
@@ -1184,16 +1191,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9ca3354478053a9c4ae62312b6e81c49aa9837796843a726d61725f44db6747c",
+      "hash": "sha256:5f9c7d74f395eed0209e2b1c72079b9b66b92d70db34365be7b729f1742a0c66",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:3ef0157448797f0429a1aedd60b04201b8d61ddcd78f4f8f93ea3ec575d75a2b",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:329ed8733951aba88b5aa58db1d1e78251f503008c7b7f0887f020b598af5fb8",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1236,16 +1243,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d128d4070a112be20c5cf2c5016f610f97e53008dc4330a7c3a8a71e2a7bcde5",
+      "hash": "sha256:3dbcdfd31d13d8f3b701cdda2ce9a3b35768b91fb0b4e644ca19398240cc469f",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:345fa3a437aa205b808fc9600c80ba4ba2f3b866b9b2a65a93dcb45259d0bc70",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:078270a011e8a01b7437b849ccf70ae5c9899dd20a55c3eb7ed996c7da4ce7d5",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1288,16 +1295,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:36cd0620ece80eadfd375651059b7c940ce02b33531339e1442b242948667b91",
+      "hash": "sha256:31fb6a22388f59d17192854e58bd6e103d54f0c22e22faada4d60b05163604ca",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_korea",
-        "runtimeHash": "sha256:b2190b53592f249fb469350f5cb2a05621db5c169b6ab618bf1605d312d4828d",
-        "lodHash": "sha256:ce2fa52edde087db4c2bf034c74416d512f7c70c4c5a92301e0e77deaf1580da",
+        "runtimeHash": "sha256:d332b0008033020fe543ffb376d46299106e87115eb3e1d4852a8af23632457c",
+        "lodHash": "sha256:9f79c9e11600402c39af1b11360ffd89ca7588b78278ccb9b899da993d4c07ac",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.citadel_of_tripoli",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-    "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4"
+    "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23"
   },
-  "sourceHash": "sha256:7e22a74e7193d57c93da65b6e6261b2fca5e98b24cf55af9223297ec0a6dafbe",
-  "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:d3bf6d1d9784007a721492460a96d165c33fb7db4ff5dee66115a204b8e12788",
+  "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
-      "bytes": 50252,
-      "gzipBytes": 15763,
-      "triangles": 574,
-      "cpuBytes": 45204,
-      "gpuBytes": 45204,
+      "hash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
+      "bytes": 82224,
+      "gzipBytes": 24007,
+      "triangles": 968,
+      "cpuBytes": 77164,
+      "gpuBytes": 77164,
       "errorMeters": 0.78,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2b5a3d667bd494b22881f1fb54c616a66cee98f24ec6750de71ae7c8c678cad4",
-      "bytes": 101332,
-      "gzipBytes": 34572,
-      "triangles": 1333,
-      "cpuBytes": 93932,
-      "gpuBytes": 93932,
+      "hash": "sha256:1a580c2292b6c88e90260f63ab2cfa2a590396d0d9bd86221e2738425b54b4c6",
+      "bytes": 161772,
+      "gzipBytes": 49620,
+      "triangles": 2106,
+      "cpuBytes": 154336,
+      "gpuBytes": 154336,
       "errorMeters": 0.32,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5d6cd9951d570d3facb92099341e64f336080cc6a895b7e34a6fbeb663710801",
-      "bytes": 414776,
-      "gzipBytes": 128200,
-      "triangles": 5442,
-      "cpuBytes": 407340,
-      "gpuBytes": 407340,
+      "hash": "sha256:e1551162743d6d3ff3c34a81f08af564f9595f6ed30f5f948a03cd0aa0332d2d",
+      "bytes": 645744,
+      "gzipBytes": 201646,
+      "triangles": 8402,
+      "cpuBytes": 638292,
+      "gpuBytes": 638292,
       "errorMeters": 0.12,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
-      "bytes": 457680,
-      "gzipBytes": 138511,
-      "triangles": 5992,
-      "cpuBytes": 450240,
-      "gpuBytes": 450240,
+      "hash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
+      "bytes": 708916,
+      "gzipBytes": 215828,
+      "triangles": 9210,
+      "cpuBytes": 701460,
+      "gpuBytes": 701460,
       "errorMeters": 0.032,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8f0d89be4c75e3b169b63ff2f381f4b6c6de7451b274b3039d25e8500f52ee75",
+      "hash": "sha256:234d6981ded426bd760fe1f5093e53593d35a74495c3224a5c5e15296cca0c51",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a7b5c3bb321bcb49d55d1b587432da35449f413e14f7cd963eb2ef7d035a3dc7",
+      "hash": "sha256:580cfb796d8eeee4023e26d1bbee12de88a314c0fbdfd029690c73ca288d29b3",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cc86f6eeac9e26c3762bdce156e870ae6f12f50a35e2c6aedb1f24b8391e8c26",
+      "hash": "sha256:2b9c8f377979e36c8e26be5cccce79b31d31f372dff2b8b4456939824e0ee8a7",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b8fba4f1da959e666c24b304e464baa8887d7ad4912de92a420fd9eeee7171c1",
+      "hash": "sha256:7f34e81a94ac53e7cf6976f8022d543d472ae222d0e64041c56ebf1d6697c3f6",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cc7b78042b864f96395ab107c27a570d89ca85c0e52000c04153a707420968d4",
+      "hash": "sha256:114d568134ab26176cbfa2689b9c5328390121af81a9b32fd822bfe888dcd905",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:2b5a3d667bd494b22881f1fb54c616a66cee98f24ec6750de71ae7c8c678cad4",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:1a580c2292b6c88e90260f63ab2cfa2a590396d0d9bd86221e2738425b54b4c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 65375,
+        "triangles": 66148,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e9ca7cbb0b0984a3c24b905d51595623f111faf6d429aab9123e9280d8c7054c",
+      "hash": "sha256:d1100ca6e91cf4c512ac7550ac4eda2265b3b10aecb79a03a955c769515689bc",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:2b5a3d667bd494b22881f1fb54c616a66cee98f24ec6750de71ae7c8c678cad4",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:1a580c2292b6c88e90260f63ab2cfa2a590396d0d9bd86221e2738425b54b4c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 65375,
+        "triangles": 66148,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7c5b6ab8879ea78d03d69cab08ab2a44f03b1ddcdba8d6302740e653c95a4835",
+      "hash": "sha256:6deb6144f487054a4a27f5cbe5f33bb036b193b8bb68bed2652edac12058e6b8",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:2b5a3d667bd494b22881f1fb54c616a66cee98f24ec6750de71ae7c8c678cad4",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:1a580c2292b6c88e90260f63ab2cfa2a590396d0d9bd86221e2738425b54b4c6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 65375,
+        "triangles": 66148,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cea38d558396c6846abc935149a026e87ad760b772b41ddb99d1464f2480834a",
+      "hash": "sha256:a65f494aee0931f8425c1f6232722f7badbc810fe75d9cfd9bff8b70ebfba12f",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:2b5a3d667bd494b22881f1fb54c616a66cee98f24ec6750de71ae7c8c678cad4",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:1a580c2292b6c88e90260f63ab2cfa2a590396d0d9bd86221e2738425b54b4c6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 65375,
+        "triangles": 66148,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f27e734c5d4a35d55f508a38f1a08f81f0f103ea3ee7add6cf67cb64950615ab",
+      "hash": "sha256:f5a61ca62fcd58ac0dcd99b42d289a104d8c82c6e9f24b3c84d946f17c5121a1",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 64616,
+        "triangles": 65010,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:fb2610e8b71d3ff89e5df3caa80fb44ab699c77a83e098958043acf84daa4939",
+      "hash": "sha256:fef8b1383210096610979559864a8e6232d0499b52eddf610c4dee850ee3e462",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 64616,
+        "triangles": 65010,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f37a499ab7ca1b89a4d317b18a99de4eda2af700b9fe4a178cd6f8dc261a0263",
+      "hash": "sha256:659f9a672167affedc22a9c4f60f28bfd7d860cc183cfb27c7cf6dc2da15da71",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 64616,
+        "triangles": 65010,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b94e2060982447a64794bd214c9a7969adbe38652caba5b57c0d98a2c59ea1c4",
+      "hash": "sha256:aa334b03200634a8831346d411769b5470e323ee2a362b18c9f11d7136df3229",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 64616,
+        "triangles": 65010,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2df69ce276ea6513b66f42a86a15ed25c49f78c6733720057ca175a402d3d8a7",
+      "hash": "sha256:7ceec705126962f5193e05f04f38c6825d102141640b5c5d2398fd191ed9d44b",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 58376,
+        "triangles": 58770,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-pointed-entrance-portals.png",
-      "hash": "sha256:c1e41fdafd3787f97dd7f7ec3ca9245533a22188e05c74839548cd94903367c1",
+      "hash": "sha256:01009a5d575efaa94758148412be55c3c4fac5462f19b4154abfd268d9b2af0e",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inner-gate-and-ashlar-arch.png",
-      "hash": "sha256:3617826ae3f2f15dfc5c139d6f6d1fd57817af987fcecae4de47f884237d4854",
+      "hash": "sha256:338f0ec0d421b4e8e18af00685a0b2d2d042a84349553ab2aef4f83c71c6dc56",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69974,
+        "triangles": 73168,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/river-curtain-and-bastions.png",
-      "hash": "sha256:700554390c9d811246c239929a5ef98ddc9c8a9aba5cd0b3d3b51390bb892698",
+      "hash": "sha256:b20efd6ecbef501fe5e29937b323a926eb4a39ea52b70c0fb8231f4c7ac14dc4",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/interior-terraces-and-museum.png",
-      "hash": "sha256:5124d1b6ce1bee466ed800764ba0ae61e48576edf2b43a63ee4f481124569e58",
+      "hash": "sha256:0e03be40fa31e7c1de284076bead848e4d731cbe2bfb3eb237f40a27f1e9b359",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/citadel-of-tripoli-skyline.png",
-      "hash": "sha256:1dd87d27ebb78b9687cd828595b251b58510346847d442ae75091072959f5911",
+      "hash": "sha256:570810897f817b1a4114ed7c576fcc7ad3f091d4fa8688840a6f554414b49594",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 64616,
+        "triangles": 65010,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/citadel-of-tripoli-district.png",
-      "hash": "sha256:4541b9c8b52d5ad2a2ba2ddeae57ae409b48c7e4a191b85d48efa142ab1564be",
+      "hash": "sha256:3178ae50a940f0e80e2d7b13aea6f0b2b25d43af36cf9c6517b6eb18d0d90bac",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:2b5a3d667bd494b22881f1fb54c616a66cee98f24ec6750de71ae7c8c678cad4",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:1a580c2292b6c88e90260f63ab2cfa2a590396d0d9bd86221e2738425b54b4c6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 65375,
+        "triangles": 66148,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/citadel-of-tripoli-street.png",
-      "hash": "sha256:e1b8d1c1ad14ffca3b0c202c9dd79c7c31cba57abd55eefb44ed1d2eb83a6987",
+      "hash": "sha256:f286a3d6821138bbdcd0e7459858b1036ee46a0aef39ad918cda074f662048f8",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:5d6cd9951d570d3facb92099341e64f336080cc6a895b7e34a6fbeb663710801",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:e1551162743d6d3ff3c34a81f08af564f9595f6ed30f5f948a03cd0aa0332d2d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69484,
+        "triangles": 72444,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/citadel-of-tripoli-closeup.png",
-      "hash": "sha256:7378afe8fdb7a8f0081b07ecb70f5b8a90c0fc06d953725cec0680ca1c70fc99",
+      "hash": "sha256:72bb09317d30e2bbaa29a2408b8494935ce2c000ffc67deb4cad18b0d8d6da1c",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fc38f916878d47fb5583aa8c2f5ccdfc32d276b6e0eb0a90a8f9c39247910a1b",
+      "hash": "sha256:bf4a677070ba08df8effb343e8ed72acbfab7cbc4eb946c11302b42a0195cbab",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:8850dfb5d8b5afd1cc161458d79530a4f334fbb9e0a20f200847162ab5196c7e",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:75870a327bbd6933f398dca321e540653409a63e1889e603c570a8bbf94c67d4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 64616,
+        "triangles": 65010,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e9ca7cbb0b0984a3c24b905d51595623f111faf6d429aab9123e9280d8c7054c",
+      "hash": "sha256:d1100ca6e91cf4c512ac7550ac4eda2265b3b10aecb79a03a955c769515689bc",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:2b5a3d667bd494b22881f1fb54c616a66cee98f24ec6750de71ae7c8c678cad4",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:1a580c2292b6c88e90260f63ab2cfa2a590396d0d9bd86221e2738425b54b4c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 65375,
+        "triangles": 66148,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:070872b0a3f6b1fd8b2f495a24f934318f318e5361d3773d8d8bcfa2862c05d8",
+      "hash": "sha256:425a1a71166b749572a4b12a4814eeca8c4ea593b0e977e6335661b7c6ee6eb9",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:5d6cd9951d570d3facb92099341e64f336080cc6a895b7e34a6fbeb663710801",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:e1551162743d6d3ff3c34a81f08af564f9595f6ed30f5f948a03cd0aa0332d2d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69484,
+        "triangles": 72444,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1364,22 +1371,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f5d24794fc03b28970808c268c525172ca7630a1c237d9ce8c5234d44c1eb010",
+      "hash": "sha256:1297278b03515e3803ef8d87b653c8546c884402a4cad557569fe81ead84c3c2",
       "state": {
         "assetId": "molen.worldgen.structure.citadel_of_tripoli",
-        "runtimeHash": "sha256:971b0e73e68ccff86e9590420d79e33f967339bce174a12b7b4beb3372159cb4",
-        "lodHash": "sha256:a5605b807ba386ab2c89cbf73d455805e5d01b40ddc8de60bf47ad573e1d9a09",
+        "runtimeHash": "sha256:46d9c7cadb99186281178b70fe79e9edd4b3898840148c5499800ae386fa7b23",
+        "lodHash": "sha256:54a6441e1067df9cd2a2db7a091a97aad3a38e6b18858404812d83fa4a092342",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70034,
+        "triangles": 73252,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli/terrain-review.terrain.json",
@@ -1417,7 +1424,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

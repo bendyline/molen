@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-    "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7"
+    "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983"
   },
-  "sourceHash": "sha256:e354a9e6aeb694950f022b2a5aa72517845130f346158ed18bbc240b0e2383df",
-  "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:4713ad2d20f59b20837eb86a4897dcb594d78085af299e6ef164afac44902bab",
+  "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+      "hash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
       "bytes": 82980,
-      "gzipBytes": 25052,
+      "gzipBytes": 25154,
       "triangles": 943,
       "cpuBytes": 81548,
       "gpuBytes": 81548,
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9e89e8d560e19045d095b935bfa977d6d2bef8f72eb6da701d697f8edd9722ed",
-      "bytes": 355460,
-      "gzipBytes": 93705,
-      "triangles": 3939,
-      "cpuBytes": 348212,
-      "gpuBytes": 348212,
+      "hash": "sha256:4fc9b84af8766fc2523899565a201fecc68c39b30a86931c733696fa2f8daa60",
+      "bytes": 356852,
+      "gzipBytes": 94052,
+      "triangles": 3955,
+      "cpuBytes": 349604,
+      "gpuBytes": 349604,
       "errorMeters": 5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4eb9bb4c210d62824377253b675f2079cf5232f0c0da864cbf29d7a7c1ecb832",
-      "bytes": 1191820,
-      "gzipBytes": 315919,
-      "triangles": 13868,
-      "cpuBytes": 1184520,
-      "gpuBytes": 1184520,
+      "hash": "sha256:6b8f6a0708c5081f28e6dc1556dab6f2f1ddbab744d1efefc4821040c4de78f9",
+      "bytes": 1197192,
+      "gzipBytes": 317051,
+      "triangles": 13947,
+      "cpuBytes": 1189892,
+      "gpuBytes": 1189892,
       "errorMeters": 2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
-      "bytes": 3359652,
-      "gzipBytes": 979126,
-      "triangles": 37285,
-      "cpuBytes": 3352292,
-      "gpuBytes": 3352292,
+      "hash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
+      "bytes": 3372236,
+      "gzipBytes": 981554,
+      "triangles": 37456,
+      "cpuBytes": 3364876,
+      "gpuBytes": 3364876,
       "errorMeters": 0.7,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0922eabca7e658fbcef0f2c1b8aa9c0df90131790c0d268b66737f7db78c204b",
+      "hash": "sha256:715c55394e523d8ed5572a07156b520bf5d6e90426e8874646062727c8a51ca7",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 173887,
+        "triangles": 174058,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:15a4d15b70c5e003916a92751fd1cfcd6d3c14f0fde8f4ee4c67825b979db3bc",
+      "hash": "sha256:02e20702b9312bce248a548f8effa9cd4ad7ca63056232ea6c5b08277c8c551b",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 173887,
+        "triangles": 174058,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:208dbd4ffb42619ddbba998404e19f05a4e6b012904331a193d4f131e2bd0421",
+      "hash": "sha256:398177a53f3ef8ea97f26bf2212f38d30534a3586a30e095ea490281f4147bd0",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 173887,
+        "triangles": 174058,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:96168b29f949d781430f601e202f030e17c4636a130c28a0edf8b9530453f414",
+      "hash": "sha256:0528a49af94fc4296cb3c6cc0c2ae49bd3cb0d50d6609da6856cff1369433285",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 173887,
+        "triangles": 174058,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1203b83424309f569713d9b2e59df63f22bd953e615475a21b3e86372f460a8c",
+      "hash": "sha256:4bcad30249088cce99a61f4f3540efb3e88199868049a831dee9ad970171bf29",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:9e89e8d560e19045d095b935bfa977d6d2bef8f72eb6da701d697f8edd9722ed",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:4fc9b84af8766fc2523899565a201fecc68c39b30a86931c733696fa2f8daa60",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140709,
+        "triangles": 140725,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a65c829d0f4a065e419d70175eabdf7d66e515cfe206b7e8632d43ce8f996c43",
+      "hash": "sha256:a03097c6d569b71d306c8619d735db2e4f080e55fc438c5e6df065f7c6697b05",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:9e89e8d560e19045d095b935bfa977d6d2bef8f72eb6da701d697f8edd9722ed",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:4fc9b84af8766fc2523899565a201fecc68c39b30a86931c733696fa2f8daa60",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140709,
+        "triangles": 140725,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:df6d4b9c951fb6521840c1e3f19768479cc57a59ea5dce3535a511a4e54d40dc",
+      "hash": "sha256:6d3374729170d00a5ff6c23c03b62eda0d44b0da5e346141112d23422acfa32c",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:9e89e8d560e19045d095b935bfa977d6d2bef8f72eb6da701d697f8edd9722ed",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:4fc9b84af8766fc2523899565a201fecc68c39b30a86931c733696fa2f8daa60",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140709,
+        "triangles": 140725,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e3f4cff33527c3dbe6951bc9c3fb1b53ef44d451c783e719fb62821332476083",
+      "hash": "sha256:57b293283e6cefff2c5713138267807dff402ae17f156a43538245d77c6a1c25",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:9e89e8d560e19045d095b935bfa977d6d2bef8f72eb6da701d697f8edd9722ed",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:4fc9b84af8766fc2523899565a201fecc68c39b30a86931c733696fa2f8daa60",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140709,
+        "triangles": 140725,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -443,17 +506,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ceeed0bbd0fe95f31bfa5930ab7f186c3cdb9f53fea7acfb3fff559c0bffe14d",
+      "hash": "sha256:b010848427e6d8cca188d56bbdd1fa243e8bdae988c456575b5f2c0abd5be37d",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -487,17 +558,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5a1c930dbdc21b045accda8e48add783d52f5649c4da16e7ede1a7e4e758e0f3",
+      "hash": "sha256:fd73f52c38beda2efdccbb9437834445cf0f350ba141649bc98f525d5df94ae8",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -531,17 +610,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:870b2a93c3e6d851beac5d46752a7062caae815eb56c04361092fcb0e1ad0eb2",
+      "hash": "sha256:3029fa09e60c3d7a388c793dd80c6bb8bc68424e23d58eab515722f436404f3d",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -575,17 +662,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1ad1071ab1a69db1fd4bfda4148ca845a812e435751858c0198c80cc1868ee5a",
+      "hash": "sha256:caa10f95c0b4d621137744c5c907c4ba35a8ad09d0269037ed8ea16e213296cc",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -619,17 +714,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:675b07339c45e2736f2d125ccb357a1e39b0aedc321bd945d669ed3c8a05b301",
+      "hash": "sha256:09d2eb734b3d8c80d1e27b4a189a61c6e9529642f873caac4c0444862f041bf3",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-resort-main-hotel-spa-low-wings.png",
-      "hash": "sha256:761b24d9030b2639119ee89223acc5c379e803704e7002f7d2ab113e1166d386",
+      "hash": "sha256:e372df0047b20a627604906be63f34508b379a84f998266a0468e0183c685088",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174055,
+        "triangles": 174226,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-convention-roofs-and-open-pool-court.png",
-      "hash": "sha256:fad0fdf92ea5b3c2a37ca623e95178c0f5c361246bd612f55af84dc588ac05df",
+      "hash": "sha256:e6b8a92643bc6f653b3771ed8d7b876d69847bdff3e2d1f447fbb39c7bd59117",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174055,
+        "triangles": 174226,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curving-lakefront-main-hotel-and-arched-gallery.png",
-      "hash": "sha256:3ff7d4833ddf39cbf881472844bc2c8aa9a1468aab31936ee7202fbf18671893",
+      "hash": "sha256:82ae45442937112d4f3cec3630dcab0546fe3a6e4422e29f08a93ed868c5899c",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174055,
+        "triangles": 174226,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-open-lantern-and-green-hip-roofs.png",
-      "hash": "sha256:f6f4f806a24b7ef9197e987f357187a810ca4e96cbfd86cc1adfc9e8bd3563bf",
+      "hash": "sha256:44605a5a4e2112c1bffcb02f6a25a4c33f138c9dbd44f6585243c04eb701a5c8",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 173887,
+        "triangles": 174058,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/separate-stepped-spa-tower.png",
-      "hash": "sha256:bbe600bcc62efe4dfb2b2f45e00696b46cea2020e3b6c83cf751cde6de11282d",
+      "hash": "sha256:cea2cbf9d1dc62268a3042b387215fbb0648dafd4eaa4bf212e9ac7ec4e6ac23",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 173861,
+        "triangles": 174032,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/green-barrel-roof-and-raised-clerestory.png",
-      "hash": "sha256:53b0ea56ac4233e89ec831d21afa89f061cd98a0455f05f23943a20d8a4cc6c9",
+      "hash": "sha256:10bad0a4c6c33291b114fc0ea0f04259ac3d16e450234cd6c7bcb23c336670cc",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174055,
+        "triangles": 174226,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-drive-through-coffers-and-hotel-vestibule.png",
-      "hash": "sha256:c896d3d0383a86406c430d910e6dcea1cd8bcc7db60fbc6ddbd33e104afb11e9",
+      "hash": "sha256:cb1f4ffd8b1c8b66fe3b56b574d409be2c0741603d3d80e52d376e973d3be1fd",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 174029,
+        "triangles": 174200,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lakefront-village-domes-and-low-arcades.png",
-      "hash": "sha256:db1a8b25b786f3bd5126325bcd02fb8ea82c6721ce8177476506cdc86bd99143",
+      "hash": "sha256:2015e1e706bd0a8160d9fe07d7006b3b9f9a7984ea608fae420e336747594134",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174055,
+        "triangles": 174226,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1015,17 +1182,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-resort-skyline.png",
-      "hash": "sha256:225c29b8102d4f3e004f9ec7cdc056356c2d905c77d221fc67f63224e64460ab",
+      "hash": "sha256:29a23dec3b8dcb5af61de9f775c121a6434a60f432c4c10d38838e64c56368de",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-resort-district.png",
-      "hash": "sha256:d52e38340fc573511e17a1d20883d6fcc13e3e0f0b77b6aa1b8f90e77a552bfd",
+      "hash": "sha256:84d62f607326de5178bcfab300c3532a25f790bfb481ba794bc63e731ef4b9ba",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:9e89e8d560e19045d095b935bfa977d6d2bef8f72eb6da701d697f8edd9722ed",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:4fc9b84af8766fc2523899565a201fecc68c39b30a86931c733696fa2f8daa60",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140709,
+        "triangles": 140725,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-resort-street.png",
-      "hash": "sha256:4b600c761136e87f3a4375ad38647ce89a102556880f38a1705564b76b2f0372",
+      "hash": "sha256:e947bee67c167c4b9dceefdb871b5f4df2d51f89807bd4b1feeee971fb224b18",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:4eb9bb4c210d62824377253b675f2079cf5232f0c0da864cbf29d7a7c1ecb832",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:6b8f6a0708c5081f28e6dc1556dab6f2f1ddbab744d1efefc4821040c4de78f9",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 150638,
+        "triangles": 150717,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1147,23 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-resort-closeup.png",
-      "hash": "sha256:761b24d9030b2639119ee89223acc5c379e803704e7002f7d2ab113e1166d386",
+      "hash": "sha256:e372df0047b20a627604906be63f34508b379a84f998266a0468e0183c685088",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174055,
+        "triangles": 174226,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1191,23 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-open-porte-cochere.png",
-      "hash": "sha256:e7f3bf0ea3968b265893ec60fd5bc6b67c41f4a409b6238c977f951ed6880c0b",
+      "hash": "sha256:726c1009b300ca87a658fb414bed98eee6567a49108828cc3b3c63f2d5f9dd19",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:4eb9bb4c210d62824377253b675f2079cf5232f0c0da864cbf29d7a7c1ecb832",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:6b8f6a0708c5081f28e6dc1556dab6f2f1ddbab744d1efefc4821040c4de78f9",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150614,
+        "triangles": 150693,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1235,23 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/closeup-central-lantern-and-gallery.png",
-      "hash": "sha256:f6f4f806a24b7ef9197e987f357187a810ca4e96cbfd86cc1adfc9e8bd3563bf",
+      "hash": "sha256:44605a5a4e2112c1bffcb02f6a25a4c33f138c9dbd44f6585243c04eb701a5c8",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 173887,
+        "triangles": 174058,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1279,17 +1494,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bb409c6bcb19e85ddcf8465a97e2d8b9940b93a1742b2b1688539995a27ed218",
+      "hash": "sha256:ccd50c817cd14145c78c48b9c1d8a4aca0546ef43c065e5900a2021844f1e85d",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:1e8a04823f8b171cd80d469b0f30457e3036724c734f6592b0a9951a31c8066f",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:dcacfd36c7f29ddaed021e3a03fad28d8dc6936a893660581c921ca09cce873d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1323,23 +1546,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a65c829d0f4a065e419d70175eabdf7d66e515cfe206b7e8632d43ce8f996c43",
+      "hash": "sha256:a03097c6d569b71d306c8619d735db2e4f080e55fc438c5e6df065f7c6697b05",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:9e89e8d560e19045d095b935bfa977d6d2bef8f72eb6da701d697f8edd9722ed",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:4fc9b84af8766fc2523899565a201fecc68c39b30a86931c733696fa2f8daa60",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140709,
+        "triangles": 140725,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1367,23 +1598,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1d7c7dd08588ee0ded776db977fd48edccc3d098916cd74a2cda99ffa047e820",
+      "hash": "sha256:8c4d29470e5816917d7cdb31f416708ea1df84d1ea749812a0408eda655fb12f",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:4eb9bb4c210d62824377253b675f2079cf5232f0c0da864cbf29d7a7c1ecb832",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:6b8f6a0708c5081f28e6dc1556dab6f2f1ddbab744d1efefc4821040c4de78f9",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 150638,
+        "triangles": 150717,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1411,23 +1650,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:337d36ae58d42f9e128ac4c25f6f663190d3358d901e15c0300e936e9ba1f8db",
+      "hash": "sha256:639bda3d433afaa1efa0e47f6a3d203c7645ccf549a20f233eeb0aa6e4396092",
       "state": {
         "assetId": "molen.worldgen.structure.bellagio_hotel_casino",
-        "runtimeHash": "sha256:e365641eced49bf8fef2ae01b312af3b0ba44ac099ae067e3a4bb3aeed54f7d7",
-        "lodHash": "sha256:dccf924fb816907c77b2ee6127d201d0d3958b719bc6323ff1678cb254e742a5",
+        "runtimeHash": "sha256:6f11d3e75c71d9150c2e6148c116059895fb5b0a81217ae3ed78067769db4983",
+        "lodHash": "sha256:b13060a23b942c92ef3064eaa97618400b29f4e25fe6e20da311ac690e673731",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174055,
+        "triangles": 174226,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain-review.terrain.json",
@@ -1455,8 +1702,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.0391,
+          75.7486,
+          -1.1914
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

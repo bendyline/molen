@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildMiramareRuntime, buildMiramareSkyline } from './miramare-castle-model.mjs';
 
 const grade = JSON.parse(
@@ -60,8 +61,8 @@ function reviewed(o, level) {
   );
   far ? buildMiramareSkyline(target) : buildMiramareRuntime(target, level);
 }
-export const buildMiramareReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildMiramareReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildMiramareReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildMiramareReviewedStreet = (o) => reviewed(o, 'street');
-export const buildMiramareReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildMiramareReviewedMaster = layered((o) => reviewed(o, 'closeup'));
+export const buildMiramareReviewedSkyline = layered((o) => reviewed(o, 'skyline'));
+export const buildMiramareReviewedDistrict = layered((o) => reviewed(o, 'district'));
+export const buildMiramareReviewedStreet = layered((o) => reviewed(o, 'street'));
+export const buildMiramareReviewedCloseup = layered((o) => reviewed(o, 'closeup'));

@@ -14,6 +14,10 @@ import {
   castleSurfaces,
 } from '../../../../../structure-catalog/mapped-castle-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['masonry', 'glass'];
 
 export const surfaces = castleSurfaces;
 const C = {
@@ -69,6 +73,16 @@ function tower(out, t, detail) {
   }
 }
 
+/** Whether a wall's middle lies on the chapel's outline: the chapel draws its own windows there. */
+const onChapel = ([x, , z]) =>
+  site.hall.ring.some(([ax, az], i, ring) => {
+    const [bx, bz] = ring[(i + 1) % ring.length];
+    const dx = bx - ax,
+      dz = bz - az;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+    return Math.hypot(ax + dx * t - x, az + dz * t - z) < 0.1;
+  });
+
 function courtRange(out, detail) {
   const outside = detail === 0 ? reduced(site.outline, 3) : site.outline;
   const court = detail === 0 ? reduced(site.court, 2) : site.court;
@@ -90,6 +104,7 @@ function courtRange(out, detail) {
       const count = Math.round(W.length / 6.3) || 1;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 0.5) * W.length) / count;
+        if (onChapel(W.P(mid, 0))) continue;
         opening(out, W, mid, top - 7.09, 1.31, 2.85, {
           d: 0.034,
           glassSlot: 'glass',
@@ -110,15 +125,32 @@ function courtRange(out, detail) {
     }
 }
 
+/** The chapel comes from the shared castle kit; here it is of the castle's own stone and slate. */
+const dressed = (out) =>
+  Object.fromEntries(
+    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
+      method,
+      (slot, ref, points, normal, uv, color) =>
+        out[method](
+          slot === 'masonry' ? 'ashlar' : slot,
+          ref,
+          points,
+          normal,
+          uv,
+          { ashlar: C.stone, masonry: C.stone, roof: C.slate }[slot] ?? color,
+        ),
+    ]),
+  );
+
 function build(output, detail) {
   const out = withFootprintCaps(output);
   courtRange(out, detail);
   for (const t of site.towers) tower(out, t, detail);
-  if (detail) buildMappedCastle(output, { ...site, volumes: [site.hall] }, detail);
+  if (detail) buildMappedCastle(dressed(output), { ...site, volumes: [site.hall] }, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered((out) => build(out, 0), { over: LAYERS });
+export const buildDistrict = layered((out) => build(out, 1), { over: LAYERS });
+export const buildStreet = layered((out) => build(out, 2), { over: LAYERS });
+export const buildCloseup = layered((out) => build(out, 3), { over: LAYERS });
 export const buildMaster = buildCloseup;

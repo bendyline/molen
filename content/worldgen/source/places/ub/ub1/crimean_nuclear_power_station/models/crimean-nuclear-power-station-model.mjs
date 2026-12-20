@@ -18,6 +18,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -290,10 +291,10 @@ function build(out, lod) {
   annex(out, lod);
   attachedHall(out, lod);
 }
-export const skyline = outward((out) => build(out, 0), { ground: ['earth'], grade: -9 });
-export const district = outward((out) => build(out, 1), { ground: ['earth'], grade: -9 });
-export const street = outward((out) => build(out, 2), { ground: ['earth'], grade: -9 });
-export const closeup = outward((out) => build(out, 3), { ground: ['earth'], grade: -9 });
+export const skyline = layered(outward((out) => build(out, 0), { ground: ['earth'], grade: -9 }));
+export const district = layered(outward((out) => build(out, 1), { ground: ['earth'], grade: -9 }));
+export const street = layered(outward((out) => build(out, 2), { ground: ['earth'], grade: -9 }));
+export const closeup = layered(outward((out) => build(out, 3), { ground: ['earth'], grade: -9 }));
 
 const recipe = 'crimean-nuclear-power-station-model.mjs';
 const camera = [177, 94, 165];

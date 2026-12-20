@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:2c6bf0b17106f3892f9d35ab6c92ee1cf4ce9e1bd6dffc676274f62b8fb62d8b",
   "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
-      "bytes": 61436,
-      "gzipBytes": 16846,
-      "triangles": 770,
-      "cpuBytes": 54120,
-      "gpuBytes": 54120,
+      "hash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
+      "bytes": 71716,
+      "gzipBytes": 19131,
+      "triangles": 910,
+      "cpuBytes": 64392,
+      "gpuBytes": 64392,
       "errorMeters": 1.6,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:366fca867ae0dd48947650251fde9b5e828d08a4cacf7756a19b424100eec9e8",
-      "bytes": 252688,
-      "gzipBytes": 66715,
-      "triangles": 3644,
-      "cpuBytes": 245316,
-      "gpuBytes": 245316,
+      "hash": "sha256:b47a0543c763eeb8e5f86d24b1a06783d3f08a2afeeddc86ee14e2a553b2ab16",
+      "bytes": 280756,
+      "gzipBytes": 73583,
+      "triangles": 4000,
+      "cpuBytes": 273372,
+      "gpuBytes": 273372,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c586574ecd19e8e5e185fa78eff4796fd78ab51a2a3852eb5cf1235ba64f4328",
-      "bytes": 1019056,
-      "gzipBytes": 258646,
-      "triangles": 14820,
-      "cpuBytes": 1011636,
-      "gpuBytes": 1011636,
+      "hash": "sha256:0ef7fdcb62effa76e9c38816804c7f4300ba8fa72e22bf704bf31e01022416e3",
+      "bytes": 1107036,
+      "gzipBytes": 296080,
+      "triangles": 16000,
+      "cpuBytes": 1099608,
+      "gpuBytes": 1099608,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
-      "bytes": 2752512,
-      "gzipBytes": 661137,
-      "triangles": 42520,
-      "cpuBytes": 2745060,
-      "gpuBytes": 2745060,
+      "hash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
+      "bytes": 2770080,
+      "gzipBytes": 667850,
+      "triangles": 42783,
+      "cpuBytes": 2762624,
+      "gpuBytes": 2762624,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:1e09231a2e6a9a14095da9f63dbcafb42bec4758c2a0462108605760ff90369d",
+      "hash": "sha256:18545f870577a0c1af5c6741abe47c630c811229ac80c0ce7ecc022bb0857f87",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1e6a1ea91dccda68bfc858a0de9774a86643f2fb145f4dfdb80bb8236bd1eb67",
+      "hash": "sha256:040f0fb2e70b9b9ae35f5e1db51e488181ec713678e4497b59cf0c29166dec8c",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:95d0eb1e7039528d695a82117580aa9cf41d2240c1fa1c3e6e66ed2ab5aaa9b7",
+      "hash": "sha256:6e084d61610961db4bbbc4da3f05531760573c42c8335406cb746ad5139a0aaf",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:57b00d8245e689ff2fe7f1b90f75cdc7467d7d7d42907296a1e85de3c6f1d5ed",
+      "hash": "sha256:cc884d5bc61053fdc4736e4f8cf5a954e8f506bf9f22b94a067bc6b55749ff80",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:17b1d6771b4b5d36abd69dcda7479a855e8b4205d2367ab62194ce65ea9ff391",
+      "hash": "sha256:3f8aad584db877a3d7e09d57fc1d601c03552e73f0d40611cc8772f6b7815e0d",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:366fca867ae0dd48947650251fde9b5e828d08a4cacf7756a19b424100eec9e8",
+        "lodHash": "sha256:b47a0543c763eeb8e5f86d24b1a06783d3f08a2afeeddc86ee14e2a553b2ab16",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42654,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:581638a19db40d5ebc2a9af55ab50fa0552e82af0905ca19e2c32907fbfb45b6",
+      "hash": "sha256:df48fe97993751c072d0ff343cff92ebab222537b152b5687a335796a741590f",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:366fca867ae0dd48947650251fde9b5e828d08a4cacf7756a19b424100eec9e8",
+        "lodHash": "sha256:b47a0543c763eeb8e5f86d24b1a06783d3f08a2afeeddc86ee14e2a553b2ab16",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42654,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:949c18df3f9835a218aa68b7cca5e454c4e1488adcafd7c69fa26b2b54edc49e",
+      "hash": "sha256:8709f89ad0858e9fb30718d971575021df8f1a0f812266069bac60f3f3cd5e86",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:366fca867ae0dd48947650251fde9b5e828d08a4cacf7756a19b424100eec9e8",
+        "lodHash": "sha256:b47a0543c763eeb8e5f86d24b1a06783d3f08a2afeeddc86ee14e2a553b2ab16",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42654,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:681067266499b868c679f4b85e6e5700217a2dfa15aba4a50977b54402841247",
+      "hash": "sha256:df576326b43378d22f8ca37f0a527d1f5b46cb7b3d33142eb5ac50dfe2b51455",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:366fca867ae0dd48947650251fde9b5e828d08a4cacf7756a19b424100eec9e8",
+        "lodHash": "sha256:b47a0543c763eeb8e5f86d24b1a06783d3f08a2afeeddc86ee14e2a553b2ab16",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42654,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0f3c7e2769ba4379f6e05d12047416199300a33e6f500e165fd00b71f8ae0c62",
+      "hash": "sha256:6065d1a6b60bc32a7273ad2ba6ede4981a9b06bb32fc65fa28e0e125d902f474",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
+        "lodHash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39780,
+        "triangles": 39920,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e50181c0108702c0d262a4e708eebdc6cb571c631b0df4e2f9d227d509ce96a5",
+      "hash": "sha256:e475cd89d4f10cba826a43439eec3059195ba60ce733c5ab55f965065260e736",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
+        "lodHash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39780,
+        "triangles": 39920,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5d5faa350650e57fb4a2732e749d451e6fa55a95a61ccfa1c2023befed464f37",
+      "hash": "sha256:b8e3a81b55fc54fccf887635404eb6426340c00c35b749ca869ed3dc354d7942",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
+        "lodHash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39780,
+        "triangles": 39920,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d8752f211c4ef30899bc3b21f304ba9ada689c60ed23eae2840bcf6d9be631c6",
+      "hash": "sha256:68ac5e68d031408b5a80adcf62fa8a965863fe91bce63a1132a128276eed7b68",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
+        "lodHash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39780,
+        "triangles": 39920,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:725ea01c8453b7bf5ec23acb03682b8bedca7077bd9b37e2f41338a396881a98",
+      "hash": "sha256:342b7f0a5add66eee720d3513513b2dc8f477908244f6186bcb59bdc734404a4",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
+        "lodHash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33540,
+        "triangles": 33680,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-first-large-stage-rear-and-complete-fan-auditorium.png",
-      "hash": "sha256:f46bd4382175110ccba317a3b5e2e6ffe493228f05b41454264a72857dd82b74",
+      "hash": "sha256:bfebcfbca9afa7662570573bf5587cd55e6d3e441348e4f90f39e625c278281d",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hidden-rear-service-range-and-auditorium-returns.png",
-      "hash": "sha256:3a4d720f6db73214500a55b1b634fb8edb970509b7790480dfc878a7a2af60e2",
+      "hash": "sha256:8383257025bf083e817ab015d89137222fb6f5ac1ab2089f8395506437cbd922",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/1937-proscenium-canopy-brackets-and-acoustic-backwall.png",
-      "hash": "sha256:d8f9afa10437eebf14ac55a222539d9b12ea52e78b8788a44d044aba7737a6d7",
+      "hash": "sha256:0b9d511c5166711879e521a1dfe47dd31ed137f1c941ddf69963b3a23c2fd384",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-24-terraces-benches-five-stair-aisles-and-retaining-walls.png",
-      "hash": "sha256:0c61090aa4d93c979dacfcdc7d1321596290f8daea5834a10e303a48b43566f5",
+      "hash": "sha256:01830f97f834b1081862db214402b164f32a2f87dce47f5488eeaef9d17edc1c",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inside-covered-stage-arched-doors-round-window-and-ceiling.png",
-      "hash": "sha256:856dceac3bc4e51fe390a1952d23cb15ea5176fca2b085ed75ac78f97c397280",
+      "hash": "sha256:022e449fd65b7be034c67438318960099d5728413675819f259e411cca712e7a",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-first-large-hall-skyline.png",
-      "hash": "sha256:c4e61d3a0dad70c3b07262caf8ccaccd5eaf5c40e19b3d1bb8d63d41b924d59a",
+      "hash": "sha256:7213bec9e656cb5485b3d7737164e52cd8613f7b5c2caba4b92ce1a217078690",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
+        "lodHash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39780,
+        "triangles": 39920,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-first-large-hall-district.png",
-      "hash": "sha256:be797a035eb443fd997ff9103d98464e6a39e6eedd2f51f79b7d12dabd93beb3",
+      "hash": "sha256:a49022de766b05099a87298fa49bf8885c58ce9f090ebbecf1a5cc64750cdfa7",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:366fca867ae0dd48947650251fde9b5e828d08a4cacf7756a19b424100eec9e8",
+        "lodHash": "sha256:b47a0543c763eeb8e5f86d24b1a06783d3f08a2afeeddc86ee14e2a553b2ab16",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42654,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-first-large-hall-street.png",
-      "hash": "sha256:4ee4194c0e533512966d9652366c2b52fd80a0cc823fd72062c974c03ffc107c",
+      "hash": "sha256:79a33c1906f4ca0e572fc7657cbd3128e450ea5d2df1369d1d4e3013939f6768",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:c586574ecd19e8e5e185fa78eff4796fd78ab51a2a3852eb5cf1235ba64f4328",
+        "lodHash": "sha256:0ef7fdcb62effa76e9c38816804c7f4300ba8fa72e22bf704bf31e01022416e3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53830,
+        "triangles": 55010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-first-large-hall-closeup.png",
-      "hash": "sha256:f46bd4382175110ccba317a3b5e2e6ffe493228f05b41454264a72857dd82b74",
+      "hash": "sha256:bfebcfbca9afa7662570573bf5587cd55e6d3e441348e4f90f39e625c278281d",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4860b3146a9f40f3d63f1fb8c149537dfe56f297201b84ea37a39525f00b6005",
+      "hash": "sha256:42dd5cd8e3372a73f4ef2d98e175be295aad0ff777dba248de3a925f93b60450",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:87a38843ec47f06c60a6ba52bace3e5bf89022d87c8498fda5c5156a8223d272",
+        "lodHash": "sha256:2f676f60dd1db51634b27cdb4ca7891a72605b36be28dbe0e0698a561b69570e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39780,
+        "triangles": 39920,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:581638a19db40d5ebc2a9af55ab50fa0552e82af0905ca19e2c32907fbfb45b6",
+      "hash": "sha256:df48fe97993751c072d0ff343cff92ebab222537b152b5687a335796a741590f",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:366fca867ae0dd48947650251fde9b5e828d08a4cacf7756a19b424100eec9e8",
+        "lodHash": "sha256:b47a0543c763eeb8e5f86d24b1a06783d3f08a2afeeddc86ee14e2a553b2ab16",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42654,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -1147,23 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:90094d9bde8f1552288a2c03bf1a29f16f0a7eaa993e9cb5fac65c55f5c6741b",
+      "hash": "sha256:d6efd305f8c9f2d64c0a582ec6953d4bd5f701539c015d444a8231cb1f1ded91",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:c586574ecd19e8e5e185fa78eff4796fd78ab51a2a3852eb5cf1235ba64f4328",
+        "lodHash": "sha256:0ef7fdcb62effa76e9c38816804c7f4300ba8fa72e22bf704bf31e01022416e3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53830,
+        "triangles": 55010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -1191,23 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:49a93ad4b8c015999a8782f4cffc34bab35625b1e0e9bbc742e79425276c37ef",
+      "hash": "sha256:1de736aaa5dd3c348a1f4c6fd081f2c8ba8ae1c75862b7b36e7d13a94509b264",
       "state": {
         "assetId": "molen.worldgen.structure.hibiya_open_air_concert_hall",
         "runtimeHash": "sha256:22b10f76a6715a722740685891387347405aab9286d3831b261240787d85492c",
-        "lodHash": "sha256:d43359ba54922dbcf1939c90fcbc7843c6bd1bb23a8c7777eedf8897bb8977d4",
+        "lodHash": "sha256:366678519a77cb7bb978039e978ca4eac70fb66019bf97c70c16b765ce58f52c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 81530,
+        "triangles": 81793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/hibiya_open_air_concert_hall/terrain-review.terrain.json",
@@ -1235,8 +1442,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          4.079,
+          1.9,
+          -1.9128
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

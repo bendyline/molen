@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-    "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb"
+    "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906"
   },
-  "sourceHash": "sha256:32d9dde2485090043bb3b3180eaf080f9cb1b8988f21a0b4ab0568e7e346a185",
-  "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:fe6bfa7b930a8b4acc5b7ad442a6cc46dde06cf5a93e6bfa2af1c74e2ca7c9c6",
+  "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
-      "bytes": 75228,
-      "gzipBytes": 18713,
-      "triangles": 914,
-      "cpuBytes": 70104,
-      "gpuBytes": 70104,
+      "hash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
+      "bytes": 82012,
+      "gzipBytes": 20491,
+      "triangles": 1000,
+      "cpuBytes": 76884,
+      "gpuBytes": 76884,
       "errorMeters": 0.56,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f5957b99806d74e568eed6514eb474d75a84c4f4af0dca730211a3d4b893f165",
-      "bytes": 300464,
-      "gzipBytes": 65034,
-      "triangles": 3748,
-      "cpuBytes": 294216,
-      "gpuBytes": 294216,
+      "hash": "sha256:e4d34d7059b31eaa898d31317617510f80b0dab975e0fcab8b479f6b569afa8d",
+      "bytes": 317108,
+      "gzipBytes": 69333,
+      "triangles": 3960,
+      "cpuBytes": 310860,
+      "gpuBytes": 310860,
       "errorMeters": 0.28,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f0d0ff1a54b8ea2f1b9aa7f6354bec0d021860c750e0081b9ca1ea5710e1ec7e",
-      "bytes": 1224500,
-      "gzipBytes": 280070,
-      "triangles": 15572,
-      "cpuBytes": 1218216,
-      "gpuBytes": 1218216,
+      "hash": "sha256:7d58de498a06910c8b95b69870c4242c969752791099690a67a18ca579eb1e56",
+      "bytes": 1244756,
+      "gzipBytes": 285789,
+      "triangles": 15834,
+      "cpuBytes": 1238472,
+      "gpuBytes": 1238472,
       "errorMeters": 0.09,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
-      "bytes": 1308740,
-      "gzipBytes": 300398,
-      "triangles": 16652,
-      "cpuBytes": 1302456,
-      "gpuBytes": 1302456,
+      "hash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
+      "bytes": 1329156,
+      "gzipBytes": 306004,
+      "triangles": 16916,
+      "cpuBytes": 1322868,
+      "gpuBytes": 1322868,
       "errorMeters": 0.038,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:340ac7aa1644828cc8a773920f1309405d937e2fbdf5a78e860744cf9b84292c",
+      "hash": "sha256:64093170d5e45c7acaba668a26ae8d3798163595ae6194f94c9d813fc674eea9",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:90df6f243baf78d359ec6973c933bfc3d309a4ffb1c8ad3283db930feaf52fec",
+      "hash": "sha256:811997dfcd8a7e67d3c196de13c66c8e3e19e153faa2c392dddffd97fad6c5bb",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f7f59aecf4a987412d5c7582e9ae015847c774bdf1083d8b8cebcd5430fe48fc",
+      "hash": "sha256:bf0e258b7315a2085742bcefe5dd3f991552bb0fde1c555f9d002d3b4961ee03",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:21596844b702160d73bee4bad7ef373b78ce3aa4a3107eca93126e0e0616fd82",
+      "hash": "sha256:68698db1c7c7df1dca6722e96f243966a5a9898216df5774da7bcc43b93c47b1",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8a4157e494224fee61a50089e016a77893b10d0ce3d12a68bc1ed5b795b2694d",
+      "hash": "sha256:a812dce263f4c204a8563d4eab31bb5bc3cd06fb97c1ba1f17663d3fdc9d1433",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f5957b99806d74e568eed6514eb474d75a84c4f4af0dca730211a3d4b893f165",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e4d34d7059b31eaa898d31317617510f80b0dab975e0fcab8b479f6b569afa8d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42758,
+        "triangles": 42970,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:27234ec0f2a529a86d269297ae353a7e38fb9192d1807ff4bbf8742ea2a5076e",
+      "hash": "sha256:3f0a12fb98535e0c3157ae1007a78bb738dbf896114773033de884f389254be6",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f5957b99806d74e568eed6514eb474d75a84c4f4af0dca730211a3d4b893f165",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e4d34d7059b31eaa898d31317617510f80b0dab975e0fcab8b479f6b569afa8d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42758,
+        "triangles": 42970,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a2591e902cd9b541603f9c720c684cde24dd0335ec8b5fe4a274fc935e3ba258",
+      "hash": "sha256:75e808c3c06ed5f3fa5df58432484de1d7433cafa9333103aa08a5c61510da7a",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f5957b99806d74e568eed6514eb474d75a84c4f4af0dca730211a3d4b893f165",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e4d34d7059b31eaa898d31317617510f80b0dab975e0fcab8b479f6b569afa8d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42758,
+        "triangles": 42970,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:642b91928149488cca194093df608b02c89dfb737aff0fbd51c202bf6ad7148b",
+      "hash": "sha256:87fa3d80f914b535c0766bf95e0f6f8875e8a10a38667a7598e6daac35d5dbb6",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f5957b99806d74e568eed6514eb474d75a84c4f4af0dca730211a3d4b893f165",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e4d34d7059b31eaa898d31317617510f80b0dab975e0fcab8b479f6b569afa8d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42758,
+        "triangles": 42970,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:806ca6f0c46d300dd985300dea62d96ead951027794f8e7a889293132a4d487c",
+      "hash": "sha256:364c52f010831993aafef7b3a941eb000e897d1151f4b0517c877b6d2fcb3c73",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39924,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0fb104975dcb5b8aeb8b2deb7b5cbfd915b4b7071bd1d7f61016bc62c3de5783",
+      "hash": "sha256:025e6674677538cacf24604b1e1f166b4340f962c185d0dd46841270ab488896",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39924,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7c4859f202880b18c19dcdec33272167b6c4dc9ebfb84666b780450e0b7f4891",
+      "hash": "sha256:f02a53b7e45787bb5ed2f0b52a3cf45be331144fcb4c9425fd27e65e04ad7a53",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39924,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ccdb3a2ad5f6456ad047ad586e2653f7fb20b0ea4c1dd063df762f871bf6eb5f",
+      "hash": "sha256:7691f7992b7ddd933abedf064676ab948f0a77fbf37d06253cd30975fe4800fd",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39924,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c793adc2c0fd4ada210535982557f38cd53a752a3c88e29ea12fe0a811b9e587",
+      "hash": "sha256:ad418da2a3def23e2b2a9f8886ef9fd876054f230df475f02e10d5dfee1c9544",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33684,
+        "triangles": 33770,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sanctum-and-gilded-crown.png",
-      "hash": "sha256:6b2483ee6ba3b4409a023d39ffb114714fb55874c434960fd2f5c9d0eb41986b",
+      "hash": "sha256:c325248ec051eca647871eddb21fa33c717761be8df5cb77c5ae26bcc1ca2c85",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/precinct-and-open-courtyard.png",
-      "hash": "sha256:0a2d6f01fd1dccc9739fabaf35b4401656a25662891abd1660b53aa9ce989771",
+      "hash": "sha256:695ef67df1537a5d2bf1158d9c29926f3e7734b431fc404152e65a4f25cf74e1",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-entrance-and-stone-courses.png",
-      "hash": "sha256:3ed235f887decf971ef37e3df666c55b60c2344718369421cbe619d1b3506241",
+      "hash": "sha256:369bb463364d7fddf8ace60542da027298f079e02674d1d87e141a093067cd2e",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-srikurmam-temple-skyline.png",
-      "hash": "sha256:b3d23f65cc8c601ea500b323a76f8036bf52ba1baf9c64375e0e75745e63126f",
+      "hash": "sha256:a5da5aabb3fa652e9b9da16e7b609759a7ae1138ae2dd84605fcbd533e6756c8",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39924,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-srikurmam-temple-district.png",
-      "hash": "sha256:80e08fcd723609615ea08a302a37b6c0cd865e597df3dd512bfde88102ed31f5",
+      "hash": "sha256:c2cf5ca2b93466911c8ac8eb2e74eac42e959b657529835538e3e24343b4be67",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f5957b99806d74e568eed6514eb474d75a84c4f4af0dca730211a3d4b893f165",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e4d34d7059b31eaa898d31317617510f80b0dab975e0fcab8b479f6b569afa8d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42758,
+        "triangles": 42970,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-srikurmam-temple-street.png",
-      "hash": "sha256:3fa383cee1950527e0fe91a0240ec4375d19420840604289a12b17c808df2443",
+      "hash": "sha256:4f247a9417679be38fe2d60681bc88d7feabc3981ce88ead04244b848aeb3060",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f0d0ff1a54b8ea2f1b9aa7f6354bec0d021860c750e0081b9ca1ea5710e1ec7e",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:7d58de498a06910c8b95b69870c4242c969752791099690a67a18ca579eb1e56",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54582,
+        "triangles": 54844,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-srikurmam-temple-closeup.png",
-      "hash": "sha256:1e7d39d60f00adf779834a57bf40b85e63697b616e7609c860f82dced86983cc",
+      "hash": "sha256:646e5043448cf6ae87259ddf58129dd713645c6265064b859f4e987daf3e264b",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2066c1af1efb69296ba276bd85c368997c47d98f7cd15674d3a01a2f19ed8267",
+      "hash": "sha256:7f98ac58be8a2b7b1030f2d596a8bf4370ac0a5c255f6e598a8289c0737802eb",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:5c66d66c06fbe5775e30dc9a20d52629bb113cece42b20ab2a83d341683e6a47",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:458d1c9f53acee947db916014181c1606ad5ffd41365231bbcfb7baede1eccf9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39924,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:27234ec0f2a529a86d269297ae353a7e38fb9192d1807ff4bbf8742ea2a5076e",
+      "hash": "sha256:3f0a12fb98535e0c3157ae1007a78bb738dbf896114773033de884f389254be6",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f5957b99806d74e568eed6514eb474d75a84c4f4af0dca730211a3d4b893f165",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e4d34d7059b31eaa898d31317617510f80b0dab975e0fcab8b479f6b569afa8d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42758,
+        "triangles": 42970,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d0aec1944370b6f886ef9ac226d10e61a6822a21bc5c4b522f48a7549a88735e",
+      "hash": "sha256:88be03c2ef9e48b3a8f1bcee29e20a8e9570556d24cfd0b5b8023d2dc6cd0471",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:f0d0ff1a54b8ea2f1b9aa7f6354bec0d021860c750e0081b9ca1ea5710e1ec7e",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:7d58de498a06910c8b95b69870c4242c969752791099690a67a18ca579eb1e56",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54582,
+        "triangles": 54844,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4f9bf0fbaad6a735f4f2ee8e072c4e163fb5ca2a4d17f0285f37f0c4a7be9fd2",
+      "hash": "sha256:9666e6d11ff8311791a1d8de088d7e49ae20edb011efe1cb3f997d65e00c2683",
       "state": {
         "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
-        "runtimeHash": "sha256:3f18eb43e2bed83aabb11ca327db8969bb9d236c3b83dd5bbf36c50134b898fb",
-        "lodHash": "sha256:9ae50a4f8ca5aec841915f447bccbf3849252503b67992479d91e3fc2fd52e93",
+        "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+        "lodHash": "sha256:e561b1045a2e3055fae2edce4fb949307b9f70fac9e9bd870d989d24699238ea",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55662,
+        "triangles": 55926,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/terrain-review.terrain.json",
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.9,
+        "reviewCenter": [
+          2.9327,
+          8.145,
+          1.7812
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

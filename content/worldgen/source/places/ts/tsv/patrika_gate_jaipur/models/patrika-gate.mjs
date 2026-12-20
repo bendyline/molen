@@ -1,5 +1,6 @@
 import { quad4, rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   pink: { slot: 'wall', graph: 'plaster_lime', roughness: 0.93 },
@@ -270,9 +271,9 @@ function build(out, tier) {
     chhatri(out, 0, z, 26.17, 1.8, top - 26.17, tier === 2 ? 16 : 8, tier === 2 ? 8 : 4);
 }
 
-export const buildMaster = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export function buildSkyline(out) {
+export const buildMaster = layered((out) => build(out, 2));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildSkyline = layered(function buildSkyline(out) {
   mass(out, 0);
   for (const z of [-11.64, 11.64]) {
     portal(out, 0, 4, 3.2, 12.35, 20.5, 23.95, z - 0.425, z + 0.425, 4, pale);
@@ -321,4 +322,4 @@ export function buildSkyline(out) {
       [0, z],
     );
   }
-}
+});

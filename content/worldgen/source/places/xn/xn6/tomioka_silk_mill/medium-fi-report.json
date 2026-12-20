@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tomioka_silk_mill",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-    "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612"
+    "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08"
   },
-  "sourceHash": "sha256:e47443384eb054d1910ae43c24eeae9d451034113d3fc75b4bd40711bbfc96d1",
-  "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:4e0b8d45ac62ba0045636427ceacbb0b839124dee94ba43163c76e6083eb1e1d",
+  "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:92b90dd6a360f29e5a836be14aa8930fde9763db3509589185289cf3b77cb677",
-      "bytes": 64024,
-      "gzipBytes": 17232,
-      "triangles": 696,
-      "cpuBytes": 56808,
-      "gpuBytes": 56808,
+      "hash": "sha256:ca62a243158f085f138c61f9a98ae0a6b365d249e0041fd78010cc06c19c6c8c",
+      "bytes": 65584,
+      "gzipBytes": 17622,
+      "triangles": 716,
+      "cpuBytes": 58368,
+      "gpuBytes": 58368,
       "errorMeters": 1.5,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ad4b68a3baf823f63c1903d519e936dd58fc0f4dc85819a422f81c1273567a00",
-      "bytes": 325388,
-      "gzipBytes": 79625,
-      "triangles": 3736,
-      "cpuBytes": 318120,
-      "gpuBytes": 318120,
+      "hash": "sha256:19eeca08611cb3ec17c2aecb5f8d727b233ca10b514d96898f177b6d56c9026a",
+      "bytes": 326948,
+      "gzipBytes": 80035,
+      "triangles": 3756,
+      "cpuBytes": 319680,
+      "gpuBytes": 319680,
       "errorMeters": 1.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6bb86f49bf18afd4b5e4e280555f8083937d27fea88998d3aca82a89d460619f",
-      "bytes": 703236,
-      "gzipBytes": 184812,
-      "triangles": 7956,
-      "cpuBytes": 695952,
-      "gpuBytes": 695952,
+      "hash": "sha256:b0c3986407b7dcfc07e4eeebfbb13d019f5f6eb6e9e2454f309633170db40a95",
+      "bytes": 705792,
+      "gzipBytes": 185505,
+      "triangles": 7986,
+      "cpuBytes": 698508,
+      "gpuBytes": 698508,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
-      "bytes": 1984000,
-      "gzipBytes": 411515,
-      "triangles": 21828,
-      "cpuBytes": 1976688,
-      "gpuBytes": 1976688,
+      "hash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
+      "bytes": 1986556,
+      "gzipBytes": 412082,
+      "triangles": 21858,
+      "cpuBytes": 1979244,
+      "gpuBytes": 1979244,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b2a83bbd4e56ab6a2b7042e1a20f16614cc0f50d5a5f2d8d8e2c44fb7a8eba12",
+      "hash": "sha256:6dc5433c2879e1e3a74d6000abcb5375709891df98d02a5fb9168795df07c07e",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -121,23 +129,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dd4933ebeac4666d798c0828f23ee48a2cbee4ae85a371961029d9935f6876db",
+      "hash": "sha256:c3d3a3a2c071975f572379bd55f68f43cb566dec7e74d942fa4d4840c9e965ce",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -161,23 +177,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b1aac4f0cafb48b919f5e8fc0f8cf86e4d14c22130cf5468962644248e9ccb67",
+      "hash": "sha256:4a5f1db9d294ba285a4f3029e7e6a535e11b0e2d326c38a1ad52ea8608cb1f8e",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -201,23 +225,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:56ecaa7ffa099931b8ea22ee8bea6beba6d22d9addc1fa5aa38fb11d3329698f",
+      "hash": "sha256:f77e1fec865cc49e9f85b732dca5a14b01b2b5a759d0a6d586f12e1c4e6c276b",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -241,23 +273,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d8d51fe2809422dc6c6a80070092a275b3f9850cb1399c83278c055f9a917962",
+      "hash": "sha256:c1a237f40c469dec3e45a6c7f60935615586100154f7810686a86244b2448cc8",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:ad4b68a3baf823f63c1903d519e936dd58fc0f4dc85819a422f81c1273567a00",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:19eeca08611cb3ec17c2aecb5f8d727b233ca10b514d96898f177b6d56c9026a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 9978,
+        "triangles": 9998,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -281,23 +321,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:39ab9bf7adb37dd7070d30e1714a772bfadb0bf967a03ec80bf30ce7e5cf82bb",
+      "hash": "sha256:1f74dd17a044919e2d345b9f4bc66da8f29631ccf79e597e06eaaadfb405a2e5",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:ad4b68a3baf823f63c1903d519e936dd58fc0f4dc85819a422f81c1273567a00",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:19eeca08611cb3ec17c2aecb5f8d727b233ca10b514d96898f177b6d56c9026a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9978,
+        "triangles": 9998,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -321,23 +369,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:050e06178a8e7eff70d7f71b4f863066dae3e14a40102710f6b532cb055eee99",
+      "hash": "sha256:b6b69ce230185c0bf6ad7b4521f55c5e742e3b530b60a238930027733976f56a",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:ad4b68a3baf823f63c1903d519e936dd58fc0f4dc85819a422f81c1273567a00",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:19eeca08611cb3ec17c2aecb5f8d727b233ca10b514d96898f177b6d56c9026a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 9978,
+        "triangles": 9998,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -361,23 +417,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:842da2470a90cb451db062ce41d2a7e1276976b3bbeebcdaadd2ad5a33eee801",
+      "hash": "sha256:8d613e51ab5db41c6b453498b172e9669e04e979ad8d874ef46a24894bcaeb9e",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:ad4b68a3baf823f63c1903d519e936dd58fc0f4dc85819a422f81c1273567a00",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:19eeca08611cb3ec17c2aecb5f8d727b233ca10b514d96898f177b6d56c9026a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9978,
+        "triangles": 9998,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -401,23 +465,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fabe6a8693054475a7a528f8a5b08c7c2ee2a4113c518294197a377a8ece92cd",
+      "hash": "sha256:0295f1c72e991a5a664d1cc6d96eba81a52405864aeb8f39cc912ebb079fc796",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:92b90dd6a360f29e5a836be14aa8930fde9763db3509589185289cf3b77cb677",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:ca62a243158f085f138c61f9a98ae0a6b365d249e0041fd78010cc06c19c6c8c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 6938,
+        "triangles": 6958,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -441,23 +513,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1aae171578f78655f77407baf0cd4a7e662d4f6397fd1ce18e61dadf74f33ee3",
+      "hash": "sha256:ef3ab3e0c4b244c10b6b969c2559b8904bfdfac285944bc66b61b1450cf54548",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:92b90dd6a360f29e5a836be14aa8930fde9763db3509589185289cf3b77cb677",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:ca62a243158f085f138c61f9a98ae0a6b365d249e0041fd78010cc06c19c6c8c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 6938,
+        "triangles": 6958,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -481,23 +561,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9c4f74b19b1bb534d9247414ee5e02911fc3ab234e602b38d52084b404e05ba0",
+      "hash": "sha256:ece7d2da87f5ffac0f2ff3543a1d055054d4b35ec4cba209bc278b161e0c0aa1",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:92b90dd6a360f29e5a836be14aa8930fde9763db3509589185289cf3b77cb677",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:ca62a243158f085f138c61f9a98ae0a6b365d249e0041fd78010cc06c19c6c8c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 6938,
+        "triangles": 6958,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -521,23 +609,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9cb190e8520dac9e19485130c2761ae11e7a0f41ecfd5ac976bd7503d03f1bc4",
+      "hash": "sha256:b66b1646985e81e655174066ea44f4661897ec7d9690b33f06b66105c130fce8",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:92b90dd6a360f29e5a836be14aa8930fde9763db3509589185289cf3b77cb677",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:ca62a243158f085f138c61f9a98ae0a6b365d249e0041fd78010cc06c19c6c8c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 6938,
+        "triangles": 6958,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -561,23 +657,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6331f90720479c96f372b86b02352dd12145e25920a7af715b98559136904b5f",
+      "hash": "sha256:b37a366ab275eb3c55ec2061619f687e2b4f54f2f94dd4d82c4704bf0330ae4b",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:92b90dd6a360f29e5a836be14aa8930fde9763db3509589185289cf3b77cb677",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:ca62a243158f085f138c61f9a98ae0a6b365d249e0041fd78010cc06c19c6c8c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 698,
+        "triangles": 718,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -601,23 +705,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-reeling-hall-long-glazed-elevation-monitor-and-native-envelope.png",
-      "hash": "sha256:fcc18422c4a7bd1ced36500ffc0f9f05868aac515a13cfd22b281014b4460583",
+      "hash": "sha256:aaecfe9fbc01ddafac0d527e043596d4088e0fce3dae26ec9176a9c24734e09b",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -641,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposite-long-elevation-and-roof-monitor.png",
-      "hash": "sha256:3415ab9766bc7ce54ec26212b2eb13dc0342234d97b746330a74e6683aa41b87",
+      "hash": "sha256:4f4e84e27a7279f167183daaffed31e08f2303efdc012d9e252ea1123bedf9c7",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -681,23 +801,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/end-gable-and-intrinsic-low-enclosure.png",
-      "hash": "sha256:f6dde2b525f10463c2168fb244d42f9d2911bf637a0fb3ed596ac8f501b1f8c9",
+      "hash": "sha256:3cfb65dd4eb0fa57bc1c765a666558f0315dd8aab0d2927f72ed11a6d2bb999b",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -721,23 +849,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/physical-window-recesses-gray-timber-brick-stone-and-gutters.png",
-      "hash": "sha256:c342062c1ae2eea4d432d62e375b757cafd9873e7dc398865513337a45e484f4",
+      "hash": "sha256:17037e0ed7af4e11e0453b76a9793b841fcfbc3fede54091a1b621aabbb6dc29",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -761,23 +897,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-roof-outline-monitor-and-end-closures.png",
-      "hash": "sha256:f0d954905fe48fad8db704fd6d700d286016927342ec1bb399bda5652c1585a5",
+      "hash": "sha256:a2838d53339ec361ce82565e41e436caa0a2f6de4ac3bc83992dcf3984332a79",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -801,23 +945,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2d499918ebe0fb154e8b0f83a6a84cb12956b8e4a07a59b61f0777488b397519",
+      "hash": "sha256:d8345e7828a8c726747c2c6f107184dc35b50993140129eb7ec8175be678d540",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:92b90dd6a360f29e5a836be14aa8930fde9763db3509589185289cf3b77cb677",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:ca62a243158f085f138c61f9a98ae0a6b365d249e0041fd78010cc06c19c6c8c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 6938,
+        "triangles": 6958,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -841,23 +993,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:39ab9bf7adb37dd7070d30e1714a772bfadb0bf967a03ec80bf30ce7e5cf82bb",
+      "hash": "sha256:1f74dd17a044919e2d345b9f4bc66da8f29631ccf79e597e06eaaadfb405a2e5",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:ad4b68a3baf823f63c1903d519e936dd58fc0f4dc85819a422f81c1273567a00",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:19eeca08611cb3ec17c2aecb5f8d727b233ca10b514d96898f177b6d56c9026a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9978,
+        "triangles": 9998,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -881,23 +1041,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ea857b3e4d172756e096d99e9e8569c4ba66f0661e9c2813ba14bb6695413fb2",
+      "hash": "sha256:d2925e2e0460e191b379ff5213104ceb08b2d09712c7e54780b6145eef074310",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:6bb86f49bf18afd4b5e4e280555f8083937d27fea88998d3aca82a89d460619f",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:b0c3986407b7dcfc07e4eeebfbb13d019f5f6eb6e9e2454f309633170db40a95",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 14198,
+        "triangles": 14228,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -921,23 +1089,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:26c28e2279bed67bd486a4a46bbdef839e64dc36eb3b7d08b3da0b4767e9f390",
+      "hash": "sha256:1a53781b4b36a0348ec48644550c1eb4fde495593e2e6ae5610f4454f0d50930",
       "state": {
         "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-        "runtimeHash": "sha256:956f735943e7811dbd47157dfb3ccf09072ba8ec0d066159472168cd46e63612",
-        "lodHash": "sha256:77108070c8bd66c170e49f03ae8cd747fab4f37a48a20e31119e1fd7ae0fd1d2",
+        "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+        "lodHash": "sha256:0a601e6de82ffe3e2c46d46ecb895459c2ef18b532a7511bc54da91db8312051",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28070,
+        "triangles": 28100,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -961,6 +1137,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

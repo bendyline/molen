@@ -28,4 +28,4 @@ Paleadobe/plaster/timberroof/tile colors interpreted from monochromeoriginal. Ot
 
 Registration±25m/bearing±12degrees and exacthistoricgrade estimated. Modernrelief roughly−5.3..9.94mrelative acrossoriginalfield mayconcealfoundations. Do notalteroriginalfield/floors/mainsections afterrender.
 
-Build: `node content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 64918 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 64968 triangles; 6 materials; no embedded photographs.

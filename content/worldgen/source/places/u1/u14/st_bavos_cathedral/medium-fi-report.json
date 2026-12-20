@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.st_bavos_cathedral",
-  "sourceHash": "sha256:b800e2fe7ff3fa590938661015315261ff7443b354f317c0fa437080349f9664",
-  "runtimeHash": "sha256:3a263014dc73e60ff17d4fb51a160db4d4ce25568d4b0dbb2cb55d5d50659ec5",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+    "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e"
+  },
+  "sourceHash": "sha256:aad52262bf55f7545ab1484ed15604f3bab5480238c33d2e88664f221da03301",
+  "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:30dc90daa812248906153d326ad2c5ccf7a1c6b395ba3eab341373526ba90407",
-      "bytes": 77200,
-      "gzipBytes": 17132,
-      "triangles": 754,
-      "cpuBytes": 75768,
-      "gpuBytes": 75768,
+      "hash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
+      "bytes": 99304,
+      "gzipBytes": 22202,
+      "triangles": 1000,
+      "cpuBytes": 97872,
+      "gpuBytes": 97872,
       "errorMeters": 1.4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:23558a4d76a8fc59e3b3db0399f5ed3fbf8a368dd96a51689604eeffa950a153",
-      "bytes": 235824,
-      "gzipBytes": 70508,
-      "triangles": 2894,
-      "cpuBytes": 228580,
-      "gpuBytes": 228580,
+      "hash": "sha256:99af05fb90d23ca27ae3eebf759f86d6a6d23cce1238aa9a44ef7ec26713aedb",
+      "bytes": 314380,
+      "gzipBytes": 89668,
+      "triangles": 3768,
+      "cpuBytes": 307120,
+      "gpuBytes": 307120,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6338825c65c8feb3eb0d417efe76c584c3af7852ed48a0cbb7a9b1f72a024e97",
-      "bytes": 801452,
-      "gzipBytes": 242451,
-      "triangles": 9473,
-      "cpuBytes": 794196,
-      "gpuBytes": 794196,
+      "hash": "sha256:34c76383b9667e51bd046c081cbe12d5347a7bad6a6d25eb27134d10d18c63b3",
+      "bytes": 1123996,
+      "gzipBytes": 344785,
+      "triangles": 13088,
+      "cpuBytes": 1116700,
+      "gpuBytes": 1116700,
       "errorMeters": 0.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ea224fe0b45e264ba78e7096c14a86e96e4f0b00826f132090ef2e62eb71fd57",
-      "bytes": 922564,
-      "gzipBytes": 278182,
-      "triangles": 10793,
-      "cpuBytes": 915300,
-      "gpuBytes": 915300,
+      "hash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
+      "bytes": 1246468,
+      "gzipBytes": 380247,
+      "triangles": 14420,
+      "cpuBytes": 1239168,
+      "gpuBytes": 1239168,
       "errorMeters": 0.06,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ddf61b05874eee1a4d1b30968e46bc465aaa58be814c871984f448a4b5efd0df",
+      "hash": "sha256:1911fda2ec656bae131e751231e3cddb89a005f1ba94bcc7352e73111bc8eb50",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5cc79bc7af7edc40d18874d4730679669bf48b5acc841bc1077c44e5be4ea8a9",
+      "hash": "sha256:369f58e23bbe52b0c7a36c192ef1a6b871d645b001e1052edc986c67b8803cae",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a9e808733c09920249770879b1298fd32e79c876186ed9d91067faf86ebfed89",
+      "hash": "sha256:7bd8390d582e5914fb90c46b5321fc1d5eab6a6d4d5db76296bfec11b68b3529",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3407bd1307bb3373fecac8b9a456c3e2c5d065f303d477b9bcd8416c93492a15",
+      "hash": "sha256:64df2645f880c605274e96cef8e27aa1a013c986b392bc2d90294f0411b39882",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2cb630b9b2dbfb4107b617677d02af68c1711afc4856123d8036512be4afbdee",
+      "hash": "sha256:7497e23e2b0cdf3aaab64c6f0a28dcf48bbd005767933f5d0a5cebd99ab860c4",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:99af05fb90d23ca27ae3eebf759f86d6a6d23cce1238aa9a44ef7ec26713aedb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 27964,
+        "triangles": 28838,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b1f346bf4c87c61346e36835dae6877b41e40da296acf6132e49e348f4e2eb3c",
+      "hash": "sha256:c667a44489fcca07553dabe98961a050e57c55e9be79d31299ac209dc11b5398",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:99af05fb90d23ca27ae3eebf759f86d6a6d23cce1238aa9a44ef7ec26713aedb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27964,
+        "triangles": 28838,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e1a03a2206c235c02293bc91b9cff5920bf5bf5013da3720c6ae3601e0a4c29c",
+      "hash": "sha256:d5f75108512b15e7dc8c74b83f6098f618ad60f15afcc21f1a6ba66e0dce2856",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:99af05fb90d23ca27ae3eebf759f86d6a6d23cce1238aa9a44ef7ec26713aedb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 27964,
+        "triangles": 28838,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5fd43b3dbfc0f0a00faef1eec93a3ef65118ad4e202b9545b4ed3dfae48c199e",
+      "hash": "sha256:901ec2b06f51bc4565df06f16f90c685ad67d618bd734005d673c2f51e895909",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:99af05fb90d23ca27ae3eebf759f86d6a6d23cce1238aa9a44ef7ec26713aedb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27964,
+        "triangles": 28838,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -404,20 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f1d43e350181441c59b27e80add10fe8337e019190b723cc8d95680739c09067",
+      "hash": "sha256:bf8856bbea22e305e16920e35a172d2fb7a9ff23466f0d5412420832a5474f67",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25824,
+        "triangles": 26070,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -444,20 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5e207a7254381bb1922c416fb823737e7196876ee7b95c534c2baaf1d58cdafa",
+      "hash": "sha256:e6d9a5375151f882963a253faedef3fa115c885fda1f577948292c9162af60e9",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25824,
+        "triangles": 26070,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -484,20 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b9e9f4a7d4eeacbb20e60546d5b5b765bdf52554dd2ef38b807de9a1ced225c4",
+      "hash": "sha256:a2f002e423d45f808d2aeff4e95a2cefd4d8e0547dc9de6a71a9ab70a2b04563",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25824,
+        "triangles": 26070,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -524,20 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0501e601b1d2f4877f7f99d93a1ccba96856fb96dda10baf5041d7fcb4dd2d48",
+      "hash": "sha256:504b430e1543bb23cf8655e41f66cbd4f2f8d08aa76bc6a8eb6133fa21fa53a3",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25824,
+        "triangles": 26070,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -564,20 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ea0fac03a5139ec6b1b259966a5f2a4d3c5130ef635e23b3f59cad31a6413da1",
+      "hash": "sha256:81984b39e675dfd94b2715fb74a8a851d6b5f4512a6cb8dea9cbd613014c1a5d",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21556,
+        "triangles": 21802,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-vaulted-portal-and-lancet-tiers.png",
-      "hash": "sha256:9ccef10f8595a633ec196becdc81a09255af3c8c98c22bead72fec2ced00e2ac",
+      "hash": "sha256:70ed211f683d3e89774267a34c99006da46e4578d4c5c54883f7a6d825cb5d93",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-four-pinnacles-and-central-crown.png",
-      "hash": "sha256:088bd44cdffe0697c4839e9adf37e6aabbf8e5e144d2770427553681b94896aa",
+      "hash": "sha256:5fdd6a0bae420da2b23d51bf95b8ccd538d8446e341532435d0176e6943ad56d",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 35860,
+        "triangles": 39484,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-nave-and-pointed-glazing.png",
-      "hash": "sha256:3c4694e5bca1452bded99c4215510323df67fa80d6431f7f73f787ae25fa1d0c",
+      "hash": "sha256:b4999d895d0c31f926604422e7ad053a69d912af681a8f11d1d72f87932c1931",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-transept-and-46m-turrets.png",
-      "hash": "sha256:66a3807d47d14b1047c52f920165c952cc88c5d19b2dc68c3237faf4a0101d88",
+      "hash": "sha256:39ff9c3dea413fd41c1873bb595f68764ffdfea23abd93a2e370a72515ff1d0f",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/round-choir-and-low-chapel-ring.png",
-      "hash": "sha256:85d30e2b46adc7b2d6faa7273c197bbae0753e26326b6bbe067ef62ab25a276c",
+      "hash": "sha256:056456a1195dfabc56ee77ee6f8d7d4fee7ef56c2883c3a4360560a86ffac68b",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-signed-plan.png",
-      "hash": "sha256:928358861e088ba47e40d94832f2902c981a3656b94740577502199699a44d9b",
+      "hash": "sha256:047d468c9f584ac37c6470880afc27ab8a5995e32a9730e3b83a06fba83e34db",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -844,20 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-bavo-skyline.png",
-      "hash": "sha256:8c66ee8d13d1715d639c0b54e07d87ecad6759e49b3a790e5b2fe768118a724c",
+      "hash": "sha256:ea78a05147761d2daa80e3ba191d8215ea6eb8b9ac340f8863739633def60abe",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25824,
+        "triangles": 26070,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-bavo-district.png",
-      "hash": "sha256:1771b1a4976b260f2c0d66e6ab3e34ca710ae01a9fe811ab7d5c80af1272ebc7",
+      "hash": "sha256:587804c28cced0f55b0cbcd3c0bb360e08e45e1b8c159dce5a910d3256cfffab",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:99af05fb90d23ca27ae3eebf759f86d6a6d23cce1238aa9a44ef7ec26713aedb",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27964,
+        "triangles": 28838,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-bavo-street.png",
-      "hash": "sha256:a595e28155a5b03fcff670f10a7acb844702b6650b25f37993f5ae6c50e63251",
+      "hash": "sha256:a20802129cc2cf59e892bd92795680713ae030ffcba8cf4fb3f91099cc522437",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:34c76383b9667e51bd046c081cbe12d5347a7bad6a6d25eb27134d10d18c63b3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 34543,
+        "triangles": 38158,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-st-bavo-closeup.png",
-      "hash": "sha256:21d7be2e363a84275243c7feab7d55ad2768d86e0500248393a14b10833405a2",
+      "hash": "sha256:b0dbe0658fcc94981b05a20ae52a96c02b63091e7d4c926616da0319f1aaa0c8",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -1004,20 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bfe638d2be9f6c3ec470dad4fb19d6009df6c3f8248762c8cb2dfbb981409ee8",
+      "hash": "sha256:6a69dc4dde28d803cb8cef397e3f3a52d97e5e1179b0817a5196693aa01aab1e",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:eae31cf0bd1f97e855da959635d6deefe9cbb4fd7b2c092eb847202c15af6192",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25824,
+        "triangles": 26070,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b1f346bf4c87c61346e36835dae6877b41e40da296acf6132e49e348f4e2eb3c",
+      "hash": "sha256:c667a44489fcca07553dabe98961a050e57c55e9be79d31299ac209dc11b5398",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:99af05fb90d23ca27ae3eebf759f86d6a6d23cce1238aa9a44ef7ec26713aedb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27964,
+        "triangles": 28838,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -1084,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e2db36aa1c48e844e09f0157118970688f65155a5f5852581ebed8f8732038df",
+      "hash": "sha256:d866221cefd8d29056223ff4d1c83a3e3cbba4bbf9a4ddd946eed515bbd0d3a2",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:34c76383b9667e51bd046c081cbe12d5347a7bad6a6d25eb27134d10d18c63b3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 34543,
+        "triangles": 38158,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -1124,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:67120cf6426f35b6395f17fd8ddbdf8f533e2b1b0fc58f081b2c3c5825bd2296",
+      "hash": "sha256:437c7fbbe71eee2fda812354e312fc1b91c1609cbb8316e489e3e25d266ed868",
       "state": {
+        "assetId": "molen.worldgen.structure.st_bavos_cathedral",
+        "runtimeHash": "sha256:73a4cafad706f8b9751a77a612e2389c76a552490c32c3ed9e4af5e1240c559e",
+        "lodHash": "sha256:1d2e97a356a2fd2ea4016b8ef757476830f90740c90066a946d1dbf91402f811",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35863,
+        "triangles": 39490,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u14/st_bavos_cathedral/terrain-review.terrain.json",
@@ -1164,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1691,
+          43.878,
+          -0.0884
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

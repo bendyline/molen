@@ -22,4 +22,4 @@ Independent terrain acquired before geometry without fitting/flattening. Raised 
 
 Original native component outlines remain in this evidence file. Authored shaft and square-crown facade planes use their local rectangular bounds; skew/generalization deviations are under about0.5m. The irregular base outline remains direct. This is an interpreted exterior, not a measured survey.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=freedom_tower_miami`. Add `--check` to verify exact regeneration. 50571 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=freedom_tower_miami`. Add `--check` to verify exact regeneration. 50960 triangles; 7 materials; no embedded photographs.

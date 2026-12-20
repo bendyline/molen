@@ -118,17 +118,47 @@ function stones(out, level) {
     light,
   );
 }
-function roof(out, level) {
-  const { half, depth, eaves, ridge, endRise } = shape.roof;
-  const us =
-    level === 0 ? [-1, -0.54, 0.54, 1] : [-1, -0.874, -0.642, -0.29, 0, 0.29, 0.642, 0.874, 1];
-  const ts = level === 0 ? [0, 0.473, 1] : [0, 0.213, 0.422, 0.647, 0.834, 1];
-  const up = [0, 1, 0],
-    down = [0, -1, 0];
-  const yAt = (t, u) =>
+const roofStops = (level) =>
+  level === 0
+    ? { us: [-1, -0.54, 0.54, 1], ts: [0, 0.473, 1] }
+    : {
+        us: [-1, -0.874, -0.642, -0.29, 0, 0.29, 0.642, 0.874, 1],
+        ts: [0, 0.213, 0.422, 0.647, 0.834, 1],
+      };
+function yAt(t, u) {
+  const { eaves, ridge, endRise } = shape.roof;
+  return (
     eaves +
     (ridge - eaves) * t * (0.58 + 0.42 * t) +
-    endRise * Math.pow(Math.abs(u), 4) * (1 - 0.46 * t);
+    endRise * Math.pow(Math.abs(u), 4) * (1 - 0.46 * t)
+  );
+}
+/** The boarded underside of the roof over a point of the plan, on the flat panels it is drawn with. */
+function lining(level, x, v) {
+  const { half, depth } = shape.roof,
+    { us, ts } = roofStops(level);
+  const over = (t) => {
+    const reach = half - 0.709 * t,
+      j = Math.max(
+        1,
+        us.findIndex((u) => u * reach >= x),
+      ),
+      [a, b] = [us[j - 1], us[j]];
+    return yAt(t, a) + ((yAt(t, b) - yAt(t, a)) * (x / reach - a)) / (b - a);
+  };
+  const t = 1 - Math.abs(v) / depth,
+    k = Math.max(
+      1,
+      ts.findIndex((q) => q >= t),
+    ),
+    [a, b] = [ts[k - 1], ts[k]];
+  return over(a) + ((over(b) - over(a)) * (t - a)) / (b - a) - 0.084;
+}
+function roof(out, level) {
+  const { half, depth, ridge } = shape.roof;
+  const { us, ts } = roofStops(level);
+  const up = [0, 1, 0],
+    down = [0, -1, 0];
   const point = (u, t, s, dy = 0) => P(u * (half - 0.709 * t), yAt(t, u) + dy, s * depth * (1 - t));
   for (const side of [-1, 1]) {
     for (const [i, u] of us.slice(0, -1).entries()) {
@@ -321,14 +351,68 @@ function roof(out, level) {
         out,
         'tile',
         [
-          P(u * x, y(u) - 0.067, side * 0.119),
-          P(w * x, y(w) - 0.067, side * 0.119),
+          P(u * x, y(u) - 0.12, side * 0.119),
+          P(w * x, y(w) - 0.12, side * 0.119),
           P(w * x, y(w) + 0.141, side * 0.092),
           P(u * x, y(u) + 0.141, side * 0.092),
         ],
         tiles[0],
         V(0, side),
       );
+  }
+  for (const end of [-1, 1]) {
+    const x = end * (half - 0.709),
+      y = ridge + 0.139;
+    face(
+      out,
+      'tile',
+      [P(x, y - 0.12, -0.119), P(x, y - 0.12, 0.119), P(x, y + 0.141, 0.092), P(x, y + 0.141, -0.092)],
+      tiles[1],
+      V(end, 0),
+    );
+  }
+}
+/** The walls over the wall head, up to the boarded underside of the roof. */
+function upperWalls(out, level) {
+  const { half, front: d, back, ceiling } = shape.wall,
+    { depth } = shape.roof,
+    { us, ts } = roofStops(level);
+  const x = half - 0.058,
+    foot = ceiling - 0.06,
+    [near, far] = [d - 0.02, back + 0.02];
+  const inside = ts.map((t) => depth * (1 - t));
+  const stops = [near, ...inside.filter((v) => v < near), far, ...inside.filter((v) => v > 0 && -v > far).map((v) => -v)].sort(
+    (a, b) => b - a,
+  );
+  for (const side of [-1, 1])
+    for (const [i, a] of stops.slice(0, -1).entries()) {
+      const b = stops[i + 1];
+      face(
+        out,
+        'plaster',
+        [
+          P(side * x, foot, a),
+          P(side * x, foot, b),
+          P(side * x, lining(level, x, b), b),
+          P(side * x, lining(level, x, a), a),
+        ],
+        pale,
+        V(side, 0),
+      );
+    }
+  for (const v of [near, far]) {
+    const reach = shape.roof.half - 0.709 * (1 - Math.abs(v) / depth);
+    const across = [-x, ...us.map((u) => u * reach).filter((u) => Math.abs(u) < x), x];
+    for (const [i, a] of across.slice(0, -1).entries()) {
+      const b = across[i + 1];
+      face(
+        out,
+        'timber',
+        [P(a, foot, v), P(b, foot, v), P(b, lining(level, b, v), v), P(a, lining(level, a, v), v)],
+        dark,
+        V(0, Math.sign(v)),
+      );
+    }
   }
 }
 function woodWall(out, level) {
@@ -342,17 +426,6 @@ function woodWall(out, level) {
     box(out, 'plaster', a, b, 1.741, ceiling, back + 0.019, d - 0.029, pale);
     box(out, 'timber', a - 0.04, b + 0.04, 2.63, 2.706, back - 0.025, d + 0.032, beam);
     box(out, 'timber', a - 0.037, b + 0.039, 1.692, 1.746, back + 0.003, d - 0.019, beam);
-    face(
-      out,
-      'plaster',
-      [
-        P(side * (half + 0.009), ceiling, -1.732),
-        P(side * (half + 0.009), ceiling, 1.637),
-        P(side * (half + 0.009), 3.497, -0.079),
-      ],
-      pale,
-      V(side, 0),
-    );
     const count = [0, 8, 13, 17][level];
     for (let i = 0; i < count; i++) {
       const start = back + 0.029 + ((d - back - 0.067) * i) / count,
@@ -744,6 +817,7 @@ function plaque(out, level) {
 function build(out, level) {
   stones(out, level);
   woodWall(out, level);
+  upperWalls(out, level);
   roof(out, level);
   plaque(out, level);
 }

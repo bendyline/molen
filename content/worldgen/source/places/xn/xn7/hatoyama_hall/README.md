@@ -14,4 +14,4 @@ The operator documents arched lower and four-panel upper openings on the south s
 
 The original elevation samples are unchanged. Footings and approach grades are approximate.
 
-Build: `node content/worldgen/source/places/xn/xn7/hatoyama_hall/models/generate-hatoyama-hall.mjs`. Add `--check` to verify exact regeneration. 12448 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn7/hatoyama_hall/models/generate-hatoyama-hall.mjs`. Add `--check` to verify exact regeneration. 12457 triangles; 6 materials; no embedded photographs.

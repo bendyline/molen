@@ -1,19 +1,18 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure",
-  "inputHash": "sha256:a74b31b62d325d3988ac1493f5760d76a4b2f040014aa8acb30cf00b91ffb879",
-  "sourceHash": "sha256:ad427ad8e0440460315805e7b38b8b15aeb97a5340dc7a7f274d4e459993ee4c",
-  "runtimeHash": "sha256:3b72be7894107e50185818117b551cbcae90504c3401d2f8eb7e0d0e9795b6aa",
+  "inputHash": "sha256:023e012fbd04e1179369735a63c261dea026ac8c795be2fd89ab4f5a9ceafc6f",
+  "sourceHash": "sha256:337a734740ffffce9f71987e41c7ae2639c591fbb48417eea6f1404722242cbe",
+  "runtimeHash": "sha256:83dea61280fc9ee339ed31c250b8eb4ea3079e2a2c2dba169436e85b86181fbd",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:226c60fd4dad28afd758f6f72895bf130045d5602ea5706903ef49d3ae1ed754",
-  "viewingDate": "2014-01-10",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:7914611823678b4266a77c509709534d824627b50a93cca40ab7f64af5ed7709",
   "footprintLabel": "Estimated38x30m central-body review envelope at original shaft point; not a mapped footprint or surveyed perimeter.",
   "reflectionMode": "sky-pmrem",
-  "clippingMode": "legacy",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:076954727ac7d9e9f6d175f73d75af99ddcbf5c5bf701eb33ae7f4bc453bf459",
+  "placementHash": "sha256:50ce3ea1e8cebe805bd470cd0e77206d78e175f50e2feb6745add83170b73c95",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_corrugated": {
       "path": "materials/metal_corrugated.matgraph.json",
@@ -35,7 +34,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:6f0ed2e3454921d3e8c14b5974c36199e81cbf188f3193deda65fd517bb2282b",
+      "hash": "sha256:cd2263426e4a7f68566d73f8fe0447c63eee48d0f2f6c3588dc803968cc9363a",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -45,23 +44,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "olympic-dam-southern-shaft-surface-structure",
         "position": [
-          -64,
+          -63.999999998137355,
           0,
-          -64
+          -63.9999896264635
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 8074,
+        "triangles": 8080,
         "bounds": {
           "min": [
-            -19,
+            -18.999999998137355,
             -1.2000000476837158,
-            -15
+            -15.0000010705553
           ],
           "max": [
-            19,
+            19.000000001862645,
             17.274999618530273,
-            15
+            15.000002744141966
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -78,19 +77,19 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "9fa67cc4-47d9-4022-8a30-24ce42c60c08",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b52a1b1-db32-4fed-a016-4a756c02e8e1",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5a5537c6-5012-41d0-ab70-87bbc8fe48d1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "17a705de-8540-4b58-987b-54fecb991c6b"
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0146ffbc-b366-441b-aae2-3e63efdda075",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b7d64c7-6d9d-4498-9ec3-0915e84030a7",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "75be1438-da4c-4a22-9566-8e3199c7e069",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d27e1664-6299-41f6-b24b-c4eb77d5572b"
         },
         "loads": [
           "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure"
         ],
         "selectionBounds": [
-          136.87125823382723,
-          -30.459203420085554,
-          136.87259216617272,
-          -30.458053576521895
+          136.87125823382726,
+          -30.459203420178746,
+          136.87259216617275,
+          -30.458053576615086
         ],
         "terrainSamples": [
           {
@@ -109,18 +108,38 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 8076
+        "renderedTriangles": 8082
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:53f97a4dd5149f2d6cdc367b368d5dd03908d6a85d1f243e32c7374f4904e2b2",
+      "hash": "sha256:5bf4f8d40a4e80440bc0b3ee1aada936ad022b0699075f3efaabe9330efad1e6",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -130,23 +149,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "olympic-dam-southern-shaft-surface-structure",
         "position": [
-          -64,
+          -63.999999998137355,
           0,
-          -64
+          -63.9999896264635
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 8074,
+        "triangles": 8080,
         "bounds": {
           "min": [
-            -19,
+            -18.999999998137355,
             -1.2000000476837158,
-            -15
+            -15.0000010705553
           ],
           "max": [
-            19,
+            19.000000001862645,
             17.274999618530273,
-            15
+            15.000002744141966
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -163,19 +182,19 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "9fa67cc4-47d9-4022-8a30-24ce42c60c08",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b52a1b1-db32-4fed-a016-4a756c02e8e1",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5a5537c6-5012-41d0-ab70-87bbc8fe48d1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "17a705de-8540-4b58-987b-54fecb991c6b"
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0146ffbc-b366-441b-aae2-3e63efdda075",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b7d64c7-6d9d-4498-9ec3-0915e84030a7",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "75be1438-da4c-4a22-9566-8e3199c7e069",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d27e1664-6299-41f6-b24b-c4eb77d5572b"
         },
         "loads": [
           "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure"
         ],
         "selectionBounds": [
-          136.87125823382723,
-          -30.459203420085554,
-          136.87259216617272,
-          -30.458053576521895
+          136.87125823382726,
+          -30.459203420178746,
+          136.87259216617275,
+          -30.458053576615086
         ],
         "terrainSamples": [
           {
@@ -194,18 +213,38 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 8076
+        "renderedTriangles": 8082
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:d8d0390d5f9a7c47fa3c0024257560556238666d8469a779653438f07e7cde5a",
+      "hash": "sha256:d3c7e93d2e423114f8812caecf5753b1425b774290c4e66dd35566e66b47eec4",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -215,23 +254,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "olympic-dam-southern-shaft-surface-structure",
         "position": [
-          -64,
+          -63.999999998137355,
           0,
-          -64
+          -63.9999896264635
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 8074,
+        "triangles": 8080,
         "bounds": {
           "min": [
-            -19,
+            -18.999999998137355,
             -1.2000000476837158,
-            -15
+            -15.0000010705553
           ],
           "max": [
-            19,
+            19.000000001862645,
             17.274999618530273,
-            15
+            15.000002744141966
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -248,19 +287,19 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "9fa67cc4-47d9-4022-8a30-24ce42c60c08",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b52a1b1-db32-4fed-a016-4a756c02e8e1",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5a5537c6-5012-41d0-ab70-87bbc8fe48d1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "17a705de-8540-4b58-987b-54fecb991c6b"
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0146ffbc-b366-441b-aae2-3e63efdda075",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b7d64c7-6d9d-4498-9ec3-0915e84030a7",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "75be1438-da4c-4a22-9566-8e3199c7e069",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d27e1664-6299-41f6-b24b-c4eb77d5572b"
         },
         "loads": [
           "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure"
         ],
         "selectionBounds": [
-          136.87125823382723,
-          -30.459203420085554,
-          136.87259216617272,
-          -30.458053576521895
+          136.87125823382726,
+          -30.459203420178746,
+          136.87259216617275,
+          -30.458053576615086
         ],
         "terrainSamples": [
           {
@@ -279,18 +318,38 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 8076
+        "renderedTriangles": 8082
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:b0c77c9b9e580f029071a11da43ffe7a5c7ebf5bb2840667bd85d5539773d43b",
+      "hash": "sha256:d2bee50b6224c564999308403c0692a872d1879b1d96f49d8416a03d0e279b5d",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -300,23 +359,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "olympic-dam-southern-shaft-surface-structure",
         "position": [
-          -64,
+          -63.999999998137355,
           0,
-          -64
+          -63.9999896264635
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 8074,
+        "triangles": 8080,
         "bounds": {
           "min": [
-            -19,
+            -18.999999998137355,
             -1.2000000476837158,
-            -15
+            -15.0000010705553
           ],
           "max": [
-            19,
+            19.000000001862645,
             17.274999618530273,
-            15
+            15.000002744141966
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -333,19 +392,19 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "9fa67cc4-47d9-4022-8a30-24ce42c60c08",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b52a1b1-db32-4fed-a016-4a756c02e8e1",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5a5537c6-5012-41d0-ab70-87bbc8fe48d1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "17a705de-8540-4b58-987b-54fecb991c6b"
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0146ffbc-b366-441b-aae2-3e63efdda075",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b7d64c7-6d9d-4498-9ec3-0915e84030a7",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "75be1438-da4c-4a22-9566-8e3199c7e069",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d27e1664-6299-41f6-b24b-c4eb77d5572b"
         },
         "loads": [
           "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure"
         ],
         "selectionBounds": [
-          136.87125823382723,
-          -30.459203420085554,
-          136.87259216617272,
-          -30.458053576521895
+          136.87125823382726,
+          -30.459203420178746,
+          136.87259216617275,
+          -30.458053576615086
         ],
         "terrainSamples": [
           {
@@ -364,18 +423,38 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 8076
+        "renderedTriangles": 8082
       }
     },
     {
       "path": "shots/shared/whole-connected-southern-shaft-surface-assembly.png",
-      "hash": "sha256:196c7c65d1397106dd9d8d2507f7e8a6155a9b3624d678b3f2199679a667297e",
+      "hash": "sha256:9b59e634b41ef6acf718d7b6205e2a5fb533549ad201de2aaf1653c04c1b0ed1",
       "camera": {
         "name": "whole-connected-southern-shaft-surface-assembly",
         "position": [
@@ -394,23 +473,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "olympic-dam-southern-shaft-surface-structure",
         "position": [
-          -64,
+          -63.999999998137355,
           0,
-          -64
+          -63.9999896264635
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 8074,
+        "triangles": 8080,
         "bounds": {
           "min": [
-            -19,
+            -18.999999998137355,
             -1.2000000476837158,
-            -15
+            -15.0000010705553
           ],
           "max": [
-            19,
+            19.000000001862645,
             17.274999618530273,
-            15
+            15.000002744141966
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -427,19 +506,19 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "9fa67cc4-47d9-4022-8a30-24ce42c60c08",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b52a1b1-db32-4fed-a016-4a756c02e8e1",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5a5537c6-5012-41d0-ab70-87bbc8fe48d1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "17a705de-8540-4b58-987b-54fecb991c6b"
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0146ffbc-b366-441b-aae2-3e63efdda075",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b7d64c7-6d9d-4498-9ec3-0915e84030a7",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "75be1438-da4c-4a22-9566-8e3199c7e069",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d27e1664-6299-41f6-b24b-c4eb77d5572b"
         },
         "loads": [
           "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure"
         ],
         "selectionBounds": [
-          136.87125823382723,
-          -30.459203420085554,
-          136.87259216617272,
-          -30.458053576521895
+          136.87125823382726,
+          -30.459203420178746,
+          136.87259216617275,
+          -30.458053576615086
         ],
         "terrainSamples": [
           {
@@ -458,18 +537,38 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 8076
+        "renderedTriangles": 8082
       }
     },
     {
       "path": "shots/shared/opposite-central-body-open-framework-housings-and-vessels.png",
-      "hash": "sha256:84c1657e279c34c58bae13181e799fc4f41290af154c3d1fec77dc11089a7099",
+      "hash": "sha256:8ef29c4d8d997b901a9e59b921af1a9f044bca6b914e65b4be98509397444c17",
       "camera": {
         "name": "opposite-central-body-open-framework-housings-and-vessels",
         "position": [
@@ -488,23 +587,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "olympic-dam-southern-shaft-surface-structure",
         "position": [
-          -64,
+          -63.999999998137355,
           0,
-          -64
+          -63.9999896264635
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 8074,
+        "triangles": 8080,
         "bounds": {
           "min": [
-            -19,
+            -18.999999998137355,
             -1.2000000476837158,
-            -15
+            -15.0000010705553
           ],
           "max": [
-            19,
+            19.000000001862645,
             17.274999618530273,
-            15
+            15.000002744141966
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -521,19 +620,19 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "9fa67cc4-47d9-4022-8a30-24ce42c60c08",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b52a1b1-db32-4fed-a016-4a756c02e8e1",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5a5537c6-5012-41d0-ab70-87bbc8fe48d1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "17a705de-8540-4b58-987b-54fecb991c6b"
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0146ffbc-b366-441b-aae2-3e63efdda075",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b7d64c7-6d9d-4498-9ec3-0915e84030a7",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "75be1438-da4c-4a22-9566-8e3199c7e069",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d27e1664-6299-41f6-b24b-c4eb77d5572b"
         },
         "loads": [
           "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure"
         ],
         "selectionBounds": [
-          136.87125823382723,
-          -30.459203420085554,
-          136.87259216617272,
-          -30.458053576521895
+          136.87125823382726,
+          -30.459203420178746,
+          136.87259216617275,
+          -30.458053576615086
         ],
         "terrainSamples": [
           {
@@ -552,18 +651,38 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 8076
+        "renderedTriangles": 8082
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:6b17ddf26a30a09566578b2c2c3141c35ce11ac44ff1ee47dce500147119bce4",
+      "hash": "sha256:055cd9b5a62f8fecdb4c2e923530530f8e49e6728be414e20127459d58175f3d",
       "camera": {
         "name": "placement",
         "placement": true
@@ -573,23 +692,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "olympic-dam-southern-shaft-surface-structure",
         "position": [
-          -64,
+          -63.999999998137355,
           0,
-          -64
+          -63.9999896264635
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 8074,
+        "triangles": 8080,
         "bounds": {
           "min": [
-            -19,
+            -18.999999998137355,
             -1.2000000476837158,
-            -15
+            -15.0000010705553
           ],
           "max": [
-            19,
+            19.000000001862645,
             17.274999618530273,
-            15
+            15.000002744141966
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -606,19 +725,19 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "9fa67cc4-47d9-4022-8a30-24ce42c60c08",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b52a1b1-db32-4fed-a016-4a756c02e8e1",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5a5537c6-5012-41d0-ab70-87bbc8fe48d1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "17a705de-8540-4b58-987b-54fecb991c6b"
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "0146ffbc-b366-441b-aae2-3e63efdda075",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7b7d64c7-6d9d-4498-9ec3-0915e84030a7",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "75be1438-da4c-4a22-9566-8e3199c7e069",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d27e1664-6299-41f6-b24b-c4eb77d5572b"
         },
         "loads": [
           "molen.worldgen.structure.olympic_dam_southern_shaft_surface_structure"
         ],
         "selectionBounds": [
-          136.87125823382723,
-          -30.459203420085554,
-          136.87259216617272,
-          -30.458053576521895
+          136.87125823382726,
+          -30.459203420178746,
+          136.87259216617275,
+          -30.458053576615086
         ],
         "terrainSamples": [
           {
@@ -637,13 +756,33 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 8,
-        "renderedTriangles": 8076
+        "renderedTriangles": 8082
       }
     }
   ],

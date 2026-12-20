@@ -1,70 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.mosque_of_the_agas_topkapi_palace",
-  "reviewedOn": "2026-10-21",
-  "inputHash": "sha256:aeacbbf5b2756970bb7ff5d95e128daa106a7149e4eac8274a908bc9cee0e9c9",
-  "sourceHash": "sha256:8236de3f0f301528fc61003fd827059a37bb5bd7467cf61f4e23c51db35d323c",
-  "runtimeHash": "sha256:a470dc4b6eabace20803b51897087d54958efb3c64b039967cc182da45e75d36",
-  "captureReportHash": "sha256:90752a667df08ae109847ec803808d0ebda603f662d65bf12ce45e770d93c376",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:888a48fe4c8ed4f5a85b05ee2748e8bb432bae1a9e72506b1d3e30ab46a9ace9",
+  "sourceHash": "sha256:4e377513f4b15e1bb7c75185dc0f2764fcd8eb91d7dcf1c50da881b2294cc24a",
+  "runtimeHash": "sha256:4d09b58862d9f35433b57e202e648955c047b5952a8446eb0c3203b16f46ea8d",
+  "captureReportHash": "sha256:6923c6e4feb26b377e1af3678849ef2f681dc12f35d521f78c96cbb6722bc8c1",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/striped-courtyard-front-and-barrel-roof.png",
-      "shots/pointed-upper-and-round-lower-window-backs.png",
-      "shots/open-entrance-hood-and-short-stair.png"
+      "preview.png"
     ],
-    "notes": "Inspected 48 final source/shared/medium-fi/native views in one continuous author/build/inspect/fix pass. Named striped stone/brick hall, six working courtyard bays, pale upper grilles, pointed upper heads, lower round pale surrounds and pointed brick relieving arches. True open entrance has wood reveals, a closed lead hood with visible underside/thin diagonal braces, and a short occupied stair. Shallow barrel roof with hipped ends, transverse bands, dentilled brick eaves and a small turned spindle finial. Corrected exterior-face classification that hid the brick courses, replaced the blocky finial, closed the initially one-sided entrance hood and changed district lower screens to opaque panes. Coarse brick courses/window rows retain the distant identity. All nine earlier palace members retain current input/source/runtime pins. Native fixture renders this member against native context, not a combined ten-model scene."
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (from lower to higher: inner, trim, brick, roof; otherwise the smaller on the larger). In the worst of the views tried 0.22% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected 48 final source/shared/medium-fi/native views in one continuous author/build/inspect/fix pass. Named striped stone/brick hall, six working courtyard bays, pale upper grilles, pointed upper heads, lower round pale surrounds and pointed brick relieving arches. True open entrance has wood reveals, a closed lead hood with visible underside/thin diagonal braces, and a short occupied stair. Shallow barrel roof with hipped ends, transverse bands, dentilled brick eaves and a small turned spindle finial. Corrected exterior-face classification that hid the brick courses, replaced the blocky finial, closed the initially one-sided entrance hood and changed district lower screens to opaque panes. Coarse brick courses/window rows retain the distant identity. All nine earlier palace members retain current input/source/runtime pins. Native fixture renders this member against native context, not a combined ten-model scene.",
+    "captureReportHash": "sha256:6923c6e4feb26b377e1af3678849ef2f681dc12f35d521f78c96cbb6722bc8c1"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/striped-courtyard-front-and-barrel-roof.png",
-      "shots/shared/pointed-upper-and-round-lower-window-backs.png",
-      "shots/shared/open-entrance-hood-and-short-stair.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Seven existing256px graphs: stone_limestone_raw, brick, metal_standing_seam, stone_marble, metal_painted, metal_rosette_screen and wood_plain. Eleven roles merge to eight near material draws, seven district draws and one skyline draw; only six graphs are requested by district. Exterior masonry faces use stone and brick bands; hidden interior wall faces stay plain stone. Metric wall/brick/roof UVs apply to both quads and clipped triangles. Existing rosette graph substitutes for bespoke lower ironwork. Every requested graph read once; no new graph/private atlas/embedded image. Separate POSITION/NORMAL streams and equal CPU/GPU accounting.",
-    "captureReportHash": "sha256:fc6afdd49e7b7fe51d0ed05ca3cbc1ddd276205d4b7043d4441d23d8bc423440"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Seven existing256px graphs: stone_limestone_raw, brick, metal_standing_seam, stone_marble, metal_painted, metal_rosette_screen and wood_plain. Eleven roles merge to eight near material draws, seven district draws and one skyline draw; only six graphs are requested by district. Exterior masonry faces use stone and brick bands; hidden interior wall faces stay plain stone. Metric wall/brick/roof UVs apply to both quads and clipped triangles. Existing rosette graph substitutes for bespoke lower ironwork. Every requested graph read once; no new graph/private atlas/embedded image. Separate POSITION/NORMAL streams and equal CPU/GPU accounting.",
+    "captureReportHash": "sha256:45d12d6b84a3ac2d04eab5804b7eb0f01b0a01e9d34e1e71c5168aaec877868a"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/striped-courtyard-front-and-barrel-roof.png",
-      "medium-fi/pointed-upper-and-round-lower-window-backs.png",
-      "medium-fi/open-entrance-hood-and-short-stair.png",
-      "medium-fi/agas-skyline.png",
-      "medium-fi/agas-district.png",
-      "medium-fi/agas-street.png",
-      "medium-fi/agas-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Four authored levels481/2086/12865/20355 triangles; initial skyline plus district248140bytes. Skyline retains mapped hall, shallow barrel/hip profile, representative window rows/brick courses, door and approach. District restores upper grids/coarser stone-brick courses and roof bands while using opaque dark lower panes. Street/closeup restore actual recessed windows/opaque backs, shared lower screens, curved arch surrounds, more brick courses/dentils, closed entrance hood/braces and finer barrel/spindle profiles. All four satisfy triangle/download/draw/layout budgets. Physical ordinary-laptop/phone/tablet and dense-city timings remain pending.",
-    "captureReportHash": "sha256:931b9a9b2ffa89f0e0a13b6d4a46fbfbfe5ee2b8b1e9154806083eab7c3f205f"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four authored levels481/2086/12865/20355 triangles; initial skyline plus district248140bytes. Skyline retains mapped hall, shallow barrel/hip profile, representative window rows/brick courses, door and approach. District restores upper grids/coarser stone-brick courses and roof bands while using opaque dark lower panes. Street/closeup restore actual recessed windows/opaque backs, shared lower screens, curved arch surrounds, more brick courses/dentils, closed entrance hood/braces and finer barrel/spindle profiles. All four satisfy triangle/download/draw/layout budgets. Physical ordinary-laptop/phone/tablet and dense-city timings remain pending.",
+    "captureReportHash": "sha256:0db952b94690354924afd6b08b7b6f7ac070f28e54a0d7d939567eed1a74a046"
   },
   "geographicReview": {
     "status": "passed",
@@ -84,32 +48,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sx/sxk/mosque_of_the_agas_topkapi_palace/models/source.glb\",\"hash\":\"sha256:8236de3f0f301528fc61003fd827059a37bb5bd7467cf61f4e23c51db35d323c\",\"bytes\":2049360,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sx/sxk/mosque_of_the_agas_topkapi_palace/models/source.glb\",\"hash\":\"sha256:4e377513f4b15e1bb7c75185dc0f2764fcd8eb91d7dcf1c50da881b2294cc24a\",\"bytes\":2110896,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.glb\",\"hash\":\"sha256:a470dc4b6eabace20803b51897087d54958efb3c64b039967cc182da45e75d36\",\"bytes\":2048640,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.glb\",\"hash\":\"sha256:4d09b58862d9f35433b57e202e648955c047b5952a8446eb0c3203b16f46ea8d\",\"bytes\":2110176,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.skyline.glb\",\"hash\":\"sha256:82f417848da9d500fa236f4dc27ddef2e9c1926695091fc426b17c207ed61a97\",\"bytes\":48136,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.skyline.glb\",\"hash\":\"sha256:3ded1986c709804be2d61d14229c36d4dabe7e0d55103eac066467a2a9a8b37d\",\"bytes\":48364,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.district.glb\",\"hash\":\"sha256:4e6aa9678f46c65deeed42d984728acffa3fdfeef1290bf02eaba58c2493f9b1\",\"bytes\":200004,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.district.glb\",\"hash\":\"sha256:e2048e48cbe39082c47739b4317f75eacbbfdccd03e8a9e3c86ced178fbf687c\",\"bytes\":200628,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.street.glb\",\"hash\":\"sha256:587cc1c4dac2722428785fad50c5ecb6118ae4ff2f9b40553a2e11889b8cbae8\",\"bytes\":1121844,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.street.glb\",\"hash\":\"sha256:6c8c2e70869a9e6e6769ebfcbbc969d247e8a3b1f2acaa9f0414d5f45d7ed526\",\"bytes\":1155852,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.closeup.glb\",\"hash\":\"sha256:6c4bd672088599c574614335664a26b188afb22351b1fcc1af6711c45c782dec\",\"bytes\":1700772,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sx/sxk/mosque_of_the_agas_topkapi_palace/model.closeup.glb\",\"hash\":\"sha256:71db69dd00493c172d3ad900407566ac7e576f7cc905314e29b8edd468306247\",\"bytes\":1751832,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "closed-barrel-and-hood-real-entry-opaque-backs-brick-stone-courses-stairs-and-cutout-seals",

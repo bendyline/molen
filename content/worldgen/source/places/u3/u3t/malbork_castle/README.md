@@ -21,7 +21,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-61,459 triangles; 137,553 vertices; 7 material groups; 5,693,644 bytes. Native bounds: -138.089, -13.438, -86.622 to 446.728, 58.500, 187.106. Source hash: `sha256:e151e34aba991850318bc937b6d491900337597cda4e333fc288fcf6808b6246`.
+61,487 triangles; 137,615 vertices; 7 material groups; 5,696,212 bytes. Native bounds: -138.089, -13.438, -86.622 to 446.728, 58.500, 187.106. Source hash: `sha256:675b81ca00a901d8d99569fb7771a01c534dc2c6a4ca11c36ba3fd3594a45ad4`.
 
 {"up":"+Y","longitudinal":"+X from High Castle toward Lower Castle","front":"+Z toward eastern fortifications","origin":"Exact-Q71279 component frame;Y0 reconstructed High-court working floor19m."}
 

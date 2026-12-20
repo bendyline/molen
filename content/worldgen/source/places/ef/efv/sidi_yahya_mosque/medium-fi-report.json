@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-    "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5"
+    "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9"
   },
-  "sourceHash": "sha256:0d5b54bec0699538d881527ad0642928ce45de74ae42356f0a70ab1b93337449",
-  "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:6214d50c1ae51bdff4251f541b512759d5790619a3fe34fcd532d06c3408ed2a",
+  "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
-      "bytes": 77880,
-      "gzipBytes": 23850,
-      "triangles": 968,
-      "cpuBytes": 71616,
-      "gpuBytes": 71616,
+      "hash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
+      "bytes": 80488,
+      "gzipBytes": 24764,
+      "triangles": 1000,
+      "cpuBytes": 74220,
+      "gpuBytes": 74220,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:23ba698c5c608738f616cc813f5af2daf83ccb63332dea42fdb8976278cb0cee",
-      "bytes": 148052,
-      "gzipBytes": 44619,
-      "triangles": 1906,
-      "cpuBytes": 141756,
-      "gpuBytes": 141756,
+      "hash": "sha256:fe665a53661b04612b809883ae5a79e81c2ab7fdb3f761a16745c7c82c804276",
+      "bytes": 210156,
+      "gzipBytes": 62691,
+      "triangles": 2731,
+      "cpuBytes": 203840,
+      "gpuBytes": 203840,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7ae3e3c865187d2507ceff1d08366e2619d58ae38703c80effd7a0182c824530",
-      "bytes": 167468,
-      "gzipBytes": 48721,
-      "triangles": 2166,
-      "cpuBytes": 161172,
-      "gpuBytes": 161172,
+      "hash": "sha256:d440045a3851999f685b16134ae21d59c487e1c5d0e987036cc626201e472556",
+      "bytes": 233672,
+      "gzipBytes": 67900,
+      "triangles": 3056,
+      "cpuBytes": 227356,
+      "gpuBytes": 227356,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
-      "bytes": 179472,
-      "gzipBytes": 52529,
-      "triangles": 2342,
-      "cpuBytes": 173172,
-      "gpuBytes": 173172,
+      "hash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
+      "bytes": 252524,
+      "gzipBytes": 73599,
+      "triangles": 3342,
+      "cpuBytes": 246208,
+      "gpuBytes": 246208,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c1f3bf67761704e1daff0f22cc62511781643627dcdda431e1e0b0cbcd88f971",
+      "hash": "sha256:999a4d847439c32c8ab73f883597cb8bac30adb93f65393a60c7baad842ea854",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5ea3305fe94d7eb2bf11e633b95d28fdd7d3e732b612bd25918186ab46baa1ba",
+      "hash": "sha256:3602f88689b004ee3ca66ab343f087b7e83128ce36955a9777f44681dfaa19f7",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:22f98ad36f9f029037d352a358561994e88a5f620c6e94d327e7a04dbb7ed36e",
+      "hash": "sha256:53282072b25e2fcc6e4ced2d39069b2f855e64ee80a940adc60c103c928d9e43",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0e394d094cc3440d40a5030e310c9aec878ad95919c2e4b8a32cec11f6741fcd",
+      "hash": "sha256:dd3f64ceb199350ae3e8971509ab731acf3e2d937e8c924dd688ce942344906b",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8f7c4159f8272246866c46c9e1c78398643467d34dbe8025b6a40f8af919646a",
+      "hash": "sha256:4ff12368ec16ad60d7d3a8058ba651de305eb4b1ba775de3023532666f879f5a",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23ba698c5c608738f616cc813f5af2daf83ccb63332dea42fdb8976278cb0cee",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:fe665a53661b04612b809883ae5a79e81c2ab7fdb3f761a16745c7c82c804276",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40916,
+        "triangles": 41741,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1b2af05ec763647a248dd941ff71d0d44750877936b95be0c60c38c93d717324",
+      "hash": "sha256:44c960f2cc6989a0d92c0a52339e61066c1d8b3ab914407860b6350358b9e872",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23ba698c5c608738f616cc813f5af2daf83ccb63332dea42fdb8976278cb0cee",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:fe665a53661b04612b809883ae5a79e81c2ab7fdb3f761a16745c7c82c804276",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40916,
+        "triangles": 41741,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:960df6fdef941b6be160b972d69a5e41b53f3a06c2d2d3a1a4500a934c0102cf",
+      "hash": "sha256:b60dbf5608555cf28cb8d33a1f5fb51c5c9cb9d64c1e06715cddb434469cb5eb",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23ba698c5c608738f616cc813f5af2daf83ccb63332dea42fdb8976278cb0cee",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:fe665a53661b04612b809883ae5a79e81c2ab7fdb3f761a16745c7c82c804276",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40916,
+        "triangles": 41741,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:639a44615e91978924686d8bcbf12d686003e42f1a89f2b676fcdf4f0b57afbf",
+      "hash": "sha256:0ad0f6c4da3d22abddf7d5e30d34f42a7fc887b7bb5b20cc2dbbfd100d3951e6",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23ba698c5c608738f616cc813f5af2daf83ccb63332dea42fdb8976278cb0cee",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:fe665a53661b04612b809883ae5a79e81c2ab7fdb3f761a16745c7c82c804276",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40916,
+        "triangles": 41741,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:528b6d8549da87433556d5c9ea369e6eb6dd9f63862e878ba7b8dc325233f452",
+      "hash": "sha256:0bf6f74c3aadffaa7d62cca277c3e0518a1817dd18fa59061f6699bdba6a6794",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f1d0cb39984b3e0f3b582e14a62ca4473a2f966ddc7f39652683f5a8ff19d4fa",
+      "hash": "sha256:a938c2e7bcf0b52a2650eec0b4383416e8ce202237c4a49ef324929948bffe42",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3a07d7642c836924153878b8d0875c6548b377abe8a662a6f0a2c47a5f050513",
+      "hash": "sha256:086856768c5198708b2959afaa6d9f6349c48b35230dc30f815066456aadf350",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7e7203f1aa22b38f32d1b204e1935e22169135684e68b348a1de8b3c47af248e",
+      "hash": "sha256:5db51eaf98dacea07d97fd3e211de05c1519f72c8f41cf1a4e91d5dd718c293f",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b1b4196d13da261e9728730217ae85ac4e763f338fc9a4497ef93b4cdd9f6df1",
+      "hash": "sha256:53229e41045d674660e08ef16df923879a5ae93337922a9edb73508abd45a9f9",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33738,
+        "triangles": 33770,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-plaza-and-minaret.png",
-      "hash": "sha256:dd25b8dd774714b05e16cc5eb6eced4f215c8a94497fead9e8476121d0257c5b",
+      "hash": "sha256:c6467ab25a3a4a8fac54aea7a93f7b08547dee5c876b477180cc02f6325f634c",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/restored-western-gate.png",
-      "hash": "sha256:ee44faaa85613541b551a885c929bd713a79af79814684125ab388b864d59ad6",
+      "hash": "sha256:3a0026f4afec8851454a9c6073c1b0a328f139a6df99e8da752ce94ffdcbb985",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mihrab-and-two-courtyards.png",
-      "hash": "sha256:32044173f2136535374668e2f8e68491044211765b11cccd935d37d3a38c102b",
+      "hash": "sha256:eea7a96b74a236b702c505df8218f176352c7012a65eab044b3fa9d6f4986db4",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sidi-yahya-mosque-skyline.png",
-      "hash": "sha256:fadd44fd2113e43e6054df9a84786644dec1fd32fc0e185a5b1d25db8fc2fd66",
+      "hash": "sha256:fe601579d508fa3db614ea015fc63792835b7fec99e59fd50d2b90926895a307",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sidi-yahya-mosque-district.png",
-      "hash": "sha256:3ccd464ab29256e93ef9d7aaa9287e115b6a910dfddc308241ad78a4737f8e2a",
+      "hash": "sha256:c768adfcbc8018ec5f97dd8f3deaae92bfb50ac9cbb12e8da9be3c17a30b1868",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23ba698c5c608738f616cc813f5af2daf83ccb63332dea42fdb8976278cb0cee",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:fe665a53661b04612b809883ae5a79e81c2ab7fdb3f761a16745c7c82c804276",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40916,
+        "triangles": 41741,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sidi-yahya-mosque-street.png",
-      "hash": "sha256:d96817d734cb1d6cfe6b231bcd27f4f986ae6b8a3a23df977dc2cd17456fdaf4",
+      "hash": "sha256:a7352a9afd5e466a87b49b4fa0266128773e240877b7cbd9456163e5ceefdb1a",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7ae3e3c865187d2507ceff1d08366e2619d58ae38703c80effd7a0182c824530",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:d440045a3851999f685b16134ae21d59c487e1c5d0e987036cc626201e472556",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41176,
+        "triangles": 42066,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sidi-yahya-mosque-closeup.png",
-      "hash": "sha256:9503900640b161270169132127fbac92b92446a4c7b74bd65b16f12e5c02589b",
+      "hash": "sha256:28a83f3554fc314caf9de9f5d627249e3d80aa3a8ebb055a86b8acbed40f5719",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4ef5a955fd5787dc19e4c99fbff8520388d89adb90f53192a64b71ebc66275e4",
+      "hash": "sha256:3260f9a5f1f54cee09c907878ab2897d47f1125c7ddb11a1540169031e5743d5",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23259cde9020e26a4a21b12895dbbc0c01cb6beb35e33b7dbd674f65cbcb47d3",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:211a9c80abc723547af2e2bb72b9d5cfd16bdb01acaa741b6f87e3f4269c2b86",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39978,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1b2af05ec763647a248dd941ff71d0d44750877936b95be0c60c38c93d717324",
+      "hash": "sha256:44c960f2cc6989a0d92c0a52339e61066c1d8b3ab914407860b6350358b9e872",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:23ba698c5c608738f616cc813f5af2daf83ccb63332dea42fdb8976278cb0cee",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:fe665a53661b04612b809883ae5a79e81c2ab7fdb3f761a16745c7c82c804276",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40916,
+        "triangles": 41741,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1009e9753d93b29a82270f873bcc552d9c4209929a713b14c4e6c75534495668",
+      "hash": "sha256:2f4439de8ac586cbba361bb2802ead1c556d7b6e3f218a56b7caf6b3c0c91a1c",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7ae3e3c865187d2507ceff1d08366e2619d58ae38703c80effd7a0182c824530",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:d440045a3851999f685b16134ae21d59c487e1c5d0e987036cc626201e472556",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41176,
+        "triangles": 42066,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:72674574be47a17085e0db54ab2fab084673efe59125d6518b2c4d4cb6a8c0f8",
+      "hash": "sha256:f86f9a4c206a79397dab81beb6e407300721fd2e04e3061b9219a3391b6642ee",
       "state": {
         "assetId": "molen.worldgen.structure.sidi_yahya_mosque",
-        "runtimeHash": "sha256:5f7afec3ddb4f0014004dad24363375ad600febc382606782cbab4c21a74d0b5",
-        "lodHash": "sha256:7e8c933d558ede59794177dadff64c3647212955570991fa354e8ed8ee59bf00",
+        "runtimeHash": "sha256:078211952880d2a2e0b8beca15e36434b5e17b5b1b738f4a0f17ba6b0416b7e9",
+        "lodHash": "sha256:5ee9ff4a435f5c6220752b24bb1b3a38ee8cd43e8c95d32ea0ba8f22421ac4bc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41352,
+        "triangles": 42352,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ef/efv/sidi_yahya_mosque/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

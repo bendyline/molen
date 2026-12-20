@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
@@ -547,6 +548,17 @@ function portal(face, h, d) {
       ],
       [h.axis[0] * s, 0, h.axis[1] * s],
     );
+  // The rear wall, which rises over the roofs behind the court.
+  face(
+    'tile',
+    [
+      P(-h.frameWidth / 2, 0.7, back),
+      P(h.frameWidth / 2, 0.7, back),
+      P(h.frameWidth / 2, h.top, back),
+      P(-h.frameWidth / 2, h.top, back),
+    ],
+    [-h.normal[0], 0, -h.normal[1]],
+  );
   face(
     'roof',
     [
@@ -720,10 +732,12 @@ function build(out, d) {
   dome(face, d);
   for (const p of plans.minarets) minaret(face, p, d);
 }
-export const buildGoharshadSkyline = outward((o) => build(o, 0), { ground: ['paving'], grade: -4 }),
-  buildGoharshadDistrict = outward((o) => build(o, 1), { ground: ['paving'], grade: -4 }),
-  buildGoharshadStreet = outward((o) => build(o, 2), { ground: ['paving'], grade: -4 }),
-  buildGoharshadCloseup = outward((o) => build(o, 3), { ground: ['paving'], grade: -4 });
+export const buildGoharshadSkyline = layered(
+    outward((o) => build(o, 0), { ground: ['paving'], grade: -4 }),
+  ),
+  buildGoharshadDistrict = layered(outward((o) => build(o, 1), { ground: ['paving'], grade: -4 })),
+  buildGoharshadStreet = layered(outward((o) => build(o, 2), { ground: ['paving'], grade: -4 })),
+  buildGoharshadCloseup = layered(outward((o) => build(o, 3), { ground: ['paving'], grade: -4 }));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const goharshadStudy = {
   id: 'goharshad_mosque',
@@ -734,7 +748,7 @@ export const goharshadStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: outward((o) => build(o, 4), { ground: ['paving'], grade: -4 }),
+  build: layered(outward((o) => build(o, 4), { ground: ['paving'], grade: -4 })),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

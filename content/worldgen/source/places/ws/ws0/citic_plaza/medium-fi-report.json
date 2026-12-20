@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.citic_plaza",
-  "sourceHash": "sha256:576e16aa72548ce42a228dfceb7285a89f2df876174b9b2835ecd2916f86bccd",
-  "runtimeHash": "sha256:b5e24ee48df1babc98ab7b7453d2ab68060a4ade01d2a0b8ec3c821f0c34a025",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.citic_plaza",
+    "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533"
+  },
+  "sourceHash": "sha256:414ba7863988c3b7cf1cf72ee713af49cd506518da418b3e5b95f971e47dd4d9",
+  "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5312,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:41b06409bf325872a79e40b9d82da409e41a0a77a6b10a931812da4ec9671508",
-      "bytes": 50824,
-      "gzipBytes": 8509,
-      "triangles": 578,
-      "cpuBytes": 49404,
-      "gpuBytes": 49404,
+      "hash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
+      "bytes": 51280,
+      "gzipBytes": 8606,
+      "triangles": 582,
+      "cpuBytes": 49860,
+      "gpuBytes": 49860,
       "errorMeters": 1.2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:35ec797776f40612e86a28513cfc19c03005b5a4af5cc25be1a70c478af1556a",
-      "bytes": 227948,
-      "gzipBytes": 40082,
-      "triangles": 2606,
-      "cpuBytes": 221772,
-      "gpuBytes": 221772,
+      "hash": "sha256:68148647a4bf0ab9f61c128037863925e222f1011313516ad36e64e5e69ef1e6",
+      "bytes": 251956,
+      "gzipBytes": 44207,
+      "triangles": 2850,
+      "cpuBytes": 245776,
+      "gpuBytes": 245776,
       "errorMeters": 0.8,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1ccd7254263f0a9939e63df31c22295187bc39399f81c4aed25e5cc0d6892a0f",
-      "bytes": 711416,
-      "gzipBytes": 130269,
-      "triangles": 8158,
-      "cpuBytes": 705228,
-      "gpuBytes": 705228,
+      "hash": "sha256:d4dfecea24109c16d971734fa40edaab3be28091d5127bf4e7d2d7b54144406c",
+      "bytes": 743172,
+      "gzipBytes": 143197,
+      "triangles": 8470,
+      "cpuBytes": 736984,
+      "gpuBytes": 736984,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d2b607e51e95aa4c34c6af61c01041ee16b4ca3dcb0406a2dfbe334d7d17c0e4",
-      "bytes": 805472,
-      "gzipBytes": 156037,
-      "triangles": 9422,
-      "cpuBytes": 799284,
-      "gpuBytes": 799284,
+      "hash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
+      "bytes": 849884,
+      "gzipBytes": 171718,
+      "triangles": 9845,
+      "cpuBytes": 843692,
+      "gpuBytes": 843692,
       "errorMeters": 0.01,
       "drawCalls": 5
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4514d6d2e0b061d687b87248e4b00069d022aa482cf28fdaba3c19026ea076d9",
+      "hash": "sha256:500c8480a8eb786362fcdeea40202983b913918227243f07cd63582e25a6c350",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -111,19 +128,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d35ee7dac55aa47f413f1e8f0a9006d5b29e9c5cdfa69098f5ae06285c486385",
+      "hash": "sha256:ddb09fc07809e6aac5900642fcd68a6eef338e578fbc7f2ad2e5f2acbb75d9f3",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -146,19 +175,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:174337798ea16803545b8f455f18677f6e1dcb2c35beb1596a99c12d4274ac27",
+      "hash": "sha256:6807f1f878b909566f1d3d21f4dace2b7095ee4745ad8913c4bc41c20e422e67",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -181,19 +222,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:fb418037cc96bb0985becdadca4f00d2db5005a50d4c35808defc254d501f7fd",
+      "hash": "sha256:6612a7f4083e999e14e0248c4bebdc7d8e3b1f2d8353fda546c0d5ce845258af",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -216,19 +269,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:02b6934b8d225c2e571de4bfc7bda85b30e37c31645948197d31989e23dc2d1f",
+      "hash": "sha256:630a72c8b5046e208697442b0792e576755baa368676c0ca45c01cd421ac3c32",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:68148647a4bf0ab9f61c128037863925e222f1011313516ad36e64e5e69ef1e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7920,
+        "triangles": 8164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -251,19 +316,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6c83caeec9d899b3823feb3fe52f4951e50e85066e2a811a8b6778e92f39f05b",
+      "hash": "sha256:f1dd3d7575339c7be9688e750f92143ee94ce51975b27a8af82aadb8700afd2d",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:68148647a4bf0ab9f61c128037863925e222f1011313516ad36e64e5e69ef1e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7920,
+        "triangles": 8164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -286,19 +363,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0a746eb0520238b99d59706825f21c89e027ce16284902540d2d3c2bfa9b933f",
+      "hash": "sha256:3c05f01957da2af620b12a3e7e47b05c6409542d7b72f39bdd6e937b3bbad710",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:68148647a4bf0ab9f61c128037863925e222f1011313516ad36e64e5e69ef1e6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7920,
+        "triangles": 8164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -321,19 +410,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8abc14a0fa4f4775fe62f94f6cda31240c2efd6260d71823f0e8d17e55f84637",
+      "hash": "sha256:3d3a17f2f861c1ccf99a1cacc18b77b0b690fded176fed1cccc9d1897b22291b",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:68148647a4bf0ab9f61c128037863925e222f1011313516ad36e64e5e69ef1e6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7920,
+        "triangles": 8164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -356,19 +457,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:782e463bc261e68405280090e385be2959b112ccf1c367534aad5ad7f9090366",
+      "hash": "sha256:f3255a1abe7fefb940cf73484c4630e856bb32613a0da2f4a46cca820121e5b5",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 5892,
+        "triangles": 5896,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -391,19 +504,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e74dab4208c98cdff97bf61c710236dcd647a416c46d2e6754f75de9e2dd10c6",
+      "hash": "sha256:0f63a4f313d2468d6464396a0db9839db6910caf2d1f684a3979801717dd58be",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 5892,
+        "triangles": 5896,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -426,19 +551,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4d07131ee975615480908e70886a451d31f7f57037387fe361e4f6e4aca09e64",
+      "hash": "sha256:fb42929c5985b2ed68c4243302cdb4d77b3cdcebeaee20b83883864667f03ebc",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 5892,
+        "triangles": 5896,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -461,19 +598,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6cce8d14cb0d569111685fa3ff94e4b3302f3abedd34c49c1d8311377be8a601",
+      "hash": "sha256:8174c61cae010f56154182db2f94086f8e6acf39a465195ac3d277d72777c7df",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 5892,
+        "triangles": 5896,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -496,19 +645,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:01f8521c60c99ef7055d80a0ded49a9ec43adc3f6ac5cf1d9fa6f5cfc56fcaf9",
+      "hash": "sha256:a54ef1aa438a06e20b1a8f1a6f49a2af98301c9ad28a781cb5cbf9537829980b",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 580,
+        "triangles": 584,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -531,19 +692,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/split-crown.png",
-      "hash": "sha256:6c8584e2dbd45c39eb3921f9417c7306e06345089d701df50bb353c04301b407",
+      "hash": "sha256:b9843b259f6863a4d812cd87fde42b22d2e138144b51153cf650180cca1bf52d",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14676,
+        "triangles": 15099,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -566,19 +739,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mast-and-sign.png",
-      "hash": "sha256:f082d990b3b8aceb4dedf81736b5e1cf814c526ff370138142c2450f374cc582",
+      "hash": "sha256:f0a0163359731cd2839892f55dcb5f5cf5b1b3ea54aade692dd7bdc265a04510",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 9364,
+        "triangles": 9787,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -601,19 +786,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pale-curtain-wall.png",
-      "hash": "sha256:fbfa07a9d28360cd9f7938ef124347ae95d298aecf8a165f0b0df3eedd29d632",
+      "hash": "sha256:814f509576f2670ca22f01979c559ccfee55f85d579ee6b94a4a91037aab0317",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14676,
+        "triangles": 15099,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -636,19 +833,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dark-base.png",
-      "hash": "sha256:896bc4692caac0c46484412615b3678834308355d24016dc5685462740093c7d",
+      "hash": "sha256:5e998e82ad29cbb06127b400ad077f397e93e8b02a8ca803bb4dee30807fab79",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -671,19 +880,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:b27bcf245d6781fe15fc646240ea2e901cc74b4efdc63e00662158753bbcee5f",
+      "hash": "sha256:43f4b96a2fa652400af1d9c355091892cefc7d1d7fe15d652b9c77d95115a03b",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -706,19 +927,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-reviewed-tower.png",
-      "hash": "sha256:044409ecebf6efcfdde23ccf6c475bfe0a184968298af327360adf8c00ef2815",
+      "hash": "sha256:70164ec9e0665c63ae110ab204dae62651ac4f4515f9a57a704cb764b5d62e88",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -741,19 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/recessed-round-lobby.png",
-      "hash": "sha256:81a47a46200e606f00b32b5592edf85a60786a3cee5213864071504a30b03f31",
+      "hash": "sha256:7eb8100e160659e43ea0e857b006937e22c4f732c5ca56f08b39bf324b39c359",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -776,19 +1021,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-skyline.png",
-      "hash": "sha256:65a50b91d77ceed482d95485e3a9bcc9cbb2602af0e2a3c5559036dda93fc40f",
+      "hash": "sha256:f09047d96597235144b9828cd967738b51c9ce67e65b5ef10724e6603cee6458",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 5892,
+        "triangles": 5896,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -811,19 +1068,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-district.png",
-      "hash": "sha256:5f0566091b105b6035b807da8a5e69d3571fe0cf97285885181fda4c3aa582e2",
+      "hash": "sha256:9de299e8d58f84b3bb3e8357ac806559a5b5d905538451b41d6a3b4c927f7a18",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:68148647a4bf0ab9f61c128037863925e222f1011313516ad36e64e5e69ef1e6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7920,
+        "triangles": 8164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -846,19 +1115,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-street.png",
-      "hash": "sha256:d6dd7af8e3319c8e06581d196cce66786c0cf3a20dd0a27c20ecb3faa7df2917",
+      "hash": "sha256:c5281b38fbf7b1f4e24884240ef8e9decf9cd150340565e8458bfddc82a374e5",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:d4dfecea24109c16d971734fa40edaab3be28091d5127bf4e7d2d7b54144406c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13472,
+        "triangles": 13784,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -881,19 +1162,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-closeup.png",
-      "hash": "sha256:044409ecebf6efcfdde23ccf6c475bfe0a184968298af327360adf8c00ef2815",
+      "hash": "sha256:70164ec9e0665c63ae110ab204dae62651ac4f4515f9a57a704cb764b5d62e88",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -916,19 +1209,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-split-crown.png",
-      "hash": "sha256:7adc5b471e0c467e09203889d230deb89b0cafced02a93430800a3540672f248",
+      "hash": "sha256:1695d4176a58e57540aa926796a16449da2ca9461059fcd31767bbc28877e5c5",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:d4dfecea24109c16d971734fa40edaab3be28091d5127bf4e7d2d7b54144406c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 8100,
+        "triangles": 8412,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -951,19 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-round-lobby.png",
-      "hash": "sha256:81a47a46200e606f00b32b5592edf85a60786a3cee5213864071504a30b03f31",
+      "hash": "sha256:7eb8100e160659e43ea0e857b006937e22c4f732c5ca56f08b39bf324b39c359",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -986,19 +1303,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5c4a29589494150f00dc0ed735e6da689e0653d8f4370609a14fcd5217039342",
+      "hash": "sha256:8508059ce717a565ed38e84cfdd077951fc3002bb6361cf0641168c6e04f6cff",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:89435a2a33c4154c6fd04f6cad184c8b70e22010a09c8e3d5e96749654dc1085",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 5892,
+        "triangles": 5896,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1021,19 +1350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6c83caeec9d899b3823feb3fe52f4951e50e85066e2a811a8b6778e92f39f05b",
+      "hash": "sha256:f1dd3d7575339c7be9688e750f92143ee94ce51975b27a8af82aadb8700afd2d",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:68148647a4bf0ab9f61c128037863925e222f1011313516ad36e64e5e69ef1e6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7920,
+        "triangles": 8164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1056,19 +1397,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a73da5583369028323dc64b763fa974388c7bc6dcd2d070d04bad523d887a3d5",
+      "hash": "sha256:638c6ae5b6c027af81df2e292fc60bbf1eca4bb70d3572be84e836fcb3ae9c1a",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:d4dfecea24109c16d971734fa40edaab3be28091d5127bf4e7d2d7b54144406c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 13472,
+        "triangles": 13784,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1091,19 +1444,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bf60a36ca5ff4d226b9d35a72ffb4c928da0d4f1a8b9c46999eb59e77a44136d",
+      "hash": "sha256:7b665accb22b254d945312606093172652959a9b2659e2df3818fd3e23d3a32d",
       "state": {
+        "assetId": "molen.worldgen.structure.citic_plaza",
+        "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
+        "lodHash": "sha256:1ad4d9729719a88d7491d996391e9d1312520f556605e9634fbd75a0228632e9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14736,
+        "triangles": 15159,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1126,7 +1491,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

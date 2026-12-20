@@ -21,6 +21,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 export const surfaces = {
   ashlar: { slot: 'wall', graph: 'stone_limestone', roughness: 0.92 },
@@ -57,6 +58,8 @@ const barrel = [-0.1, -1.73];
 const towerCenter = [-3.85, 6.85];
 const door = { width: 3.55, height: 5.32, floor: 0.095, depth: 0.62 };
 const eastY = 10.02;
+/** Where the aisle roofs end: against the rotunda, and inside the bell tower. */
+const aisleEnd = { north: -7.56, south: -6.9 };
 const ring = (cx, cz, r, n, start = 0) =>
   Array.from({ length: n }, (_, i) => {
     const a = start + (i * 2 * Math.PI) / n;
@@ -154,12 +157,65 @@ function archedWall(out, F, span, low, high, base, width, height, recess, steps,
       T.wood,
     );
 }
+/** A triangle that looks the given way. */
+function facing(out, slot, points, direction, color) {
+  const normal = normalFor(...points);
+  if (Math.hypot(...normal) < 0.5) return;
+  const back = normal.reduce((sum, n, i) => sum + n * direction[i], 0) < 0;
+  tri(out, slot, ...(back ? points.toReversed() : points), color);
+}
+const UP = [0, 1, 0];
+/**
+ * What lies between the aisles, the bell tower, the stair turret and the rotunda: a stone ledge at the
+ * head of the outer walls, and north of the rotunda the aisle's tiled slope, carried on round the
+ * bend until it has met the rotunda's wall.
+ */
+function eastRoofs(out, footprint) {
+  const flat = earcut(footprint.flat());
+  for (let i = 0; i < flat.length; i += 3)
+    facing(
+      out,
+      'cut',
+      [0, 1, 2].map((k) => {
+        const [x, z] = footprint[flat[i + k]];
+        return [x, eastY, z];
+      }),
+      UP,
+      T.ribs,
+    );
+  const [step, corner, end, jamb, last] = [75, 74, 73, 72, 71].map((i) => localBody[i]);
+  const between = (t) => corner.map((c, i) => c + (end[i] - c) * t);
+  const eave = [[aisleEnd.north, step[1]], corner, between(0.33), between(0.67), end, jamb, last];
+  const slope = eave.map(([x, z], i) => {
+    if (i === 0) return [x, 11.82, frontZ - 6.83];
+    const a = Math.atan2((z - barrel[1]) / 9.79, (x - barrel[0]) / 10.18);
+    const top = [barrel[0] + 10.08 * Math.cos(a), barrel[1] + 9.69 * Math.sin(a)];
+    return [top[0], eastY + 0.338 * Math.hypot(top[0] - x, top[1] - z), top[1]];
+  });
+  const low = eave.map(([x, z]) => [x, eastY, z]);
+  for (let i = 1; i < eave.length; i++) {
+    facing(out, 'tile', [low[i - 1], low[i], slope[i]], UP, T.tile);
+    facing(out, 'tile', [low[i - 1], slope[i], slope[i - 1]], UP, T.tile);
+  }
+  for (const [i, direction] of [
+    [0, [-1, 0, 0]],
+    [eave.length - 1, [0, 0, 1]],
+  ])
+    facing(
+      out,
+      'ashlar',
+      [low[i], slope[i], [slope[i][0], eastY, slope[i][2]]],
+      direction,
+      T.wall,
+    );
+}
 function formSkin(out, level) {
   const ring =
     level === 0
       ? localBody.filter(([x], i) => i % 2 === 0 || Math.abs(x - front) < 0.035)
       : localBody;
   const footprint = outwardRing(ring);
+  eastRoofs(out, footprint);
   for (let i = 0; i < footprint.length; i++) {
     const a = footprint[i],
       b = footprint[(i + 1) % footprint.length];
@@ -244,7 +300,7 @@ function formSkin(out, level) {
   // Side aisle roof slopes terminate where their ridge meets the central nave wall.
   for (const side of [-1, 1]) {
     const a = front + 0.28,
-      b = -7.56,
+      b = side < 0 ? aisleEnd.north : aisleEnd.south,
       z0 = frontZ + side * 12.1,
       z1 = frontZ + side * 6.83;
     const land = [
@@ -286,7 +342,7 @@ function formSkin(out, level) {
     overhang: 0.15,
     endSlot: 'ashlar',
     endColor: T.wall,
-    ends: [true, false],
+    ends: [true, true],
   });
 }
 function wallTurrets(out, level) {
@@ -485,26 +541,6 @@ function facadeRelief(out, level) {
 }
 function rotunda(out, level) {
   const n = level === 0 ? 12 : level === 1 ? 26 : level === 2 ? 34 : 46;
-  const skirt = localBody.slice(49, 74).filter((_, i) => level > 1 || i % 2 === 0);
-  const inner = ([x, z]) => {
-    const a = Math.atan2((z - barrel[1]) / 9.79, (x - barrel[0]) / 10.18);
-    return [barrel[0] + 10.18 * Math.cos(a), 9.77, barrel[1] + 9.79 * Math.sin(a)];
-  };
-  for (let i = 1; i < skirt.length; i++) {
-    const a = skirt[i - 1],
-      b = skirt[i],
-      ap = [a[0], eastY, a[1]],
-      bp = [b[0], eastY, b[1]];
-    for (const face of [
-      [ap, bp, inner(a)],
-      [bp, inner(b), inner(a)],
-    ]) {
-      const normal = normalFor(...face);
-      if (Math.abs(normal[1]) < 0.0001) continue;
-      if (normal[1] < 0) face.reverse();
-      tri(out, 'cut', ...face, T.ribs);
-    }
-  }
   lathe(
     out,
     'ashlar',
@@ -604,6 +640,8 @@ function bellTower(out, level) {
         [y, 3.35, 3.35],
         [y + 0.26, 3.52, 3.52],
         [y + 0.45, 3.47, 3.47],
+        // Back to the wall over the molding; from afar its top is a hairline.
+        ...(level > 0 ? [[y + 0.45, 3.3, 3.3]] : []),
       ],
       n,
       T.ribs,

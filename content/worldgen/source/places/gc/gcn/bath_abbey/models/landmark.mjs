@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   ashlar: { slot: 'wall', graph: 'stone_limestone', roughness: 0.88 },
@@ -661,7 +662,7 @@ function build(out, tier) {
   crossing(mesh, tier);
   annex(mesh, tier);
 }
-export function buildSkyline(out) {
+export const buildSkyline = layered(function buildSkyline(out) {
   const mesh = orient(out);
   const segments = [
     [-20.9, -0.6, -1.4, 27.0, 14.7, 25.1],
@@ -691,8 +692,8 @@ export function buildSkyline(out) {
     [axis(-22.42, -1, true), 7.16, 7.0],
   ])
     opening(mesh, f, c - width / 2, c + width / 2, 5.8, 27.08, c, width, 5.9, 17.6, 25.34, 0);
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+});
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

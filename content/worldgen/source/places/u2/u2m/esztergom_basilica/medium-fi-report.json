@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.esztergom_basilica",
-  "sourceHash": "sha256:13a9e122c88bbf320d7fab02bbe5b2a84612d6d34fd4a5e2f185cb89fa650129",
-  "runtimeHash": "sha256:47a20facbae394c06a706731437a32e694d6bb09f0fefd219eba6562ce0d7c7f",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.esztergom_basilica",
+    "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae"
+  },
+  "sourceHash": "sha256:eebcc7416d2f92d7e93d725e4a271676d59af1832e1ac087702df3d4ebe1199b",
+  "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dd340d7db8fb801d925b83b102d45a38cda21af2c635ea554729b89a44f91e37",
-      "bytes": 89492,
-      "gzipBytes": 15464,
-      "triangles": 870,
-      "cpuBytes": 88056,
-      "gpuBytes": 88056,
+      "hash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
+      "bytes": 91268,
+      "gzipBytes": 15768,
+      "triangles": 890,
+      "cpuBytes": 89832,
+      "gpuBytes": 89832,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1d076de1ef7e63554b96adf973a56cbbb9214a4ca53e499bd4f84047e98a895e",
-      "bytes": 319712,
-      "gzipBytes": 87497,
-      "triangles": 3275,
-      "cpuBytes": 312476,
-      "gpuBytes": 312476,
+      "hash": "sha256:6feddda2981835b2b17cc390e35aec93f2f991899bdfc62e042eadba9263631b",
+      "bytes": 320912,
+      "gzipBytes": 87618,
+      "triangles": 3295,
+      "cpuBytes": 313676,
+      "gpuBytes": 313676,
       "errorMeters": 1.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d0714046d0da1cb796fe42573f7b2403e9db9b60ea84b6918f8b06afcfaa452b",
-      "bytes": 1489880,
-      "gzipBytes": 389858,
-      "triangles": 15608,
-      "cpuBytes": 1482604,
-      "gpuBytes": 1482604,
+      "hash": "sha256:925367dfa3f606fe858a867a6f53ae1de9d5b6de82d8eebdb11e6d2068123b2d",
+      "bytes": 1491080,
+      "gzipBytes": 390127,
+      "triangles": 15628,
+      "cpuBytes": 1483804,
+      "gpuBytes": 1483804,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fad59b8b7de89816dbb3925a0c3a3f2a63cbcf2817179335b53cd4fa4c2e4ec8",
-      "bytes": 2876692,
-      "gzipBytes": 861363,
-      "triangles": 29430,
-      "cpuBytes": 2869384,
-      "gpuBytes": 2869384,
+      "hash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
+      "bytes": 2877892,
+      "gzipBytes": 861531,
+      "triangles": 29450,
+      "cpuBytes": 2870584,
+      "gpuBytes": 2870584,
       "errorMeters": 0.1,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:382386e478d821ee27a2f38841d9e0da64f30225a31db03c0e5ca30136f61dac",
+      "hash": "sha256:b8c86c763201a91d29c527266061666b689dc1750c9fe4752c482252d415a95c",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4753c33b4d30d99633e0437f8c3b5897f318a4748a779fc97af6aa64229a5e11",
+      "hash": "sha256:a17e67776cb125aa95926fca41a0f0b16f4d3002f38ce353090bc6b224b690ec",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:052d6c57ddeb4a0b6ec7abdc68f27babdca67196e94765cda8380397a107a1c5",
+      "hash": "sha256:21155c9a25b2d18eb3fe5f2d2b8d029ee30ced475e80e833096e737d35d35d32",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7576d4b53decc09a23bd8237181d1ac4baaccd41643bb3e78d855e4a76fe31c0",
+      "hash": "sha256:822706d5694e7644330692c03bab345855877cd14384128735f811c970a400cc",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0dc9be06b22f7f3e404599d3f2038bf7dcc401e0f42e058d30fc29633e41e1da",
+      "hash": "sha256:fc6905fac0e36bb99bd2d52aa57d0c7e5fc94837075a09f540bb289ac7596d36",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6feddda2981835b2b17cc390e35aec93f2f991899bdfc62e042eadba9263631b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28345,
+        "triangles": 28365,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9c20d3e82613fc14c58cd4faa3f5bcc002f07c557f8b2cd20ca1c2dfa3aab36a",
+      "hash": "sha256:2929e744ddd3699936757de786e74324ba42460237e3b9c4ee40b736b2a6672a",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6feddda2981835b2b17cc390e35aec93f2f991899bdfc62e042eadba9263631b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28345,
+        "triangles": 28365,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0c4bb64c4bb68928556470a5f4c4548357229433fecf2a664eeb564047ea6934",
+      "hash": "sha256:f31be350529b12f71bd00e0f181d5246fa2506bad1ffa0134df025d48e556489",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6feddda2981835b2b17cc390e35aec93f2f991899bdfc62e042eadba9263631b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28345,
+        "triangles": 28365,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ff601eeaa675e7fb701d2554ed00cb5997ad7eed60ba210495c5d68028ea7430",
+      "hash": "sha256:13b88c48b1bc0bc88ad2a4c0f065fe1b2ee8113bdbeeb188b4fd50cbd5d60b73",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6feddda2981835b2b17cc390e35aec93f2f991899bdfc62e042eadba9263631b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28345,
+        "triangles": 28365,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -404,20 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7818fa546de68cc93bbdff3cb24018bdce9725fa27988f1108d3d59b86b4e4f9",
+      "hash": "sha256:3f4502572ecde2c22dc2e90a7b5e038b3f39336bcdcc7a672035d6d5542ba365",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25940,
+        "triangles": 25960,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -444,20 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ea0055505babd719c74e3f928da42492ffdd55d8bd605ff7acfa645d544780f2",
+      "hash": "sha256:b196ec943ff37cbeaf0a82ff1e7bb998aabc0d9ed37b02de926d6fc12c55cc19",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25940,
+        "triangles": 25960,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -484,20 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4a2f0919315b2571b69d39f60e14fc8d0ad6c998c2a02a914d7e0ac38c69924b",
+      "hash": "sha256:21e3c8237af2cd1e3cf67af27dd9ef708f30247b0a214b35e8fe7ee055bd52f0",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25940,
+        "triangles": 25960,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -524,20 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:da429e9b92210f82390858977c661cb9f0782c8dd4192fe70d5b4983d0d74ce5",
+      "hash": "sha256:24a6ea14490f79aacf3f1342fe3ea51ba728e9883269ce22eb37aa4c73dddbec",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25940,
+        "triangles": 25960,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -564,20 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ff301fd845f97dd7c7dbb4205c01679103a6e13fb4397fad27d2f5f162b46e70",
+      "hash": "sha256:9a10412ee0fc88b41f26f0e8c8182ae8dee890f28451c7d377f994389f21e744",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21672,
+        "triangles": 21692,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eight-column-portico-and-inset-portal.png",
-      "hash": "sha256:de2a095f658e9d2d4238ad9577cdda8d9f09b5a8a7b6d4daf65bc6c12b6d09ae",
+      "hash": "sha256:ed590c53a9e074b7040fe0dc1ef40fe887eeca9f83bc02dedb47e8289e6e5165",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pediment-and-lateral-arch.png",
-      "hash": "sha256:49aa4445b45d1ece45c886d6df7f6fb08d8d0fa88809649c08da6ff68a9065c5",
+      "hash": "sha256:d3f18762cd87d07560e7c06c0cd270bfcb1bde29c89298fa6c5960211a0deb3e",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-side-lunettes-and-rear.png",
-      "hash": "sha256:cb634c2ecb00957df931a217dd4671a8c15b94795541f2e38b3403c918b126a7",
+      "hash": "sha256:321938c54a9bee5876c2a4f7af0d28d525081b9cdc1a6219b3c97379a7b8ca5f",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-wing-and-octagonal-tower.png",
-      "hash": "sha256:833f8f117e0e3cbd596106d55e3353a21e386bf84785137c57b39cbec196cecd",
+      "hash": "sha256:715fc62202c2aa643ef6a7e7d8937cb9173844ea86c17183726784fc27959443",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/colonnaded-drum-and-green-dome.png",
-      "hash": "sha256:f7edaad8f5692d862f747c6c6f2d0fba1b3eea07b933b1fc27ca4f5a5d51d138",
+      "hash": "sha256:fdfc1f36b101c43e14ca167a239337028839b2e8e6a7f91db8871d9f56713c85",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-signed-whole-plan.png",
-      "hash": "sha256:70ebb369b35bd5ea5f6529a12cdbb02961229b21b1ca44630032c85d3f2a55e0",
+      "hash": "sha256:f3bf175361eb59a6713aff29c6f888953b01b83f931078fa2879c493047b9496",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -844,20 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-esztergom-skyline.png",
-      "hash": "sha256:67f84886ad723db49c058942bfcdd17d24325ba1c9753fc653f19b4ab00e706b",
+      "hash": "sha256:9d8a98189829f75605ff764cf8dbfc21b73a62e6c16ef41843b699c904c49f7a",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25940,
+        "triangles": 25960,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-esztergom-district.png",
-      "hash": "sha256:5e305e0a66599458f74b04a7069bd01dd7a612fe0556ecbda7b0a332a16abe7d",
+      "hash": "sha256:3b36a23edfa67bd192bfeaf205f33e9c4069ac9eadd3e09d6b361dd4dddd9295",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6feddda2981835b2b17cc390e35aec93f2f991899bdfc62e042eadba9263631b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28345,
+        "triangles": 28365,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-esztergom-street.png",
-      "hash": "sha256:c6edc37f92755c97613ca265dc06a0ae296e9adb303edf9a065897e9c79052fd",
+      "hash": "sha256:de6f7432565a7bf4fc694a466689a0f2ec7c9a0bb8dfd66a224f0ec59b6f45ca",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:925367dfa3f606fe858a867a6f53ae1de9d5b6de82d8eebdb11e6d2068123b2d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40678,
+        "triangles": 40698,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-esztergom-closeup.png",
-      "hash": "sha256:828d659b5cc4e6892f1f0ce2ccc4f956bd46b2fb4b78f9129d96a517a5dab31a",
+      "hash": "sha256:0f5663fa8563f5c21684ce5bd37a4a125b679599e6dc219142b1395c0cc9a07d",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -1004,20 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9167d03300e0f19e81fece59bcb7744f979681caa101b29d771bcd8c532e7ea2",
+      "hash": "sha256:84c59cd1e5dba3317e7dfc8f7083cde5fd1b725be16c8b92d89c7fabfdb418e2",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:f5a6fbb7c6ef27dcb9238cbf2c3c615eb6d6ae01bd9cfcf411121f1d1fa4786e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25940,
+        "triangles": 25960,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9c20d3e82613fc14c58cd4faa3f5bcc002f07c557f8b2cd20ca1c2dfa3aab36a",
+      "hash": "sha256:2929e744ddd3699936757de786e74324ba42460237e3b9c4ee40b736b2a6672a",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6feddda2981835b2b17cc390e35aec93f2f991899bdfc62e042eadba9263631b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28345,
+        "triangles": 28365,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -1084,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9544a84e395014f5cbd53c7959bb708dabd0744a6534bfb3e84e71e92c83000b",
+      "hash": "sha256:8b26c94310c9af3efa171706222f36c2d2b7822289e285b8f827f2e7ac101ff5",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:925367dfa3f606fe858a867a6f53ae1de9d5b6de82d8eebdb11e6d2068123b2d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40678,
+        "triangles": 40698,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -1124,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:abf4eb4efdbaa26a891f2cec34fce1f5a18a0f4d1099002d556eac06cd493fe3",
+      "hash": "sha256:0cfb0986dfdf712b441584bb6cc301fea9f4cb422707356a1a9d4b391cc1da95",
       "state": {
+        "assetId": "molen.worldgen.structure.esztergom_basilica",
+        "runtimeHash": "sha256:7dbdb32e46a55b54a88c4ebf9d28bfeb6a752d21b2f8566b7389a34a47aa20ae",
+        "lodHash": "sha256:6a2205da119e6dc331a863d57da2a6a2641bfd792cbede0881b7ac90c87cd0e0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54500,
+        "triangles": 54520,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/esztergom_basilica/terrain-review.terrain.json",
@@ -1164,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.6307,
+          38.6347,
+          0.0213
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

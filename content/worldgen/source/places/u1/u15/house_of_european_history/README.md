@@ -12,4 +12,4 @@ The standing museum exterior retains the limestone shell and glass addition. The
 
 The museum interior, courtyard exhibits, neighboring park and architectural signs at small scale are outside this model.
 
-Build: `node content/worldgen/source/places/u1/u15/house_of_european_history/models/generate-house-of-european-history.mjs`. Add `--check` to verify exact regeneration. 7358 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u15/house_of_european_history/models/generate-house-of-european-history.mjs`. Add `--check` to verify exact regeneration. 7846 triangles; 8 materials; no embedded photographs.

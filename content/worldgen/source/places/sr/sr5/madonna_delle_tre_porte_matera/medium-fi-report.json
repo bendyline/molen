@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:da85e3e86d604d4bfe184b31ddaf0d4231437da1e913f112fece3632140b2ee5",
   "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:28ab110c923c1635cd36d29f766f5627c5b45f99b8adf3f4d248342378d6df76",
+      "hash": "sha256:10433e4e728f88c83716417e747cecb243d2456213c1c59d1223a6cf4e387e75",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:47b23181e848be380b96618b7bfefdee78fd1e76886ea3fdff2cace67531206e",
+      "hash": "sha256:b151a2ad651b999874ba5ecefc41afa770a92f829a2e1762fcdc4afdc37aa159",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -174,7 +181,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:95be8ebabfa2c11433eeac16a9c69dafbcba02bdef1bebd386a4a75d26b7eb8b",
+      "hash": "sha256:4677ee1c242303d188cda5322a912dcbd2e72f6d565b4787bccee2dab082f30f",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -234,7 +241,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -284,7 +291,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6ec64ee971d4c1e154712dbf60268446d9d91b953dd31def82304361507c35f1",
+      "hash": "sha256:62aaedec4d8ac522adf6e9abe0610c02d0d3fecb1e18d42c9f845b248eb6e133",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -294,7 +301,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ca55c02fa3b5cd6de6a42a7f11b66716a0bdd296c351918ce3edb99df129d55e",
+      "hash": "sha256:bff40721b3a89adc3dddfe86ce96f24e60f3953d3747ae7b5f1d72f9aae043d7",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -354,7 +361,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -404,7 +411,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9011cda8e8f711d927bddc244145ffa502e433d8bc356fd6c3b57432d6b40d6d",
+      "hash": "sha256:43dfb59761a8830a8b12af0c90c8cd57434538853b8cbc3553109cb7dc4b3f19",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -414,7 +421,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -464,7 +471,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:183a6d032b10ea7f40b3d8d76d930fe1978fe8d8bb5a811ab80b67cc0d12a5c9",
+      "hash": "sha256:d66e69a7bb02b3c522f536d8571ddf1148d85afcb45a7f06bfa28dc06e5a810a",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -474,7 +481,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -524,7 +531,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5271812667477333eeef8167a9a639215a3262bcaf827b997a65bd5297314ec7",
+      "hash": "sha256:664477771a366063d43a1322c6173c2a2a3afd9e96507f0aeed0e4dbf74654fe",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -534,7 +541,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dce9cd501d8d0bab2ca98e0249ea440ad290d9dcb5c00a08e1ab1fbca233c21a",
+      "hash": "sha256:37e574f1131da77a7288d6d7d21bcaf86ac875f3259dc6adcfd6af49a228b3f4",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -594,7 +601,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -644,7 +651,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:534dd335fc37548db67deff1b1b820aa45aa928949b03e1fdc3b57eae46ba410",
+      "hash": "sha256:b3008af7d793f876ab574e653fcc3e8ea781c2d79056c9be58cf5f611e2a0261",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -654,7 +661,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -704,7 +711,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:781fc024a8473679241e7edc3293e3e89a28c2abba560ff4cb692c857229f710",
+      "hash": "sha256:92a2f90b66bbee8bf1bf2238486cc0b6bed5e08e3ebd75989a44a10767fe1e3a",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -714,7 +721,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -764,7 +771,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6c561d9f244e45eb4590178ca5246aa1b110289073e97d36ea66196434f4b9f1",
+      "hash": "sha256:38537b29d7d75becd247f07fd50283bf298db4d19e117c831053fcd61e8b38ca",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -774,7 +781,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fbb20582003aea1bf38ecebdf375e329e0f88593b2ef12262b1617bef815f4ea",
+      "hash": "sha256:85217665c19d27ef49e5ef5f4ad6702ed9e3bafd06618a9626e696471a674f8f",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -834,7 +841,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8120,
+        "triangles": 8096,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -884,7 +891,7 @@
     },
     {
       "path": "medium-fi/sassi-silhouette-and-roofs.png",
-      "hash": "sha256:e994881062bdf6c46283009c9664feee3cb5dfea5687a3fba0f4759ec494107d",
+      "hash": "sha256:3e17647864f4c86ac722f6047da6074a20843443bb016499dd210a96815d9410",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -894,7 +901,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -944,7 +951,7 @@
     },
     {
       "path": "medium-fi/limestone-and-entrance.png",
-      "hash": "sha256:7e13bd57a6acc6612b525e29527ba2477ce4c0bc48f58f5c774c365141120b88",
+      "hash": "sha256:940989894427f66207c4fbd1bbab23b977265b7c368a706faa9cb7af46cf9359",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -954,7 +961,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
     },
     {
       "path": "medium-fi/terraces-and-grade.png",
-      "hash": "sha256:cb3476454dd039e0f99be90edb6df0ec72c3393395d0e50477fdadb96349b685",
+      "hash": "sha256:bc3f3dd4a5b782222ef3c8e8a3f6cd3365532767326797723ae9a6cbf6c88f39",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -1014,7 +1021,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:903e9c125a41ae990559542dfd0ddafe7915ecf43f5182fb2ff5775eda7d43a9",
+      "hash": "sha256:5a50d10a003eca8b0ab3fcd5b099c20455c3eb4a83ee3ec1b49c768a4245cd47",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -1074,7 +1081,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9011cda8e8f711d927bddc244145ffa502e433d8bc356fd6c3b57432d6b40d6d",
+      "hash": "sha256:43dfb59761a8830a8b12af0c90c8cd57434538853b8cbc3553109cb7dc4b3f19",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -1134,7 +1141,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14360,
+        "triangles": 14336,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9f8e69e530b34db3df088f1751de20e10fec73494a335b7587d45e50afd75246",
+      "hash": "sha256:478aab27247af07a9d1fd2a11d8b35be97bf26c8e74c125373b1c84e803fc6a3",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -1194,7 +1201,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:abf4170ec2f676c31794dbd94a31f249c602da8a2fbba7fc730e5b8565ac61d4",
+      "hash": "sha256:4c96175983503c4e249e456ec4cdbb0fdf9d887faac19a319ccc7a246cc6536f",
       "state": {
         "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
         "runtimeHash": "sha256:ca84182298fe08bf0a65e611d098a221e04d1756011c4721e7d8fc7e8c1f74c8",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14526,
+        "triangles": 14502,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr5/madonna_delle_tre_porte_matera/terrain-review.terrain.json",

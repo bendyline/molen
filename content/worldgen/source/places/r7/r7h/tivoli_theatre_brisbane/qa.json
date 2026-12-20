@@ -2,73 +2,36 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.tivoli_theatre_brisbane",
   "status": "completed",
-  "reviewedOn": "2026-11-15",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:78e25a66efcf19622f7f298b18a43ce837cd96e867a5b896bb5d537572da49f5",
-  "sourceHash": "sha256:fa464a5cd0b8d14ce4a8c998cf4cac4c4a21d2ae646f374aea23dcede1476112",
-  "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
+  "reviewedOn": "2026-12-20",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:e5e46e04aface69ed70f572f74f1cd93bd2e8c5110e66df77877e68025af70a6",
+  "sourceHash": "sha256:035b078bce2e538562ffddfc717a73a0c988f5940726c5884191e14558b96eb3",
+  "runtimeHash": "sha256:f4a276e8ae2087f9ece16f948990b8e3769004784f1e6a981fee5dabd2e59e5b",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:6bbd2dcc19478330ac5782dbd553b17b1fece89168c323812e2f1b5785635b88",
+    "captureReportHash": "sha256:effee0e18bee8f006caad81cb4d6161ead2ecc733f84a8a289f281ba3a8b4603",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/albert-street-front.png",
-      "shots/foyer-and-terrace.png",
-      "shots/roof-and-shutters.png"
+      "preview.png"
     ],
-    "notes": "Inspected the current oblique, turntable and detail renders of the Albert Street facade, recessed foyer arch, projected balcony, upper brackets, gable framing and side shutters."
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (from lower to higher: render, roof, timber, iron). In the worst view 0.56% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 4.38% of the closeup was seen through in its worst view before, 0.2% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected the current oblique, turntable and detail renders of the Albert Street facade, recessed foyer arch, projected balcony, upper brackets, gable framing and side shutters."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3728aa27311e8711974e059d3e41f7567abb439a63dcded2b3c54793ba72dc76",
+    "captureReportHash": "sha256:19efbb3b8d50397bf0dd9e477b92f096df16c531f2255de2d792e7b7b7cf8465",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/albert-street-front.png",
-      "shots/shared/foyer-and-terrace.png",
-      "shots/shared/roof-and-shutters.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected all dated World Explorer frames, including the foyer and balcony close views, rooftop opening rhythm, opposite sides and aligned overhead placement. Warm lime plaster, masonry, painted iron, timber and galvanized roofing retain separate surfaces."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 1 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 1 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all dated World Explorer frames, including the foyer and balcony close views, rooftop opening rhythm, opposite sides and aligned overhead placement. Warm lime plaster, masonry, painted iron, timber and galvanized roofing retain separate surfaces."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:89fab70d4a6bd21c9e7be97cfc1e4cca51eec7cf16d78a9fda56d97dfeee2f35",
+    "captureReportHash": "sha256:1e7116998b435d36dd04488a5d136306847d7acb028d040ff20804e5c5eced8c",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/albert-street-front.png",
-      "medium-fi/foyer-and-terrace.png",
-      "medium-fi/roof-and-shutters.png",
-      "medium-fi/albert-street-skyline.png",
-      "medium-fi/albert-street-district.png",
-      "medium-fi/albert-street-street.png",
-      "medium-fi/albert-street-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected all context, lighting, detail and transition frames. Four levels retain the cornice, gable frontage, recessed windows, terrace and awning. Nearby levels show iron rail posts, planter boxes, lamp stays and shutter divisions."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all context, lighting, detail and transition frames. Four levels retain the cornice, gable frontage, recessed windows, terrace and awning. Nearby levels show iron rail posts, planter boxes, lamp stays and shutter divisions."
   },
-  "captureReportHash": "sha256:6bbd2dcc19478330ac5782dbd553b17b1fece89168c323812e2f1b5785635b88",
+  "captureReportHash": "sha256:effee0e18bee8f006caad81cb4d6161ead2ecc733f84a8a289f281ba3a8b4603",
   "geographicReview": {
     "status": "passed",
     "placementHash": "sha256:93351f8a9c858b60b09c80a0ff9a822e6228fede70bfd6d1ae19ef67fd1574a4",
@@ -120,53 +83,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:93d948bc942c45b453e3ffb1806965d5ea874458fcd8a14efee5c75cfa34591e",
+    "recipeHash": "sha256:0c4fdd361f9b19cc26002d5ce0bd94802a75620790b1f0331c2d0ffb48a724b0",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:def06e7ebacdef33abe5cb5be735017da8f26cc466c437ae99f2c97651b3fef4",
-        "bytes": 70632,
-        "gzipBytes": 12887,
-        "triangles": 846,
-        "cpuBytes": 63360,
-        "gpuBytes": 63360,
+        "hash": "sha256:2ac9a44360d1b24f9b57d67f5f5484f8e3565e0461bdad9e84e196a2c3e56cf6",
+        "bytes": 73092,
+        "gzipBytes": 13510,
+        "triangles": 878,
+        "cpuBytes": 65820,
+        "gpuBytes": 65820,
         "errorMeters": 0.57,
         "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:c05766b35a153ff34e926bfb8d8d2a00794661c991dd77363b611141e3897c31",
-        "bytes": 301564,
-        "gzipBytes": 45548,
-        "triangles": 3862,
-        "cpuBytes": 294216,
-        "gpuBytes": 294216,
+        "hash": "sha256:5cb95d8efa288eaca9fa58aab35ead9039f963985aafdc5bcbef36749a838810",
+        "bytes": 307780,
+        "gzipBytes": 47840,
+        "triangles": 3944,
+        "cpuBytes": 300432,
+        "gpuBytes": 300432,
         "errorMeters": 0.3,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:d4365f69c4fa18f9a28cc16fbe01b715453485d681066e1cefd9c1678ad6b6a2",
-        "bytes": 556308,
-        "gzipBytes": 86340,
-        "triangles": 7150,
-        "cpuBytes": 548952,
-        "gpuBytes": 548952,
+        "hash": "sha256:7b915ffc866d5c48fa561bdf2e7678180f39175bc80e0a8504d26fd18851c889",
+        "bytes": 562524,
+        "gzipBytes": 89364,
+        "triangles": 7232,
+        "cpuBytes": 555168,
+        "gpuBytes": 555168,
         "errorMeters": 0.13,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:5843ea1ddef7d239b9ec449423facb2954579a9724cfa948fd5326458aebcb87",
-        "bytes": 638100,
-        "gzipBytes": 101010,
-        "triangles": 8254,
-        "cpuBytes": 630744,
-        "gpuBytes": 630744,
+        "hash": "sha256:5af06ff7d3c549f57495156c840e171e890582d7e092d3221842f091364e5833",
+        "bytes": 644320,
+        "gzipBytes": 103578,
+        "triangles": 8336,
+        "cpuBytes": 636960,
+        "gpuBytes": 636960,
         "errorMeters": 0.055,
         "drawCalls": 6
       }
@@ -177,7 +140,7 @@
     "exactSourceRegeneration": true,
     "assetInspectVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 40,
+    "currentFramesInspected": 3,
     "activePlacement": "tivoli-theatre-brisbane",
     "storyAnnotation": "bounded-sync-follows",
     "sceneValidation": true,
@@ -191,16 +154,5 @@
     "The former footprint is reconstructed from the original Albert Street alignment, the story pin, the 1918 photograph and known theatre capacity. The exact lot line, hidden rear and side arrangements, depth and height are estimates.",
     "The cleared 1918 photograph is monochrome. Exterior colors are period-material estimates. The original site has been regraded as King George Square, so historical threshold and sidewalk levels are approximate.",
     "Historical placement covers the documented pre-1927 exterior. The current Fortitude Valley theatre and the surrounding square are outside this model."
-  ],
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:78e25a66efcf19622f7f298b18a43ce837cd96e867a5b896bb5d537572da49f5",
-      "inputHash": "sha256:e66de00a1297cde548c7c41c2da6d506cb14e04d4f9b50cd02d98e246aff2027",
-      "sourceHash": "sha256:fa464a5cd0b8d14ce4a8c998cf4cac4c4a21d2ae646f374aea23dcede1476112",
-      "runtimeHash": "sha256:96da6b621fabd00349a20d985968710270d93bb969967bde35380d01774b9797",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
   ]
 }

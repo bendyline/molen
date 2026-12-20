@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/sw/swr/saint_sophia_cathedral/',
@@ -853,10 +854,10 @@ function build(raw, d) {
     );
   }
 }
-export const buildSophiaSkyline = (o) => build(o, 0);
-export const buildSophiaDistrict = (o) => build(o, 1);
-export const buildSophiaStreet = (o) => build(o, 2);
-export const buildSophiaCloseup = (o) => build(o, 3);
+export const buildSophiaSkyline = layered((o) => build(o, 0));
+export const buildSophiaDistrict = layered((o) => build(o, 1));
+export const buildSophiaStreet = layered((o) => build(o, 2));
+export const buildSophiaCloseup = layered((o) => build(o, 3));
 export const sophiaStudy = {
   id: 'saint_sophia_cathedral',
   key: 'saint_sophia_cathedral',
@@ -866,7 +867,7 @@ export const sophiaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Current Selimiye Mosque, Nicosia (former Saint Sophia Cathedral): twin minarets/single balconies, asymmetric northern square bay and southern round base, three recessed Gothic porch arches, pale pointed fretwork screen, low vaulted nave/aisles, small gable crests/flying buttresses and mapped polygonal east/annex envelope.',

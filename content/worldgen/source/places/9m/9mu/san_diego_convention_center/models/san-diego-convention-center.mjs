@@ -5,6 +5,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.91 },
@@ -132,4 +133,4 @@ function make(out, detail) {
     }
   }
 }
-export const { buildSkyline, buildDistrict, buildMaster } = exportLevels(outward(make));
+export const { buildSkyline, buildDistrict, buildMaster } = exportLevels(layered(outward(make)));

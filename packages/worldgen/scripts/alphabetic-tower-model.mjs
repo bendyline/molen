@@ -20,14 +20,39 @@ function inside(p, ring) {
   }
   return yes;
 }
-function glyph(out, data, angle, y, r) {
+/** A closed outline without the points that lie within `tolerance` of the line past them. */
+function thinned(ring, tolerance) {
+  const keep = (from, to) => {
+    const a = ring[from % ring.length],
+      b = ring[to % ring.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9;
+    let worst = 0,
+      at = -1;
+    for (let i = from + 1; i < to; i++) {
+      const p = ring[i % ring.length];
+      const off = Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / length;
+      if (off > worst) [worst, at] = [off, i];
+    }
+    return worst > tolerance ? [...keep(from, at), ...keep(at, to)] : [a];
+  };
+  const half = Math.floor(ring.length / 2);
+  return [...keep(0, half), ...keep(half, ring.length)];
+}
+/**
+ * A letter bent round the cylinder. The browser levels thin its outline (`tolerance`, meters) and,
+ * from afar, leave out its edge.
+ */
+export function glyph(out, data, angle, y, r, { tolerance = 0, edge = true } = {}) {
   const all = data.contours.flat(),
     lo = [Math.min(...all.map((p) => p[0])), Math.min(...all.map((p) => p[1]))],
     hi = [Math.max(...all.map((p) => p[0])), Math.max(...all.map((p) => p[1]))];
   const scale = Math.min(5.7 / (hi[1] - lo[1]), 6 / (hi[0] - lo[0]));
-  const rings = data.contours.map((c) =>
-    c.map(([x, yy]) => [(x - (lo[0] + hi[0]) / 2) * scale, (yy - (lo[1] + hi[1]) / 2) * scale]),
-  );
+  const rings = data.contours
+    .map((c) =>
+      c.map(([x, yy]) => [(x - (lo[0] + hi[0]) / 2) * scale, (yy - (lo[1] + hi[1]) / 2) * scale]),
+    )
+    .map((ring) => (tolerance ? thinned(ring, tolerance) : ring))
+    .filter((ring) => ring.length > 2);
   const levels = rings.map((ring, i) =>
     rings.reduce((n, other, j) => n + (i !== j && inside(ring[0], other) ? 1 : 0), 0),
   );
@@ -69,7 +94,7 @@ function glyph(out, data, angle, y, r) {
         [0.67, 0.68, 0.65],
       );
     }
-    for (const ring of contours)
+    for (const ring of edge ? contours : [])
       for (let j = 0; j < ring.length; j++) {
         const a = ring[j],
           b = ring[(j + 1) % ring.length];
@@ -78,6 +103,11 @@ function glyph(out, data, angle, y, r) {
       }
   }
 }
+
+export const alphabet = () =>
+  JSON.parse(
+    readFileSync(structureSourcePath('alphabetic_tower', 'reference-metadata.json'), 'utf8'),
+  ).letters;
 
 function buildAlphabet(out) {
   const steel = [0.83, 0.86, 0.86],
@@ -165,9 +195,7 @@ function buildAlphabet(out) {
       beam(out, 'metal', p(a, y, R - 0.4), p(a, y, r), 0.12, 0.12, steel);
     }
   }
-  const letters = JSON.parse(
-    readFileSync(structureSourcePath('alphabetic_tower', 'reference-metadata.json'), 'utf8'),
-  ).letters;
+  const letters = alphabet();
   for (let i = 0; i < 33; i++) {
     const strand = i < 17 ? 0 : 1,
       k = strand ? i - 17 : i,

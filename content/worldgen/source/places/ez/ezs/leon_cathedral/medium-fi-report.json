@@ -1,857 +1,1212 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.leon_cathedral",
-  "inputHash": "sha256:d29f99c4821b5f1ca776cff06ddd0f4cb8c023a1d575f5546a27ea2e212ae36e",
-  "sourceHash": "sha256:6713d3759b86f5f6257f5b38ef908400f124613e1371e32378a336ba3ca8b328",
-  "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.leon_cathedral",
-    "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51"
+    "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf"
   },
+  "sourceHash": "sha256:19f8a15a7aae910bb4ca02bd2ad4e28c04baf546507f12a1317f331297ad4a4a",
+  "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5292e867e80e89ce8862b3c44865eaa321c5878ef668de0b02bd03726abf56aa",
-      "bytes": 88052,
-      "gzipBytes": 25531,
-      "triangles": 953,
-      "cpuBytes": 79448,
-      "gpuBytes": 79448,
+      "hash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+      "bytes": 93088,
+      "gzipBytes": 27192,
+      "triangles": 1000,
+      "cpuBytes": 84484,
+      "gpuBytes": 84484,
       "errorMeters": 1.35,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3ba939cc8bd7aee106cdbbc74f3fe2a87918fa7510e8a01bf26da19f369b511b",
-      "bytes": 245404,
-      "gzipBytes": 65139,
-      "triangles": 2954,
-      "cpuBytes": 236752,
-      "gpuBytes": 236752,
+      "hash": "sha256:7f3ff51c2adfc02d5ae9ce9151f7945eb09d79a9efdd3099650d3d2e955d72ef",
+      "bytes": 320200,
+      "gzipBytes": 84973,
+      "triangles": 3999,
+      "cpuBytes": 311532,
+      "gpuBytes": 311532,
       "errorMeters": 0.56,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e66bfc2db24331738842739a986a79beafae49a53cae08750a9d29c9f1288ffa",
-      "bytes": 1271232,
-      "gzipBytes": 302142,
-      "triangles": 15826,
-      "cpuBytes": 1262512,
-      "gpuBytes": 1262512,
+      "hash": "sha256:6ca60b19b535619883a3cfd193a2efbeb974f40f10bc8306c25ae055756f98f8",
+      "bytes": 1288508,
+      "gzipBytes": 307771,
+      "triangles": 15999,
+      "cpuBytes": 1279788,
+      "gpuBytes": 1279788,
       "errorMeters": 0.18,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fd38e2ea0c9df06cf8868e5bc95832dab768057c397eb30f0b85218bef19ef79",
-      "bytes": 1831468,
-      "gzipBytes": 426821,
-      "triangles": 22846,
-      "cpuBytes": 1822744,
-      "gpuBytes": 1822744,
+      "hash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+      "bytes": 2014280,
+      "gzipBytes": 473539,
+      "triangles": 25216,
+      "cpuBytes": 2005548,
+      "gpuBytes": 2005548,
       "errorMeters": 0.065,
       "drawCalls": 7
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:7ef5f80e4afec7a72cfa9d25e02c0a28db621c8b2762290efa17fe27aa1d9960"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:0f5c9023fda807304ab708125f490f2e143b62ffced8101c05dbdea448175606"
+    }
   },
-  "fixtureHash": "sha256:dde9a542eb5991d4be0370c7993392184cc3c329d726204af7abdd3b14e350bf",
+  "focus": {
+    "center": [
+      0,
+      25,
+      -21
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ae90c3cf23b0652aadb1c2581c2bf57c83abebb068f160477bd0a5523da02c07",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:fd38e2ea0c9df06cf8868e5bc95832dab768057c397eb30f0b85218bef19ef79",
-        "level": "closeup",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 314611,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d9c9a47c59262938732a00740d182080a3454aee486770c9b92909148ac9f1b7",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ],
-        "silhouette": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:fd38e2ea0c9df06cf8868e5bc95832dab768057c397eb30f0b85218bef19ef79",
-        "level": "closeup",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 314611,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
-      }
-    },
-    {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c65b2de677697dbcdc6b49848e79319e792aadd78ded127e202a9163cf7fdc87",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:5292e867e80e89ce8862b3c44865eaa321c5878ef668de0b02bd03726abf56aa",
-        "level": "skyline",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 292718,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:359c25afeb7034f0791acf44b55286e172c6d989f32213b8c67c102991bc5e15",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -220,
-          156,
-          236
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:5292e867e80e89ce8862b3c44865eaa321c5878ef668de0b02bd03726abf56aa",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 292718,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2d1c7c0ebce02d0286cfd90ea7965c1fef9bdb50e5387d197c1f68c607374671",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -220,
-          156,
-          236
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:5292e867e80e89ce8862b3c44865eaa321c5878ef668de0b02bd03726abf56aa",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 292718,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cc5ea71c9b33a6b0b443a87e6e8dfa30453b031a361fc4bf0ea0012bdd73680c",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -220,
-          156,
-          236
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.67,
-          0.39,
-          -0.58
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:5292e867e80e89ce8862b3c44865eaa321c5878ef668de0b02bd03726abf56aa",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 292718,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2caf3839fcecebf765a4a2f7a54190ee23f5891664548c987690c2a1ae2be6b4",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -220,
-          156,
-          236
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.67,
-          0.39,
-          -0.58
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:5292e867e80e89ce8862b3c44865eaa321c5878ef668de0b02bd03726abf56aa",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 292718,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1530b0f9ca393e17b6e8f8f49f846283275ea423da20373e407c0435f4730f41",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:3ba939cc8bd7aee106cdbbc74f3fe2a87918fa7510e8a01bf26da19f369b511b",
-        "level": "district",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 294719,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:63626ca1409e111c4fb297d6df5cdf022d013ed962bfd6f34395010ea70f15e7",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -150,
-          115,
-          163
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:3ba939cc8bd7aee106cdbbc74f3fe2a87918fa7510e8a01bf26da19f369b511b",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 294719,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:223556c2fd090463367df7aea3ec0c491a61013ea5adf10c9b7a9f974bb7b706",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -150,
-          115,
-          163
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:3ba939cc8bd7aee106cdbbc74f3fe2a87918fa7510e8a01bf26da19f369b511b",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 294719,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d332de1c07d8fb8769611405043f211b4979e900d6e7e944091a3ee8df625bcd",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -150,
-          115,
-          163
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.67,
-          0.39,
-          -0.58
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:3ba939cc8bd7aee106cdbbc74f3fe2a87918fa7510e8a01bf26da19f369b511b",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 294719,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2e79edd7417552937ffdd41a15420d62e7aa04f84ffbb437f45be92748da80b0",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -150,
-          115,
-          163
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.67,
-          0.39,
-          -0.58
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:3ba939cc8bd7aee106cdbbc74f3fe2a87918fa7510e8a01bf26da19f369b511b",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 294719,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d2ecaa5ff507359e04dbc8ac5be55764ec9f2e1a27d56df09976de82f4d06f90",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:e66bfc2db24331738842739a986a79beafae49a53cae08750a9d29c9f1288ffa",
-        "level": "street",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 307591,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:79a6c1594355bd0bdb22f832761f43703accb0c95f999ab943c4e25f2538aab0",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:a5bd0b441dbb312eee59f866369a43e66a7075d84167bef929fe3bfa87285cd0",
       "state": {
         "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:e66bfc2db24331738842739a986a79beafae49a53cae08750a9d29c9f1288ffa",
-        "level": "street",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 307591,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          51,
+          62
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d2ecaa5ff507359e04dbc8ac5be55764ec9f2e1a27d56df09976de82f4d06f90",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.45,
-          1,
-          0.64
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:dcb789fb66e621243fadcabd7d8487656e6bfa5466756ecbfc98f20160c9787e",
       "state": {
         "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:e66bfc2db24331738842739a986a79beafae49a53cae08750a9d29c9f1288ffa",
-        "level": "street",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 307591,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          51,
+          62
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:60ce2c9b0a04bec3dbb32b28c2d3d7623dd1338b9b8a12872ea45d6d1fd5a0a7",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -130,
-          88,
-          103
-        ],
-        "lookAt": [
-          -2,
-          20,
-          -19
-        ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.67,
-          0.39,
-          -0.58
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:e89eae10090c409eb11c66ca764fd068abbfa54234fb5f08f089ceee599d2c49",
       "state": {
         "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:e66bfc2db24331738842739a986a79beafae49a53cae08750a9d29c9f1288ffa",
-        "level": "street",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 307591,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          51,
+          62
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b575e0e5012628cb53a6f37910c811a1f145df3a3cdbc94020085006450913ec",
-      "camera": {
-        "name": "main-street-late-high",
+      "hash": "sha256:939555a22924030b016f04ca482d9a29933c4b1a14078b401656de50e3505f8e",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          48,
+          51,
+          62
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:84e566cec7734764427b4689ba9050e37b5329c3cc2245a7a4673aab2a9ef475",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:7f3ff51c2adfc02d5ae9ce9151f7945eb09d79a9efdd3099650d3d2e955d72ef",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:d894ac0af201dc042f579b083b63cf9c09d87f34a1452c3024c036129d66230f",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:7f3ff51c2adfc02d5ae9ce9151f7945eb09d79a9efdd3099650d3d2e955d72ef",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:1eb33ba5daa1722fe7b5cd5d76a06f8e502a0aac775fb7b82512d435f9d6fd83",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:7f3ff51c2adfc02d5ae9ce9151f7945eb09d79a9efdd3099650d3d2e955d72ef",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:a0b9ef647cd905bb8781ecd79f86795821b0336b6705353ae03827fe0f28574b",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:7f3ff51c2adfc02d5ae9ce9151f7945eb09d79a9efdd3099650d3d2e955d72ef",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:9c8c5aadd8a3d1381c96d07735966e9d5450f222d3fef3ac0c7571e49a4a106c",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          125,
+          315
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:c69c84c99e1fa0d786fcb81859a91bee2b33591fc95d3de036d1df07ade1ff76",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          125,
+          315
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:c87c3de0dbcac55aa882b14ba42851d64f7188e29e958cb6d6f1c0a746fde4ac",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          125,
+          315
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:8ca6b61108bc6d2ed555aa300dccfa58a549ce63c83a74c487314e7fb7cbe0e8",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          125,
+          315
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:5a51876902c6f6f6758547e6d0cc5be3c6275ce886a825f0fc5283620b89a4cb",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 132074,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          125,
+          315
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-front-and-different-spires.png",
+      "hash": "sha256:fa887390067cc5caae0a61027de2f78057f85733a5f4dbfe1608040df8959c46",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -102,
+          40,
+          -11
+        ],
+        "lookAt": [
+          -39,
+          34,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/south-transept-and-buttresses.png",
+      "hash": "sha256:51df9cb4aa2f8340ab7bf138888503a56ecde37d3b9160bd8c4106001399e0cf",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 162522,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          8,
+          23,
+          76
+        ],
+        "lookAt": [
+          5,
+          23,
+          2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/chevet-and-radial-chapels.png",
+      "hash": "sha256:70da2bc6b8f9b3c585634cd4616b861550e475a5e551ebfe9941558aad6a3bae",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 162522,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          79,
+          35,
+          23
+        ],
+        "lookAt": [
+          30,
+          19,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/open-court-and-north-rose.png",
+      "hash": "sha256:8a059ba26b962422572b880d37921f449c071d2dd63b9f7c3db5916db1d099db",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -3,
+          10,
+          -63
+        ],
+        "lookAt": [
+          2,
+          23,
+          -26
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/aerial-roofs-and-court.png",
+      "hash": "sha256:6220531bfbbf244cd99872ae5c46e5eef10cc96e4acece5d3af4f04f7b9e8009",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -68,
+          104,
+          -122
+        ],
+        "lookAt": [
+          1,
+          22,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-portico-tracery.png",
+      "hash": "sha256:620b09cf5259e57086db676c5bd72cd77d84635f5a69f753c5946a7124c155db",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 162522,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -64,
+          8.1,
+          0
+        ],
+        "lookAt": [
+          -46,
+          10.6,
+          -1.9
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/flying-buttress-gap.png",
+      "hash": "sha256:bd8d01a548a47bd99ad111c1095913045cae480eb91d8687634fac3b305ca49b",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 162522,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          18,
+          22,
+          29
+        ],
+        "lookAt": [
+          18,
+          24,
+          8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/leon_cathedral-skyline.png",
+      "hash": "sha256:40c7584cb05ff752e3ba81fedf9969298c83cfe1d5f38a4acce93768052808e8",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
         "position": [
           -130,
           88,
@@ -862,43 +1217,410 @@
           20,
           -19
         ],
-        "fov": 47,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.67,
-          0.39,
-          -0.58
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
         ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/leon_cathedral-district.png",
+      "hash": "sha256:eaa461855850c8ec38d7e9db04fe25bc9429ea87d8d39357501ca763f74bda5e",
       "state": {
         "assetId": "molen.worldgen.structure.leon_cathedral",
-        "runtimeHash": "sha256:eb6e0190efc51c0251dcf49a16038d9af4d605caf57be012202121ab98242d51",
-        "lodHash": "sha256:e66bfc2db24331738842739a986a79beafae49a53cae08750a9d29c9f1288ffa",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:7f3ff51c2adfc02d5ae9ce9151f7945eb09d79a9efdd3099650d3d2e955d72ef",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -130,
+          88,
+          103
+        ],
+        "lookAt": [
+          -2,
+          20,
+          -19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/leon_cathedral-street.png",
+      "hash": "sha256:6be4e83f18d1de57281e3b99c3ba5ba8a59d6116ae0bb24b044c60576e2ccd9d",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6ca60b19b535619883a3cfd193a2efbeb974f40f10bc8306c25ae055756f98f8",
         "level": "street",
         "distance": "street",
-        "time": "late",
+        "time": "noon",
         "mode": "high",
-        "placementId": "leon.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 307591,
-        "visibleMemberDraws": {
-          "leon.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 153313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          -130,
+          88,
+          103
+        ],
+        "lookAt": [
+          -2,
+          20,
+          -19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/leon_cathedral-closeup.png",
+      "hash": "sha256:90613e381fdc87820266ff000f32f1efd08aedf3cb5821a31cbed681e99bfe94",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -130,
+          88,
+          103
+        ],
+        "lookAt": [
+          -2,
+          20,
+          -19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:d4b83cb76d588f12462dede65829e8e5a198508a6bb70f1adfa7581a25692e4d",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:68d6b38d86ab5dafa6df4ea98450917d236849b432e846b047e8d702eb2bad72",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:d894ac0af201dc042f579b083b63cf9c09d87f34a1452c3024c036129d66230f",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:7f3ff51c2adfc02d5ae9ce9151f7945eb09d79a9efdd3099650d3d2e955d72ef",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:af36c94db8ee25fca09fe82339268e3d95430821ebc7386044c352c94e4e3fde",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6ca60b19b535619883a3cfd193a2efbeb974f40f10bc8306c25ae055756f98f8",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 153313,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:b5ddd61a461b06826561514b78df693a3f3d9f49303cb7e847491bf46e1cae65",
+      "state": {
+        "assetId": "molen.worldgen.structure.leon_cathedral",
+        "runtimeHash": "sha256:a75277994c75c4491b5ca8d6de72dcf6c4c51d5de9f606a6cc05104a60807ebf",
+        "lodHash": "sha256:6f79b2654c4e6cfeae7b48be6a863bfcbc9a9996212ebde7c404d003cf6447d7",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 162530,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezs/leon_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          87,
+          147
+        ],
+        "lookAt": [
+          0,
+          36,
+          -21
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          25,
+          -21
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Four tiers in the Molen semantic renderer on retained terrain and PMTiles. Three distances, two light directions, High and Economy, fixed-camera transitions and silhouette. Every tier preserves the paired towers, rose windows, pointed entrances, main roof, chevet, sampled buttresses, and open cloister court. The closer tiers add individual lacework, spire masonry, chapels and arcade reveals."
+  "errors": []
 }

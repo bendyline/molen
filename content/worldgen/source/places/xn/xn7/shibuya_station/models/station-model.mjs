@@ -1,4 +1,5 @@
 /** Original mapped Shibuya JR/Ginza station exterior; no independent commercial towers. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   beamPath,
@@ -1924,7 +1925,7 @@ export function buildStationLevel(o, level = 'master') {
   }
   for (const f of controls.stairs) steps(o, c, f.a, f.b, f.top, f.bottom, f.width);
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { grade: -9, maxTriangles: 1000 });
+export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { grade: -9, maxTriangles: 4000 });
+export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { grade: -9, maxTriangles: 16000 });
+export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { grade: -9, maxTriangles: 64000 });

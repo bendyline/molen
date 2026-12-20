@@ -100,7 +100,7 @@ it('reproduces the preserved detailed Prague master and verifies independent pla
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   pragueStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(572119);
+  expect(m.triangleCount).toBe(572269);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`);

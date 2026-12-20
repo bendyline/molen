@@ -1,4 +1,5 @@
 /** The fixed buildings and rail infrastructure at New Delhi's National Rail Museum. */
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
@@ -320,10 +321,10 @@ function build(out, lod) {
   for (const canopy of canopies) railYardCanopy(out, canopy, ground, lod);
 }
 
-export const railMuseumSkyline = (out) => build(out, 0);
-export const railMuseumDistrict = (out) => build(out, 1);
-export const railMuseumStreet = (out) => build(out, 2);
-export const railMuseumCloseup = (out) => build(out, 3);
+export const railMuseumSkyline = outwardFaces((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
+export const railMuseumDistrict = outwardFaces((out) => build(out, 1), { grade: -5, maxTriangles: 4000 });
+export const railMuseumStreet = outwardFaces((out) => build(out, 2), { grade: -5, maxTriangles: 16000 });
+export const railMuseumCloseup = outwardFaces((out) => build(out, 3), { grade: -5, maxTriangles: 64000, dropUnseen: true });
 
 const camera = [266, 213, -172];
 const lookAt = [-9, 2, -4];

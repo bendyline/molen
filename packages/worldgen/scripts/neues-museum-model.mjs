@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildNeuesMuseum } from './neues-museum-geometry.mjs';
 import { MATERIAL_REPEAT_METERS } from './standard-materials.mjs';
 
@@ -99,10 +100,10 @@ function build(out, detail) {
   };
   buildNeuesMuseum(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildNeuesMuseumSkyline = (o) => build(o, 0),
-  buildNeuesMuseumDistrict = (o) => build(o, 1),
-  buildNeuesMuseumStreet = (o) => build(o, 2),
-  buildNeuesMuseumCloseup = (o) => build(o, 3);
+export const buildNeuesMuseumSkyline = layered((o) => build(o, 0)),
+  buildNeuesMuseumDistrict = layered((o) => build(o, 1)),
+  buildNeuesMuseumStreet = layered((o) => build(o, 2)),
+  buildNeuesMuseumCloseup = layered((o) => build(o, 3));
 export const neuesMuseumStudy = {
   id: 'neues_museum',
   key: 'neues_museum',

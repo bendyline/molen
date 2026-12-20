@@ -14,4 +14,4 @@ The public-domain north iwan and pavilion photos guide the architectural feature
 
 The exterior includes the open courtyard as the mosque’s architectural setting. The adjacent Shah Cheragh shrine and other separate sites are excluded.
 
-Build: `node content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/models/generate-ancient-congregational-mosque-of-shiraz.mjs`. Add `--check` to verify exact regeneration. 12681 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/models/generate-ancient-congregational-mosque-of-shiraz.mjs`. Add `--check` to verify exact regeneration. 12725 triangles; 8 materials; no embedded photographs.

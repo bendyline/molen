@@ -18,4 +18,4 @@ Four-kilometre independent original field is unchanged, with25rawtiles and16641h
 
 Piers/tower feet use the original provider ground once, with approximate vertical datum. Navigation clearance is interpreted against approximate mean-sea-level source datum; no survey accuracy or current-world automatic replacement claim. Broad natural bay, shore terrain, city buildings and ground-level connecting highways are not modeled.
 
-Build: `node content/worldgen/source/places/ke/ker/maputo_katembe_bridge/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 32440 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ke/ker/maputo_katembe_bridge/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 32448 triangles; 5 materials; no embedded photographs.

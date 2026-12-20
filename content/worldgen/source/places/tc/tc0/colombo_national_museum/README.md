@@ -12,4 +12,4 @@ The old image establishes the surviving front section. The roof divisions, rear 
 
 The Natural History Museum, freestanding grounds monuments and museum interiors are outside the main-building scope.
 
-Build: `node content/worldgen/source/places/tc/tc0/colombo_national_museum/models/generate-colombo-national-museum.mjs`. Add `--check` to verify exact regeneration. 16432 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tc/tc0/colombo_national_museum/models/generate-colombo-national-museum.mjs`. Add `--check` to verify exact regeneration. 16438 triangles; 6 materials; no embedded photographs.

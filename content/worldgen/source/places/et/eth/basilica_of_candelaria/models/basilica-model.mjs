@@ -5,6 +5,10 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 const lin = (h) =>
   h.match(/\w\w/g).map((v) => {
@@ -890,7 +894,15 @@ export function buildBasilicaLevel(o, level = 'master') {
       beam(adapter(o, c), 'stone', [-18.18, y, -25.9], [-18.18, y, 26.3], 0.12, 0.12, C.stone);
   }
 }
-export const buildBasilicaSkyline = (o) => buildBasilicaLevel(o, 'skyline');
-export const buildBasilicaDistrict = (o) => buildBasilicaLevel(o, 'district');
-export const buildBasilicaStreet = (o) => buildBasilicaLevel(o, 'street');
-export const buildBasilicaCloseup = (o) => buildBasilicaLevel(o, 'closeup');
+export const buildBasilicaSkyline = layered((o) => buildBasilicaLevel(o, 'skyline'), {
+  over: LAYERS,
+});
+export const buildBasilicaDistrict = layered((o) => buildBasilicaLevel(o, 'district'), {
+  over: LAYERS,
+});
+export const buildBasilicaStreet = layered((o) => buildBasilicaLevel(o, 'street'), {
+  over: LAYERS,
+});
+export const buildBasilicaCloseup = layered((o) => buildBasilicaLevel(o, 'closeup'), {
+  over: LAYERS,
+});

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:4c30fef8822b5376fe3a9627e8ae357209d87ffe94f04e71442857c050c68d41",
   "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:32ffc305febb9e930907d9bede2faea062d732695ea17d95d2473c3bbf7c8470",
+      "hash": "sha256:dd3f613f4abdc8da979a393c2bacb3a1d8dc8313fa1b985a6a286dd2238e1574",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:85aeeeaf7d94d5a9eb5422f01b81cfb88f1b9f8b8d2ead5c02eb82e169ba991e",
+      "hash": "sha256:399fac4f2b1aea6d09c312a468380716c892b0ddee435a71cb155dc21d5d9608",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -174,7 +181,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c1ddebd726dffe212b533ea964548b2ed2da19690e8a82c562ffaae3c62d5493",
+      "hash": "sha256:176ef0caced5117b1fbe582a2352da700d443c0ca4c50d2dd6cabe0155193a42",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -234,7 +241,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -284,7 +291,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:17f13b5f9f59ab8546cf30645d48322efa28cc938b296d57c32249a803775dea",
+      "hash": "sha256:efe5712b65f76f1740e65020354bfa0335d154375422bf8234296f3de4867d13",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -294,7 +301,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0aa9df4fecb91da19f07348957a4c1e87a30f75d301d62cde202ef6e920d8c88",
+      "hash": "sha256:a9a67bfc21bc1a32d022da8d059271c5d6e34c9804463c84a38b72a86d7efaa1",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -354,7 +361,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14620,
+        "triangles": 14529,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -404,7 +411,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:501e5b0d76cdaa5f8d507fc673d010a04c274f05d828b377392e8883fbf1245d",
+      "hash": "sha256:43f96c58fa21180527abee7076a799415604c2a223c2a9bf8b6aa274578df62f",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -414,7 +421,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14620,
+        "triangles": 14529,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -464,7 +471,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7178b2c20d44219dbce60e8b6c6ce5ef94ca365298e85d11f26239b8f343706b",
+      "hash": "sha256:ae5de2acdfcbcb9674127435ca52a15ec55689880d28c67b6a874f9d90768cf3",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -474,7 +481,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14620,
+        "triangles": 14529,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -524,7 +531,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4425f4bf04af396406897a46f3974a40d0bfad6d208209f8f76ea73bf3268eae",
+      "hash": "sha256:05f91d6c254e27f9b5a70f8b0d3bb7a9c9f40a3515dc2f43ca74ed1065198421",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -534,7 +541,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14620,
+        "triangles": 14529,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4fcbaee21e721715795d1d8d2debc98ee6f10a01e950387450faf1c4044b79b5",
+      "hash": "sha256:7b4a89f2040b55aceec32e0d52940935a05b6acdeae28d3dd616fd61478df7e6",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -594,7 +601,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14369,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -644,7 +651,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e8a83c772de8882212dbedb22b78c5544f09210c840a654e427231b73aed850d",
+      "hash": "sha256:ebed95b5ecfc24932f5e14ae511d77041bc7bf8b3675c6bef3fed49120bfb502",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -654,7 +661,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14369,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -704,7 +711,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:df137d442f777cb8b5e374a7645cd18eadb897a51ae2ea18655d1c025c7fb103",
+      "hash": "sha256:5db1c73cf59331c21712b3baa40d2fec0e598702ed3782b8700954df9af7eddd",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -714,7 +721,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14369,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -764,7 +771,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e2f32c445862a0b8a8f63f4e59cf959c7bd701de9b227899b3085748b722133b",
+      "hash": "sha256:4f2a652b390037fbbbb13133af1980702641fd33a5d3c76aa4fd0fe39937ec66",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -774,7 +781,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14369,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:da407628aba5198c4aafe90a6469c76cc6a343bd1b9ed60ccbcc8152efc2891c",
+      "hash": "sha256:4daf83c215ec713b9677a9628d9240fcc65d945d748f01d9636bb640f7e82f3f",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -834,7 +841,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8220,
+        "triangles": 8129,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -884,7 +891,7 @@
     },
     {
       "path": "medium-fi/rock-ledge-in-context.png",
-      "hash": "sha256:2676b0ac33f0191da23029994e12b24f05e938f4d74991229e6e4378252a6a44",
+      "hash": "sha256:eff06793a2271d4dd137ac6516325fb589e7863fd42e7376b8ba04afe0de4b6d",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -894,7 +901,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -944,7 +951,7 @@
     },
     {
       "path": "medium-fi/accessible-limestone-face.png",
-      "hash": "sha256:f2c2f91b2e71b34d2107e31904cf0ddaa98b1ee32fc161c9b137d8bd2621d9b7",
+      "hash": "sha256:11b7ff08b87fed0ae6a508b9cb46e6203a58db431656bd40ee7dbdc7da9536bc",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -954,7 +961,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
     },
     {
       "path": "medium-fi/slope-and-upper-bench.png",
-      "hash": "sha256:1e3e3dcc6333319a3de461e1d9ae668c99ec10e052047c6eda8e6fb5daaec133",
+      "hash": "sha256:4ee59eac3718141096e41084a9a6b0940d4d97912343c84a7c3e3e322fe48eaf",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -1014,7 +1021,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1174b0c34587a9df8ea3cc8be8f5de30a52777eb1fab815abf8a82fc27700de1",
+      "hash": "sha256:5d253493ea345767b364dc3c7e2c109b716651c15e4c7c086f212487b9ccc4af",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -1074,7 +1081,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14460,
+        "triangles": 14369,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:501e5b0d76cdaa5f8d507fc673d010a04c274f05d828b377392e8883fbf1245d",
+      "hash": "sha256:43f96c58fa21180527abee7076a799415604c2a223c2a9bf8b6aa274578df62f",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -1134,7 +1141,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14620,
+        "triangles": 14529,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c362553e7b1adc3a018add2adaa465d6eb3d6aa4e5ef8fd4056576165603d89a",
+      "hash": "sha256:d65b7ec46f1a6265a36dfcb995b576f3c8a3431733923d23ae475e715a821df9",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -1194,7 +1201,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c73f8db426db041e6d335b8f554693f66066f871a005967d2e26d8b0ae1515ba",
+      "hash": "sha256:479c7731fcd46fe0a43c9c317ce6be6ad9cae8fe7ca85d36d39231eca212147d",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
         "runtimeHash": "sha256:49503e5d241205399c04b1e4bfb299f2d8efc017da9cd81c6701f75da78cd5c5",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14650,
+        "triangles": 14559,
         "groundY": -48,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_cavetta_necropolis/terrain-review.terrain.json",

@@ -1,68 +1,84 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.summer_palace_binfeng_bridge",
-  "inputHash": "sha256:69dc01738c24ee8f07a33f92044b4325d704ce7f8e408c0dfbab355afc835bcd",
+  "inputHash": "sha256:cc3dd4c6737999413812940bd3c952c1275a0e951b64de0623937e10a01ed18a",
   "sourceHash": "sha256:1ee8cf8bee19619e5ed2027389f6ba3c2bf090f7a1464fbf285e88d91bc8a8ab",
   "runtimeHash": "sha256:9a3a6258f73661feeed4fa4c413b4a346dbbcd9200fe00cc2c1f840db288e9b2",
   "fixtureHash": "sha256:27484779212c478dbd2f8684e75cbcc9900ad3d5f92d56b942b20dcab099dfa0",
-  "reviewedOn": "2026-11-14",
+  "reviewedOn": "2026-12-19",
   "notes": "The deck begins and ends at the mapped path joins. The water level, individual steps, stone carving and painted timber proportions are interpreted at exterior scale.",
-  "captureReportHash": "sha256:d82d0c31a288238c11b09ad2311429b639594677ed62c91ee58980069e23a91b",
+  "captureReportHash": "sha256:b6bbb5b628fbc8a99a89ccd4f37e20d2f85f0bec8e3edcbed5f61901a8d7e822",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:69dc01738c24ee8f07a33f92044b4325d704ce7f8e408c0dfbab355afc835bcd",
+    "inputHash": "sha256:cc3dd4c6737999413812940bd3c952c1275a0e951b64de0623937e10a01ed18a",
     "inspectedFrames": [
-      "preview.png",
-      "site-preview.png"
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "preview.png",
-        "hash": "sha256:7c673added7d051a24d53d5e85c3a119f9598691a75db7b0e342558a804f70b8"
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:92bbddfadb84d198c0f64c3c606134b02a4c3dee787fe53cf6e0948dbff739da"
       },
       {
-        "path": "site-preview.png",
-        "hash": "sha256:333959bc6ec9ef9c2311aec55fdcf9b7d95efe1680bebf238485e0cdf7c1365b"
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:2dfbab9cc378e69a2fe5b4e53d4d230cfb02420345000cc9e08593eb3a2e9443"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:0ca98ea6e84b4457857740f61fe8630a214780de040b818a8cac32ddc0858a12"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:c3a4092a3350d29d5e06c3d27be1284bca7e8e481363bbac69a36527d36098f0"
       }
     ],
-    "notes": "Square center opening, two small arched side openings and a low red arcade under two hipped grey roofs."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 2.41% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Square center opening, two small arched side openings and a low red arcade under two hipped grey roofs.",
+    "captureReportHash": "sha256:b6bbb5b628fbc8a99a89ccd4f37e20d2f85f0bec8e3edcbed5f61901a8d7e822"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:69dc01738c24ee8f07a33f92044b4325d704ce7f8e408c0dfbab355afc835bcd",
-    "captureReportHash": "sha256:c212e6f56bae848af87f700ed89343f413999efbc8468d46937055192b17b324",
+    "inputHash": "sha256:cc3dd4c6737999413812940bd3c952c1275a0e951b64de0623937e10a01ed18a",
+    "captureReportHash": "sha256:f8cefcbfb7690b51863a9e300f8642faa08c955ebd9ddcf6583985da35aa1205",
     "materialGraphs": {
-      "molen.worldgen.material.tile_ceramic": {
+      "matgraph:molen.worldgen.material.tile_ceramic": {
         "path": "materials/tile_ceramic.matgraph.json",
         "hash": "sha256:67f822c99e4585bf4c19fc42e5015f9a2a8ac056e8b581a6ee4b7caad394515e"
       },
-      "molen.worldgen.material.stone_marble": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.stone_marble": {
         "path": "materials/stone_marble.matgraph.json",
         "hash": "sha256:e6034ab9ef8375ec8f3a57c697aa21e059e2953742b15ce3b3e486c2f71af7cf"
       },
-      "molen.worldgen.material.wood_plain": {
+      "matgraph:molen.worldgen.material.wood_plain": {
         "path": "materials/wood_plain.matgraph.json",
         "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
       },
-      "molen.worldgen.material.stone_ashlar": {
+      "matgraph:molen.worldgen.material.stone_ashlar": {
         "path": "materials/stone_ashlar.matgraph.json",
         "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
-      },
-      "molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
       }
     },
     "inspectedFrames": [
-      "medium-fi/street-noon-high.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/placement.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:9c75bd3317979953e59121f4754bf631c06f29b1c5be31cee1d40591f94cbeac"
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:606dc8ed336e382c31a7faf21b9fdb74e883a2adb3ae9c1f550785a502b4f8c6"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:01b6bfce7f54608e320219a1698102aced707aa47e4a87559c989ac7f24fc785"
       }
     ],
-    "notes": "The reviewed mesh binds shared material graphs and releases its geometry on unload. Deliberately failed loads preserve the original map."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The reviewed mesh binds shared material graphs and releases its geometry on unload. Deliberately failed loads preserve the original map."
   },
   "geographicReview": {
     "status": "passed",
@@ -73,102 +89,28 @@
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:69dc01738c24ee8f07a33f92044b4325d704ce7f8e408c0dfbab355afc835bcd",
+    "inputHash": "sha256:cc3dd4c6737999413812940bd3c952c1275a0e951b64de0623937e10a01ed18a",
     "notes": "Square center opening, two small arched side openings and a low red arcade under two hipped grey roofs."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:69dc01738c24ee8f07a33f92044b4325d704ce7f8e408c0dfbab355afc835bcd",
-    "captureReportHash": "sha256:08b3f4128b28b6d8cafa61de5760b406cc3b33ceb6583c34847c0a22f199755d",
+    "inputHash": "sha256:cc3dd4c6737999413812940bd3c952c1275a0e951b64de0623937e10a01ed18a",
+    "captureReportHash": "sha256:588c972f887611d478296876f99e4229c9724d386a4fb168ae14ae244472944f",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/block-late-high.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:ca3a0119f5b4d2c8bd0723344524322dd6306708db2d0771927342b570e93ff3"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:a3896a4f088fad7127e316724a2b4267221883c72a4fbd34925785e14b9379b5"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:ca3a0119f5b4d2c8bd0723344524322dd6306708db2d0771927342b570e93ff3"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:eee06201ab45b55394260cd3e321de4bbd50d14e6fbe2fcbb7f647d3e246caed"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:6ad53d3a792733f9922550e5e8e8d0ebb770f47316b91aacf138deef3291d71c"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:25fcbe9acd63c4b68cb12427a8b6edf1def1f9f9ea46dcb0418c3eda0162bf71"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:5756ad204128b1b24423e9eb8890933b4f8d4708e7403db9288b5182c5c800df"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:346f8718d6262d22315bc2137d0b15982d6d7d4722838387bf3c74008bc27364"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:25fcbe9acd63c4b68cb12427a8b6edf1def1f9f9ea46dcb0418c3eda0162bf71"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:5e012f5096c3defa7c70eb32131d85bb59e8c9a9eb438329580ec0b6531c7a6b"
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:8665b119c3e21d4840824e3900df39569154399c1536b94904be4b43c5f575b5"
       },
       {
         "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:bd0622dcddbd222f55681c380b3f0bf8a83687635ff6e682bf9c8a2270831dd3"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:54414622ee9b566280470fd6ad8a22d783b10904242e75d04c39a86c8f275db3"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:9c75bd3317979953e59121f4754bf631c06f29b1c5be31cee1d40591f94cbeac"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:a17a5ad2a65d09639a7465460925dcc9fb37dd4885e093d84a8de1932f359a70"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:9c75bd3317979953e59121f4754bf631c06f29b1c5be31cee1d40591f94cbeac"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:4106b5916d747a1ced309db79a009ce3342ee52bf455357cc8bcd3d6d6f13ea4"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:9b8ad968a43a38c09a66ebc26e8c86d2a6fc79456deacaa8216a1570d6b89c7f"
+        "hash": "sha256:d5684005c8218cf30ee7a729c161937a40c64c91cf4977a995a1d4b35bb3580d"
       }
-    ]
+    ],
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
   },
   "geometryValidation": {
     "validator": "Khronos glTF Validator",
@@ -265,7 +207,7 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:3ee92b502fdbfe5e8e7876483cdf8a479882b07dac675a3d7b54dacfc62d53bc",
+    "recipeHash": "sha256:b62e0c091d1f68ccf9f22716a80415b579ebe0266376ff95bacea5fe3af316ee",
     "levels": [
       {
         "name": "skyline",
@@ -294,24 +236,24 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:125b001215a71cd84135bc8bb34778daff5aa17e193506ca01fda0374bb0ee14",
-        "bytes": 222560,
-        "gzipBytes": 39925,
-        "triangles": 3084,
-        "cpuBytes": 216288,
-        "gpuBytes": 216288,
+        "hash": "sha256:accb01581f89ba6f24c51ddf31f2989ee46891d346e738e518aaa0da546c7df5",
+        "bytes": 227124,
+        "gzipBytes": 40615,
+        "triangles": 3148,
+        "cpuBytes": 220848,
+        "gpuBytes": 220848,
         "errorMeters": 0.48,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:91eefc9d41c454b895f32d38295a14d712011fdbfa88d76093e12c62ec11c3cb",
-        "bytes": 409356,
-        "gzipBytes": 76190,
-        "triangles": 5604,
-        "cpuBytes": 403056,
-        "gpuBytes": 403056,
+        "hash": "sha256:a5288427bf7e1557c58eb97b3f588b53e871266b273f4d4806372869a2822ba4",
+        "bytes": 413916,
+        "gzipBytes": 77039,
+        "triangles": 5668,
+        "cpuBytes": 407616,
+        "gpuBytes": 407616,
         "errorMeters": 0.15,
         "drawCalls": 5
       }

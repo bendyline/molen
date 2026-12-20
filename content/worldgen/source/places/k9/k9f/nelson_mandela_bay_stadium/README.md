@@ -14,7 +14,7 @@ Specific Nelson Mandela Bay Stadium: mapped scalloped rounded rectangular flower
 
 ## Model and axes
 
-64,000 triangles; 192,000 vertices; 5 material groups; 7,683,456 bytes. Native bounds: -112.231, -6.800, -134.792 to 107.771, 34.755, 134.844. Source hash: `sha256:9a763f127aad4d9e374c48c2377fb3b2caab2ccbdafd304eb2a010898ea303d7`.
+64,000 triangles; 192,000 vertices; 5 material groups; 7,683,456 bytes. Native bounds: -112.231, -6.800, -134.792 to 107.771, 34.755, 134.844. Source hash: `sha256:ef8d80900c656eda91ee6e3c4137477d423787b2fd2dc562b5cf6882a3b76768`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -20,4 +20,4 @@ Red entrance hall/glazed upper band/dark fascia/twin blue-ivory blades/raised ap
 
 Independent512m129x129field/all16641values/one raw Terrarium tile frozen before geometry and unchanged without fit/flatten/reacquisition.27.1763m provider-relative north approach datum and6.3693..115.9634m absolute field are not a surveyed structural datum; urban composite may contain/interpolate roof/canopy heights. Model pitch/stand/street relationships and true live-host contact unverified. Portable/shared/context flat fixtures separate; native preview/replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hong_kong_stadium`. Add `--check` to verify exact regeneration. 58192 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hong_kong_stadium`. Add `--check` to verify exact regeneration. 59335 triangles; 6 materials; no embedded photographs.

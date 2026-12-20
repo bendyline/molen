@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-    "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4"
+    "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075"
   },
-  "sourceHash": "sha256:c00af42c6580b3e8aec30574f952a3354905c9420337c37e352e44534dc1ff02",
-  "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:ef3c658443298c4883b2ca01dffa9a0e9a10a1c7614ae18b5f253a16d4100fe3",
+  "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1aef4d2e7a2fd41fff03b8fc8abee7444c0f8a0b1e26b5b28f18e72236746ded",
-      "bytes": 72372,
-      "gzipBytes": 19223,
-      "triangles": 846,
-      "cpuBytes": 66240,
-      "gpuBytes": 66240,
+      "hash": "sha256:80f89d3b8df1c70be5ea345ba0625f9b58089a99bb6f8fe226173c4fdcd82cf5",
+      "bytes": 85460,
+      "gzipBytes": 22735,
+      "triangles": 992,
+      "cpuBytes": 79324,
+      "gpuBytes": 79324,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c66108ed400a1441b745652a03ec7f8a08071ab2f908ea7a5d0a5fdd08680c44",
-      "bytes": 294516,
-      "gzipBytes": 78013,
-      "triangles": 3190,
-      "cpuBytes": 288348,
-      "gpuBytes": 288348,
+      "hash": "sha256:65aae00c3d526ab72db76c274dd4477339e4e656d64a7abc9233a002d3224d94",
+      "bytes": 310564,
+      "gzipBytes": 81324,
+      "triangles": 3362,
+      "cpuBytes": 304396,
+      "gpuBytes": 304396,
       "errorMeters": 0.6,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:598b8580ad9b188739d6c0213daee35317863113848e322fb766077cc8b41dd3",
-      "bytes": 1156608,
-      "gzipBytes": 306852,
-      "triangles": 12648,
-      "cpuBytes": 1150416,
-      "gpuBytes": 1150416,
+      "hash": "sha256:47536e168d8ef48ce68556d4139e749e25346077bbc8416ba880b94725572b69",
+      "bytes": 1172520,
+      "gzipBytes": 310226,
+      "triangles": 12821,
+      "cpuBytes": 1166328,
+      "gpuBytes": 1166328,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
-      "bytes": 1256788,
-      "gzipBytes": 332685,
-      "triangles": 13816,
-      "cpuBytes": 1250592,
-      "gpuBytes": 1250592,
+      "hash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
+      "bytes": 1272912,
+      "gzipBytes": 336710,
+      "triangles": 13995,
+      "cpuBytes": 1266716,
+      "gpuBytes": 1266716,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2ac08aed5686dc4bb7e68933405e525b03c3eaac00e5c111b8b1ea78f95a4d03",
+      "hash": "sha256:35942ce9c0fb97e966f655358241968c3ed98d0bae301bd0016ce7e1c460f99b",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -121,23 +129,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:933cecb105bd016449a9bd3c66ff910f08c2ea9fbcfea4aa20ad59032ed76728",
+      "hash": "sha256:cc08e36bb3c800c538ef55fea4972dc07c953d0c3c06c9983727edacc9335f46",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -161,23 +177,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:05fb5430626dc5b1c1a79855ef1d50718716d5ebdcdfd7d124376a5ce707e0d4",
+      "hash": "sha256:ffbcfb9e894dcafc87867e62a43accd5fa3d2697853078f65bcb52508ea02a34",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -201,23 +225,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:cc02c2cf23d2f23036df898cbea501b37ce5d6dac94c7a018603f8a0649bab83",
+      "hash": "sha256:ed39ed843b18f215002e9c46959f7c1e5cf6e46082a97e36000430bc259fe3f4",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -241,23 +273,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6cfc7c2a26d229a7ebe46ec3378f35219b1cfaafb373a6f09c550c43b8a33382",
+      "hash": "sha256:ef5b1d6ffb5d823f81205037a080b1b39dccfbcdd8467850c0ecbdf5f028530e",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:c66108ed400a1441b745652a03ec7f8a08071ab2f908ea7a5d0a5fdd08680c44",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:65aae00c3d526ab72db76c274dd4477339e4e656d64a7abc9233a002d3224d94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9432,
+        "triangles": 9604,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -281,23 +321,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a201cefe6cad6d38a6e3a3dbc22ac9b64cd8fb2ad9b29380d5720ff2ae5267aa",
+      "hash": "sha256:3de7213e9982d47e3a14b6a70d94ef84641592ce9032e60559e40400f6fba1e3",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:c66108ed400a1441b745652a03ec7f8a08071ab2f908ea7a5d0a5fdd08680c44",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:65aae00c3d526ab72db76c274dd4477339e4e656d64a7abc9233a002d3224d94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9432,
+        "triangles": 9604,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -321,23 +369,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a9afe74042ae6cd3d979d631d5913f25b44aa2ff1f3cf716388e2ae84038392f",
+      "hash": "sha256:fe2bc56fff41d1bd5c4c90930fc8b3191ffc38fc0f5d8bc5ee47d926b2bb72c8",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:c66108ed400a1441b745652a03ec7f8a08071ab2f908ea7a5d0a5fdd08680c44",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:65aae00c3d526ab72db76c274dd4477339e4e656d64a7abc9233a002d3224d94",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9432,
+        "triangles": 9604,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -361,23 +417,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:82d51ea5e82abcf95d117834286d31095c3c4065edd4d0410f9bebb453a772c6",
+      "hash": "sha256:0d99c56dadcf82d9281a9c83ea4e15c41d2a942a955277b3124686decb425e6b",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:c66108ed400a1441b745652a03ec7f8a08071ab2f908ea7a5d0a5fdd08680c44",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:65aae00c3d526ab72db76c274dd4477339e4e656d64a7abc9233a002d3224d94",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9432,
+        "triangles": 9604,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -401,23 +465,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f175e621a19b64cc400f7bd53ab0e8caa45d5231c5a9fe51d68aeaefb76f5947",
+      "hash": "sha256:4351d9127ef481f94f53812762329dbdcaa8aa9c38f1f9143e7dc67c9b5b6cd3",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:1aef4d2e7a2fd41fff03b8fc8abee7444c0f8a0b1e26b5b28f18e72236746ded",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:80f89d3b8df1c70be5ea345ba0625f9b58089a99bb6f8fe226173c4fdcd82cf5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7088,
+        "triangles": 7234,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -441,23 +513,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:89bddbe027d828f797c6f4b68714e05126678d2ca3269b1c64fe3a4c0126b1ec",
+      "hash": "sha256:fb43973a537c7b0f469ef3432d02604a7c3010884501e5db341f1f5cd254418b",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:1aef4d2e7a2fd41fff03b8fc8abee7444c0f8a0b1e26b5b28f18e72236746ded",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:80f89d3b8df1c70be5ea345ba0625f9b58089a99bb6f8fe226173c4fdcd82cf5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7088,
+        "triangles": 7234,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -481,23 +561,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:819967ed97deaae4d16b772d7ed587553ce9d260d550175c9aa07b44a8b219c8",
+      "hash": "sha256:4042332e2351bce2b57d1370755607c541d95187c8637bf9847a69c12b743a60",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:1aef4d2e7a2fd41fff03b8fc8abee7444c0f8a0b1e26b5b28f18e72236746ded",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:80f89d3b8df1c70be5ea345ba0625f9b58089a99bb6f8fe226173c4fdcd82cf5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7088,
+        "triangles": 7234,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -521,23 +609,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7bbd408167652bbfdcc4985e276370f9120d529ec891ec7d729a28c111c9ad50",
+      "hash": "sha256:c74b2cc8e011c06c36cb9a81c1101a13e560d8cbf464ba3b4773d7c3b52beaa3",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:1aef4d2e7a2fd41fff03b8fc8abee7444c0f8a0b1e26b5b28f18e72236746ded",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:80f89d3b8df1c70be5ea345ba0625f9b58089a99bb6f8fe226173c4fdcd82cf5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7088,
+        "triangles": 7234,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -561,23 +657,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1ef027c409db372e358b6998515089e039dbee5c92dbc70c614b4ab8fead4b87",
+      "hash": "sha256:143075c37770df07d0ae4b4eaaf3e6aa0c24489fb01682e8198b56326222354c",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:1aef4d2e7a2fd41fff03b8fc8abee7444c0f8a0b1e26b5b28f18e72236746ded",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:80f89d3b8df1c70be5ea345ba0625f9b58089a99bb6f8fe226173c4fdcd82cf5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 848,
+        "triangles": 994,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -601,23 +705,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-theatre-curves-and-tall-flytower.png",
-      "hash": "sha256:673b966bad42d5efbb86ab3a1f17b916e13686574674ebccc8b490b842c63b3e",
+      "hash": "sha256:2accc33d9f72bebd781b7b04b829ae5ab698fc9408dd94a7c649302ee6374a74",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -641,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-opaque-auditorium-backstage-and-roof-envelopes.png",
-      "hash": "sha256:247bd64bed3c41ec15ba434e0bdea039874d3c44260fe12ac8feb3d8c76e3cb5",
+      "hash": "sha256:8db208bb9a5de70a0db4b89fdb502defc2bce9fb301aad8472537bed820634d7",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -681,23 +801,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curved-glazed-foyer-canopy-splayed-masts-and-rods.png",
-      "hash": "sha256:8a90bcfcbed38a2901410a551420028ea38aa22a416eba63288d8299861f24d6",
+      "hash": "sha256:f3c92c44e8e23d41b006648c0e9358dd2b5b33bc6e7cb693eb67aaa5e7aa4e61",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -721,23 +849,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/columned-wing-open-recess-and-curved-restaurant-roofdrum.png",
-      "hash": "sha256:0bc34de1d4d28c42f9220b67cb2d9dfbeffb6937f0527f8ae7972da8403ed3fb",
+      "hash": "sha256:6cbc10a699f02db393ab3cce03f26f692a10e8b61ea7e7b5390402cd98422262",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -761,23 +897,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native48control-plan-and-multipart-roofs.png",
-      "hash": "sha256:fcbc13fd04635e22d2fe04fe76142d05f3e5756319aa71ce1349eb8dc5423f95",
+      "hash": "sha256:f30332975cf049679725c8c14fa5518f8988da15e54bd31457d14a1d19b60f95",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -801,23 +945,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f4170d90420b30bf4d58256adc7860a79755083e5c152ab323a242a639ef7c95",
+      "hash": "sha256:75bbcf03e87b6bc5632084a58397fed41fd72052f18b1e5375e1417d9999690e",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:1aef4d2e7a2fd41fff03b8fc8abee7444c0f8a0b1e26b5b28f18e72236746ded",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:80f89d3b8df1c70be5ea345ba0625f9b58089a99bb6f8fe226173c4fdcd82cf5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7088,
+        "triangles": 7234,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -841,23 +993,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a201cefe6cad6d38a6e3a3dbc22ac9b64cd8fb2ad9b29380d5720ff2ae5267aa",
+      "hash": "sha256:3de7213e9982d47e3a14b6a70d94ef84641592ce9032e60559e40400f6fba1e3",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:c66108ed400a1441b745652a03ec7f8a08071ab2f908ea7a5d0a5fdd08680c44",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:65aae00c3d526ab72db76c274dd4477339e4e656d64a7abc9233a002d3224d94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9432,
+        "triangles": 9604,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -881,23 +1041,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3fe45e0b67e1fe99bae23d2a2274d41ed6f0afdfb4c076d060f44d0cae773f69",
+      "hash": "sha256:525e08ca1735d6f280bd874d292b4bdaa178667686f051dd1fad609b17a70aac",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:598b8580ad9b188739d6c0213daee35317863113848e322fb766077cc8b41dd3",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:47536e168d8ef48ce68556d4139e749e25346077bbc8416ba880b94725572b69",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18890,
+        "triangles": 19063,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -921,23 +1089,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:15da517467e25ce3408c814efa8270095c7edb7b8027bea1b4b5a82d749ad8d2",
+      "hash": "sha256:f544c4ffc30724dfdbff8c7044dec9f5d1712099c2dff7d25015f619ae936dfb",
       "state": {
         "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-        "runtimeHash": "sha256:009b4ec6ef253708bb82ee0dd028dcce6c7f5e6fa6f5e29fb0b575b2466debf4",
-        "lodHash": "sha256:cd65af637d117905cb12930e209088c8feafa81ae1b25a648e7a9f47ed1886db",
+        "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+        "lodHash": "sha256:6070cc6926708fb65f74703bc0c8ca6d47aa771be2af503d2bdfc3afcf60731c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20058,
+        "triangles": 20237,
         "groundY": -0.25,
         "terrainFixture": null,
         "position": [
@@ -961,6 +1137,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

@@ -5,6 +5,10 @@ import {
   gable,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['doors'];
 
 export const surfaces = {
   plinth: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.91 },
@@ -266,6 +270,6 @@ function build(out, tier) {
   platform(out, tier);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = layered((out) => build(out, 0), { over: LAYERS });
+export const buildDistrict = layered((out) => build(out, 1), { over: LAYERS });
+export const buildMaster = layered((out) => build(out, 2), { over: LAYERS });

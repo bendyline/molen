@@ -144,7 +144,8 @@ everything it rests on must allow commercial reuse. The rules are in
 
 Before any model, placement or review work, read
 [content/worldgen/source/AGENTS.md](content/worldgen/source/AGENTS.md). It covers the review loop,
-the review worklist and what counts as a finished review.
+the model check every structure must pass, the
+review worklist and what counts as a finished review.
 
 ## Git is the owner's (hands off)
 
@@ -173,8 +174,11 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   from `OPS_CATALOG`, sample pages from `examples/`. Preview it with `pnpm docs:site:dev`. Pages
   follow [docs-site/STYLE.md](docs-site/STYLE.md), which `pnpm docs:site:check` enforces.
 - **Model-only iteration is a targeted loop**: for structure recipes, specs and model metadata,
-  generate/import only the changed IDs, validate their geometry and source/runtime hashes, and
-  inspect the affected renders and shared-material bindings. Compare walls, roofs and distinctive
+  generate/import only the changed IDs, then pass
+  `node packages/tooling/scripts/check-structure-models.mjs --ids=<ids>` before taking any picture. It
+  finds what a still hides (flicker, holes, levels that come apart); `pnpm source:check` fails while a
+  rebuilt model has not passed. Validate source/runtime hashes and inspect the affected renders and
+  shared-material bindings. Compare walls, roofs and distinctive
   accents with the same daylight photos during the placed review, including at skyline and
   district distances. Record the observed colors and the basis for any muted palette in the
   existing QA notes. Use the [matched-camera color check](content/ASSET-PACKS.md#fast-authoring-loop)

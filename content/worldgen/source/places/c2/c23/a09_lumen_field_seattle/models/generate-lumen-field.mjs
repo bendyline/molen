@@ -8,6 +8,7 @@
  * at the corners. Salmon concrete masonry base, red brick on the west, a glass curtain wall on
  * the east.
  */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
   facade,
@@ -851,13 +852,13 @@ await emitPlaceMaster({
   brief:
     "U-shaped football and soccer stadium on its SoDo site: a ring of grey-blue seat bands round the green turf, club glazing and a steep cantilevered upper deck on the sidelines and the south end, an open north end toward downtown with the Hawks' Nest bleachers and the scoreboard tower, two long lens-shaped blue roofs over the sideline stands each carried by a light steel tied arch springing between concrete corner pylons, and a salmon-concrete masonry base with red brick on the west and a glass curtain wall on the east.",
   surfaces,
-  build(out) {
+  build: layered((out) => {
     pitch(out);
     bowl(out);
     northEnd(out);
     southBoard(out);
     for (const R of ROOFS) roof(out, R);
-  },
+  }),
   dimensions: [
     {
       fact: "Plan: mapped OSM bowl 52776560439079 (outer edge and pitch hole), roofs 35184830296938/39 (= buildings 35185007241382/83), Hawks' Nest part 35184830296935 and north tower 35184830296944 (60 m)",

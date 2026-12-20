@@ -4,6 +4,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.92 },
@@ -141,6 +142,6 @@ function make(out, detail) {
   opera(out, detail);
   canopy(out, detail);
 }
-export const buildSkyline = (out) => make(out, 0);
-export const buildDistrict = (out) => make(out, 1);
-export const buildMaster = (out) => make(out, 2);
+export const buildSkyline = layered((out) => make(out, 0), { grade: 0 });
+export const buildDistrict = layered((out) => make(out, 1), { grade: 0 });
+export const buildMaster = layered((out) => make(out, 2), { grade: 0 });

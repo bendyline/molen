@@ -1,6 +1,7 @@
 /** Whole-complex browser recipes and reviewed portals; original detailed recipe remains intact. */
 import { readFileSync } from 'node:fs';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import {
   clockwise,
@@ -15,6 +16,9 @@ import {
 import { buildRockefeller } from './signature-tower-rockefeller-model.mjs';
 import { box, tube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['concrete'];
 
 const key = '30_rockefeller_plaza';
 const frameMap = JSON.parse(readFileSync(structureSourcePath(key, 'map-frame.json'), 'utf8'));
@@ -561,15 +565,27 @@ function build(out, level) {
     if (level === 'street') westPortal(out, level);
   }
 }
-export const buildRockefellerSkyline = outward((out) => build(out, 'skyline'), {
-  open: ['clear_glass'],
-});
-export const buildRockefellerDistrict = outward((out) => build(out, 'district'), {
-  open: ['clear_glass'],
-});
-export const buildRockefellerStreet = outward((out) => build(out, 'street'), {
-  open: ['clear_glass'],
-});
-export const buildRockefellerCloseup = outward((out) => build(out, 'closeup'), {
-  open: ['clear_glass'],
-});
+export const buildRockefellerSkyline = layered(
+  outward((out) => build(out, 'skyline'), {
+    open: ['clear_glass'],
+  }),
+  { over: LAYERS },
+);
+export const buildRockefellerDistrict = layered(
+  outward((out) => build(out, 'district'), {
+    open: ['clear_glass'],
+  }),
+  { over: LAYERS },
+);
+export const buildRockefellerStreet = layered(
+  outward((out) => build(out, 'street'), {
+    open: ['clear_glass'],
+  }),
+  { over: LAYERS },
+);
+export const buildRockefellerCloseup = layered(
+  outward((out) => build(out, 'closeup'), {
+    open: ['clear_glass'],
+  }),
+  { over: LAYERS },
+);

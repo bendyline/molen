@@ -276,27 +276,18 @@ function roof(out, level) {
       );
     }
   }
+  // The rolled ridge: no ridge beam, the tiles go over the top from one slope to the other.
+  const [top, ridgeHalf, ridgeDepth] = rawRoof.at(-1);
+  face(
+    out,
+    'tile',
+    rect(-ridgeHalf, -ridgeDepth, ridgeHalf, ridgeDepth).map(([x, z]) => [x, y(top), z]),
+    [0, 1, 0],
+    c.roof,
+  );
   for (const [i, p] of rings[0].entries()) {
     const next = rings[0][(i + 1) % rings[0].length];
     face(out, 'wood', [[0, y(7.1), 0], next, p], [0, -1, 0], c.woodDark);
-  }
-  if (level > 0) {
-    for (const sign of [-1, 1]) {
-      const ridgeX = sign * 11.76;
-      face(
-        out,
-        'wood',
-        [
-          [ridgeX, y(10.2), -2.35],
-          [ridgeX, y(10.7), -1.0],
-          [ridgeX, y(10.8), 0],
-          [ridgeX, y(10.7), 1.0],
-          [ridgeX, y(10.2), 2.35],
-        ],
-        [sign, 0, 0],
-        c.woodDark,
-      );
-    }
   }
   if (level > 1) {
     const offsets = [-17.28, 17.28];
@@ -304,12 +295,11 @@ function roof(out, level) {
     for (const side of [-1, 1])
       for (let i = 1; i < count; i++) {
         const t = i / count;
-        const points = [rawRoof[0], rawRoof[2], rawRoof[4], rawRoof[6], rawRoof[7]].map(
-          ([h, w, dep, flare]) => {
-            const u = mix(-w, w, t);
-            return [u, y(h + flare * Math.pow(Math.abs(2 * t - 1), 3.2) + 0.04), side * dep];
-          },
-        );
+        // On every fold of the slope, and on to the middle of the ridge.
+        const points = [...rawRoof, [top, ridgeHalf, 0, 0]].map(([h, w, dep, flare]) => {
+          const u = mix(-w, w, t);
+          return [u, y(h + flare * Math.pow(Math.abs(2 * t - 1), 3.2) + 0.04), side * dep];
+        });
         for (let k = 0; k < points.length - 1; k++)
           beam(
             out,

@@ -1,5 +1,6 @@
 /** Browser geometry derived from the retained individual Bernabeu recipe; master is unchanged. */
 
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   normalFor,
@@ -523,8 +524,8 @@ export function buildBernabeuBrowser(target, level = 'skyline') {
   goals(o, S);
   vip(o, S);
 }
-export const buildBernabeuSkyline = (o) => buildBernabeuBrowser(o, 'skyline');
-export const buildBernabeuDistrict = (o) => buildBernabeuBrowser(o, 'district');
+export const buildBernabeuSkyline = outward((o) => buildBernabeuBrowser(o, 'skyline'), { grade: -10, maxTriangles: 1000 });
+export const buildBernabeuDistrict = outward((o) => buildBernabeuBrowser(o, 'district'), { grade: -10, maxTriangles: 4000 });
 
-export const buildBernabeuStreet = (o) => buildBernabeuBrowser(o, 'street');
-export const buildBernabeuCloseup = (o) => buildBernabeuBrowser(o, 'closeup');
+export const buildBernabeuStreet = outward((o) => buildBernabeuBrowser(o, 'street'), { grade: -10, maxTriangles: 16000, dropUnseen: true, bowl: true });
+export const buildBernabeuCloseup = outward((o) => buildBernabeuBrowser(o, 'closeup'), { grade: -10, maxTriangles: 64000, dropUnseen: true, bowl: true });

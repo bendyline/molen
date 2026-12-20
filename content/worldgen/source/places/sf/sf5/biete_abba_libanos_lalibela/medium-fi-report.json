@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-    "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555"
+    "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e"
   },
-  "sourceHash": "sha256:fc682753abe61a939286699f9da9cc10e2d84005b381370921482084acd8c0b2",
-  "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:99b7e8780a9be98cff96e27a2b968f9d8a08c79163edf6cb6f00026165181d72",
+  "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e1bfc2d5b1b40d9f6434d32d70878c55e211ea868533ad561e66929c471ecef1",
-      "bytes": 51288,
-      "gzipBytes": 13752,
-      "triangles": 603,
-      "cpuBytes": 45056,
-      "gpuBytes": 45056,
+      "hash": "sha256:e537a790f2a29910ba86aec53826012f886af09113b9187e165903625385cf65",
+      "bytes": 56128,
+      "gzipBytes": 14836,
+      "triangles": 665,
+      "cpuBytes": 49892,
+      "gpuBytes": 49892,
       "errorMeters": 0.78,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ffb77fa5835d68c502053e335cd23904ba0afc53b72b19db3c77a2c51ba113b9",
-      "bytes": 138392,
-      "gzipBytes": 33720,
-      "triangles": 1723,
-      "cpuBytes": 132128,
-      "gpuBytes": 132128,
+      "hash": "sha256:a828d3dec91687ce420d5c22af424968d0ec33108696f4be3ca2ec8631573180",
+      "bytes": 144632,
+      "gzipBytes": 35071,
+      "triangles": 1803,
+      "cpuBytes": 138368,
+      "gpuBytes": 138368,
       "errorMeters": 0.23,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
-      "bytes": 155552,
-      "gzipBytes": 38013,
-      "triangles": 1943,
-      "cpuBytes": 149288,
-      "gpuBytes": 149288,
+      "hash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
+      "bytes": 163196,
+      "gzipBytes": 39864,
+      "triangles": 2041,
+      "cpuBytes": 156932,
+      "gpuBytes": 156932,
       "errorMeters": 0.062,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:85eb64539d87f12b2b8e06f66592ba21bbadb1e882b36c6e8faedbae740cd35f",
+      "hash": "sha256:f06df703dd94fec354f25225ed98b9e257b03cf39765a0380ff486eaa5e495a6",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -167,17 +174,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ab7aab4c7db29b8cf6b4732454fd3dccbdd5c5cf466b9335c263fb11df5768d2",
+      "hash": "sha256:f625255e84adfa9b2d44914dcd8fe3a752ef69e66e1d28d985a9e812df94b1fb",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -230,17 +237,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b705ac1af4c6e22db7dd3a622e48c66b7cb2f10b522734133b7767c231c8f7df",
+      "hash": "sha256:b258c1e8c056c464440aeefe4249ed73d2e1edf3eefcfab1b0bf48a3613066a8",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -293,17 +300,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3745422c751122457bcc2d46842a36fbc7521ea6dba52a91436161ec023ac7d8",
+      "hash": "sha256:7894b7559e5f25b4f8ab015322c034bb5b9fbb48e7e66eb8b8fe97a248e9e8a6",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -356,17 +363,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b43fe1de99bb09dd39a7980cf02ecf9a721e2ed3b9cbc9ee37da7fa3d440fb8d",
+      "hash": "sha256:415ea3765099f30e7ef858d55fc259229058e5fa296b54822724b90e84c46e64",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:e1bfc2d5b1b40d9f6434d32d70878c55e211ea868533ad561e66929c471ecef1",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:e537a790f2a29910ba86aec53826012f886af09113b9187e165903625385cf65",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 14545,
+        "triangles": 14607,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -419,17 +426,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2f10b6482b201eec6eb2b5dfff85e4ddf0b75024786622133e121dc0afc0d0e1",
+      "hash": "sha256:3a2227967a21018c978fb0ed28ad20708678a045e24248301946294e850c9f7d",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:e1bfc2d5b1b40d9f6434d32d70878c55e211ea868533ad561e66929c471ecef1",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:e537a790f2a29910ba86aec53826012f886af09113b9187e165903625385cf65",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 14545,
+        "triangles": 14607,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -482,17 +489,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c4b0a1bab3e5e5173381019feb027e8ff2ca23838bb7b16b0cd5ff2e83d2a099",
+      "hash": "sha256:6c71d7aa8922a7766622fde2fbf041540856d82c6499c5af3168526ab9437c53",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:e1bfc2d5b1b40d9f6434d32d70878c55e211ea868533ad561e66929c471ecef1",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:e537a790f2a29910ba86aec53826012f886af09113b9187e165903625385cf65",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 14545,
+        "triangles": 14607,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -545,17 +552,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7ce43ab8f4dfe9a7b331440e23b4bc3247d71ec4f5a99cd8385af7356aa53e88",
+      "hash": "sha256:130796e3fd0f82a2453df9b2a948aad55d4edefa224484c8862cee5da5a91d29",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:e1bfc2d5b1b40d9f6434d32d70878c55e211ea868533ad561e66929c471ecef1",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:e537a790f2a29910ba86aec53826012f886af09113b9187e165903625385cf65",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 14545,
+        "triangles": 14607,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -608,10 +615,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:810bad4f954f4565ac58787ba56469f2f9e6a4b5408a2a0f4ee55f1c4d71e1a1",
+      "hash": "sha256:1573c364c33a5362e39c153cb7a976e55cb37e28caebaa332d1380b16ba85a0d",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
         "lodHash": "sha256:4f951e08e3ede23ba6bbd4bcd8cc7dcbbd08d32ca73b92957ea7859252f94b24",
         "level": "skyline",
         "distance": "skyline",
@@ -671,10 +678,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:482daba5f8de97ce5a70d8f1eb85ddc8d96b4742633026a5d4689f44d2477fc5",
+      "hash": "sha256:72eb9f86c506fa77825edaa53cbd71f0462ac02c4ce8835c5c4eb74a4af2e1ce",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
         "lodHash": "sha256:4f951e08e3ede23ba6bbd4bcd8cc7dcbbd08d32ca73b92957ea7859252f94b24",
         "level": "skyline",
         "distance": "skyline",
@@ -734,10 +741,10 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9c7d64b92c11d50e4bf929a8fd9c3ef6cbad824eab0936915f37350c1a5b6d43",
+      "hash": "sha256:bff5fb112480f0746c83da47611eca62e649984ba95bc521e32ed63956b1add5",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
         "lodHash": "sha256:4f951e08e3ede23ba6bbd4bcd8cc7dcbbd08d32ca73b92957ea7859252f94b24",
         "level": "skyline",
         "distance": "skyline",
@@ -797,10 +804,10 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:54870a1e3329d79ce221c8a919b23cdfca054debe0f9c0dfdc0605d768dda07d",
+      "hash": "sha256:ebd7549002fe4c6339ad99925a90e073493751d12b42442787270229f22b585f",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
         "lodHash": "sha256:4f951e08e3ede23ba6bbd4bcd8cc7dcbbd08d32ca73b92957ea7859252f94b24",
         "level": "skyline",
         "distance": "skyline",
@@ -860,10 +867,10 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:152548ce9393347f9b54141020f21694ec151346a496f7309f7a7ce0b26c0b07",
+      "hash": "sha256:a7e1b9624b1891131d6eded558dda5b39349712ba4e9af52e4ca2bc69ed55074",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
         "lodHash": "sha256:4f951e08e3ede23ba6bbd4bcd8cc7dcbbd08d32ca73b92957ea7859252f94b24",
         "level": "skyline",
         "distance": "skyline",
@@ -923,17 +930,17 @@
     },
     {
       "path": "medium-fi/rock-cut-court-and-shelter.png",
-      "hash": "sha256:cd59be8af8b4db3c9c492b488a08df90239d659d3dfe07bf6276aaa2fa55cec3",
+      "hash": "sha256:ce7b1776c62058d716c9b9d99fe8f88e22673ba87ade8ff705dbd8a08177fb4f",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -986,17 +993,17 @@
     },
     {
       "path": "medium-fi/court-level-cut-facade.png",
-      "hash": "sha256:ef68d7fd9fa6dbb13cc0db08f44b17821d3217c237aec5530f9fd35a5cde493b",
+      "hash": "sha256:04e902cef392815915a5c0396cdb62d20a9d31231fd77d946c3694982a885c31",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -1049,17 +1056,17 @@
     },
     {
       "path": "medium-fi/monolithic-roof-from-opposite-side.png",
-      "hash": "sha256:3cd3d85ba6488cd8db118cf49825301182a2df90bbaa8e83bd70c3ee652178db",
+      "hash": "sha256:872af764b2ae120dbd72a8f90939bcaffe02645d7ab62841aec5a7658ca95c53",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -1112,10 +1119,10 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0682da3002e12b9e2dafa1965c0ac0b55aaee5bbe63c12c35af812a5b0a64b3a",
+      "hash": "sha256:16476adc792fa36638a30cebd8f1efb757e8aefe8b6095ebd999ecdec7cdf008",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
         "lodHash": "sha256:4f951e08e3ede23ba6bbd4bcd8cc7dcbbd08d32ca73b92957ea7859252f94b24",
         "level": "skyline",
         "distance": "block",
@@ -1175,17 +1182,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2f10b6482b201eec6eb2b5dfff85e4ddf0b75024786622133e121dc0afc0d0e1",
+      "hash": "sha256:3a2227967a21018c978fb0ed28ad20708678a045e24248301946294e850c9f7d",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:e1bfc2d5b1b40d9f6434d32d70878c55e211ea868533ad561e66929c471ecef1",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:e537a790f2a29910ba86aec53826012f886af09113b9187e165903625385cf65",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 14545,
+        "triangles": 14607,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -1238,17 +1245,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c108be1f916324c0a03975cf0c7237919121971187bd1cefee01603c66ab5461",
+      "hash": "sha256:9fcf4db2084e8a5a0ba1db1674e108f5316ff5e37ad95841f3240776f3c29ea8",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:ffb77fa5835d68c502053e335cd23904ba0afc53b72b19db3c77a2c51ba113b9",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:a828d3dec91687ce420d5c22af424968d0ec33108696f4be3ca2ec8631573180",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15665,
+        "triangles": 15745,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",
@@ -1301,17 +1308,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cc71da5b4c6f880bac1406f859f47450c31950af7216d8aa210d156f9ac7e8e6",
+      "hash": "sha256:54d17f5834c09bd982b411772ef49fb3b1e0eb9faf2db4a80adc06e322670c29",
       "state": {
         "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
-        "runtimeHash": "sha256:da568288aa9c46dc4131de984425e3082186834488ee32622801188e65a39555",
-        "lodHash": "sha256:86e8bb61020da2707f1e3a3b32b50489f982549f2ab04a70a4ebb6a2a17f01ee",
+        "runtimeHash": "sha256:a5e73d499e864ab33a993c4d3c796abc9e2b0c6a1b1a322fd14015627b24970e",
+        "lodHash": "sha256:c04d10dfbc29dad597115014becd3db2859b829d8cee38dd1fa82869c283873b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 15885,
+        "triangles": 15983,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sf/sf5/biete_abba_libanos_lalibela/terrain-review.terrain.json",

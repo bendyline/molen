@@ -18,4 +18,4 @@ Independent256m129-square2mfield/all16641values/4originalTerrariumtiles/PNG froz
 
 Separate Roman baths/odeon/nymphaeum/citadel/city and general surrounding hill/trees/grass/fences/lights/visitors/interiors excluded. No protected source photos/plans/unknown hero image/generated bitmap or photo textures adopted.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=ancient_theatre_of_argos`. Add `--check` to verify exact regeneration. 24801 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=ancient_theatre_of_argos`. Add `--check` to verify exact regeneration. 24882 triangles; 5 materials; no embedded photographs.

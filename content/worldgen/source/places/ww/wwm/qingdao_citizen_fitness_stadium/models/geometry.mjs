@@ -203,5 +203,5 @@ function stadium(out, tier) {
     }
 }
 export const buildModel = outward((out) => stadium(out, 2));
-export const buildDistrict = outward((out) => stadium(out, 1));
-export const buildSkyline = outward((out) => stadium(out, 0));
+export const buildDistrict = outward((out) => stadium(out, 1), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => stadium(out, 0), { maxTriangles: 1000 });

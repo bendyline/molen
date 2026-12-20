@@ -442,9 +442,9 @@ function draw(out, level) {
     courtyard(out, ring, index, level);
   });
 }
-export const skyline = outward((out) => draw(out, 0), { grade: -6 });
+export const skyline = outward((out) => draw(out, 0), { grade: -6, maxTriangles: 1000 });
 export const district = outward((out) => draw(out, 1), { grade: -6, maxTriangles: 4000 });
-export const street = outward((out) => draw(out, 2), { grade: -6 });
+export const street = outward((out) => draw(out, 2), { grade: -6, maxTriangles: 16000 });
 export const closeup = outward((out) => draw(out, 3), { grade: -6 });
 
 const id = plan.model;

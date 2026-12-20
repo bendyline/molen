@@ -33,19 +33,67 @@ const C = {
   shingle: rgb('775c49'),
 };
 const top = y + 14.7;
+/** The roof's eaves along the castle's own axes: its walls without their small jogs. */
+const eaves = [
+  [-44.48, -38.33],
+  [57.2, -38.33],
+  [57.2, -28.1],
+  [63.87, -28.1],
+  [65.63, 1.82],
+  [63.01, 2.2],
+  [64.48, 25.22],
+  [-26.79, 24.41],
+  [-33.09, -27.98],
+  [-43.57, -27.43],
+];
+/** The same for the two courts, by their corners in the site's plan. */
+const courtEaves = [
+  [0, 1, 4, 6, 7],
+  [0, 1, 2, 3, 5, 7],
+].map((corners, i) => corners.map((k) => site.courts[i][k]));
+/** A ring moved to one side by `depth`, corner for corner. */
+function beside(ring, depth) {
+  const normals = ring.map((a, i) => {
+    const b = ring[(i + 1) % ring.length],
+      length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return [(a[1] - b[1]) / length, (b[0] - a[0]) / length];
+  });
+  return ring.map((p, i) => {
+    const m = normals[(i + ring.length - 1) % ring.length],
+      n = normals[i],
+      reach = depth / (1 + m[0] * n[0] + m[1] * n[1]);
+    return [p[0] + (m[0] + n[0]) * reach, p[1] + (m[1] + n[1]) * reach];
+  });
+}
+/** Every wing rises from both its walls at one pitch, with hips and valleys at the corners. */
 function roof(out) {
-  for (const a of site.roofAreas) {
-    const [outer, ...holes] = a.rings,
-      A = a.axis ? site.cross : site.axis;
-    const height = (p) => {
-      const metric = (p[0] - site.origin[0]) * A[0] + (p[1] - site.origin[1]) * A[1];
-      return (
-        top + Math.max(0.15, Math.min(4.56, (1 - Math.abs(metric - a.center) / a.half) * 4.52))
+  const half = 4.95,
+    low = top + 0.15,
+    high = top + 4.52;
+  const outer = eaves.map(([u, v]) => [
+    site.origin[0] + u * site.axis[0] + v * site.cross[0],
+    site.origin[1] + u * site.axis[1] + v * site.cross[1],
+  ]);
+  // Outer walls one way round and courts the other, so that the roof lies on the same side of both.
+  const rings = [outwardRing(outer).reverse(), ...courtEaves.map((r) => outwardRing(r))];
+  const ridges = rings.map((r) => beside(r, half));
+  for (const [k, ring] of rings.entries())
+    for (const [i, a] of ring.entries()) {
+      const j = (i + 1) % ring.length,
+        [b, c, d] = [ring[j], ridges[k][j], ridges[k][i]];
+      quad4(
+        out,
+        'clay',
+        [a[0], low, a[1]],
+        [d[0], high, d[1]],
+        [c[0], high, c[1]],
+        [b[0], low, b[1]],
+        C.clay,
       );
-    };
-    if (!out.addCap('clay', 'metric:uv', outer, holes, height, [0, 1, 0], (p) => p, C.clay))
-      throw new Error('Špilberk roof triangulation failed');
-  }
+    }
+  const [ridge, ...openings] = ridges;
+  if (!out.addCap('clay', 'metric:uv', ridge, openings, () => high, [0, 1, 0], (p) => p, C.clay))
+    throw new Error('Špilberk roof triangulation failed');
 }
 function facade(out, r, base, head, detail, inside) {
   if (!detail) return;

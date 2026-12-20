@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-    "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98"
+    "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e"
   },
-  "sourceHash": "sha256:8eb4ab8f23930fb63a523f69a679b6ed9976d5596cb7912fa2078b3304674acb",
-  "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a64ead7fbc82d7d0aee8e55248a38cac0d6669828943d8d84565debfcb434d44",
+  "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
-      "bytes": 20796,
-      "gzipBytes": 5855,
-      "triangles": 201,
-      "cpuBytes": 14564,
-      "gpuBytes": 14564,
+      "hash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
+      "bytes": 24924,
+      "gzipBytes": 6832,
+      "triangles": 253,
+      "cpuBytes": 18692,
+      "gpuBytes": 18692,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:87b14da01fe99a0c4e0f96fa3be1ff4c2823e6a8d8c42a47acf05f50ef40daf9",
-      "bytes": 33068,
-      "gzipBytes": 9511,
-      "triangles": 367,
-      "cpuBytes": 26828,
-      "gpuBytes": 26828,
+      "hash": "sha256:1939c2b677688d85a8620acd02b07987d4c59053f59a4d1615c9a384f59889d3",
+      "bytes": 43368,
+      "gzipBytes": 11988,
+      "triangles": 505,
+      "cpuBytes": 37124,
+      "gpuBytes": 37124,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:bc8937f0c8d49ddd7055d799bc9a4bf546d57ef2ccbf2550076266ab4239ddc2",
-      "bytes": 36512,
-      "gzipBytes": 10716,
-      "triangles": 425,
-      "cpuBytes": 30272,
-      "gpuBytes": 30272,
+      "hash": "sha256:7f4dfc2812f4eac411d33011cdd9bf98926ed9e60c8dfad60f16fa756cd175f3",
+      "bytes": 48372,
+      "gzipBytes": 13523,
+      "triangles": 583,
+      "cpuBytes": 42128,
+      "gpuBytes": 42128,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
-      "bytes": 40268,
-      "gzipBytes": 11301,
-      "triangles": 473,
-      "cpuBytes": 34016,
-      "gpuBytes": 34016,
+      "hash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
+      "bytes": 52124,
+      "gzipBytes": 14104,
+      "triangles": 631,
+      "cpuBytes": 45872,
+      "gpuBytes": 45872,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fea365d15896a5dc028e307a2c74bfdce6a31b680d159a01ac0cf64282f98bb4",
+      "hash": "sha256:51bb462a06aeb29acf0a227723045a4f4df0f1472bc2fc11634873d3026cc622",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:731b6f7ce1c7460411354a48b20a93ddedcb99265566b73348507d274f03fdab",
+      "hash": "sha256:e8ae810dc5cdac752ceffec27136c676ec038fe625084d027fab9ca995010798",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:920c52664e7f0e19cd9490736b7ebed71e02f80a73107aa435e63a06be5e1a6f",
+      "hash": "sha256:87a2aa23abf91c7610f96654f7ec9e2a214bd918d926fd2f2fcaa98df728a779",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3a5b2f23a26a91c8b4a80cd58cc414b847889b3d7f81ed6f4d8e576b6d75499e",
+      "hash": "sha256:dd0063316ff568645e4115135d92c55dffd4bf6bf233e195c7a7c673f23cf58a",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e763ea20f1af07339a01b05d6344f3fa864091585ae398ba6efffc80fd0a5ce3",
+      "hash": "sha256:6ca3e4ed8c358f99f7a1d599fd47208b10792925615ed65f2c4fc4d7f3ce671c",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:87b14da01fe99a0c4e0f96fa3be1ff4c2823e6a8d8c42a47acf05f50ef40daf9",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:1939c2b677688d85a8620acd02b07987d4c59053f59a4d1615c9a384f59889d3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16977,
+        "triangles": 17115,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4736cc29e6834cc141eb6d804c3f0b87e91d7fc02c508bbb4046a2db4af1b28b",
+      "hash": "sha256:834af703a54349420ae55ee899ff1fe9d4aa18558916b85a63f3b80aacc53eb1",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:87b14da01fe99a0c4e0f96fa3be1ff4c2823e6a8d8c42a47acf05f50ef40daf9",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:1939c2b677688d85a8620acd02b07987d4c59053f59a4d1615c9a384f59889d3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16977,
+        "triangles": 17115,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:010e51fb0fe6f5302af07352e5e7ef77a07b12bb7cbc2d50861c9ab6a415fcc4",
+      "hash": "sha256:6086a6f5e58720fd3f8196f91a74d1f3f92162cbbdf5eb3856f8810cad217f53",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:87b14da01fe99a0c4e0f96fa3be1ff4c2823e6a8d8c42a47acf05f50ef40daf9",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:1939c2b677688d85a8620acd02b07987d4c59053f59a4d1615c9a384f59889d3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16977,
+        "triangles": 17115,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:dcca186fe8b652a3eeeaa973f628318d71a1d8b2ea998eca429b9f62bf46a255",
+      "hash": "sha256:27b92ebb13e43e7c1bb1d515928a98f30ee91bdd08254c966da3d60d8c357138",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:87b14da01fe99a0c4e0f96fa3be1ff4c2823e6a8d8c42a47acf05f50ef40daf9",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:1939c2b677688d85a8620acd02b07987d4c59053f59a4d1615c9a384f59889d3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16977,
+        "triangles": 17115,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7283033a19964986d5b3cb01bf66242c04288ce704f0d7cd9ed128a635aac089",
+      "hash": "sha256:eb05d7e9140a2901e95fbd238ccfcf0f1fa209e7a4924be3f1c66e762f36333c",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16811,
+        "triangles": 16863,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6a552af1671a2f3fc58d31e2967e43b114c0a22f90d52651fb58ec96785f0be8",
+      "hash": "sha256:b671cc92f842e3d3fd740c43ff89caa4f495d3cade07fe4411c9932c8710c001",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16811,
+        "triangles": 16863,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0bf547ae73ae5f307c3c2a2e36dd3099f11d7a8ef691523176b99b9e46878c51",
+      "hash": "sha256:ed6464e2722281c6dd5f30c4d6a405c9ee71452e81dae6d213b9dc0fdf1df68f",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16811,
+        "triangles": 16863,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:96d0972beefb0a8ad58f1b5512a4847ae6f9e4d474bf229dd8a0e19216fb2b03",
+      "hash": "sha256:0cbeb89caf7f85684d6ed7fbeef6794cb80809efb6945bab8aa8177027bf74f3",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16811,
+        "triangles": 16863,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:89d960203f1f87e037a287663671dbd7b46525fc83717542effc8c0d07215a2c",
+      "hash": "sha256:4ebef8ec2df0741e1cda384c8003ef16213e64408d7b5d62226fc46c7df04c29",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 10571,
+        "triangles": 10623,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/public-museum-entrance.png",
-      "hash": "sha256:5a03e4d231cdd04b8773cf50b551b8512cdf1debf789544bfb53c1efce9efdd3",
+      "hash": "sha256:b3fbc9fbd9f80a0f901190c6f391fd14e9544757291b7d5cb1c727d4b10b943f",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rooflines-and-gallery-wings.png",
-      "hash": "sha256:0e94e780560ec1cea275b82abbcefc72b72dca1d5bdd94de2b65d34bdb9ec0d4",
+      "hash": "sha256:dc24a469300d7572bfe649c4fd6b295c1c04a736b65965194fd548d2b3843476",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/measured-rear-outline.png",
-      "hash": "sha256:a0707b400b2ca091175e1dded4c49447ce9ac9f294eb6e26c898b04b4e5a583b",
+      "hash": "sha256:e0d8bfcb1e07eae3f87d7d0b1ea419ca14e5e9032cfdf281ba4615a0a9356b14",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-pavilion-and-flank.png",
-      "hash": "sha256:29e202c7b7d8dad22104dc97d833b9a6ae2c0a24e34ee862039db17ab7eb6357",
+      "hash": "sha256:bc90a02a188dec9c60e7bde796a9e85d632f9952b1b38819a17a7c75f2e51a38",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airborne-division-war-memorial-museum-skyline.png",
-      "hash": "sha256:608d72893cb971523962fca1e45102eb9ae1e0776e3103f004ff650c0ab52963",
+      "hash": "sha256:d4f291a5e007b8695cec7fd81e7874d7e762911f6aed0d810670878c081c2762",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16811,
+        "triangles": 16863,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airborne-division-war-memorial-museum-district.png",
-      "hash": "sha256:b0497936387e0d673043866e5b086a90f4ed43a5f0badf4e300059cf2b6fb3c1",
+      "hash": "sha256:99c30156a1bc73cd3acae1580154f483f52d27d1e84d7e941043d498a8b72535",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:87b14da01fe99a0c4e0f96fa3be1ff4c2823e6a8d8c42a47acf05f50ef40daf9",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:1939c2b677688d85a8620acd02b07987d4c59053f59a4d1615c9a384f59889d3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16977,
+        "triangles": 17115,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airborne-division-war-memorial-museum-street.png",
-      "hash": "sha256:b5c45a8cac68205e5af9f8b7e3dd2987feda85ecb590d972826abef509842e2a",
+      "hash": "sha256:ab4588adb5a5cd6751c7505c71cf591ee5551f1984d0846b20e3ed80f9dd4fb9",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:bc8937f0c8d49ddd7055d799bc9a4bf546d57ef2ccbf2550076266ab4239ddc2",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:7f4dfc2812f4eac411d33011cdd9bf98926ed9e60c8dfad60f16fa756cd175f3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17035,
+        "triangles": 17193,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airborne-division-war-memorial-museum-closeup.png",
-      "hash": "sha256:1f36b968ab17e7de603a0ef4c1b617dd22a3d9c24fe2217c49c518a4c211878b",
+      "hash": "sha256:e0872bbdef28dd7dd1fcac16884750b036c4fb2953aab6bcff84fac900a6b482",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:40940972f909f5793ed045889581db5c034829febfd4defb5f9fb00824b52573",
+      "hash": "sha256:da227b2f9f6736e539506ac2d4ad627423ebe7008439ad5ad5cbcb3ec414d133",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:9ed5f1336637f00bfc8d4494887fb01f9b4896fe8fcf8de2f68405cb7648c8a4",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:d9ba6183296d836f9f2df836ce563b35852af5b04d2d9767a90dbfc48f766641",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16811,
+        "triangles": 16863,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4736cc29e6834cc141eb6d804c3f0b87e91d7fc02c508bbb4046a2db4af1b28b",
+      "hash": "sha256:834af703a54349420ae55ee899ff1fe9d4aa18558916b85a63f3b80aacc53eb1",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:87b14da01fe99a0c4e0f96fa3be1ff4c2823e6a8d8c42a47acf05f50ef40daf9",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:1939c2b677688d85a8620acd02b07987d4c59053f59a4d1615c9a384f59889d3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16977,
+        "triangles": 17115,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a6798f13a35143f66c6065981aa5f422a3659897462a7f1f78f1e4a7d5643494",
+      "hash": "sha256:5c6ade1435e2ea0241cdfe85521efcad166b8ac002180b7755e99a4cb232fdf9",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:bc8937f0c8d49ddd7055d799bc9a4bf546d57ef2ccbf2550076266ab4239ddc2",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:7f4dfc2812f4eac411d33011cdd9bf98926ed9e60c8dfad60f16fa756cd175f3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17035,
+        "triangles": 17193,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:54020b1fcb8e088d4f02cfe457a764f06aa12b7fa22befd793f7f111806c5eda",
+      "hash": "sha256:1b1358db4781e86c93a21b8dbeb03a17e634987fa685bfb09968a0cb8dbfa89c",
       "state": {
         "assetId": "molen.worldgen.structure.airborne_division_war_memorial_museum",
-        "runtimeHash": "sha256:45d80225d2ef584ec09310aaa18c4120572dd2dcc33139dd70a6943f66152e98",
-        "lodHash": "sha256:3c664205f3a8d002ad2033541a99dfa9cfdce668636d96164ac39a904987481b",
+        "runtimeHash": "sha256:c5cf2ebc6affaa6a686dabd6d9dd91d43d894863323c5e4f07c2554c1ea45a9e",
+        "lodHash": "sha256:750ae7a7edeffc744400462edcfc5e22b54abe35bbe9788358ef1b171cdae6e8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17083,
+        "triangles": 17241,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

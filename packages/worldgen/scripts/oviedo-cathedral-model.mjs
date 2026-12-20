@@ -704,24 +704,55 @@ function portico(f, o, tier) {
       r = P.width / 2,
       depth = P.back - P.front;
     const portal = { u, r, threshold: P.threshold, spring: P.spring, rise: P.rise };
-    openings(f, s, [portal], -2.55, P.top, tier, depth);
-    const n = [4, 6, 8, 12, 16][tier],
+    openings(f, s, [portal], -2.55, P.top + 0.09, tier, depth);
+    // In the middle distance the porch is a plain passage: two walls, so no daylight shows beside the
+    // doors. From afar the doors stand just behind the arch.
+    if (tier === 1)
+      for (const d of [-1, 1])
+        f(
+          'carve',
+          [
+            s.point(u + d * r, P.threshold - 0.5),
+            s.point(u + d * r, P.spring + P.rise * 0.6),
+            s.point(u + d * r, P.spring + P.rise * 0.6, -depth),
+            s.point(u + d * r, P.threshold - 0.5, -depth),
+          ],
+          [0, 0, -d],
+        );
+    // The bay runs back to the church front. Its side shows where nothing as tall stands beside it.
+    const behind = i === 0 ? layout.aisleNorth.x0 : P.back,
+      n = [4, 6, 8, 12, 16][tier],
       ring = [
         [P.front, a],
-        [P.back, a],
-        [P.back, b],
+        [behind, a],
+        [behind, b],
         [P.front, b],
       ];
     cap(f, 'tile', [ring], P.top + 0.09);
-    const back = west(P.back, a, b);
-    panel(f, 'wall', back, 0, u - r, P.threshold, P.top);
-    panel(f, 'wall', back, u + r, back.w, P.threshold, P.top);
-    if (tier === 0) panel(f, 'wood', back, u - r, u + r, P.threshold, P.spring + 0.51);
-    else archFill(f, 'wood', back, u, r, P.threshold, P.spring, P.rise, 0, n);
+    if (i < 2) {
+      const flank = side([P.front, a], [behind, a]);
+      panel(f, 'wall', flank, 0, flank.w, i ? layout.portals[0].top : -2.55, P.top + 0.09);
+    }
+    if (tier === 0) panel(f, 'wood', s, u - r, u + r, P.threshold - 0.5, P.spring + P.rise, -0.35);
+    else {
+      const back = west(P.back, a, b);
+      panel(f, 'wall', back, 0, u - r, P.threshold, P.top);
+      panel(f, 'wall', back, u + r, back.w, P.threshold, P.top);
+      archFill(f, 'wood', back, u, r, P.threshold, P.spring, P.rise, 0, n);
+    }
     if (i === 1) {
       const y = P.top - 3.25;
       rose(f, o, s, u, y, 2.32, tier);
       const peak = P.top + 0.93;
+      f(
+        'wall',
+        [
+          [P.front, P.top + 0.09, a],
+          [P.front, P.top + 0.09, b],
+          [P.front, peak, (a + b) * 0.5],
+        ],
+        s.n,
+      );
       f(
         'tile',
         [
@@ -979,22 +1010,42 @@ function cloister(f, o, tier) {
         lancet(f, o, s, u, top - 5.75, 1.55, 3.76, tier);
       }
   }
-  const holes = [inner.toReversed()];
-  cap(f, 'tile', [outer, ...holes], (p) => {
-    const close = Math.min(
-      ...inner.map((a, i) => {
-        const b = inner[(i + 1) % inner.length],
-          dx = b[0] - a[0],
-          dz = b[1] - a[1],
-          t = Math.max(
-            0,
-            Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz)),
-          );
-        return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz);
-      }),
-    );
-    return close < 0.11 ? top + 0.03 : ridge;
-  });
+  // Tiled wings between the outer walls and the court: the ridge runs round halfway, both eaves
+  // rest on the walls, and the north wing runs on to the sacristy.
+  const [joinNorth, stepA, stepB, north, east, southEast, southWest, turn, joinSouth] = outer;
+  const half = (a, b) => a.map((v, i) => mix(v, b[i], 0.5));
+  const [ne, se, sw, nw] = inner;
+  const R = {
+    ne: half(ne, east),
+    se: half(se, southEast),
+    sw: half(sw, southWest),
+    nw: half(nw, [turn[0], stepB[1]]),
+    end: half(joinNorth, joinSouth),
+  };
+  const crest = new Set(Object.values(R));
+  const height = (p) => (crest.has(p) ? ridge : top);
+  for (const slope of [
+    [joinNorth, stepA, stepB, north, R.ne, R.nw, R.end],
+    [north, east, R.ne],
+    [east, southEast, R.se, R.ne],
+    [southEast, southWest, R.sw, R.se],
+    [southWest, turn, R.nw, R.sw],
+    [turn, joinSouth, R.end, R.nw],
+    [ne, R.ne, R.se, se],
+    [se, R.se, R.sw, sw],
+    [sw, R.sw, R.nw, nw],
+    [nw, R.nw, R.ne, ne],
+  ])
+    cap(f, 'tile', [slope], height);
+  f(
+    'wall',
+    [
+      [joinSouth[0], top, joinSouth[1]],
+      [joinNorth[0], top, joinNorth[1]],
+      [R.end[0], ridge, R.end[1]],
+    ],
+    [-1, 0, 0],
+  );
   for (let i = 0; i < inner.length; i++) {
     const s = side(inner[i], inner[(i + 1) % inner.length], -1),
       n = tier === 0 ? 2 : Math.round(s.w / 2.83);

@@ -15,7 +15,7 @@ Five existing256-square shared material graphs provide sandstone, weathered lime
 
 ## Model and axes
 
-12,586 triangles; 37,758 vertices; 7 material groups; 1,514,448 bytes. Native bounds: -171.106, -25.627, -44.551 to 169.917, 39.200, 44.947. Source hash: `sha256:8b96dec63136633733c2ba21b515c727b4682143dde7ebc7cb42ec114192ae34`.
+12,899 triangles; 38,697 vertices; 7 material groups; 1,552,008 bytes. Native bounds: -171.106, -25.627, -44.551 to 169.668, 39.200, 44.947. Source hash: `sha256:aacb292d8c567e45a26bc95f4ef548bb2daf4c4b6cc35b508e020a46c85d045a`.
 
 {"x":"southeast along castle","y":"up","z":"southwest toward village and palace frontage"}
 

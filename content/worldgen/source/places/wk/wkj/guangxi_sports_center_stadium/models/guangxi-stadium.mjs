@@ -118,5 +118,5 @@ function build(out, detail) {
   canopy(out, detail);
 }
 export const buildMaster = outward((out) => build(out, 'master'));
-export const buildDistrict = outward((out) => build(out, 'district'));
-export const buildSkyline = outward((out) => build(out, 'skyline'));
+export const buildDistrict = outward((out) => build(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:4b58302c78ea8ce9a177ada971d5434f31a7bfd87aeafab4ba1ca1da30da12a5",
   "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
-      "bytes": 78652,
-      "gzipBytes": 14758,
-      "triangles": 994,
-      "cpuBytes": 72420,
-      "gpuBytes": 72420,
+      "hash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
+      "bytes": 79228,
+      "gzipBytes": 15126,
+      "triangles": 1000,
+      "cpuBytes": 72996,
+      "gpuBytes": 72996,
       "errorMeters": 4,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:58fa6545fa642eb0560a5387798af6f586204e75c70e2f7c4b2962f904bbe463",
-      "bytes": 184424,
-      "gzipBytes": 30511,
-      "triangles": 2442,
-      "cpuBytes": 178164,
-      "gpuBytes": 178164,
+      "hash": "sha256:915c42f03c8272c0b09509fb1443836b6cafb96949041d56ff881ae43b3fd832",
+      "bytes": 224436,
+      "gzipBytes": 38871,
+      "triangles": 2966,
+      "cpuBytes": 218172,
+      "gpuBytes": 218172,
       "errorMeters": 1.6,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d7e5d3d2049ed5895c87b10ecc4162a74b51146e1d68ab6942076acf341c9a16",
-      "bytes": 583676,
-      "gzipBytes": 99166,
-      "triangles": 7634,
-      "cpuBytes": 577380,
-      "gpuBytes": 577380,
+      "hash": "sha256:7c2cea786e58fca4836f2ba3f8b17f11834600d480a9c10eb292f47ce8dbbd3c",
+      "bytes": 623688,
+      "gzipBytes": 106469,
+      "triangles": 8158,
+      "cpuBytes": 617388,
+      "gpuBytes": 617388,
       "errorMeters": 0.6,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
-      "bytes": 851380,
-      "gzipBytes": 147025,
-      "triangles": 11066,
-      "cpuBytes": 845076,
-      "gpuBytes": 845076,
+      "hash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
+      "bytes": 891392,
+      "gzipBytes": 155230,
+      "triangles": 11590,
+      "cpuBytes": 885084,
+      "gpuBytes": 885084,
       "errorMeters": 0.2,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:230512f5b4f64cce121c1d733aceb3cb79fddda8753fd58f9c24b8423069a87b",
+      "hash": "sha256:2902757befe3657cc946331ad13cf4e5bbd6b65a49aeb21f54c5e8e91c47d822",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -163,10 +170,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -182,17 +189,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7e96a4141b3719687737b6364744498f2920cc5dbb8bd82967db72d6ed8eaf25",
+      "hash": "sha256:ebfae1fb9e4992851f59dcddcce5f4ab91b1309c314e58586846bd937f6e414c",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -237,10 +244,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -256,17 +263,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f05938ed7db9ad5ffb451d699cff5a78200ca9096e5e14cce627f1930bcea635",
+      "hash": "sha256:17f015ed8d48a5b4a421fda751f74d9b083a4e8ea4a8d78dad3d0e5e5d5185cc",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -311,10 +318,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -330,17 +337,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5c5723932169bbd09f5ec64bcc7cd7859c34969a4a297f42c81ddb328d7521c9",
+      "hash": "sha256:4e597f8eb7d2fe0c847455d4dc7b59df8efb3b920f7d33b4b003cbacac4551f9",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -385,10 +392,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -404,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:97dbbf48b025ce062a653d9550e3ed913bbd2ad2fca2c4d83c73dbfc480d873c",
+      "hash": "sha256:230e469bc0083ee2f7c683c42850d939992f0566c3232f9418c717678c5bf700",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:58fa6545fa642eb0560a5387798af6f586204e75c70e2f7c4b2962f904bbe463",
+        "lodHash": "sha256:915c42f03c8272c0b09509fb1443836b6cafb96949041d56ff881ae43b3fd832",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 107119,
+        "triangles": 109107,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -459,10 +466,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -478,17 +485,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3f33c928c7745d117c6a08466b32183b42032555bb2d99d04df8a9a8ce2e9e02",
+      "hash": "sha256:8dc598d602749e298205666d7b6e6aeadd025b23f9bf279752b5c526db627c30",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:58fa6545fa642eb0560a5387798af6f586204e75c70e2f7c4b2962f904bbe463",
+        "lodHash": "sha256:915c42f03c8272c0b09509fb1443836b6cafb96949041d56ff881ae43b3fd832",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 107119,
+        "triangles": 109107,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -533,10 +540,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -552,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b83e211a3cf8967ded440f7ac81cc5ea8ca670a62d08d57accf28e5a0b41f517",
+      "hash": "sha256:cf3d40146c35583f08723528d547ff6452ad48da1686025cef823f8e43ab93b0",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:58fa6545fa642eb0560a5387798af6f586204e75c70e2f7c4b2962f904bbe463",
+        "lodHash": "sha256:915c42f03c8272c0b09509fb1443836b6cafb96949041d56ff881ae43b3fd832",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 107119,
+        "triangles": 109107,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -607,10 +614,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -626,17 +633,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4a06d4d5ba9c3d0a6135b73e8e8a3ca997f77fd2137e286113b3e1d960718254",
+      "hash": "sha256:4f8146aae8f28a4c225f5a8ee61ffce398502a589472fabbccd0c724dfb68d59",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:58fa6545fa642eb0560a5387798af6f586204e75c70e2f7c4b2962f904bbe463",
+        "lodHash": "sha256:915c42f03c8272c0b09509fb1443836b6cafb96949041d56ff881ae43b3fd832",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 107119,
+        "triangles": 109107,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -681,10 +688,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -700,17 +707,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:54a124c232a9611d14ddf1248f31f5daeac88e42db859fdf5d563341e2245e95",
+      "hash": "sha256:679fc336c35520771491f406045ce6d52c9b613b41ea640739880540ddd7e52f",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
+        "lodHash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 105671,
+        "triangles": 107141,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -755,10 +762,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -774,17 +781,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:93987d315e5af56440df3abddfd8d306cc0c8ded65a58b192de7418ae43df960",
+      "hash": "sha256:781b30df775445eeac2c47f1ca57b834e2828a6c4d1344ebebb62371ca4184c9",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
+        "lodHash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 105671,
+        "triangles": 107141,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -829,10 +836,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -848,17 +855,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1be10ce8cb5c3584b5804966f49d7c6e14f71ef182b296d1f7d3ce449cff222c",
+      "hash": "sha256:a55689aea0b3f9ef5538d8267dc67f90429c096a83a9d2781a813bc2ddb4cb91",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
+        "lodHash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 105671,
+        "triangles": 107141,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -903,10 +910,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -922,17 +929,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a2a6a020390237dac95451314d054f31e282b8a9adc12be9ba62f6acb6ee47b5",
+      "hash": "sha256:3eb960c13713df25c2bb82b331892d556e397404a5a28457099a58abc44846d5",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
+        "lodHash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 105671,
+        "triangles": 107141,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -977,10 +984,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -996,17 +1003,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e90f5d5d7a6fe2444e1e102c16f18e49856f7d44b2354503d7d3d746219b1f3c",
+      "hash": "sha256:3283fbc824ec695e7edfb102cfa98d6d642387884b147bff3841ae5c2c08ac2b",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
+        "lodHash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 105671,
+        "triangles": 107141,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1051,10 +1058,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1070,17 +1077,17 @@
     },
     {
       "path": "medium-fi/radial-gates.png",
-      "hash": "sha256:0b261ab4c53cd37a73e2bae1260a43c913a5ceaa5aae02254deb99248807eba8",
+      "hash": "sha256:2b1afbbe2a0ecb7db5fa854793ab587f2ad0be9eb99d67ccdf450d4c3f5fba8b",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1125,10 +1132,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1144,17 +1151,17 @@
     },
     {
       "path": "medium-fi/toe-and-right-wing.png",
-      "hash": "sha256:55d869d9d95c6a9443ef2f84f7cf1b9bfd19862240f5c861bb38e6f747658905",
+      "hash": "sha256:0ce349991425d9c6d67aa4899c6ce3966133fff45f648397190935b4e31cd005",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1199,10 +1206,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1218,17 +1225,17 @@
     },
     {
       "path": "medium-fi/right-bank-powerhouse.png",
-      "hash": "sha256:3d89e468d081ce301c6ac135bba8959f2bd0eee85ba30b0c892d9aae61f5547b",
+      "hash": "sha256:8efeda806355a5f44cf50d29caf87c6286ebbe2521b54b5c9f378e1f20ffad75",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1273,10 +1280,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1292,17 +1299,17 @@
     },
     {
       "path": "medium-fi/upstream-crest.png",
-      "hash": "sha256:47e76b9ba38fbd1151d36d167ca6ba070598d4d3c4e1411ad680ff11d117c1b8",
+      "hash": "sha256:178a11cc32a856675de5186d1f07c26b76f0e27741b739cd265a1147a4be1c5f",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1347,10 +1354,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1366,17 +1373,17 @@
     },
     {
       "path": "medium-fi/srisailam-skyline.png",
-      "hash": "sha256:d16f76d12997ccdbaf551927431f85cc093076f8b3139399a7b0414420c31ca4",
+      "hash": "sha256:7f6fda7eb6b7fc6eb0399687ebfeb2e933ee925710515c311f05f03025fe7bd1",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
+        "lodHash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 105671,
+        "triangles": 107141,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1421,10 +1428,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1440,17 +1447,17 @@
     },
     {
       "path": "medium-fi/srisailam-district.png",
-      "hash": "sha256:1130c7c4d7c6cd70fc0477ca35f62e0aded1d146708fe1689ad049f87865fedb",
+      "hash": "sha256:3227dd0a840b2ba4597d635533a04463fda72d4a885b558426efd6682a3185e9",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:58fa6545fa642eb0560a5387798af6f586204e75c70e2f7c4b2962f904bbe463",
+        "lodHash": "sha256:915c42f03c8272c0b09509fb1443836b6cafb96949041d56ff881ae43b3fd832",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 107119,
+        "triangles": 109107,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1495,10 +1502,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1514,17 +1521,17 @@
     },
     {
       "path": "medium-fi/srisailam-street.png",
-      "hash": "sha256:4b7f354635f5e9b5125bb65d08491e153516e2e50862d3b86fdfcbcebbb3b30d",
+      "hash": "sha256:4a574cf1891f90b6e35165d600120eb614c24ca38a152561862d7c2963fea697",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d7e5d3d2049ed5895c87b10ecc4162a74b51146e1d68ab6942076acf341c9a16",
+        "lodHash": "sha256:7c2cea786e58fca4836f2ba3f8b17f11834600d480a9c10eb292f47ce8dbbd3c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 112339,
+        "triangles": 114327,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1569,10 +1576,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1588,17 +1595,17 @@
     },
     {
       "path": "medium-fi/srisailam-closeup.png",
-      "hash": "sha256:85c1b6ef258651c29678b5e9d67d931a1e5803090fa7955d79ffd1598ad0ae99",
+      "hash": "sha256:e56aeef830d4b43436c8605f6d3e5d68cdb72ddd424a684d06527d53bd607385",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1643,10 +1650,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1662,17 +1669,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:49388783fd181ffcb95dd4618e5d12399a322dcde6816a961224d9b3306ac1ed",
+      "hash": "sha256:20054ce69289d19dbe8a5de7a55bafb212db518f606e1f7de97e9d3d9f5663d3",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d2a076d39c3ebc38be2e7e551ef0763d7c30ea74d48259040b2f6f3174fc27d2",
+        "lodHash": "sha256:94093507fdca90613a47713c7d917b5a2344e91323fddd7417a34f95a014fe37",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 105671,
+        "triangles": 107141,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1717,10 +1724,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1736,17 +1743,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3f33c928c7745d117c6a08466b32183b42032555bb2d99d04df8a9a8ce2e9e02",
+      "hash": "sha256:8dc598d602749e298205666d7b6e6aeadd025b23f9bf279752b5c526db627c30",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:58fa6545fa642eb0560a5387798af6f586204e75c70e2f7c4b2962f904bbe463",
+        "lodHash": "sha256:915c42f03c8272c0b09509fb1443836b6cafb96949041d56ff881ae43b3fd832",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 107119,
+        "triangles": 109107,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1791,10 +1798,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1810,17 +1817,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:17007279a798360fb46f0d71283d0b4263de0bbff8a8856820f0c8de69be7144",
+      "hash": "sha256:216e7fa9a25377d8d5211f9a73d2872ca559c3fbd6bef1513b501bb4a3dd6e40",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:d7e5d3d2049ed5895c87b10ecc4162a74b51146e1d68ab6942076acf341c9a16",
+        "lodHash": "sha256:7c2cea786e58fca4836f2ba3f8b17f11834600d480a9c10eb292f47ce8dbbd3c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 112339,
+        "triangles": 114327,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1865,10 +1872,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,
@@ -1884,17 +1891,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:61f629048ad4902f35813da67723bdb6ef966b6b3fbd0c3fd56a2f6defa1dfd2",
+      "hash": "sha256:443fe2917c5c00c791673f3ba8c62cac34b0a57ffcbbc440bf0ff908efaf10e1",
       "state": {
         "assetId": "molen.worldgen.structure.srisailam_dam",
         "runtimeHash": "sha256:a3d5f58899aa6624003db1d80ce7209a6d31870653e45d7fc60954b5835ddda4",
-        "lodHash": "sha256:07fafc984f18e9d5eb9a4ad79e57469804b0c636b429775d0a31a96593f44789",
+        "lodHash": "sha256:e276237b536db1ebe5298e5d4fcc78d5186c927a0daabbdc7c2e327e7427c894",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 115771,
+        "triangles": 117759,
         "groundY": -6351.053237,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tf/tfb/srisailam_dam/terrain-review.terrain.json",
@@ -1939,10 +1946,10 @@
           "holes": 0,
           "triangles": 121,
           "shorelineCutouts": true,
-          "bankTriangles": 2826
+          "bankTriangles": 5212
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 20,
           "outlines": 4,

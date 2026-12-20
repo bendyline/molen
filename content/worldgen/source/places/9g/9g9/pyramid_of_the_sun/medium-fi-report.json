@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
-  "sourceHash": "sha256:19167bdf373b316068d7513ca32c11f063107de9b1e051aa24e8126e758ad001",
-  "runtimeHash": "sha256:e2f13aaf69dae592ed4efc39d5b3eb61d9676f69f0e63a0867bc971e1e4aea32",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+    "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8"
+  },
+  "sourceHash": "sha256:89898e820aa18ed7fca8dbd771a62c0552e62f4509ef0e73407973d9658eef42",
+  "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e3b83deb09c364a6bf51a8f756ed5af2d4a412f72bc1c2580deed3665c2c3698",
-      "bytes": 33884,
-      "gzipBytes": 5612,
-      "triangles": 324,
-      "cpuBytes": 32472,
-      "gpuBytes": 32472,
+      "hash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
+      "bytes": 35628,
+      "gzipBytes": 6037,
+      "triangles": 338,
+      "cpuBytes": 34212,
+      "gpuBytes": 34212,
       "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:66c6cd9c36031ed2b5457dd42e525b4aae78a8df17340c904992d1aeac2fd34c",
-      "bytes": 71848,
-      "gzipBytes": 14437,
-      "triangles": 752,
-      "cpuBytes": 67980,
-      "gpuBytes": 67980,
+      "hash": "sha256:f390dbeb8bba40210ddc7356435b11e610e21f7c90d3ec8132d2ef927a9f1bb3",
+      "bytes": 77256,
+      "gzipBytes": 15625,
+      "triangles": 800,
+      "cpuBytes": 73384,
+      "gpuBytes": 73384,
       "errorMeters": 1.2,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7fc15832497640ce7013da80cccf4e0ed380b454886129974ec8c6a1a0f11578",
-      "bytes": 115628,
-      "gzipBytes": 22197,
-      "triangles": 1208,
-      "cpuBytes": 111756,
-      "gpuBytes": 111756,
+      "hash": "sha256:9a38a89c26b5e58701d51bcbc1768aeccc622b7b1bb667a0befe707bd40368b5",
+      "bytes": 122628,
+      "gzipBytes": 23499,
+      "triangles": 1270,
+      "cpuBytes": 118756,
+      "gpuBytes": 118756,
       "errorMeters": 0.45,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4f9803624ebe834aff32c11d731fc932eba3c2095d9d11f775e37f09cf0308c1",
-      "bytes": 179376,
-      "gzipBytes": 32895,
-      "triangles": 1872,
-      "cpuBytes": 175500,
-      "gpuBytes": 175500,
+      "hash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
+      "bytes": 193604,
+      "gzipBytes": 35604,
+      "triangles": 1998,
+      "cpuBytes": 189724,
+      "gpuBytes": 189724,
       "errorMeters": 0.15,
       "drawCalls": 3
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d7288ac1620a530f9e0e852d4086aa38bc775619ec8c45bc38cfd583911cae1d",
+      "hash": "sha256:727575adb99c1abeb03c1893b881e7fd3b33ed2337c80978171eb12676b8b284",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -122,20 +139,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:df15d78e28a54bd17d16d2e38f76aeddad1501388ee5b0bd9f3906c329754c97",
+      "hash": "sha256:6a089f4efb7da378e5976a176fbe292c64d898928d67371c31e62bb6e2cc0df2",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -160,20 +199,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ef9282d78a50ea0191de482b824ee56b3e227e0051c3f4808bff8d40285b4983",
+      "hash": "sha256:cd6a2edba05bee2d9e90daf6ff4c5b825b22ba7fa7b8243f84c9e04c8c103550",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -198,20 +259,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bbe572d8913e10bed72a477366f1ff3b2c4c451ebe1e8da52051762bb794299b",
+      "hash": "sha256:0d3e8357b0c78cb22da9fb90599e146a3af0a2084a6008a615b90a6b5ee6f5cf",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -236,20 +319,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:06045555b5b5dd5d96a2ef2bc777c33c8748ac23354f316e5417eb104d582262",
+      "hash": "sha256:7ecd1c59f4ed2c52fc6bcce1b4b705a2fa9e4cda8d57f7e311a53e3f85f22fbd",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:f390dbeb8bba40210ddc7356435b11e610e21f7c90d3ec8132d2ef927a9f1bb3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40242,
+        "triangles": 29774,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -274,20 +379,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ca06655f4152b2ee1481fa5ac8e7e621506d28db8cff53ba8c6f82a1ac9f14cb",
+      "hash": "sha256:9481b663a0b38b0bdc29ac90af42112dcb72d92e69807eb51476bd358333fe2e",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:f390dbeb8bba40210ddc7356435b11e610e21f7c90d3ec8132d2ef927a9f1bb3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40242,
+        "triangles": 29774,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -312,20 +439,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:440dafc49a4b06a10d72d3ba2158a2a57d20e8b7591b27e80c783df7c77e709a",
+      "hash": "sha256:c31b3bbc40939985e03230dc5b9fd059d1abe8895fdd43b210de4b1cbb1ff405",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:f390dbeb8bba40210ddc7356435b11e610e21f7c90d3ec8132d2ef927a9f1bb3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40242,
+        "triangles": 29774,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -350,20 +499,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:28140a0ec263cadbcf4a3165e2d4f41a0ec80dc197ceb33952f83370e23326ef",
+      "hash": "sha256:129860fe682263d53f0087e5584b7de7e6e0d1c4e9fb82efb9625ada81f2103b",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:f390dbeb8bba40210ddc7356435b11e610e21f7c90d3ec8132d2ef927a9f1bb3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40242,
+        "triangles": 29774,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -388,20 +559,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4b80940f463db6804448562645ec130e4c49a5d48f8375499b471de0355314b5",
+      "hash": "sha256:6308cda037050c353fc3a7f0aae186378ebc21d096d82312dc96baa24ad11bfa",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39814,
+        "triangles": 29312,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -426,20 +619,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9916bd643de2e89d9bfc9fe4a841703234de5fd253de7e8eb9de137dacf5d2f9",
+      "hash": "sha256:37101c9362b38b0f378eaf1ad169528205013826cbb2ccd49abde7c3e839205c",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39814,
+        "triangles": 29312,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -464,20 +679,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ac6b61a3ead2a4c488111080f8f81330abc160b79c706ddf86e43e406572d62b",
+      "hash": "sha256:02859f3bca201dde6669998340d8cf4c2368d6a22b74e7debcbc6fc3f7cf5c74",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39814,
+        "triangles": 29312,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -502,20 +739,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fb35e62ae0c0b8a6486a7261d52142bd35142835fe35cae45aa5b6c58273d0ee",
+      "hash": "sha256:967b4f9907711fe3eda8830175ead2e0c83a30f620052bbece5f539f0b5ed76c",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39814,
+        "triangles": 29312,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -540,20 +799,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a1aef4117fe310d24f3a3704ef418fc7129a6811ac189e595f247627cbf0fae3",
+      "hash": "sha256:ef4f2cde5149b60166ba169903bec663a76461a477ae3e202dc665b10ebbf5a6",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34118,
+        "triangles": 23616,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -578,20 +859,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/west-stair-and-platform.png",
-      "hash": "sha256:11c5d32e3948e43051b1b8319988d506fe5bd84f86adae3aba99d2e677da633f",
+      "hash": "sha256:0557c2d37e558b1b10f6b3c4f0a608c8227deb7eb10ae1ad04a4c20f123ac0f0",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -616,20 +919,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/terraces-southeast.png",
-      "hash": "sha256:e880c88dfbb444f27e47231fdec59d0ca791d7c8b585fd88b8e2f5a7bfc2b534",
+      "hash": "sha256:fc5e91524a017ce3f36013c3c6f56f34b90b491c9574523fb35613b28825e4f0",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -654,20 +979,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/lower-platform-cheeks.png",
-      "hash": "sha256:391a0a736a22e92159360f87e96fa46e62e48cc5b7a5bc52aaec8b9c3b2d6856",
+      "hash": "sha256:e3c05b9a61bf02088a5ed2fa6a8755ef2e3a47e6f026c0f10ab1c5d01f7835ef",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -692,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/principal-stair-landings.png",
-      "hash": "sha256:1e2ad9a2b97ee369c8705a557a1c39057e3f467c2459692f0d9e75f7e177fc01",
+      "hash": "sha256:0afecf55f103d3f5f22f9b17afb50f6d7e0a285f5ebbd993c52e12ccefa96199",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -730,20 +1099,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/flat-summit-no-temple.png",
-      "hash": "sha256:3ea881c851fa4b3b42ebe908bb93c19cd33b916164255ffa1972209cd642a2f1",
+      "hash": "sha256:e5512d29465db9e374d640bb8a9d3474194e72e811cc282c43decffdbfe9ea3a",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -768,20 +1159,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mapped-pyramid-plan.png",
-      "hash": "sha256:78f23a3e37500ce42101fba860593f3befceed966b32687fbf4b3892587882a8",
+      "hash": "sha256:be33c807a516c5e983701645cd845af7795e05dace1cba02d36340e810e75989",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -806,20 +1219,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pyramid-skyline.png",
-      "hash": "sha256:ab591bab34c62d5d00253485cfe203a3ef1e9ff36b0b8976d3add0575ac82cd2",
+      "hash": "sha256:9a8c5db56e94f2194ebc958e2bebf911c4d2fee7276d4938b8d3d63ac3869116",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39814,
+        "triangles": 29312,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -844,20 +1279,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pyramid-district.png",
-      "hash": "sha256:7b78c1bc714253b1503aa65f99c60dbfdc19f8e025b2f38107e321ac6f4f38e5",
+      "hash": "sha256:2c0ce8b86edca9d4d0f5f5dc55bb8ff8ac4b4d9c69bced7483e39d131dfaedaa",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:f390dbeb8bba40210ddc7356435b11e610e21f7c90d3ec8132d2ef927a9f1bb3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40242,
+        "triangles": 29774,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -882,20 +1339,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pyramid-street.png",
-      "hash": "sha256:2de1290a3e6ac82bdc307ece21c55079674acd48d1e56423223a11380d5cca8e",
+      "hash": "sha256:41cdcfdba93ea61bf1545167bd4bccf9e0b9ff4761f66183168a4d1319152b0a",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:9a38a89c26b5e58701d51bcbc1768aeccc622b7b1bb667a0befe707bd40368b5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40698,
+        "triangles": 30244,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -920,20 +1399,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pyramid-closeup.png",
-      "hash": "sha256:49b3816c5a86af0fe53ea2c49d9cdad715523fed03bf3aa5231299130396cebc",
+      "hash": "sha256:32f0276b212735e9b00b536dcec9c720d722b32ce0cc8eae23c0ae1232bd2811",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -958,20 +1459,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e96228a69b8c433825483ad962123f2e61d7b73b91711e49ae4b5bbb1ad8aaf6",
+      "hash": "sha256:11d122eb2d46aaeaba91fe22c0a7ff427a41f1f60525b6fcd912865a2fb6c122",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:5352fdca87695339645d38a891b1a4e815586fb3e8eb408ed1dc8abbf73b3d7d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39814,
+        "triangles": 29312,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -996,20 +1519,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ca06655f4152b2ee1481fa5ac8e7e621506d28db8cff53ba8c6f82a1ac9f14cb",
+      "hash": "sha256:9481b663a0b38b0bdc29ac90af42112dcb72d92e69807eb51476bd358333fe2e",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:f390dbeb8bba40210ddc7356435b11e610e21f7c90d3ec8132d2ef927a9f1bb3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40242,
+        "triangles": 29774,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -1034,20 +1579,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:de2d3e719113d15e251283a5c8089aba115f21d94851bf87a676a2b56dde117d",
+      "hash": "sha256:3530552dae1c810cc3c26bd9c0d9ecffa0603be3877e6423e527a2bfcd6bf90e",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:9a38a89c26b5e58701d51bcbc1768aeccc622b7b1bb667a0befe707bd40368b5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40698,
+        "triangles": 30244,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -1072,20 +1639,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7a52e335635299670e15c9332310058371305062705e66604f26c193aa02dc20",
+      "hash": "sha256:9c8037bbb1b21d5f9a6e0d13ee759a184056288a33940c28bcceb2a1856b3a83",
       "state": {
+        "assetId": "molen.worldgen.structure.pyramid_of_the_sun",
+        "runtimeHash": "sha256:3394b3d5f8c99e64158a1ac1a34a4785f5d406a4eaa3d2f245ca2f8e6e8b3ce8",
+        "lodHash": "sha256:50e1c429ba6ea2fd5146e1a1bae33a52788f272cb0e7405549e1e0dd95712efb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41362,
+        "triangles": 30972,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g9/pyramid_of_the_sun/terrain-review.terrain.json",
@@ -1110,8 +1699,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.02,
+          27.85,
+          0.0155
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 20,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

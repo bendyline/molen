@@ -15,7 +15,7 @@ Six existing shared256² sandstone,marble,cast-bronze,mosaic,lime-plaster and wo
 
 ## Model and axes
 
-9,872 triangles; 29,616 vertices; 7 material groups; 1,188,860 bytes. Native bounds: -28.398, -1.805, -27.644 to 28.334, 35.666, 27.692. Source hash: `sha256:f09cd3c868b870cb5e84a643c723ed2f9acdfcd2fdcb01aadfdbbeca7c2d4842`.
+10,015 triangles; 30,045 vertices; 7 material groups; 1,206,020 bytes. Native bounds: -28.398, -1.805, -27.644 to 28.334, 35.666, 27.692. Source hash: `sha256:4b1004dbd9ce7e5ef8102c0e5fae1ff13b9930e215a1a7cc25afcfddc4236232`.
 
 {"x":"ENE across shrine","y":"up","z":"SSE marble portico and forecourt"}
 

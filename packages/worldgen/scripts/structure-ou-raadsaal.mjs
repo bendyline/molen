@@ -518,9 +518,9 @@ function build(o, _f, d = 3) {
   mansard(o, pcx, 5.5, 19.3, 13.8, 11, 6.2, d);
   tower(o, d);
 }
-export const raadsaalSkyline = outward((o, f) => build(o, f, 0));
-export const raadsaalDistrict = outward((o, f) => build(o, f, 1));
-export const raadsaalStreet = outward((o, f) => build(o, f, 2));
+export const raadsaalSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const raadsaalDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const raadsaalStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const raadsaalCloseup = outward((o, f) => build(o, f, 3));
 export const raadsaalModel = {
   id: 'ou_raadsaal',

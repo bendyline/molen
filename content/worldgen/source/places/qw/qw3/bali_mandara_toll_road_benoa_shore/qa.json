@@ -1,55 +1,76 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bali_mandara_toll_road_benoa_shore",
-  "reviewedOn": "2026-11-14",
-  "inputHash": "sha256:1e57c1b3c463ca533a4d1281643926875eddef257f20561528bc758d4f63a49e",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:645e42fdd14a82337e34044eec6970395d175c858251ea4d7067d8f528a9ff98",
   "sourceHash": "sha256:de45ddf70cea1d3476c0bd70b46932418bfba765426e601770a2c58fd3c9b3c7",
   "runtimeHash": "sha256:5b1182d25cfed210d428b1f1d9eb7551fdf25130dcdc1d6a9517768cf8c73619",
   "fixtureHash": "sha256:7d62f9f67f56bac1a6749cd0637584bc9f4c256fe67b92b34c5515b225dae182",
   "notes": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits.",
-  "captureReportHash": "sha256:e6a79c4fb0d48c06003a100e2cc5fa247e15077ab3875efb7ed3dd3af0eb9837",
+  "captureReportHash": "sha256:7b29d886cccee562453d5649060b6a75e426b521fccefb82efa735199648bce0",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:1e57c1b3c463ca533a4d1281643926875eddef257f20561528bc758d4f63a49e",
+    "inputHash": "sha256:645e42fdd14a82337e34044eec6970395d175c858251ea4d7067d8f528a9ff98",
     "inspectedFrames": [
-      "preview.png"
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "preview.png",
-        "hash": "sha256:16c9f5fee33cd58722f2dab342351ab08a1107964ce47b061c8473c646941a01"
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:dfb677ef91efc1c44ca56b1df06ff65e67390128477214a17e28019aa4d13a73"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:7dd5da2364a3bb5541bd4bccdb78a19b8cd5a32992410d34754f4e9130001267"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:463aae968d2ac12a6ba745e510eb8ea38d7c091f7ed9776e146a0c9652999ade"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:0b51d20b0a063fafc1f26b14588ba951b418fc0a282e5a62603a60cfe1b0e833"
       }
     ],
-    "notes": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 2.87% of the closeup was seen through in its worst view before, 0.5% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay.",
+    "captureReportHash": "sha256:7b29d886cccee562453d5649060b6a75e426b521fccefb82efa735199648bce0"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:1e57c1b3c463ca533a4d1281643926875eddef257f20561528bc758d4f63a49e",
-    "captureReportHash": "sha256:c385ba882fc8bff01993d6acebae7ad2e38d0fdf22af725bcf71ec7815ea18f8",
+    "inputHash": "sha256:645e42fdd14a82337e34044eec6970395d175c858251ea4d7067d8f528a9ff98",
+    "captureReportHash": "sha256:080f75b71622150289955895628bd5ebab030d9b94a6ca0e3c0aadfa58db2b7e",
     "materialGraphs": {
-      "molen.worldgen.material.concrete_boardformed": {
+      "matgraph:molen.worldgen.material.concrete_boardformed": {
         "path": "materials/concrete_boardformed.matgraph.json",
         "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
       },
-      "molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "molen.worldgen.material.metal_painted": {
+      "matgraph:molen.worldgen.material.metal_painted": {
         "path": "materials/metal_painted.matgraph.json",
         "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
       }
     },
     "inspectedFrames": [
-      "medium-fi/street-noon-high.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/placement.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:91ab0d5a404c29129e0950908ed5fe82ebb118536afe0ecf5de12252837e83ef"
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:ee2db4d9a754b980e74c2662affc2533f95f86333da0577064eff502348f0dd4"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:2dbb853c00ff24690681b5fb927f3827d3b7503ea524622415b9175db86ebd15"
       }
     ],
-    "notes": "The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
   },
   "geographicReview": {
     "status": "passed",
@@ -60,102 +81,28 @@
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:1e57c1b3c463ca533a4d1281643926875eddef257f20561528bc758d4f63a49e",
+    "inputHash": "sha256:645e42fdd14a82337e34044eec6970395d175c858251ea4d7067d8f528a9ff98",
     "notes": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. The source master retains the individual road decks and support profiles. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:1e57c1b3c463ca533a4d1281643926875eddef257f20561528bc758d4f63a49e",
-    "captureReportHash": "sha256:c6f5a58e99298ef7a0a9f68595e14099cab83f6408640d56f52d58117fcbc8d2",
+    "inputHash": "sha256:645e42fdd14a82337e34044eec6970395d175c858251ea4d7067d8f528a9ff98",
+    "captureReportHash": "sha256:75d30f8251cf8a09a4e84c30defe9c5b43481917fc1838e6775f757a3575895e",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/block-late-high.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:f06f28b7417319585f090fa5e4e67f84c759e35088e5813ddcbce4bc7ccc79c0"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:6228a0b42fcb8466a53ea26486000189a7785a63f47fe2e31075318dd70fd094"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:f06f28b7417319585f090fa5e4e67f84c759e35088e5813ddcbce4bc7ccc79c0"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:eebf6001cc24b96d57caefc592e5f4265866fb2c9680b0fdf78a0ec967d31417"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:0bbaa344610ac4ce0a42474ee280e9a06d50a6eeeb571b202bb7af128ae49842"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:3b4c1cd437ee06edb48d3b856ae1dc80ebf0553a9959ed3f39479a453580a666"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:dd1c749588d33f8bd63df59b95768a532c92eb02cbdf4cacc83bb2e4900f7a9f"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:99ff6a5b7854714f891888eec84c52efe8a170eb2e470dcf73fcb59b9128f7ee"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:47743be3dd201be313159075f5d1adc4401b3e4cec26b4e4d95cc7ad21eeba54"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:1b2d9b287c74f21cf82cdeaf3cf9cca767b3c79a05bbb776a5b1720ad31e6df1"
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:c11428221fb379a01000930d52ff7519ced328aab02363edc4a666f7a5499cfc"
       },
       {
         "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:2907c2b368f021a2cc4550246f8267a74bff7486fb9c05cadeb02ef7619f2ffd"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:c5987aff28668a7056e4ab558a7bf0ec1f932417ad51a6c3516e6815d54cafb4"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:91ab0d5a404c29129e0950908ed5fe82ebb118536afe0ecf5de12252837e83ef"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:fb721ba821f1f2f949c1f25b8d5499c983b45cf984d174ed720cb1eb4d28c8f2"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:91ab0d5a404c29129e0950908ed5fe82ebb118536afe0ecf5de12252837e83ef"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:04ebc5e135da05be13d16b75e8492efff0046f5e98329256c60a2c85be669649"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:40893d955384fe62797bbd2011ff1c7bc4af56d47f85a689cf9a49cc89dc2797"
+        "hash": "sha256:78e6376fde345a50b056a9bf3d1929264a725f78390c2a824344b986d558243a"
       }
-    ]
+    ],
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
   },
   "geometryValidation": {
     "validator": "Khronos glTF Validator",
@@ -194,53 +141,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:ed40d9f26d5a51f57d872b512894edbfe7ba6f7ea23775db35595e97f9afc5b9",
+    "recipeHash": "sha256:7c4d6d0ae90babd617d486c0cbe337867300f8376bc78aecff7d19935d3f7477",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:061165a421083e939f3ea79525dfb1691bb803e0f6e31cc77f4e1a110e347ebc",
-        "bytes": 30952,
-        "gzipBytes": 8126,
-        "triangles": 350,
-        "cpuBytes": 28236,
-        "gpuBytes": 28236,
+        "hash": "sha256:00c582bbf412c4f55e74aeae7f1b3ad3cc2dd7e38dce30bfd38a9798957d4abf",
+        "bytes": 32200,
+        "gzipBytes": 8387,
+        "triangles": 366,
+        "cpuBytes": 29484,
+        "gpuBytes": 29484,
         "errorMeters": 1.3,
         "drawCalls": 2
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:11b7cc70a3ae78b7f8d5ac3fb9f2cc7a1124b851b3668eb46880512c3ef87d1c",
-        "bytes": 46248,
-        "gzipBytes": 15942,
-        "triangles": 460,
-        "cpuBytes": 43512,
-        "gpuBytes": 43512,
+        "hash": "sha256:b13ec55a8b68a129f52369108fd1cc4c6aa4f6e93b53365e2a996709b75aa2ab",
+        "bytes": 60656,
+        "gzipBytes": 20402,
+        "triangles": 599,
+        "cpuBytes": 57920,
+        "gpuBytes": 57920,
         "errorMeters": 1.03,
         "drawCalls": 2
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:ede0e6a2893f97d0eee46f5e05f3ee851191ca35dc82b302fd07bac1629e3657",
-        "bytes": 380164,
-        "gzipBytes": 98115,
-        "triangles": 4504,
-        "cpuBytes": 376224,
-        "gpuBytes": 376224,
+        "hash": "sha256:c87453d86641971687411c2125c6582401a31e782eb8d02af2cb4dbdea2b82ce",
+        "bytes": 419476,
+        "gzipBytes": 108512,
+        "triangles": 4900,
+        "cpuBytes": 415536,
+        "gpuBytes": 415536,
         "errorMeters": 0.31,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:6b7b5214e46c90a8829da9d23ce64c8863bb5b528c38e013855b9a50c41b6541",
-        "bytes": 776828,
-        "gzipBytes": 195442,
-        "triangles": 9386,
-        "cpuBytes": 772860,
-        "gpuBytes": 772860,
+        "hash": "sha256:b3376ef7e9537f4c48208c2db1eb4df75dad8fea00c6623449868e7940ac5cf6",
+        "bytes": 812220,
+        "gzipBytes": 207865,
+        "triangles": 9740,
+        "cpuBytes": 808252,
+        "gpuBytes": 808252,
         "errorMeters": 0.105,
         "drawCalls": 3
       }

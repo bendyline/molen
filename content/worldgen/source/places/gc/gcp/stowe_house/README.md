@@ -16,4 +16,4 @@ Independent unmodified Terrarium terrain retained; ground beneath buildings is i
 
 Corinthian acanthus, Ionic volutes, roundel sculpture, lions and fine carved ornament simplified or omitted. No photographic textures and no physical-device performance measurement.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=stowe_house`. Add `--check` to verify exact regeneration. 64000 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=stowe_house`. Add `--check` to verify exact regeneration. 63999 triangles; 6 materials; no embedded photographs.

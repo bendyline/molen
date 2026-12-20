@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.palace_of_king_bell",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.palace_of_king_bell",
-    "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea"
+    "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee"
   },
-  "sourceHash": "sha256:fc9d260c8c6e66fc0fc56c0998f4d1101caee9f7dfb25598b3b422ad5aede386",
-  "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:5280096f335f5781d3cdd4bc3459577f4e2b0d2250e14681dd65227ffc29fd97",
+  "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
-      "bytes": 75212,
-      "gzipBytes": 17090,
+      "hash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
+      "bytes": 75428,
+      "gzipBytes": 17328,
       "triangles": 1000,
-      "cpuBytes": 67920,
-      "gpuBytes": 67920,
+      "cpuBytes": 68136,
+      "gpuBytes": 68136,
       "errorMeters": 0.51,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4269ccf55416453ab7505287fbed1ddefc259cdd52df613f59e272c6fd38a7d4",
-      "bytes": 189932,
-      "gzipBytes": 37651,
-      "triangles": 2580,
-      "cpuBytes": 182592,
-      "gpuBytes": 182592,
+      "hash": "sha256:6cb29d02858180e414a17511dd06d6d62d8c88fcae2b8f543832270055bb93ef",
+      "bytes": 287776,
+      "gzipBytes": 55899,
+      "triangles": 4000,
+      "cpuBytes": 280428,
+      "gpuBytes": 280428,
       "errorMeters": 0.21,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4fb7ca8cf2898b11462ee8d38c455be969faff6e0365421c2e016153c8353bdc",
-      "bytes": 690924,
-      "gzipBytes": 132044,
-      "triangles": 9464,
-      "cpuBytes": 683544,
-      "gpuBytes": 683544,
+      "hash": "sha256:1a8f41be5771aeb1976fcdbdb188cbc85c834a31f7ba3fa3c828ec920951ee70",
+      "bytes": 881232,
+      "gzipBytes": 172907,
+      "triangles": 12045,
+      "cpuBytes": 873848,
+      "gpuBytes": 873848,
       "errorMeters": 0.071,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
-      "bytes": 970288,
-      "gzipBytes": 185225,
-      "triangles": 13688,
-      "cpuBytes": 962904,
-      "gpuBytes": 962904,
+      "hash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
+      "bytes": 1220676,
+      "gzipBytes": 241337,
+      "triangles": 17293,
+      "cpuBytes": 1213280,
+      "gpuBytes": 1213280,
       "errorMeters": 0.022,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:33f006504c97a67b7b3ade4c6f441465309ce11c5bd16f564f1da38c987458f2",
+      "hash": "sha256:a329daa1797d459691b32ba3514eb4f87c3cca2a090b23ae142eb5e6f4d190b5",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8d16048887bc8f309d0a3280c88c5dc37b0a2b796bb007bd149113883b702193",
+      "hash": "sha256:a34555ffc540f786d00cddd95bd1ed8e3bd5c9cdb5d79b0c666a250293dee5e8",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:bd061a54b39f42eee67efe198a479ed8dc52e98c44701fbe8fba5e635ff912e7",
+      "hash": "sha256:c38f251ef772b795370759ba2b1c61e79cc0c35e006fdd252b7f46f442681389",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:14dd30fb10dbd5478fe4fe188163a58eeabf49cf15a02eb6d7c0775f3349996a",
+      "hash": "sha256:7195f85e20ce020b0a2244a643bc8d2bc34487910786b1c5f092813c47b1b2b7",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ecc4e36a2472d9154d8ec4f3b7145a2b33d924e18388412667dc891822c20cbc",
+      "hash": "sha256:41504fb9c633ff833b9dbc9d7d0135faf6aa2d3ad9f3fd1e7eb3b5e07d2f08a3",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4269ccf55416453ab7505287fbed1ddefc259cdd52df613f59e272c6fd38a7d4",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:6cb29d02858180e414a17511dd06d6d62d8c88fcae2b8f543832270055bb93ef",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 21622,
+        "triangles": 23042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fdfc3895cc2da9ca6846ed387a3edcbb721865519942c87fbc8be898eb8eab0d",
+      "hash": "sha256:f5c4dd4c7040371464f1d061519f872ae1e7e37c5ab40f86478f983e65161cb2",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4269ccf55416453ab7505287fbed1ddefc259cdd52df613f59e272c6fd38a7d4",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:6cb29d02858180e414a17511dd06d6d62d8c88fcae2b8f543832270055bb93ef",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21622,
+        "triangles": 23042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:74e83cf0b69c8899079064f10d61ec17771978ed7859a122e4385594e8bc1bc2",
+      "hash": "sha256:78bff482afc4b3feb4c2d36b0496e38b6fbde550cf578beb7636b7fab1d1a290",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4269ccf55416453ab7505287fbed1ddefc259cdd52df613f59e272c6fd38a7d4",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:6cb29d02858180e414a17511dd06d6d62d8c88fcae2b8f543832270055bb93ef",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 21622,
+        "triangles": 23042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ead651a2bcdaa16a0adf0ef81ef75dd5d31d73f55c6b33162186627cf8d74894",
+      "hash": "sha256:6624730a253d16efab9d79cd1eff4f63e8779ddb48d0c0dd7b92a3d6b06ff730",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4269ccf55416453ab7505287fbed1ddefc259cdd52df613f59e272c6fd38a7d4",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:6cb29d02858180e414a17511dd06d6d62d8c88fcae2b8f543832270055bb93ef",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21622,
+        "triangles": 23042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -500,16 +507,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:8c710029f4f5259ad4f0a9e5e5f5aabe05c47ae75fcda2f6978dd525b802a7d7",
+      "hash": "sha256:9c72cd1b2e04b7007574dd8d4a68ab9c1ace015a823c470b59a76521d8eb5d10",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -551,16 +558,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bca73681cc922d86659d6c903167606bb00b367259f172a3b35d29eb8d37ce61",
+      "hash": "sha256:1a0199a9cf76a46caa3e242d8e430b6f37f4c8e240e6bf1fb689faf3807279ea",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -602,16 +609,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8271049e5587c2803b817d2ee3e16b8e42f5929a28b04f3f0a584e482bc92623",
+      "hash": "sha256:5fcd8a0e98fefb5fbb31d0a8f4f775e88015fdf4eb55429b76d5f9f378e396b7",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -653,16 +660,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a43f498fa89c83116166e6db80507a779c27f26f251f3a5b9afdb3f665d40a81",
+      "hash": "sha256:1152544ff8f144a9da6796a622f2c496db6985787806022c306291f75645aef9",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -704,16 +711,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c366aeaa0add52857bf011182a2c40b6a8f65e9fec65dc46978dac62c371870a",
+      "hash": "sha256:b39964d60fc9dddf81994051e0127534ccf4a3ac1c02de0114029f538e57a63a",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bonanjo-south-approach.png",
-      "hash": "sha256:c2407abaf1421031467345185d666a3285dfdfdf5168b4a758f8eb0ce470f988",
+      "hash": "sha256:4afc738bcfdbd102ef5d24154a0c33ae66514fac7014b82ab27f52e99a6d7a81",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/veranda-arches-and-stairs.png",
-      "hash": "sha256:d6f184878c14eecfb8b59d8b4eb3da562971261ea0d78cd81542ad29e46e7bf7",
+      "hash": "sha256:8357d2c478c53d3883f0588dd422f9a746f034500454a654ef7c5ee7784a88f7",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pagode-pavilion-and-cupola.png",
-      "hash": "sha256:acd7a67d109c99c848b891df505cfbf4bc9b673a1a53688f8967ec42a48cd3cb",
+      "hash": "sha256:3966b060d191cbbf1142681c14fd51a4fa66eaf89de23a298513ed315bcbe377",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -908,16 +915,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-of-king-bell-skyline.png",
-      "hash": "sha256:70d90162f47284b780e51c90abe4e0f644c773c5e8c97badc33adf4b382209f8",
+      "hash": "sha256:be1a65a637270ca4f04b0bc62f881a5ff4a1010d8df909b0f3a71efa2f28c352",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-of-king-bell-district.png",
-      "hash": "sha256:a3955204ae5f609b872b509cbd64821a1caf044e885c279c297e693ddc4a9d4c",
+      "hash": "sha256:7cb92066722cebd2a92f8a4edefa1f73fb70ac7668258b295f1dd659d07f28bf",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4269ccf55416453ab7505287fbed1ddefc259cdd52df613f59e272c6fd38a7d4",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:6cb29d02858180e414a17511dd06d6d62d8c88fcae2b8f543832270055bb93ef",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21622,
+        "triangles": 23042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-of-king-bell-street.png",
-      "hash": "sha256:a4295bea39d9684c0b2d3f0e949d0ae0e7dc65bab133a785b18d5082c0109c4e",
+      "hash": "sha256:2b46c68c07ab3517475ea8e5955b65fc3bd6e7a9ca5fd24a3ea54d99f95da6a4",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4fb7ca8cf2898b11462ee8d38c455be969faff6e0365421c2e016153c8353bdc",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:1a8f41be5771aeb1976fcdbdb188cbc85c834a31f7ba3fa3c828ec920951ee70",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28506,
+        "triangles": 31087,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-of-king-bell-closeup.png",
-      "hash": "sha256:c2407abaf1421031467345185d666a3285dfdfdf5168b4a758f8eb0ce470f988",
+      "hash": "sha256:4afc738bcfdbd102ef5d24154a0c33ae66514fac7014b82ab27f52e99a6d7a81",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -1112,16 +1119,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:053c4a79ddf1598af85993c064c46611ec8d1d30d1c786b82e8261b13b65b36f",
+      "hash": "sha256:232b7aba55d4f9324d37c3e5875aff70d3e681c657d66c9b38cbba41b4981a8e",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:647509f9821f8b36a8af00de4f754f2d11e64059a850742065a4ad55a7290051",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:3ec95566ae880ce0de5fde7d12f52fa0e25188f4f02a2ac74a613176258b735c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fdfc3895cc2da9ca6846ed387a3edcbb721865519942c87fbc8be898eb8eab0d",
+      "hash": "sha256:f5c4dd4c7040371464f1d061519f872ae1e7e37c5ab40f86478f983e65161cb2",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4269ccf55416453ab7505287fbed1ddefc259cdd52df613f59e272c6fd38a7d4",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:6cb29d02858180e414a17511dd06d6d62d8c88fcae2b8f543832270055bb93ef",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21622,
+        "triangles": 23042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:24d4b6ba2b805e28c1a4057290b83b0762f779b68013ff1c3b945862338ab56a",
+      "hash": "sha256:2d8ba8d1293848a1f789c9678e0711c390ebe762c3fb0d225e9f70f30c8920ad",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:4fb7ca8cf2898b11462ee8d38c455be969faff6e0365421c2e016153c8353bdc",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:1a8f41be5771aeb1976fcdbdb188cbc85c834a31f7ba3fa3c828ec920951ee70",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28506,
+        "triangles": 31087,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8f75a3c39eeaafed6f9df06294042af809483c2f7182fd1c76c0e9823723421e",
+      "hash": "sha256:e9fcab59d348cbb15b81a47cf6f3fb265b235f1d4076259397359ed814ad65e5",
       "state": {
         "assetId": "molen.worldgen.structure.palace_of_king_bell",
-        "runtimeHash": "sha256:4f7f1fb8f9692a28aee1937f4ce5903e52c60bac8d0a84b3efaae2ec750c13ea",
-        "lodHash": "sha256:0a7173969eaccadcb65a0f9edff0ef4cb145b28fd80a1015752cf91dffead875",
+        "runtimeHash": "sha256:1deb8d6d6c4b6259efd574db3ec62ceab895ca239f40a6dabc11521e245837ee",
+        "lodHash": "sha256:74046d96e81207ee00b61d316419e7499a71ac552ad7e140b6431c5447b9016c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32730,
+        "triangles": 36335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s0/s0w/palace_of_king_bell/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-    "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946"
+    "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1"
   },
-  "sourceHash": "sha256:506c0f6e773fcdbd4a8fbabf0939699968d598f7245f688b7b0b64836d445b67",
-  "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:e5b53448a5b6dd5b37a8264ddb6eff7eacf744ff3c596f1e73612468d7894f67",
+  "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
-      "bytes": 77944,
-      "gzipBytes": 21334,
-      "triangles": 935,
-      "cpuBytes": 70520,
-      "gpuBytes": 70520,
+      "hash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
+      "bytes": 84132,
+      "gzipBytes": 22948,
+      "triangles": 1000,
+      "cpuBytes": 76708,
+      "gpuBytes": 76708,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0a909fdde997833a4622e8c71d82ca4993bbf66d5e2e03d901c5c04c7f8fba04",
-      "bytes": 203792,
-      "gzipBytes": 59244,
-      "triangles": 2728,
-      "cpuBytes": 196336,
-      "gpuBytes": 196336,
+      "hash": "sha256:fad44513d367730d5ec718c0b4adda0dfbaeeb9cde8f9bcf06ddca55471533dd",
+      "bytes": 240628,
+      "gzipBytes": 69192,
+      "triangles": 3191,
+      "cpuBytes": 233172,
+      "gpuBytes": 233172,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:15238507cab96cbedaf06eb1e177aec2ea374d53846943282739a845eb1bd73f",
-      "bytes": 326836,
-      "gzipBytes": 91209,
-      "triangles": 4392,
-      "cpuBytes": 319360,
-      "gpuBytes": 319360,
+      "hash": "sha256:b0efc7c4e91402c81e37819733522d5620843e79a0abf500576ea7b40a0751ff",
+      "bytes": 396376,
+      "gzipBytes": 109895,
+      "triangles": 5277,
+      "cpuBytes": 388896,
+      "gpuBytes": 388896,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
-      "bytes": 385256,
-      "gzipBytes": 107962,
-      "triangles": 5272,
-      "cpuBytes": 377776,
-      "gpuBytes": 377776,
+      "hash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
+      "bytes": 472892,
+      "gzipBytes": 132609,
+      "triangles": 6389,
+      "cpuBytes": 465408,
+      "gpuBytes": 465408,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d0648d3f11ba9128c1cd0890de142eda83ecb2fa339965a916e539ef28f813d6",
+      "hash": "sha256:e004b4ac04e4790dd69d601f477dbb9f193ad5c09206c788e3ed294678410093",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cda74df94b864d9ea9f649a2084f71c6f2f93ba3fdf416d8de628ced8d9fb172",
+      "hash": "sha256:6299cba826febb0ed201ff398bebdf6a3d06ebcbc6e269176c1aba174216ae12",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1ae7fd2ad02f1038f1bec15f1c68cee386bf4006743ce7b8c8c7f2e9e2e76a96",
+      "hash": "sha256:70aeecd353151dad6e77898ea733990e3d17812fad47f28031d107c75b9cb75e",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f914544d5069c271c59923c0dec9523727638c6373849bb8a9771140b457c289",
+      "hash": "sha256:022f67609dee073e97930d2efd140e0506a14f42096ca4e895f0fc114ce20dba",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b42ab19656eea559309d72fa77772238d06396709478080f8e0fe729936cdbf5",
+      "hash": "sha256:bda383ecaf9169a7a3397a91bf1590f188b1e316ce640a0ad7573eae4a99aacc",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:0a909fdde997833a4622e8c71d82ca4993bbf66d5e2e03d901c5c04c7f8fba04",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:fad44513d367730d5ec718c0b4adda0dfbaeeb9cde8f9bcf06ddca55471533dd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19338,
+        "triangles": 19801,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7418d308aba680ebb8dbb274901a1aa243478c343331f1f67ce5ad8ade86c2c0",
+      "hash": "sha256:fd4b6b295dcc24671430791a297afe3f3adceaa4ff5bd3b3b0154db0e898f7e2",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:0a909fdde997833a4622e8c71d82ca4993bbf66d5e2e03d901c5c04c7f8fba04",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:fad44513d367730d5ec718c0b4adda0dfbaeeb9cde8f9bcf06ddca55471533dd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19338,
+        "triangles": 19801,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:36f54263364fa608b00699b4a1a63cea70b33499eb0452ac78257cbe202c17bf",
+      "hash": "sha256:e08650970ec56d506ea0a7475afbd2f1a94469322ba848a1864b95d1781170ac",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:0a909fdde997833a4622e8c71d82ca4993bbf66d5e2e03d901c5c04c7f8fba04",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:fad44513d367730d5ec718c0b4adda0dfbaeeb9cde8f9bcf06ddca55471533dd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19338,
+        "triangles": 19801,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d3e21f6d4db23a9ea213283aa3748eba945bbab95f7bdf8deabcd52a5f24032a",
+      "hash": "sha256:99b357e792edf8eba67182d8f549213dd328ea3cccb8689e93bcb0eb0edf67ba",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:0a909fdde997833a4622e8c71d82ca4993bbf66d5e2e03d901c5c04c7f8fba04",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:fad44513d367730d5ec718c0b4adda0dfbaeeb9cde8f9bcf06ddca55471533dd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19338,
+        "triangles": 19801,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6ff8fb4e5f1df0b777c29e20efb220aca9d2c0ea26e294bc62ffd58a2440cc7e",
+      "hash": "sha256:27791226ad70db8114e3f14347c688deee04f37faade8b4b23c9504a99ea8abe",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 17545,
+        "triangles": 17610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c87d35eb86ce1e0a41594891d434f4b6ce15b25aa845071bb1334309cc8bc8cf",
+      "hash": "sha256:673f4fdcb053a752926c168b908b8c83c9cb09b48b48306d2e3bba74e46adce9",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17545,
+        "triangles": 17610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:02c518db53051ea89a2cdaf137da0d13b50b76488f0cd8330dd2c4f21ef55bca",
+      "hash": "sha256:3da79e92879e523f80bb0fbc05a2fe2fd7acd6fa020361124320c6868dae6e0c",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 17545,
+        "triangles": 17610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c8722e5e649240d1f55fb404b0800cf094c2668276331edbcd111c6d8e08dd35",
+      "hash": "sha256:378635e0fb68facd14e1f2e77e997deeca1d6cac2e3e0551c3297e0f89066094",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17545,
+        "triangles": 17610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5acb7409793b1d5652de1cc1fb31373adf9637cb83664965522c7ea0080e109a",
+      "hash": "sha256:4117aa33f5e50f56beda0544a606fbd588328a7bbdf123495637e3dc228bbfc2",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 11305,
+        "triangles": 11370,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mission-revival-front-and-belfry.png",
-      "hash": "sha256:c46f1ad252cfbf4382ee74ffe865792c1d0182886dfeba827430daeb378f89d1",
+      "hash": "sha256:3f604b68b99407587759b1fa600c57c1f001bf7938bc71692f5c7b102fa3e00e",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mission-parapet-rose-and-fan-portal.png",
-      "hash": "sha256:38534d694adfd89a95e3730c281a389a6e7e9ae1edb24815f9a6d3f6b7f5f13c",
+      "hash": "sha256:ba8fe366d0043c4eaccaa67550a4972be092e99bf950a229ec95f1c9bad1b737",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cupola-and-cross-shaped-wings.png",
-      "hash": "sha256:f96dab98ab46e669957ad3cc6d053f760daeaa8d15a90b3cbc80e6428460ae80",
+      "hash": "sha256:429bf0c26a16ec97b6fa93c4ee232530031adf348af8050b5ca9ae249d5f9328",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/octagonal-terracotta-bell-tower.png",
-      "hash": "sha256:1989c5ff11a250f4733bfc5197d52ae48069048beb70b0a51650a4b8559fbec4",
+      "hash": "sha256:0a7bbda81ff5dda615c75faeddebf53204d18b1be64b591449f997a0b8bf39b0",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 21863,
+        "triangles": 22980,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mission-basilica-san-juan-capistrano-skyline.png",
-      "hash": "sha256:76f57d1be89b334b268e477d414edf2b677d7877d20ef5185e54b85ca940a634",
+      "hash": "sha256:759b3c4addef05cd7193de9879c488e6f5b4d88240ec35cc481192edf5c9cee8",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17545,
+        "triangles": 17610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mission-basilica-san-juan-capistrano-district.png",
-      "hash": "sha256:13620e60e34c06db5d9375a445e2f2344fbd9273f43f7d00d6ef56a7294335df",
+      "hash": "sha256:b3ebc718452df7de757a977680678dfcae1e70063aeeaecd7425dbb6067345a4",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:0a909fdde997833a4622e8c71d82ca4993bbf66d5e2e03d901c5c04c7f8fba04",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:fad44513d367730d5ec718c0b4adda0dfbaeeb9cde8f9bcf06ddca55471533dd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19338,
+        "triangles": 19801,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mission-basilica-san-juan-capistrano-street.png",
-      "hash": "sha256:fed65c8235fb39d57360c4e672168079faa6568530bda5230c8f227a3c184cb2",
+      "hash": "sha256:6405ec8dd1b86301ba5b1bce167c1ff599a583837ea275b7cc1dfcb9cafbedd3",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:15238507cab96cbedaf06eb1e177aec2ea374d53846943282739a845eb1bd73f",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b0efc7c4e91402c81e37819733522d5620843e79a0abf500576ea7b40a0751ff",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21002,
+        "triangles": 21887,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mission-basilica-san-juan-capistrano-closeup.png",
-      "hash": "sha256:0e6cefa2f8599773947fd8ee96d55b1439cc6fce76ff1b09f6e85da7e29aa26b",
+      "hash": "sha256:8dc36ab1aae06d78944ffb8e1dd41ac03925c0797e0fc63d316a561b3f80c812",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1e10239e31e03fa881cc2349087f726f5192498c46fe4d57bf101d19f3c35ea5",
+      "hash": "sha256:40936b760bddfcccf9ff37c8cee343ee485735097c10d41a1592b711ac0e9b6b",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:3d31e6fbb21ef6bb7b8f97bd601fd394a2f1b273582b15b927f5440c38743cab",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b8b3ff98ff8c3ae6197d1a7bf9509df3261d092c1054d61526d4e66072d69ccf",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17545,
+        "triangles": 17610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7418d308aba680ebb8dbb274901a1aa243478c343331f1f67ce5ad8ade86c2c0",
+      "hash": "sha256:fd4b6b295dcc24671430791a297afe3f3adceaa4ff5bd3b3b0154db0e898f7e2",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:0a909fdde997833a4622e8c71d82ca4993bbf66d5e2e03d901c5c04c7f8fba04",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:fad44513d367730d5ec718c0b4adda0dfbaeeb9cde8f9bcf06ddca55471533dd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19338,
+        "triangles": 19801,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6d5df537a50da4dfa41376629ddf56a615ba36649f2c09d6301de426e723cc5d",
+      "hash": "sha256:1287eec79192bd054a8a6b997a594b3bd5187d1312e526af9ca6ef184766a9ec",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:15238507cab96cbedaf06eb1e177aec2ea374d53846943282739a845eb1bd73f",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:b0efc7c4e91402c81e37819733522d5620843e79a0abf500576ea7b40a0751ff",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21002,
+        "triangles": 21887,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1371,22 +1378,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6650afee661ed3fa3e527df6f1eec235653b976303f65e96c9a469ef1e1a221a",
+      "hash": "sha256:f1eea08a255f5f39bc2eff1b2254bdb04fb0a296a189aeaf3f15ee2ede516f0d",
       "state": {
         "assetId": "molen.worldgen.structure.mission_basilica_san_juan_capistrano",
-        "runtimeHash": "sha256:6ccc31860ee80cb50e1ed9bc5f8b3d9c61213f97ff99dc6d221e5a624ad6f946",
-        "lodHash": "sha256:5b42bdd193f29385acdd6cad3ccd6293772f1f044ea8a7c6a3ed9eca39f21a1b",
+        "runtimeHash": "sha256:6e516d66bfe877bf1cee7ad12c66c5683225d76aef9898129b5cd8f7d18dd7a1",
+        "lodHash": "sha256:cbe0d20a2db64226aa094442db2492c3b2d75873f5ad2f498f4e2589deadb7d5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21882,
+        "triangles": 22999,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/terrain-review.terrain.json",
@@ -1424,7 +1431,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.75,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

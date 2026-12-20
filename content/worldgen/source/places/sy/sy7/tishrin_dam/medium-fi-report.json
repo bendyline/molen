@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:6b5ad3a98f770cfc05e58d3d611e401078f9e537a2fc904bdf0c86dbfd8ae456",
   "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
-      "bytes": 69828,
-      "gzipBytes": 21372,
-      "triangles": 804,
-      "cpuBytes": 68400,
-      "gpuBytes": 68400,
+      "hash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
+      "bytes": 85368,
+      "gzipBytes": 26355,
+      "triangles": 1000,
+      "cpuBytes": 83940,
+      "gpuBytes": 83940,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7990b0643ade1198151c6bd183990b4f7be4c5855ffcd610579a9935d3e75124",
-      "bytes": 355568,
-      "gzipBytes": 88727,
-      "triangles": 3910,
-      "cpuBytes": 348108,
-      "gpuBytes": 348108,
+      "hash": "sha256:e9a84768f5ebff5a1e591e11cabb61622a0c3989cf51cd9910a78adf526fa8c7",
+      "bytes": 366264,
+      "gzipBytes": 92544,
+      "triangles": 4000,
+      "cpuBytes": 358804,
+      "gpuBytes": 358804,
       "errorMeters": 1.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:823949f0b639afe0525271891b07c26cdc14d8379834fbe6216ae9889ff01c8a",
-      "bytes": 539336,
-      "gzipBytes": 133566,
-      "triangles": 5832,
-      "cpuBytes": 531864,
-      "gpuBytes": 531864,
+      "hash": "sha256:51cf74821ef7baa3dcdbbb523096c5da14053e9ce0ccb822bff831c6e5865d5c",
+      "bytes": 598704,
+      "gzipBytes": 148600,
+      "triangles": 6534,
+      "cpuBytes": 591232,
+      "gpuBytes": 591232,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
-      "bytes": 1226904,
-      "gzipBytes": 306336,
-      "triangles": 13260,
-      "cpuBytes": 1219428,
-      "gpuBytes": 1219428,
+      "hash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
+      "bytes": 1298016,
+      "gzipBytes": 322163,
+      "triangles": 14113,
+      "cpuBytes": 1290536,
+      "gpuBytes": 1290536,
       "errorMeters": 0.2,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0e5e1db9846d5e596b51b4a26aeb3df13c549c137d6f1bd21cc9a01da9b8330d",
+      "hash": "sha256:bed1eea2b846695dc22d6b0db95113dd08cb6fe637a86de2d3f58d1a3ce3ca27",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -164,10 +171,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -183,17 +190,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:beea4ba5fbb57b8a9dfa6a126b8dc991e834ff282f72ce2eceab4a2d2af3da8c",
+      "hash": "sha256:c2be52731b06c6c997bfc31d126abdf3957293cb1373b90bb65e68d714241e19",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -239,10 +246,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -258,17 +265,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ee751b8625fde954561ed09cef0ac0c32d0db8258a82db3f66409df4a4f49260",
+      "hash": "sha256:4dd259665b1a174992df8c003d7050ce61f2e886b24081296a04e76004e0c505",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -314,10 +321,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -333,17 +340,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0dd26edb509fca88ed464cdaeaa26b24ab7d9e3c955d8737b94e33f9376d70bf",
+      "hash": "sha256:f9d41df1f6ae48fa13303a4cabc1f9cd701853887b5c4f25bef28e38ccf38400",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -389,10 +396,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -408,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e7d6a672e814a9f5582844ac56356683bc05b645e5345130d8f2ab5e4089f802",
+      "hash": "sha256:0ba9d9899cdb9e3f1a62fa5f8c2eccfefbcdde45dcae01b959e987aea8784410",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:7990b0643ade1198151c6bd183990b4f7be4c5855ffcd610579a9935d3e75124",
+        "lodHash": "sha256:e9a84768f5ebff5a1e591e11cabb61622a0c3989cf51cd9910a78adf526fa8c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 118005,
+        "triangles": 120235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -464,10 +471,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -483,17 +490,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2f72c959acde99fb27bf803639140cbd27643b1b57b183a73ec9247d53833063",
+      "hash": "sha256:2b02a24357166a397e000ccccf8b1861b266df3d34411f33d14e1d9f3e057278",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:7990b0643ade1198151c6bd183990b4f7be4c5855ffcd610579a9935d3e75124",
+        "lodHash": "sha256:e9a84768f5ebff5a1e591e11cabb61622a0c3989cf51cd9910a78adf526fa8c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 118005,
+        "triangles": 120235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -539,10 +546,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -558,17 +565,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:311e8004556bf482670d1b23d0c6d298da858249b211c728647d26d9fe70f46d",
+      "hash": "sha256:2c3161d0213c38509c3a78d35c7e4448061574eb01ab4f8e65f634e6bab1bad2",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:7990b0643ade1198151c6bd183990b4f7be4c5855ffcd610579a9935d3e75124",
+        "lodHash": "sha256:e9a84768f5ebff5a1e591e11cabb61622a0c3989cf51cd9910a78adf526fa8c7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 118005,
+        "triangles": 120235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -614,10 +621,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -633,17 +640,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:68310e20056c2438612f85ca3b6aa5c39d79f2e16b20ef0c0e583962faa7928a",
+      "hash": "sha256:75ca363d01059a76c6f710d2bf754475a7fdc34217e934a100ff5ce98a6b28b9",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:7990b0643ade1198151c6bd183990b4f7be4c5855ffcd610579a9935d3e75124",
+        "lodHash": "sha256:e9a84768f5ebff5a1e591e11cabb61622a0c3989cf51cd9910a78adf526fa8c7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 118005,
+        "triangles": 120235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -689,10 +696,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -708,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:01593e2afe15448fccab3dfdaf9192393868d089d478264b25655b70da3667ba",
+      "hash": "sha256:1b68bc75146f7e8db127eb946705e613857174c6a2dd6a730db59b1e9b15aa93",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
+        "lodHash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 114899,
+        "triangles": 117235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -764,10 +771,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -783,17 +790,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a43cf9c66ccffcc544b1a0504a2b4889bdd804796bddb82d8e772fd3f4783919",
+      "hash": "sha256:d25fc73c79412dbde3457df1d8b8902f5ccebc7861e2084afa33eedd5be7fb93",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
+        "lodHash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 114899,
+        "triangles": 117235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -839,10 +846,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -858,17 +865,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f81822fc71bf7c112ca4e7dd3d0c460732447d3f8e22e2dedc343f4934259a70",
+      "hash": "sha256:a31be8d1400e349ca10723cb4a71fa1bbe5fa9bd1dbc106860486dc83ec23e89",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
+        "lodHash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 114899,
+        "triangles": 117235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -914,10 +921,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -933,17 +940,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6a88373bd91a976415152c008ce0690c82bb9f2945034eea317d98e7032b8b5a",
+      "hash": "sha256:310a2e90ecbae032eb587c9ac8de7263158fae373985dfacf9f3e4368206f856",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
+        "lodHash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 114899,
+        "triangles": 117235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -989,10 +996,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1008,17 +1015,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5c0e2f7da155aba8216c5b7e7993bbf44365efac9eb01a3e25074538c42635ff",
+      "hash": "sha256:6ca1f6ae93e603795ad2f370c4178e0a516ce96fdfb501b6bf8c011d1e079086",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
+        "lodHash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 109203,
+        "triangles": 111539,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1064,10 +1071,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1083,17 +1090,17 @@
     },
     {
       "path": "medium-fi/reservoir-crest-road.png",
-      "hash": "sha256:68873b4dffbb509b534234498dcf5018c31cc004524e60a5f0a51ba4ebde11fc",
+      "hash": "sha256:a9c076d3271e168152bcfbb090cdfa0d291229603628c1bd182f940999a8cb88",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1139,10 +1146,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1158,17 +1165,17 @@
     },
     {
       "path": "medium-fi/blue-powerhouse-roofs.png",
-      "hash": "sha256:6867bcb5435a812d4436ed6b26b786f4ec2c9d40e4b6c8115a4b9d69813c7b9a",
+      "hash": "sha256:e0a5fba0f8bc4e1e4e51d9420f804382c18ac70b12287ccf37f0d1c6c24cdcc7",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1214,10 +1221,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1233,17 +1240,17 @@
     },
     {
       "path": "medium-fi/powerhouse-gallery.png",
-      "hash": "sha256:c063986d2fb1a1387370bc35ddfa888d778622722860b7b4eca69933750c117d",
+      "hash": "sha256:675632a8a3a26eb77ecbfa3ff024091f2677dc5a81f7c05167b75883fe1de469",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1289,10 +1296,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1308,17 +1315,17 @@
     },
     {
       "path": "medium-fi/outlet-apron-and-pylons.png",
-      "hash": "sha256:75be002d281a7998f02300bcdad4d52a4836c930abff92d8d205ee1e06b600f3",
+      "hash": "sha256:0d5dd875293b3fa9c8efbdde8d450daa05e1a10cfa67ca86b94940903720e9c8",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1364,10 +1371,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1383,17 +1390,17 @@
     },
     {
       "path": "medium-fi/western-wing-and-bank.png",
-      "hash": "sha256:a9e1dcf2aa3f865c0dd6f94649c4e293af61bdce58c96cfbe31bc6761360e781",
+      "hash": "sha256:cd24b1d5338757d6c596b6f11f1af485a66fbe9c3c841d7461aea44da9e0e369",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1439,10 +1446,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1458,17 +1465,17 @@
     },
     {
       "path": "medium-fi/crest-and-curb.png",
-      "hash": "sha256:69e2337f418236ce6ee550ac09e784be8683d5b78dfc2286cda7692277bc3f5d",
+      "hash": "sha256:a483b8b83fe4854b070af9fb86166ca5f5a653f1b4db85cb52141c882d5f6c88",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1514,10 +1521,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1533,17 +1540,17 @@
     },
     {
       "path": "medium-fi/eastern-embankment.png",
-      "hash": "sha256:365112c33cf1d2ff7fc04573d5675f8de6a0341ccac1e5bcb7f95f8c9525b770",
+      "hash": "sha256:47d35afac5a42ebe8096d668ec8af655102325ce1017b51d6028b91fa3a7746a",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1589,10 +1596,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1608,17 +1615,17 @@
     },
     {
       "path": "medium-fi/tishrin-skyline.png",
-      "hash": "sha256:93aea5baf3461cac20ba8cf173bef39179cb6eed5688852c41497cbb92ab2aed",
+      "hash": "sha256:faf08ae2dbd0ae144bfb6f3a91499da53c563ad7eb44839f7e72f9edf91a3397",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
+        "lodHash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 114899,
+        "triangles": 117235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1664,10 +1671,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1683,17 +1690,17 @@
     },
     {
       "path": "medium-fi/tishrin-district.png",
-      "hash": "sha256:74f8f44b8da700714053e7e670b988f552a8d54902e41c41eacb6d25c9a4b701",
+      "hash": "sha256:f73b15f97ef6fefc58e287f9c86c5382b9ac5b82a6a7779fdbc92f4bb0c3e50c",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:7990b0643ade1198151c6bd183990b4f7be4c5855ffcd610579a9935d3e75124",
+        "lodHash": "sha256:e9a84768f5ebff5a1e591e11cabb61622a0c3989cf51cd9910a78adf526fa8c7",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 118005,
+        "triangles": 120235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1739,10 +1746,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1758,17 +1765,17 @@
     },
     {
       "path": "medium-fi/tishrin-street.png",
-      "hash": "sha256:683dbc76c099e0ff048c0f1a4d1f5b6a366e806f1b377f860a0bbfb92cf090c1",
+      "hash": "sha256:d31e36bb7154224dfe3ba97648df3463993cd6b18bad91a643560d0644adf7de",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:823949f0b639afe0525271891b07c26cdc14d8379834fbe6216ae9889ff01c8a",
+        "lodHash": "sha256:51cf74821ef7baa3dcdbbb523096c5da14053e9ce0ccb822bff831c6e5865d5c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 119927,
+        "triangles": 122769,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1814,10 +1821,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1833,17 +1840,17 @@
     },
     {
       "path": "medium-fi/tishrin-closeup.png",
-      "hash": "sha256:5e65daaa25e383c60a2e5fa72721f361374c4205a79858682f851f49028a820c",
+      "hash": "sha256:502c79d242bc80c54941730c3fc2211e439a9b4a3f34a03261b598ed2cf63302",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1889,10 +1896,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1908,17 +1915,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:93ac5bda046c22267bb47930a759698ec1fd6be1896ee8bb46200158172d51ab",
+      "hash": "sha256:7d52af84733df9eb0f63c79a1b5db9dbc85b1bde26bf899857ac513cd4ee6bd0",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:2f08172e7571a12226de7f85b662d5f2a73bc9e60bbe603c549784f8b30e5692",
+        "lodHash": "sha256:6f291587672cf7c5643ce3354517d1abb132c734c94b67d6103f657e7ad18642",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 114899,
+        "triangles": 117235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -1964,10 +1971,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -1983,17 +1990,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2f72c959acde99fb27bf803639140cbd27643b1b57b183a73ec9247d53833063",
+      "hash": "sha256:2b02a24357166a397e000ccccf8b1861b266df3d34411f33d14e1d9f3e057278",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:7990b0643ade1198151c6bd183990b4f7be4c5855ffcd610579a9935d3e75124",
+        "lodHash": "sha256:e9a84768f5ebff5a1e591e11cabb61622a0c3989cf51cd9910a78adf526fa8c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 118005,
+        "triangles": 120235,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -2039,10 +2046,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -2058,17 +2065,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f626e7154609a9444b9b328c64cb3569bbec23413ee38e6afa0cfaea831024d4",
+      "hash": "sha256:c2c562f54d063e86e99765d9c140e1af62c9feae4dc94e6cdd1177876c59a5c0",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:823949f0b639afe0525271891b07c26cdc14d8379834fbe6216ae9889ff01c8a",
+        "lodHash": "sha256:51cf74821ef7baa3dcdbbb523096c5da14053e9ce0ccb822bff831c6e5865d5c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 119927,
+        "triangles": 122769,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -2114,10 +2121,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,
@@ -2133,17 +2140,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:12e1bd8deb5c979e23536c505e22b69f40f7764bd8b15431c4778bfeb7ce91fd",
+      "hash": "sha256:e6a43587b721daa03e22f459b5e60f4c8e3ce9499e9732f9178364427889dab1",
       "state": {
         "assetId": "molen.worldgen.structure.tishrin_dam",
         "runtimeHash": "sha256:01ad713097636a09ea9d9e6bc1b2ecb1cd668afa58ad90f448e90f49835512b7",
-        "lodHash": "sha256:bb21054ea3e5198dc052e1a43e4334999891009a80d9cbd523793a2446366bf8",
+        "lodHash": "sha256:8073ba75cb8c0f0396f6e179c87009445b5b76ac95022572fe6c1d8c5c5ccac4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 127355,
+        "triangles": 130348,
         "groundY": -27.550780999999972,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy7/tishrin_dam/terrain-review.terrain.json",
@@ -2189,10 +2196,10 @@
           "holes": 2,
           "triangles": 2153,
           "shorelineCutouts": true,
-          "bankTriangles": 5556
+          "bankTriangles": 10380
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 60,
           "outlines": 1,

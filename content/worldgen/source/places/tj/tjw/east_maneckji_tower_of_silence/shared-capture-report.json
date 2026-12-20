@@ -1,14 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-  "inputHash": "sha256:55b3525644d8143690f9acdea3011157d89aec51503bb5bd7a4b629d05cf1f99",
-  "sourceHash": "sha256:c02bb5995031733e2385d356db573c57840be55857defd01da2569b64b830b3d",
-  "runtimeHash": "sha256:d6c85aed4bea99c6c18418142e7d7210c54536b9638b1e3ac4e82494053352ca",
+  "inputHash": "sha256:b11e54c2f8d4cba4d344f59338befaa38f42ad6ec40b83126fe404928637278d",
+  "sourceHash": "sha256:5cac2fd2cf1b4ea38005708aceb30c00aff56768f736912c490e4f231dc6c13d",
+  "runtimeHash": "sha256:4fe313588fcc92a0c9a42d4e72169fcb99f49dbdf3a8abf36a921cbba1d10a4d",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:e296cf86d6b33de4a7d8dc473460c3a41f0e74793ee4eaebedaf86c8834df79f",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:aa69b2d926ad4b77f0f1e1064bb3a0119ce4492874e28cf780667681cfbed5b0",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_drywall": {
@@ -31,34 +33,36 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:4a00383d80a6388c1faf6b7c80ee885dfd331456b013cabd642fbc4c841da275",
+      "hash": "sha256:5cdc10c46d439af4ec7640dbaa9e580724e425a0456a0d5247f2f287b056e0f8",
       "camera": {
         "name": "angle-0",
-        "angle": 0.6,
-        "position": [
-          55.58338860844492,
-          28.26367350006103,
-          74.80962835070285
-        ],
-        "lookAt": [
-          0.9736752510070801,
-          -0.7509946823120117,
-          -5.0131683349609375
-        ]
+        "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
         "position": [
+          -64,
           0,
-          0,
-          0
+          -66.50006871577352
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 3420,
+        "triangles": 3445,
         "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -14.248482704162598,
             -6.910637378692627,
@@ -72,59 +76,88 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "750a617a-fa4f-4ca3-82b7-75e6a6000945",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "e6ed93b8-e9ce-4dd3-bb37-eb0f79775aa6",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "d47bffc4-d1f0-4f74-9877-74d9b792c04b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "cc5ee318-97d0-4533-b039-d83c3fba1c3d"
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
         },
         "loads": [
           "molen.worldgen.structure.east_maneckji_tower_of_silence"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3447
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:d5183d087eea20bf76255b1069862f0edc907390e856c5d0f255488f9677335f",
+      "hash": "sha256:707b3beb5a7a60de06a3d68368db85fa7e43b478a9d98ee351410836563bad22",
       "camera": {
         "name": "angle-1",
-        "angle": 2.1707963267948966,
-        "position": [
-          80.79647193667087,
-          28.26367350006103,
-          -59.62288169239878
-        ],
-        "lookAt": [
-          0.9736752510070801,
-          -0.7509946823120117,
-          -5.0131683349609375
-        ]
+        "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
         "position": [
+          -64,
           0,
-          0,
-          0
+          -66.50006871577352
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 3420,
+        "triangles": 3445,
         "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -14.248482704162598,
             -6.910637378692627,
@@ -138,59 +171,88 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "750a617a-fa4f-4ca3-82b7-75e6a6000945",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "e6ed93b8-e9ce-4dd3-bb37-eb0f79775aa6",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "d47bffc4-d1f0-4f74-9877-74d9b792c04b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "cc5ee318-97d0-4533-b039-d83c3fba1c3d"
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
         },
         "loads": [
           "molen.worldgen.structure.east_maneckji_tower_of_silence"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3447
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:73bd72a7427aff5dcc1b0764a3e2429269028fb6cb82e3ab36f967539a39514f",
+      "hash": "sha256:951aa2132265c348043aa4132dcfd0584fb4bb1afbafca28f29f4a480effe8ce",
       "camera": {
         "name": "angle-2",
-        "angle": 3.741592653589793,
-        "position": [
-          -53.63603810643076,
-          28.26367350006103,
-          -84.83596502062473
-        ],
-        "lookAt": [
-          0.9736752510070801,
-          -0.7509946823120117,
-          -5.0131683349609375
-        ]
+        "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
         "position": [
+          -64,
           0,
-          0,
-          0
+          -66.50006871577352
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 3420,
+        "triangles": 3445,
         "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -14.248482704162598,
             -6.910637378692627,
@@ -204,59 +266,88 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "750a617a-fa4f-4ca3-82b7-75e6a6000945",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "e6ed93b8-e9ce-4dd3-bb37-eb0f79775aa6",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "d47bffc4-d1f0-4f74-9877-74d9b792c04b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "cc5ee318-97d0-4533-b039-d83c3fba1c3d"
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
         },
         "loads": [
           "molen.worldgen.structure.east_maneckji_tower_of_silence"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3447
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:f8d1610b4226788479dcedc4b9e19cd23e108d48572959e4f58048f2404ed4c9",
+      "hash": "sha256:162c0ab5ed2fef663409f9d30aafeb354988f7577010e34940d0e7df171e0eec",
       "camera": {
         "name": "angle-3",
-        "angle": 5.312388980384689,
-        "position": [
-          -78.84912143465672,
-          28.26367350006103,
-          49.59654502247686
-        ],
-        "lookAt": [
-          0.9736752510070801,
-          -0.7509946823120117,
-          -5.0131683349609375
-        ]
+        "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
         "position": [
+          -64,
           0,
-          0,
-          0
+          -66.50006871577352
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 3420,
+        "triangles": 3445,
         "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -14.248482704162598,
             -6.910637378692627,
@@ -270,32 +361,59 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "750a617a-fa4f-4ca3-82b7-75e6a6000945",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "e6ed93b8-e9ce-4dd3-bb37-eb0f79775aa6",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "d47bffc4-d1f0-4f74-9877-74d9b792c04b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "cc5ee318-97d0-4533-b039-d83c3fba1c3d"
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
         },
         "loads": [
           "molen.worldgen.structure.east_maneckji_tower_of_silence"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3447
       }
     },
     {
       "path": "shots/shared/eastern-ring-northeast-open-passage-and-stairs.png",
-      "hash": "sha256:64cbbdf9ef9a97360b7ba195b2bde3dbe99b3fd4cfe9619d449a11dae39fbd95",
+      "hash": "sha256:46fb863656504ea24f4c521e2a28e58be02118c49a64cd11062a2221174758ed",
       "camera": {
         "name": "eastern-ring-northeast-open-passage-and-stairs",
         "position": [
@@ -312,17 +430,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
         "position": [
+          -64,
           0,
-          0,
-          0
+          -66.50006871577352
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 3420,
+        "triangles": 3445,
         "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -14.248482704162598,
             -6.910637378692627,
@@ -336,32 +466,59 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "750a617a-fa4f-4ca3-82b7-75e6a6000945",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "e6ed93b8-e9ce-4dd3-bb37-eb0f79775aa6",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "d47bffc4-d1f0-4f74-9877-74d9b792c04b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "cc5ee318-97d0-4533-b039-d83c3fba1c3d"
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
         },
         "loads": [
           "molen.worldgen.structure.east_maneckji_tower_of_silence"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3447
       }
     },
     {
       "path": "shots/shared/roofless-court-broken-lip-and-recessed-pit.png",
-      "hash": "sha256:e6a87c4dffa6fc52d33cd8b0a9919e58a6bcc895d880ed2a6f9f8cb4a3f2ec08",
+      "hash": "sha256:7aa3006004cfca0bf899c484216d7cf18bade3048647ae5e3b2aeccd2f855235",
       "camera": {
         "name": "roofless-court-broken-lip-and-recessed-pit",
         "position": [
@@ -378,17 +535,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
         "position": [
+          -64,
           0,
-          0,
-          0
+          -66.50006871577352
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 3420,
+        "triangles": 3445,
         "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -14.248482704162598,
             -6.910637378692627,
@@ -402,32 +571,59 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "750a617a-fa4f-4ca3-82b7-75e6a6000945",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "e6ed93b8-e9ce-4dd3-bb37-eb0f79775aa6",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "d47bffc4-d1f0-4f74-9877-74d9b792c04b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "cc5ee318-97d0-4533-b039-d83c3fba1c3d"
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
         },
         "loads": [
           "molen.worldgen.structure.east_maneckji_tower_of_silence"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3447
       }
     },
     {
       "path": "shots/shared/surviving-low-interior-wall-and-plaster-fragments.png",
-      "hash": "sha256:5a90b6480cad32525978bfd607bd6d3eb164a6b5f3db14acf46eff06551f5906",
+      "hash": "sha256:a53038e87a3f52c6831b4078a549bc5e500402ba14e43b909b87d077aa257bbb",
       "camera": {
         "name": "surviving-low-interior-wall-and-plaster-fragments",
         "position": [
@@ -444,17 +640,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
         "position": [
+          -64,
           0,
-          0,
-          0
+          -66.50006871577352
         ],
         "heading": 0,
         "meshes": 4,
-        "triangles": 3420,
+        "triangles": 3445,
         "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -14.248482704162598,
             -6.910637378692627,
@@ -468,27 +676,149 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "750a617a-fa4f-4ca3-82b7-75e6a6000945",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "e6ed93b8-e9ce-4dd3-bb37-eb0f79775aa6",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "d47bffc4-d1f0-4f74-9877-74d9b792c04b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "cc5ee318-97d0-4533-b039-d83c3fba1c3d"
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
         },
         "loads": [
           "molen.worldgen.structure.east_maneckji_tower_of_silence"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3447
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:4907e9793e9cf59eed1ae093a384ac117874a4d696b3ca48f2d87f5147668bc8",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.east_maneckji_tower_of_silence",
+        "mode": "geographic-flat-terrain",
+        "placementId": "east.maneckji.tower.of.silence",
+        "position": [
+          -64,
+          0,
+          -66.50006871577352
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 3445,
+        "bounds": {
+          "min": [
+            -14.248481750488281,
+            -6.910637378692627,
+            -26.222721151076257
+          ],
+          "max": [
+            16.195831298828125,
+            5.4086480140686035,
+            16.196388193406165
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -14.248482704162598,
+            -6.910637378692627,
+            -26.222721099853516
+          ],
+          "max": [
+            16.195833206176758,
+            5.4086480140686035,
+            16.19638442993164
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "76bf1824-d6e7-4b4c-8571-4ee7f1628f05",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "a0798b22-2cdc-4b67-8995-5f3559bc15e4",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "0cf05120-4bb7-4cde-b1be-a3b3adb398ab",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "78899dc8-7dfe-48f3-9f54-2a6ea924543b"
+        },
+        "loads": [
+          "molen.worldgen.structure.east_maneckji_tower_of_silence"
+        ],
+        "selectionBounds": [
+          54.356346751670195,
+          31.821342148064687,
+          54.3577000003298,
+          31.822491991348674
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "east.maneckji.tower.of.silence",
+            "coordinate": [
+              54.357023376,
+              31.821894613
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "east.maneckji.tower.of.silence"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 3447
       }
     }
   ],
@@ -502,38 +832,5 @@
     "unchanged": true
   },
   "errors": [],
-  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity.",
-  "placementIdMigration": {
-    "from": "east.maneckji.tower.of.silence",
-    "to": "east.maneckji.tower.of.silence",
-    "previousPlacementHash": "sha256:980afe38ca74898a9a3ac239e8b7c9a768a0db15565663dba9ffa33379ee9e5b",
-    "placementFieldsUnchangedExceptId": true,
-    "modelFilesVerified": [
-      {
-        "path": "content/worldgen/source/places/tj/tjw/east_maneckji_tower_of_silence/models/source.glb",
-        "hash": "sha256:c02bb5995031733e2385d356db573c57840be55857defd01da2569b64b830b3d"
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tjw/east_maneckji_tower_of_silence/model.glb",
-        "hash": "sha256:d6c85aed4bea99c6c18418142e7d7210c54536b9638b1e3ac4e82494053352ca"
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tjw/east_maneckji_tower_of_silence/model.skyline.glb",
-        "hash": "sha256:ebbe4ca5072b161466232f95ef365287b5a8320922dea4de1e38077667413424"
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tjw/east_maneckji_tower_of_silence/model.district.glb",
-        "hash": "sha256:dc6b8e8344476c07254c5a90e5e374caeef93dcda3cacea839c418a8a4d8df82"
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tjw/east_maneckji_tower_of_silence/model.street.glb",
-        "hash": "sha256:567c237ab042fec6d4742e2c63c6c3aa565effd265d233c44e44075e6e24b26a"
-      },
-      {
-        "path": "content/worldgen/assets/places/tj/tjw/east_maneckji_tower_of_silence/model.closeup.glb",
-        "hash": "sha256:5753ef49b8c0845f892bebbeb7b4650b685ef9c16e0186907e2b911b6fbdef41"
-      }
-    ],
-    "method": "Approved images retained after proving every spatial placement field and all six model bytes unchanged; no new render or visual reevaluation claimed."
-  }
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

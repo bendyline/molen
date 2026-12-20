@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
-  "sourceHash": "sha256:8186fc8e7b4aff59b4e74a6c22a4d42c9c3246fe1edde7a8b51ebe84859828eb",
-  "runtimeHash": "sha256:9b744ab2200b3aebb273cb5da1c97a86459287d642174350ebe5adca58ccb787",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+    "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170"
+  },
+  "sourceHash": "sha256:3ecb21c2a82dfcc669ccdca34833ed945fbcfb155536c1f61caf2973c504530d",
+  "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 11646,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8b1acce6a14ea08f0a9518285da360231b52727c123cf9211641f7f2d6589dbb",
-      "bytes": 105208,
-      "gzipBytes": 19446,
-      "triangles": 999,
-      "cpuBytes": 103772,
-      "gpuBytes": 103772,
+      "hash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
+      "bytes": 104960,
+      "gzipBytes": 19855,
+      "triangles": 1000,
+      "cpuBytes": 103524,
+      "gpuBytes": 103524,
       "errorMeters": 1.4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0d6ce63f430a9f15c7b3ec452326c770027fe791322e30df1512b51e0a1d6d04",
-      "bytes": 333448,
-      "gzipBytes": 96869,
-      "triangles": 3637,
-      "cpuBytes": 324984,
-      "gpuBytes": 324984,
+      "hash": "sha256:af387202dffd0bc866aa41cd3d9b02baf5e1ccd3c4fa644aaa2da43f53f32362",
+      "bytes": 371956,
+      "gzipBytes": 104642,
+      "triangles": 4000,
+      "cpuBytes": 363488,
+      "gpuBytes": 363488,
       "errorMeters": 0.6,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:87b4ba4175d9e3a6d36b03f44e3e0531e142980378a95f9c0843b14803786155",
-      "bytes": 978284,
-      "gzipBytes": 301149,
-      "triangles": 10044,
-      "cpuBytes": 969812,
-      "gpuBytes": 969812,
+      "hash": "sha256:225e9729e0712f2099731df24b592507a309dfe40d1a7e92258b2356b3af329d",
+      "bytes": 1093568,
+      "gzipBytes": 333743,
+      "triangles": 11224,
+      "cpuBytes": 1085076,
+      "gpuBytes": 1085076,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:49eb7e12cee9a97de97b09a24d326204a54487970224f573a6667e117cbf0357",
-      "bytes": 1793644,
-      "gzipBytes": 462759,
-      "triangles": 18216,
-      "cpuBytes": 1785140,
-      "gpuBytes": 1785140,
+      "hash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
+      "bytes": 2031316,
+      "gzipBytes": 525532,
+      "triangles": 20555,
+      "cpuBytes": 2022804,
+      "gpuBytes": 2022804,
       "errorMeters": 0.06,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e6bc7c06a5a7102656233eebc0e5ccbfda6e2e902e90aec993b859ba6f7c35e7",
+      "hash": "sha256:37761a7fa8c16b57d93698fa341634cc278701c407d9a00128429af5c186bbdb",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -125,19 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5f51071fdb2258951ea4260e14b29f1b599abc11336bb14e1944b3e4a09557b9",
+      "hash": "sha256:84184bc30549d68a24e6f9c401bf42fb6fdf926573cacc3b7869fbea9d471264",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -165,19 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:60db4887a62a54f27071dedbb2ca154c63458496598ca9f4060fcdd484f33070",
+      "hash": "sha256:6e3bc1b113a7c5aa827c5d9113c3e677a543c262564fb3f6aa202b431d9be5aa",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -205,19 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1fa1c7dfa29e37f4ff1ff585adf1b68908f7228529541abe6bc7dea25d9a7f37",
+      "hash": "sha256:d2c131b52fbe69cd14bfb4131e5eeed66221e2d37be8ce27f11e761bceca0d72",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -245,19 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c322cda58ce41cc08abf475dfae74574c2355d239868248dc98c4b0249fd32de",
+      "hash": "sha256:3f227e26e206175dfc94f0ec2451dd21b3736baf75370ff6d775e59f90b5d4c7",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:af387202dffd0bc866aa41cd3d9b02baf5e1ccd3c4fa644aaa2da43f53f32362",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 36085,
+        "triangles": 36448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -285,19 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7d9cf9a1ee26d0cddd5dd559c247dd28879d419bb08d9e34e8e02521e3e8349f",
+      "hash": "sha256:e6d63dd77ede569752fd5eabb1520e1d678e43747a8247f4b2014e587c5a5ae6",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:af387202dffd0bc866aa41cd3d9b02baf5e1ccd3c4fa644aaa2da43f53f32362",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36085,
+        "triangles": 36448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -325,19 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e461b50b456223b94989b5f98649c79908b6b9d5c1a150ed45547b4f1a9e4291",
+      "hash": "sha256:18601d45737c36dd4d6025e600c778614f000a440e0a01c777bb196a6961df0f",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:af387202dffd0bc866aa41cd3d9b02baf5e1ccd3c4fa644aaa2da43f53f32362",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 36085,
+        "triangles": 36448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -365,19 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1db151d8658b50a528c861a011e747a983ceaeb8df690a1bf3132177b9f98fb8",
+      "hash": "sha256:1aa1ea0d0e1f1e5b4fcd4a75df11deef9a8fe4219579fa90303a5d14e551017a",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:af387202dffd0bc866aa41cd3d9b02baf5e1ccd3c4fa644aaa2da43f53f32362",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36085,
+        "triangles": 36448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -405,19 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4542c412aa28051ee1dc8df4b4965aa2f7dbdf238ed81a932afb4098833f2687",
+      "hash": "sha256:1e837e5a6f571d2fa7e9dede308a465767db9b345b9825adb5212aa04695899b",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33447,
+        "triangles": 33448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -445,19 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e4ca2338edea2491fe867d5f564c140aa365d88517f76ada3808da47f22d6b5a",
+      "hash": "sha256:77f05a8faf8e34a77e3e3993ac64c23135dbc6d693fb77a9a10be4531f9d77aa",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33447,
+        "triangles": 33448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -485,19 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:38ba5779a8f63b76189b054778791b072f7aa259893088b5f77c0ba7968a7eb3",
+      "hash": "sha256:e410aff0dd7c261970c4b707673fa7ff0981ceaf69476ad554e7c45935a61036",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33447,
+        "triangles": 33448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -525,19 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:de5aee804a39e79095c74ac97db140c06c7989f995179c0c7aae9553849c3d4b",
+      "hash": "sha256:51d80727a9a9179268d9bef9755eac49ecf8a45edaacdfb2257df97f2394c458",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33447,
+        "triangles": 33448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -565,19 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bf76a1250b7e2d4634afeb3b05f97116867be5aa4ffcbd56f76d22c5833599e7",
+      "hash": "sha256:d9fa94ccd4e5b11ca02d6fc31a78e3135405111ea2d8559ecea5707c9acb2eb5",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21801,
+        "triangles": 21802,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -605,19 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-triple-portals-and-steps.png",
-      "hash": "sha256:3fc015014c1ab277faaa838ef8242d39076492cfdca1d0e9b06a66f62042e1ed",
+      "hash": "sha256:202e7f965f581914032791445370cbfba851e284a1962364d103189d6ded96c3",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -645,19 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-gold-dome-and-green-apses.png",
-      "hash": "sha256:147ef9283b39773dada896a773feac4b1a7c9dde8eba48dad700408f4cc20212",
+      "hash": "sha256:241f4e86bdea8ee38b14abef84310313b283bf394ae1ac6edc33b88b2257f831",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -685,19 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-open-belfry-and-cross.png",
-      "hash": "sha256:f2b9c4a5e8ae0654d5cba21c59b31d9445fc825b7b21c31392720b3c6d4752c8",
+      "hash": "sha256:bce9d4226a154fc98e4f30e8918686ce49a1a963b7b141c88b23bebf1e2b911f",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50637,
+        "triangles": 52976,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -725,19 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-subsidiary-domes-and-arcades.png",
-      "hash": "sha256:fbf27f037b538c66571ee392ab94c5b2ce917da8f6679c856bd4adf8ecf31800",
+      "hash": "sha256:f3a8010acabb802d168bfd05cdfbde344bdb496beda9d43b157e08b34e09458a",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -765,19 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-stepped-apses.png",
-      "hash": "sha256:759e6891b87d3b2e3eee30c20db2cf14026a8254a9ac20806033f553c537e270",
+      "hash": "sha256:34d763af732bb9f13327d21baa95bab3a2b7814d2205976e5f60cebd49e31482",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -805,19 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-green-roofs-and-nave.png",
-      "hash": "sha256:4bade4b2465b5f2afa465719ed40cbfdf80e97acf902565cd9265d2ed9140465",
+      "hash": "sha256:8301fc258a49ac6aa85109f53513182399b0515bed700fae1d88b8d2c8c37232",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -845,19 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nevsky-skyline.png",
-      "hash": "sha256:d3d678900c8c26eacba690701e758caf5cb472fa6708cddbbc58a570c48d64b1",
+      "hash": "sha256:c5b11345b6ad94f888a6639d1bc57b04a1067680f678fdf3c26bbe9f69373924",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33447,
+        "triangles": 33448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -885,19 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nevsky-district.png",
-      "hash": "sha256:19fe426d496e4b78376df7981103a69ee16ab4decbde3b5fd38e23f58952fb2b",
+      "hash": "sha256:515853677dc9419ef1a577b866773802b2e75c3f2b6321b2f34d1eff6874cacd",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:af387202dffd0bc866aa41cd3d9b02baf5e1ccd3c4fa644aaa2da43f53f32362",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36085,
+        "triangles": 36448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -925,19 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nevsky-street.png",
-      "hash": "sha256:18b65e9b81279872c40b6f91bdf6e92fd7f4889715f8c34e19c00d3a7358666a",
+      "hash": "sha256:f52d69754d616b0ec0b7e21217146390d0363f0b4bfe3e8217ee5303297a18f4",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:225e9729e0712f2099731df24b592507a309dfe40d1a7e92258b2356b3af329d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42492,
+        "triangles": 43672,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -965,19 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nevsky-closeup.png",
-      "hash": "sha256:29fe71546b04ba8ecd99b20a586e0215abd00783f07fff968949f5c6ef17e680",
+      "hash": "sha256:78598469849b29f2969d0ba947a8cc600e13ef80f83b072953551da7627c3f02",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -1005,19 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:74e5f873fea9879a9e81791987ee72c30dc4a7ea8dc571c3427488fcbc749106",
+      "hash": "sha256:adddd0d8ea2605ab50b77d38812f6d601427b967ebbb39d2edfe98729f9fe177",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:5c9bce9533ca22a03c8e50a05565d58910082f2b93d0a1967538b2e7190e8a2c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33447,
+        "triangles": 33448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -1045,19 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7d9cf9a1ee26d0cddd5dd559c247dd28879d419bb08d9e34e8e02521e3e8349f",
+      "hash": "sha256:e6d63dd77ede569752fd5eabb1520e1d678e43747a8247f4b2014e587c5a5ae6",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:af387202dffd0bc866aa41cd3d9b02baf5e1ccd3c4fa644aaa2da43f53f32362",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36085,
+        "triangles": 36448,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -1085,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9e050a071468a6399360000a7cf75a366b1c4eed7283cb88059a2173ed97452f",
+      "hash": "sha256:3d2dcf7406751a8f9b06866899867ff7517f54b45441a38591bd9bcbbcda0011",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:225e9729e0712f2099731df24b592507a309dfe40d1a7e92258b2356b3af329d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42492,
+        "triangles": 43672,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -1125,19 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7adaadc2976a671acb43f83b2159eabe3de1f5603fc853ac2d5a8660faa51ce3",
+      "hash": "sha256:10e0a493065f390c091351b38d4aad9dfb9b603b99ca135c7864911dcc781bcc",
       "state": {
+        "assetId": "molen.worldgen.structure.alexander_nevsky_cathedral",
+        "runtimeHash": "sha256:7171645e54c6ee7b9e8fefc5c5bc424c47ba7eed092bd981a97c730977b0a170",
+        "lodHash": "sha256:57afd68ef795b647b72323ae43c690d39636ee3decfc908101473cd7576597c5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50664,
+        "triangles": 53003,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/terrain-review.terrain.json",
@@ -1165,7 +1494,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.balkan_konak",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.1652,
+          26.1743,
+          -0.0426
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-    "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5"
+    "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1"
   },
-  "sourceHash": "sha256:075b5e89397214d0b65b00976f81d6cc43e5bd244b9e33067270966c6b0f152c",
-  "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:14935c481f204e5745ff68996a293e4180c7b21711feed7446d0925dd1ab46fb",
+  "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
-      "bytes": 38492,
-      "gzipBytes": 8653,
-      "triangles": 404,
-      "cpuBytes": 31152,
-      "gpuBytes": 31152,
+      "hash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
+      "bytes": 52060,
+      "gzipBytes": 11146,
+      "triangles": 576,
+      "cpuBytes": 44712,
+      "gpuBytes": 44712,
       "errorMeters": 0.89,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5000feae3f6e1fab055083d3c43dfd0595167f7947c50756ca794443b2ad24f7",
-      "bytes": 220992,
-      "gzipBytes": 53318,
-      "triangles": 2746,
-      "cpuBytes": 213612,
-      "gpuBytes": 213612,
+      "hash": "sha256:ba86ce432a0a5fcec295c993d44b37a6399dc82294b4f560236cd5ffe48a2dfc",
+      "bytes": 243132,
+      "gzipBytes": 57227,
+      "triangles": 3028,
+      "cpuBytes": 235752,
+      "gpuBytes": 235752,
       "errorMeters": 0.48,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7f71643e8dd0f6ef2be89209429e51f6dc403aebf9e1268c4c1b14df2c76b8b9",
-      "bytes": 360092,
-      "gzipBytes": 88377,
-      "triangles": 4542,
-      "cpuBytes": 352692,
-      "gpuBytes": 352692,
+      "hash": "sha256:22e0d9951094493b63dcba115ae15281550eeb926b9acf9d1337292359915730",
+      "bytes": 401108,
+      "gzipBytes": 96080,
+      "triangles": 5066,
+      "cpuBytes": 393708,
+      "gpuBytes": 393708,
       "errorMeters": 0.21,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
-      "bytes": 405920,
-      "gzipBytes": 99502,
-      "triangles": 5136,
-      "cpuBytes": 398520,
-      "gpuBytes": 398520,
+      "hash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
+      "bytes": 448652,
+      "gzipBytes": 107893,
+      "triangles": 5682,
+      "cpuBytes": 441252,
+      "gpuBytes": 441252,
       "errorMeters": 0.065,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cd4c5198a83f96df1a6f4a74d17da761d022e7b54657bd065958cf70b9897c6d",
+      "hash": "sha256:1d94174f22763702b75d34d4a542863bb350c8a65d9f97273d30622c971d4861",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1704d4e172bce90ae018acebec23f267088129850313a38750017a73b4df4bc0",
+      "hash": "sha256:95530c69caf10b5f4a594423752ffea283a5312fbc22a812170ebf877a9dde48",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:74b97538aed690690149788fb44236630f1c851075dc4393f2425cf33991af02",
+      "hash": "sha256:6a6c534e0b0c6a4c754e441c5454b53eb783403d5a3f95402bba06aca7c70130",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b02e3b0459b08ea635d1b4f7b12f461cc237ca40d4e5f9e8730a39686df5eaaf",
+      "hash": "sha256:2349db5cc607976c0d280a70f37c59d3e51879a28a6bc53f7ad6bf414e70146b",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:836a458650591da88d241efd93a2ce3df7e339dea523a8c37c2c7fbd6d1364a8",
+      "hash": "sha256:66fbeb71e05876a45c3d1baa9055d8371d6dfacb6be9e39a5b5952de8bedb07a",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:5000feae3f6e1fab055083d3c43dfd0595167f7947c50756ca794443b2ad24f7",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:ba86ce432a0a5fcec295c993d44b37a6399dc82294b4f560236cd5ffe48a2dfc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41756,
+        "triangles": 42038,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cceaefe6bd701b962fea376686deed3ceafcfd9a77f34787fd336131ebc2fe69",
+      "hash": "sha256:fd2789395d873a094124383998c4dbe3e7e842be2ed0587863bbd96450e4c080",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:5000feae3f6e1fab055083d3c43dfd0595167f7947c50756ca794443b2ad24f7",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:ba86ce432a0a5fcec295c993d44b37a6399dc82294b4f560236cd5ffe48a2dfc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41756,
+        "triangles": 42038,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:000a7589a53bee80faaa48a493ea2a4c03bf81140fcf7221740ee5dc200f802b",
+      "hash": "sha256:501d4c6a73a4183d355f47463413b4f05403361935bfc02d803c4f1cec00dc19",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:5000feae3f6e1fab055083d3c43dfd0595167f7947c50756ca794443b2ad24f7",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:ba86ce432a0a5fcec295c993d44b37a6399dc82294b4f560236cd5ffe48a2dfc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41756,
+        "triangles": 42038,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b60e6c0f8c1a49c81bd14b729c6e921dfe0cf3419b78577caa35c7c6ce20e4c8",
+      "hash": "sha256:5c4f06146e0a28886891fdbf7474be9604c0aece89789bac8fa15a5d6d0b13af",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:5000feae3f6e1fab055083d3c43dfd0595167f7947c50756ca794443b2ad24f7",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:ba86ce432a0a5fcec295c993d44b37a6399dc82294b4f560236cd5ffe48a2dfc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41756,
+        "triangles": 42038,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0cf9fa8ff02ca92143c9a04864ffec554fcea3b74fb6ebc69f44ef366d9b9b5f",
+      "hash": "sha256:0c98ebb7c8d3c91ad79d2020fd2de077174449d7686c91f1618b64280e7ba375",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39414,
+        "triangles": 39586,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:84b581ef679972ca40bbe12f62db8a3ba8944c378b04826d914d4f7e9248dba4",
+      "hash": "sha256:422b3d026f3ec5c92b8827001cc210aac772fac3132199d316a7a712e62a6d07",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39414,
+        "triangles": 39586,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:681e075464609aed4518512b8fd6c6fac178461f3c727d77e445f500c1c5e5f5",
+      "hash": "sha256:2af7f21d8fe4e3d6c17e6dc785db41c50ccf2b4597067c18ce54381409f71079",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39414,
+        "triangles": 39586,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b296a908311cb2a4aa7dbe42685ddf3f58d4de1a23e35ecaa7b0896eb7d0cec9",
+      "hash": "sha256:59466072cb62c488c00f1b8371aaabbc1bf1f71a1f64e5076d655759f9c01e29",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39414,
+        "triangles": 39586,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c12b4ab8109682d4b506e970bb0d1c7e9b917bb635e70be2c03855db28615cf0",
+      "hash": "sha256:ddcf5ef91b7e4bcded205817a80129bc1be5a71096cf22baba5d4d2fc33501e1",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33174,
+        "triangles": 33346,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cherry-street-station-front.png",
-      "hash": "sha256:da36c3807ae2c092d80ab3d30ed2c37966f1dd637b9811f67d2539e989b88cc2",
+      "hash": "sha256:50457ba0edce39e323f7f43759517ab8ac1d3d3f8b96d307abdb96981da1654a",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arched-entrance-and-pediment.png",
-      "hash": "sha256:2a705cba5d7c0d53cd299250c3385fccb51a7d747587e1e02b596369009270b0",
+      "hash": "sha256:47513804160ea2b5fce1ff42bbf210a16cd80d795e60b8d6235e9c4b1eb0e043",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/limestone-wings-and-low-roofs.png",
-      "hash": "sha256:5e46a2bb8f30e4ed1d79a855ca18c430189e4b777c3d42e354743e461c10dbb0",
+      "hash": "sha256:d62c430368d3184da823004aa4c0fab6c4a8e47ab6c9ff60887e77ba63455ad4",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/terminal-station-skyline.png",
-      "hash": "sha256:43753a327d32b053412533590392141ec8eb73fd652cf8af0ebf9c076b657d78",
+      "hash": "sha256:19bc889147c0f356e3fe6256a0235919ecdc970df6d1c773344b206c9d8cd7b6",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39414,
+        "triangles": 39586,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/terminal-station-district.png",
-      "hash": "sha256:9dc79921a71bf5ccd999a6c6239c4d4009e50bfa1b3cf141eeb3d63d5f154d18",
+      "hash": "sha256:c9dbdfe4302879165bd1c5f0058bb8bece0c615d0cf110314a0743caa6352603",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:5000feae3f6e1fab055083d3c43dfd0595167f7947c50756ca794443b2ad24f7",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:ba86ce432a0a5fcec295c993d44b37a6399dc82294b4f560236cd5ffe48a2dfc",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41756,
+        "triangles": 42038,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/terminal-station-street.png",
-      "hash": "sha256:544c283bc3956934adfea9a456f333a9ff470f93a15d3bf536dc21f6990ac04b",
+      "hash": "sha256:693b07be169cd16cfc98bbc886f8fd30c26273d112adb63b4de0620296aecbf3",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:7f71643e8dd0f6ef2be89209429e51f6dc403aebf9e1268c4c1b14df2c76b8b9",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:22e0d9951094493b63dcba115ae15281550eeb926b9acf9d1337292359915730",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43552,
+        "triangles": 44076,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/terminal-station-closeup.png",
-      "hash": "sha256:8eb68b590aca11206367e1c3f6aea58afe271afd2495f12c6ae130f6626d4abf",
+      "hash": "sha256:7b2991ccc1e19cc366265bc6392a0f0060812f02867dbb24a2fb66644a87256b",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d4ba93ba808bafd3542f576957043f9b24135aa934a7010cb70ad69941d7f8cb",
+      "hash": "sha256:7671d41a51495479c71af3475d275d6483050b451d531399aa6dff83840e1d66",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:556c947809b46de2fcd24c77ea7defc36e2bb6ac2d1ae90390cae4e3aaeb190b",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:409bfcb19770f3a89e45af0406ac86715c7577e87853c20c1dd4e169b096e44c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39414,
+        "triangles": 39586,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:cceaefe6bd701b962fea376686deed3ceafcfd9a77f34787fd336131ebc2fe69",
+      "hash": "sha256:fd2789395d873a094124383998c4dbe3e7e842be2ed0587863bbd96450e4c080",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:5000feae3f6e1fab055083d3c43dfd0595167f7947c50756ca794443b2ad24f7",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:ba86ce432a0a5fcec295c993d44b37a6399dc82294b4f560236cd5ffe48a2dfc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41756,
+        "triangles": 42038,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:389ba7455434bdd46d499fe47793258692b0c9018413f37345cb527a0d014f80",
+      "hash": "sha256:442d8cb0c2712cabb6f7bb4d60bcfb6f401df654d03ec1faf121d81be2e3d038",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:7f71643e8dd0f6ef2be89209429e51f6dc403aebf9e1268c4c1b14df2c76b8b9",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:22e0d9951094493b63dcba115ae15281550eeb926b9acf9d1337292359915730",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43552,
+        "triangles": 44076,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b518d04eee5b03ea671809f0721492d23fb40728f758bd90350ac344856b961f",
+      "hash": "sha256:8b88f5b3ba924d1c0d1f345b92cfafdaa3b078524cc7c0b30fd8d59a7058055b",
       "state": {
         "assetId": "molen.worldgen.structure.terminal_station_macon_georgia",
-        "runtimeHash": "sha256:1b9366b14286e0070078798827a72fad455c10d090073cc50442eb31c65765b5",
-        "lodHash": "sha256:2ab27fa996d5273d3cc8ee6f0902f1baf2f9d4be5aca767cc1c6e160e3506664",
+        "runtimeHash": "sha256:848c0933e6c27df4d64f9ba668bf9cbcf6b95788f6a12b8dbe52d9a8efc15bc1",
+        "lodHash": "sha256:39cbbbb483c96fe05bf15dae76792d7670ae15c88e7f8af59bcecf1ab938c65e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44146,
+        "triangles": 44692,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dju/terminal_station_macon_georgia/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

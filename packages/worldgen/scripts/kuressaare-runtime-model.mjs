@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildKuressaareRuntime } from './kuressaare-castle-model.mjs';
+import { layered } from './layered-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -62,8 +63,8 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildKuressaareReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildKuressaareReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildKuressaareReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildKuressaareReviewedStreet = (o) => reviewed(o, 'street');
-export const buildKuressaareReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildKuressaareReviewedMaster = layered((o) => reviewed(o, 'closeup'));
+export const buildKuressaareReviewedSkyline = layered((o) => reviewed(o, 'skyline'));
+export const buildKuressaareReviewedDistrict = layered((o) => reviewed(o, 'district'));
+export const buildKuressaareReviewedStreet = layered((o) => reviewed(o, 'street'));
+export const buildKuressaareReviewedCloseup = layered((o) => reviewed(o, 'closeup'));

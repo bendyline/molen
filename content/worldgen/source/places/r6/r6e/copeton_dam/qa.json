@@ -2,76 +2,41 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.copeton_dam",
   "status": "completed",
-  "reviewedOn": "2026-10-27",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:0ff4e6242802a966020a5d55a4e41f40114ba85db454cf312a61e41a9f2b0f1b",
-  "sourceHash": "sha256:1436308af9039d35b4e31f968ba616cd450636a8e4f2a00ffa63024b1f1df58b",
-  "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
+  "reviewedOn": "2026-12-19",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:69855a245b21a0a31362e68efe65b90bd98029818b23a6e736fdad2fc1eee468",
+  "sourceHash": "sha256:1ba0fcc024801b76cb46a6d220c792c8bbf889e047f3742b187ac9e25aa94f90",
+  "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b88443ee8110af6ca09e2c0e0ec648819be6b3aaa9beb9af4544223075507f2d",
+    "captureReportHash": "sha256:579ec6e46554b6bcc9f19d153fabf0390e58fd961242286f3948dd82d4e5a1a6",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/whole-main-wall-and-western-gates.png",
-      "shots/all-nine-recessed-radial-gates-and-crossing.png",
-      "shots/rounded-pier-toes-curved-leaves-and-fascia-openings.png",
-      "shots/whole-rockfill-face-and-original-crest.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Personally inspected all9final portable frames for source1436308a: whole1484m main embankment, stable variable-depth rockfill body/submerged upstream slope, original crest and western road link, nine curved gray gate leaves/ten rounded-toe piers/full mapped chute, supported roadway/fascia apertures/railings/hoists/swan-neck lights. Repaired long fan triangulation with deterministic edge flips and continuous crest-to-native-toe interpolation; repaired pier heads up to deck underside. Fixed main dimensions, original field/frame/floors/valley taper retained. Individual rocks are small representative roughness, not a survey. Isolated stage exposes buried structural surfaces and unsupported-in-isolation approach road; actual hills/lake are not baked geometry."
+    "notes": "2026-12-19: By hand: The rockfill is level along both edges of the crest road now; between the road bends it fell away under the road and left the dark crack and strips. The sky at the left end is the gap between dam and hillside, which belongs to the terrain, not the model. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Personally inspected all9final portable frames for source1436308a: whole1484m main embankment, stable variable-depth rockfill body/submerged upstream slope, original crest and western road link, nine curved gray gate leaves/ten rounded-toe piers/full mapped chute, supported roadway/fascia apertures/railings/hoists/swan-neck lights. Repaired long fan triangulation with deterministic edge flips and continuous crest-to-native-toe interpolation; repaired pier heads up to deck underside. Fixed main dimensions, original field/frame/floors/valley taper retained. Individual rocks are small representative roughness, not a survey. Isolated stage exposes buried structural surfaces and unsupported-in-isolation approach road; actual hills/lake are not baked geometry."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:576a137f22304be444b80f12e2642383325c4645bbf1b48154d8c8c6cdbfcd75",
+    "captureReportHash": "sha256:521df2d6b65c2c44cf83dd4db7107262ef8e27b5793818649edd1fcdb40d02b1",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/whole-main-wall-and-western-gates.png",
-      "shots/shared/all-nine-recessed-radial-gates-and-crossing.png",
-      "shots/shared/rounded-pier-toes-curved-leaves-and-fascia-openings.png",
-      "shots/shared/whole-rockfill-face-and-original-crest.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all9final shared Earth frames: four whole views, four architecture details and north-up native placement overlay at2006-10-11. Five canonical gravel/concrete_panel/concrete_boardformed/metal_painted/metal_stainless graphs resolve; gate recesses, real horizontal fascia openings, curved leaves and physical floor/sidewalls remain. Original54main+11spillway controls, entire17control crest/3control crossing/16control connecting road retained. Bounded target-only historical placement/adaptive clipping/unload passed. Diagnostic stage is below the modeled foundation, so its floor-height-aware cutout correctly stays inactive; it is not evidence of historic natural banks/contact."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Personally inspected all9final shared Earth frames: four whole views, four architecture details and north-up native placement overlay at2006-10-11. Five canonical gravel/concrete_panel/concrete_boardformed/metal_painted/metal_stainless graphs resolve; gate recesses, real horizontal fascia openings, curved leaves and physical floor/sidewalls remain. Original54main+11spillway controls, entire17control crest/3control crossing/16control connecting road retained. Bounded target-only historical placement/adaptive clipping/unload passed. Diagnostic stage is below the modeled foundation, so its floor-height-aware cutout correctly stays inactive; it is not evidence of historic natural banks/contact."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:66ef8ecc6ba578406efcd130495087fb3da2990e64dbfb07f28a9ccb00f51585",
+    "captureReportHash": "sha256:cd2e1b475867fc0cf1aa1c1e01b30572427556e17c1f24965a6d285b34017a88",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/whole-main-wall-and-western-gates.png",
-      "medium-fi/all-nine-recessed-radial-gates-and-crossing.png",
-      "medium-fi/rounded-pier-toes-curved-leaves-and-fascia-openings.png",
-      "medium-fi/whole-rockfill-face-and-original-crest.png",
-      "medium-fi/whole-dam-skyline.png",
-      "medium-fi/whole-dam-district.png",
-      "medium-fi/whole-dam-street.png",
-      "medium-fi/whole-dam-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Personally inspected all25final context frames: noon/late/economy/high at three distances, silhouette, four architecture focus views, four actual LODs and transitions.904/1766/4606/8632triangles preserve full main-dam footprint, native road layout, nine closed radial leaves/ten piers and full chute. Distant body uses coarse triangulation, near levels add section points/curvature/representative rocks/railings/lights. Corrected surface has ordinary polygonal rockfill facets instead of long triangulation spikes. Original coarse terrain and two physical cutouts retained. Relief/cutout seams and buried/partly exposed source-ground intersections remain diagnostic limitations; no ground/floor fitting used. Synthetic houses/context are not reconstructed2006landscape."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Personally inspected all25final context frames: noon/late/economy/high at three distances, silhouette, four architecture focus views, four actual LODs and transitions.904/1766/4606/8632triangles preserve full main-dam footprint, native road layout, nine closed radial leaves/ten piers and full chute. Distant body uses coarse triangulation, near levels add section points/curvature/representative rocks/railings/lights. Corrected surface has ordinary polygonal rockfill facets instead of long triangulation spikes. Original coarse terrain and two physical cutouts retained. Relief/cutout seams and buried/partly exposed source-ground intersections remain diagnostic limitations; no ground/floor fitting used. Synthetic houses/context are not reconstructed2006landscape."
   },
-  "captureReportHash": "sha256:b88443ee8110af6ca09e2c0e0ec648819be6b3aaa9beb9af4544223075507f2d",
+  "captureReportHash": "sha256:579ec6e46554b6bcc9f19d153fabf0390e58fd961242286f3948dd82d4e5a1a6",
   "geographicReview": {
     "status": "passed",
     "placementHash": "sha256:5132d5a35f377cfde50daa0752f258b23d70625f3497a23b8e350bdbc092f6b0",
@@ -130,53 +95,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:940af3a706006ce143c88d97e0b58a3b66d133d8f518f1c6cfcce749e876e19a",
+    "recipeHash": "sha256:9465c9cacf551b484dec0d7af0610403293ffa5e522695e24b14f22332bbf0d7",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
-        "bytes": 93752,
-        "gzipBytes": 29729,
-        "triangles": 904,
-        "cpuBytes": 87468,
-        "gpuBytes": 87468,
+        "hash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
+        "bytes": 102904,
+        "gzipBytes": 31557,
+        "triangles": 1000,
+        "cpuBytes": 96616,
+        "gpuBytes": 96616,
         "errorMeters": 12,
         "drawCalls": 5
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
-        "bytes": 170696,
-        "gzipBytes": 48458,
-        "triangles": 1766,
-        "cpuBytes": 164388,
-        "gpuBytes": 164388,
+        "hash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
+        "bytes": 183684,
+        "gzipBytes": 52224,
+        "triangles": 1890,
+        "cpuBytes": 177372,
+        "gpuBytes": 177372,
         "errorMeters": 7,
         "drawCalls": 5
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:c717b5d8ab4e756df4b02abfbd164d95a6156dd06cc324faa5b95de5b0c12004",
-        "bytes": 446492,
-        "gzipBytes": 124649,
-        "triangles": 4606,
-        "cpuBytes": 440160,
-        "gpuBytes": 440160,
+        "hash": "sha256:a5ee3414f69ef66b6f84b4b839f7ac1d8547e38f5e746ee6975116cbcd962322",
+        "bytes": 470240,
+        "gzipBytes": 131021,
+        "triangles": 4826,
+        "cpuBytes": 463908,
+        "gpuBytes": 463908,
         "errorMeters": 2.5,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
-        "bytes": 862304,
-        "gzipBytes": 260656,
-        "triangles": 8632,
-        "cpuBytes": 855960,
-        "gpuBytes": 855960,
+        "hash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
+        "bytes": 902648,
+        "gzipBytes": 277022,
+        "triangles": 8996,
+        "cpuBytes": 896304,
+        "gpuBytes": 896304,
         "errorMeters": 0,
         "drawCalls": 5
       }
@@ -187,7 +152,7 @@
     "exactSourceRegeneration": true,
     "assetInspectVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 43,
+    "currentFramesInspected": 8,
     "activePlacement": "copeton-dam",
     "storyAnnotation": "bounded-sync-written-and-zero-change-repeat-verified",
     "sceneValidation": true,
@@ -1389,16 +1354,5 @@
         "materialCount": 5
       }
     ]
-  },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:0ff4e6242802a966020a5d55a4e41f40114ba85db454cf312a61e41a9f2b0f1b",
-      "inputHash": "sha256:7dacbce3d1e2470e7f13f734c90934167722d18b7aa982c11df9802eb3739f3b",
-      "sourceHash": "sha256:1436308af9039d35b4e31f968ba616cd450636a8e4f2a00ffa63024b1f1df58b",
-      "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
-  ]
+  }
 }

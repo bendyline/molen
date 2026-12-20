@@ -14,4 +14,4 @@ The map and period photograph control historic architectural form. A selection o
 
 Pale marble and red sandstone follow the official descriptions. The archived plan predates present changes and is used only for corroborating the surviving plan.
 
-Build: `node content/worldgen/source/places/tt/ttn/red_fort/models/generate-red-fort.mjs`. Add `--check` to verify exact regeneration. 34961 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttn/red_fort/models/generate-red-fort.mjs`. Add `--check` to verify exact regeneration. 35929 triangles; 6 materials; no embedded photographs.

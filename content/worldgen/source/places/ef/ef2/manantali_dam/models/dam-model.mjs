@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const controls = JSON.parse(
   readFileSync(new URL('../model-controls.json', import.meta.url)),
 );
@@ -488,7 +489,7 @@ export function buildDamLevel(o, level = 'master') {
   powerhouse(o, c);
   crestBuildings(o, c);
 }
-export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
-export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
-export const buildDamStreet = (o) => buildDamLevel(o, 'street');
-export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');
+export const buildDamSkyline = layered((o) => buildDamLevel(o, 'skyline'));
+export const buildDamDistrict = layered((o) => buildDamLevel(o, 'district'));
+export const buildDamStreet = layered((o) => buildDamLevel(o, 'street'));
+export const buildDamCloseup = layered((o) => buildDamLevel(o, 'closeup'));

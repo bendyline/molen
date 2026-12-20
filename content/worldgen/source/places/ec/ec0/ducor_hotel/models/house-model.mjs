@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   H = P.building;
 export const surfaces = {
@@ -213,10 +214,10 @@ export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.push('whole-eighth-floor-restaurant-shell-and-full-roof-terrace');
   componentEvidence.push('original-estimated-concrete-finishes-no-copied-graffiti-or-artwork');
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = layered((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = layered((o, f) => buildHouse(o, f, 1)),
+  houseStreet = layered((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = layered((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/ec/ec0/ducor_hotel',
   camera = [92, 57, 90],
   look = [-18, 13, 4];
@@ -229,7 +230,7 @@ export const houseModel = {
   category: 'hotel-commercial',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: layered(buildHouse),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

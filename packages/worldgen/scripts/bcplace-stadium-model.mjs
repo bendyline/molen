@@ -12,8 +12,8 @@ const TAU = Math.PI * 2,
   dark = [0.02, 0.032, 0.037],
   red = [0.59, 0.026, 0.038],
   grey = [0.43, 0.47, 0.48];
-const E = (a, rx, rz, y = 0) => [Math.sin(a) * rx, y, Math.cos(a) * rz];
-const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
+export const E = (a, rx, rz, y = 0) => [Math.sin(a) * rx, y, Math.cos(a) * rz];
+export const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
 const lathe = (out, slot, profile, color, n = 96) =>
   latheY(
     out,
@@ -279,7 +279,7 @@ function envelope(out) {
     ring(out, 96.2 + j * 0.022, 116.2 + j * 0.022, 33.1 + j * 0.15, 0.052, [0.24, 0.29, 0.31]);
 }
 
-const mastBase = (a) => E(a, 96, 116, 35),
+export const mastBase = (a) => E(a, 96, 116, 35),
   mastTip = (a) =>
     E(
       a,
@@ -287,15 +287,15 @@ const mastBase = (a) => E(a, 96, 116, 35),
       116 + 50 * Math.sin(Math.PI / 9),
       35 + 50 * Math.cos(Math.PI / 9),
     );
-const roofOuter = (a) => E(a, 110, 130.5, 47.5);
-const roofInner = (a) => E(a, 42.5, 50, 55.5);
-const fixed = (a, t) =>
+export const roofOuter = (a) => E(a, 110, 130.5, 47.5);
+export const roofInner = (a) => E(a, 42.5, 50, 55.5);
+export const fixed = (a, t) =>
   mix(roofOuter(a), roofInner(a), t).map((v, j) => v - (j === 1 ? 2.5 * Math.sin(Math.PI * t) : 0));
-const upper = (a, t) =>
+export const upper = (a, t) =>
   mix(mastTip(a), E(a, 9.1, 9.1, 61.3), t).map(
     (v, j) => v - (j === 1 ? 5 * Math.sin(Math.PI * t) : 0),
   );
-const lower = (a, t) =>
+export const lower = (a, t) =>
   mix(roofOuter(a), E(a, 9.1, 9.1, 59.6), t).map(
     (v, j) => v - (j === 1 ? 2.2 * Math.sin(Math.PI * t) : 0),
   );
@@ -543,11 +543,11 @@ function roof(out) {
   }
 }
 
-const tiers = [
+export const tiers = [
   { rows: 28, hx: 40.5, hz: 63, r: 12, run: 0.78, dr: 0.8, y: 1, rise: 0.39 },
   { rows: 38, hx: 66, hz: 87, r: 35, run: 0.69, dr: 0.82, y: 17, rise: 0.465 },
 ];
-const seat = (a, t, row) => {
+export const seat = (a, t, row) => {
   if (t === tiers[1]) {
     const radius =
       1 / Math.hypot(Math.sin(a) / (t.hx + row * t.run), Math.cos(a) / (t.hz + row * t.run));

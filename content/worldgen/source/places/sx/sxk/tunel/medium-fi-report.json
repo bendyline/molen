@@ -2,1297 +2,1731 @@
   "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.tunel",
-  "sourceHash": "sha256:cb315726a7f654a9aa792f122cead947dfcf2fdc821ee031544727eed461744a",
-  "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-  "fixtureHash": "sha256:a14c94d06cd15f072be5c7918adf936df236e9377cf638f3b407ad17e4fb20ca",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tunel",
     "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91"
   },
+  "sourceHash": "sha256:cb315726a7f654a9aa792f122cead947dfcf2fdc821ee031544727eed461744a",
+  "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
     "toneMapping": "aces",
     "exposure": 1.05
   },
+  "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:46a3aa47fda0372026f33b3fdd30d25bb6e453666edb536b177893b069f0692b",
-      "bytes": 29584,
-      "gzipBytes": 7067,
-      "triangles": 332,
-      "cpuBytes": 28164,
-      "gpuBytes": 28164,
+      "hash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+      "bytes": 48596,
+      "gzipBytes": 10621,
+      "triangles": 559,
+      "cpuBytes": 47168,
+      "gpuBytes": 47168,
       "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0702bad4a46bd320b00313072690dd81696fc5ec0fdd7d7734ced39f6830f7fc",
-      "bytes": 263312,
-      "gzipBytes": 77778,
-      "triangles": 2756,
-      "cpuBytes": 254676,
-      "gpuBytes": 254676,
+      "hash": "sha256:77e939ee200d48c55a3ee618e984e2e431632a3fbab7695410070f80dec5504e",
+      "bytes": 291384,
+      "gzipBytes": 82434,
+      "triangles": 3076,
+      "cpuBytes": 282736,
+      "gpuBytes": 282736,
       "errorMeters": 1.2,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:524054a5c7ac5266b1150dfd61893fde6106d6fd18edecdce040a32a5310c860",
-      "bytes": 1508616,
-      "gzipBytes": 385978,
-      "triangles": 15944,
-      "cpuBytes": 1499920,
-      "gpuBytes": 1499920,
+      "hash": "sha256:dafef6bb7fbcbba8b236eb4ecf556d056e640de35304d6962eba04cb5a63c3ad",
+      "bytes": 1519432,
+      "gzipBytes": 389165,
+      "triangles": 16000,
+      "cpuBytes": 1510732,
+      "gpuBytes": 1510732,
       "errorMeters": 0.5,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6f3faa418222ce644c47fdb594f87e9f0b5557ec1dce034759c102b653d1ebfe",
-      "bytes": 2950500,
-      "gzipBytes": 817555,
-      "triangles": 30624,
-      "cpuBytes": 2941780,
-      "gpuBytes": 2941780,
+      "hash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+      "bytes": 2989396,
+      "gzipBytes": 828520,
+      "triangles": 31046,
+      "cpuBytes": 2980672,
+      "gpuBytes": 2980672,
       "errorMeters": 0.18,
       "drawCalls": 7
     }
   ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:9645d63165fb8a21671091159394cbffda1f9ac5b4362bb4de5d8ba9548e14d2"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:c550d094487bbbeea594a1ced227ac92aa2e40497790d170014214e18241f1fb"
+    }
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4232f1f57ec6f8333f2c958d7a51187614ba55445422b6f594c0e65b8c7f7394",
-      "camera": {
-        "name": "terminal-approaches-in-context",
-        "position": [
-          60,
-          591,
-          664
-        ],
-        "lookAt": [
-          0,
-          24,
-          0
-        ],
-        "fov": 48,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 430815,
-        "visibleMemberDraws": {
-          "tunel": 1
-        },
-        "hits": [],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:46a3aa47fda0372026f33b3fdd30d25bb6e453666edb536b177893b069f0692b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:77ed7ad25164037ebf56d52f415e2c23e762c730fd16039268dd9ac0b6a74282",
-      "camera": {
-        "name": "terminal-approaches-in-context",
-        "position": [
-          60,
-          591,
-          664
-        ],
-        "lookAt": [
-          0,
-          24,
-          0
-        ],
-        "fov": 48,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 430815,
-        "visibleMemberDraws": {
-          "tunel": 1
-        },
-        "hits": [],
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:46a3aa47fda0372026f33b3fdd30d25bb6e453666edb536b177893b069f0692b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4232f1f57ec6f8333f2c958d7a51187614ba55445422b6f594c0e65b8c7f7394",
-      "camera": {
-        "name": "terminal-approaches-in-context",
-        "position": [
-          60,
-          591,
-          664
-        ],
-        "lookAt": [
-          0,
-          24,
-          0
-        ],
-        "fov": 48,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 430815,
-        "visibleMemberDraws": {
-          "tunel": 1
-        },
-        "hits": [],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:46a3aa47fda0372026f33b3fdd30d25bb6e453666edb536b177893b069f0692b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a242a336e304215774befb3f34e2f5381d5b0fd78c066645908c324ac537b7c8",
-      "camera": {
-        "name": "terminal-approaches-in-context",
-        "position": [
-          60,
-          591,
-          664
-        ],
-        "lookAt": [
-          0,
-          24,
-          0
-        ],
-        "fov": 48,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 430815,
-        "visibleMemberDraws": {
-          "tunel": 1
-        },
-        "hits": [],
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:46a3aa47fda0372026f33b3fdd30d25bb6e453666edb536b177893b069f0692b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8caa11086efb41a471ae8c3a61fa49fa2a90a0448bd47f12711f949218e39c23",
-      "camera": {
-        "name": "terminal-approaches-in-context",
-        "position": [
-          60,
-          591,
-          664
-        ],
-        "lookAt": [
-          0,
-          24,
-          0
-        ],
-        "fov": 48,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 430815,
-        "visibleMemberDraws": {
-          "tunel": 1
-        },
-        "hits": [],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "late",
-        "mode": "high",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:46a3aa47fda0372026f33b3fdd30d25bb6e453666edb536b177893b069f0692b"
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4a8525ea1606e46d5c2a61ab6d2cebd7760da9d0190c027a9ebeb285805c5b37",
-      "camera": {
-        "name": "beyoglu-north-front",
-        "position": [
-          335,
-          63,
-          10
-        ],
-        "lookAt": [
-          304,
-          64,
-          -2
-        ],
-        "fov": 56,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 433137,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              312.48613326222767,
-              63.72625376573459,
-              1.2849548111849107
-            ]
-          },
-          {
-            "name": "worldgen_2",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.plaster_lime",
-            "point": [
-              312.46593835853605,
-              63.72690521424078,
-              1.277137429110733
-            ]
-          }
-        ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:0702bad4a46bd320b00313072690dd81696fc5ec0fdd7d7734ced39f6830f7fc"
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f83c861b71b3d5141f71d0009c6ea074f889f380b97a99e73f653bdf14e771f1",
-      "camera": {
-        "name": "beyoglu-north-front",
-        "position": [
-          335,
-          63,
-          10
-        ],
-        "lookAt": [
-          304,
-          64,
-          -2
-        ],
-        "fov": 56,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "silhouette": true
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 433137,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              312.48613326222767,
-              63.72625376573459,
-              1.2849548111849107
-            ]
-          },
-          {
-            "name": "worldgen_2",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.plaster_lime",
-            "point": [
-              312.46593835853605,
-              63.72690521424078,
-              1.277137429110733
-            ]
-          }
-        ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": true
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:0702bad4a46bd320b00313072690dd81696fc5ec0fdd7d7734ced39f6830f7fc"
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:5c4798d4c55a28608ccc2257623128da89bb5f31f9dd5df6a54df229121af5a6",
-      "camera": {
-        "name": "beyoglu-north-front",
-        "position": [
-          335,
-          63,
-          10
-        ],
-        "lookAt": [
-          304,
-          64,
-          -2
-        ],
-        "fov": 56,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 433137,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              312.48613326222767,
-              63.72625376573459,
-              1.2849548111849107
-            ]
-          },
-          {
-            "name": "worldgen_2",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.plaster_lime",
-            "point": [
-              312.46593835853605,
-              63.72690521424078,
-              1.277137429110733
-            ]
-          }
-        ],
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "economy",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:0702bad4a46bd320b00313072690dd81696fc5ec0fdd7d7734ced39f6830f7fc"
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4a8525ea1606e46d5c2a61ab6d2cebd7760da9d0190c027a9ebeb285805c5b37",
-      "camera": {
-        "name": "beyoglu-north-front",
-        "position": [
-          335,
-          63,
-          10
-        ],
-        "lookAt": [
-          304,
-          64,
-          -2
-        ],
-        "fov": 56,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 433137,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              312.48613326222767,
-              63.72625376573459,
-              1.2849548111849107
-            ]
-          },
-          {
-            "name": "worldgen_2",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.plaster_lime",
-            "point": [
-              312.46593835853605,
-              63.72690521424078,
-              1.277137429110733
-            ]
-          }
-        ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:0702bad4a46bd320b00313072690dd81696fc5ec0fdd7d7734ced39f6830f7fc"
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:760a9be16b17b54a002b045555fc5687feb9356216757b42f3f0c9aac219e72b",
-      "camera": {
-        "name": "beyoglu-north-front",
-        "position": [
-          335,
-          63,
-          10
-        ],
-        "lookAt": [
-          304,
-          64,
-          -2
-        ],
-        "fov": 56,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 433137,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              312.48613326222767,
-              63.72625376573459,
-              1.2849548111849107
-            ]
-          },
-          {
-            "name": "worldgen_2",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.plaster_lime",
-            "point": [
-              312.46593835853605,
-              63.72690521424078,
-              1.277137429110733
-            ]
-          }
-        ],
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "late",
-        "mode": "economy",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:0702bad4a46bd320b00313072690dd81696fc5ec0fdd7d7734ced39f6830f7fc"
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ffde1213cc0abd4e3a2474baecc6c350ecb2dd0f29cc9c02e38e3c475ee87cde",
-      "camera": {
-        "name": "beyoglu-north-front",
-        "position": [
-          335,
-          63,
-          10
-        ],
-        "lookAt": [
-          304,
-          64,
-          -2
-        ],
-        "fov": 56,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 433137,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              312.48613326222767,
-              63.72625376573459,
-              1.2849548111849107
-            ]
-          },
-          {
-            "name": "worldgen_2",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.plaster_lime",
-            "point": [
-              312.46593835853605,
-              63.72690521424078,
-              1.277137429110733
-            ]
-          }
-        ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "late",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:0702bad4a46bd320b00313072690dd81696fc5ec0fdd7d7734ced39f6830f7fc"
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:128f06eff41a5ab6930bd8dc2fd6a7fc7b31a0ece50c0f4a3efa3e062453ad1f",
-      "camera": {
-        "name": "karakoy-south-front",
-        "position": [
-          -331,
-          4,
-          -13
-        ],
-        "lookAt": [
-          -306,
-          5,
-          0
-        ],
-        "fov": 62,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 443711,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              -308.8611055137731,
-              4.885555779449074,
-              -1.4877748671620346
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -291.58079012669907,
-              5.576768394932039,
-              7.497989134116512
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -263.19265928017785,
-              6.712293628792885,
-              22.259817174307518
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -245.34475697416804,
-              7.426209721033281,
-              31.540726373432634
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -223.49360665648305,
-              8.300255733740677,
-              42.90332453862881
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -221.7461313100962,
-              8.370154747596153,
-              43.812011718750014
-            ]
-          }
-        ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "street",
-        "time": "noon",
-        "mode": "high",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:524054a5c7ac5266b1150dfd61893fde6106d6fd18edecdce040a32a5310c860"
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4dcbee00a1dd768a4cdf805481424f695e007a37a28e730df3d60a6b5ef2f2b6",
-      "camera": {
-        "name": "karakoy-south-front",
-        "position": [
-          -331,
-          4,
-          -13
-        ],
-        "lookAt": [
-          -306,
-          5,
-          0
-        ],
-        "fov": 62,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 458391,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              -308.8611034047193,
-              4.885555863811227,
-              -1.4877737704540301
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -291.58079012669907,
-              5.576768394932039,
-              7.497989134116512
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -263.19265928017785,
-              6.712293628792885,
-              22.259817174307518
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -245.34475697416804,
-              7.426209721033281,
-              31.540726373432634
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -223.49360665648305,
-              8.300255733740677,
-              42.90332453862881
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -221.7461313100962,
-              8.370154747596153,
-              43.812011718750014
-            ]
-          }
-        ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "closeup",
-        "time": "noon",
-        "mode": "high",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.tunel",
-        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:6f3faa418222ce644c47fdb594f87e9f0b5557ec1dce034759c102b653d1ebfe"
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c1d64440992a69e29a140c4c8bb04a537ae307fe353df50f580ba13b5d6e9309",
-      "camera": {
-        "name": "karakoy-south-front",
-        "position": [
-          -331,
-          4,
-          -13
-        ],
-        "lookAt": [
-          -306,
-          5,
-          0
-        ],
-        "fov": 62,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 458391,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              -308.8611034047193,
-              4.885555863811227,
-              -1.4877737704540301
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -291.58079012669907,
-              5.576768394932039,
-              7.497989134116512
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -263.19265928017785,
-              6.712293628792885,
-              22.259817174307518
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -245.34475697416804,
-              7.426209721033281,
-              31.540726373432634
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -223.49360665648305,
-              8.300255733740677,
-              42.90332453862881
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -221.7461313100962,
-              8.370154747596153,
-              43.812011718750014
-            ]
-          }
-        ],
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
+      "hash": "sha256:7f9412ec07efc28c59c23c03e7e0ee470c029b467a9e1f429b0f0d1748fbd8be",
       "state": {
-        "level": "closeup",
-        "time": "noon",
-        "mode": "economy",
-        "distance": "street",
         "assetId": "molen.worldgen.structure.tunel",
         "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:6f3faa418222ce644c47fdb594f87e9f0b5557ec1dce034759c102b653d1ebfe"
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 166728,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          68.8851,
+          72.06649999999999,
+          115.79889999999999
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4dcbee00a1dd768a4cdf805481424f695e007a37a28e730df3d60a6b5ef2f2b6",
-      "camera": {
-        "name": "karakoy-south-front",
-        "position": [
-          -331,
-          4,
-          -13
-        ],
-        "lookAt": [
-          -306,
-          5,
-          0
-        ],
-        "fov": 62,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 458391,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              -308.8611034047193,
-              4.885555863811227,
-              -1.4877737704540301
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -291.58079012669907,
-              5.576768394932039,
-              7.497989134116512
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -263.19265928017785,
-              6.712293628792885,
-              22.259817174307518
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -245.34475697416804,
-              7.426209721033281,
-              31.540726373432634
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -223.49360665648305,
-              8.300255733740677,
-              42.90332453862881
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -221.7461313100962,
-              8.370154747596153,
-              43.812011718750014
-            ]
-          }
-        ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
+      "hash": "sha256:26531450cf851b31b00d56dfba05de2df95fad634407cfb2c3029efdadae0755",
       "state": {
-        "level": "closeup",
-        "time": "noon",
-        "mode": "high",
-        "distance": "street",
         "assetId": "molen.worldgen.structure.tunel",
         "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:6f3faa418222ce644c47fdb594f87e9f0b5557ec1dce034759c102b653d1ebfe"
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 166728,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          68.8851,
+          72.06649999999999,
+          115.79889999999999
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1fcbc5973b2ec1a95d97788e8f6e701243d27a393551730a1460757c8f491578",
-      "camera": {
-        "name": "karakoy-south-front",
-        "position": [
-          -331,
-          4,
-          -13
-        ],
-        "lookAt": [
-          -306,
-          5,
-          0
-        ],
-        "fov": 62,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 458391,
-        "visibleMemberDraws": {
-          "tunel": 7
-        },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              -308.8611034047193,
-              4.885555863811227,
-              -1.4877737704540301
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -291.58079012669907,
-              5.576768394932039,
-              7.497989134116512
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -263.19265928017785,
-              6.712293628792885,
-              22.259817174307518
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -245.34475697416804,
-              7.426209721033281,
-              31.540726373432634
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -223.49360665648305,
-              8.300255733740677,
-              42.90332453862881
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -221.7461313100962,
-              8.370154747596153,
-              43.812011718750014
-            ]
-          }
-        ],
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
+      "hash": "sha256:af82f645c26fdc5db9e72d379bc0c834fdf69b517648910a7827120e3ea9ed04",
       "state": {
-        "level": "closeup",
-        "time": "late",
-        "mode": "economy",
-        "distance": "street",
         "assetId": "molen.worldgen.structure.tunel",
         "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:6f3faa418222ce644c47fdb594f87e9f0b5557ec1dce034759c102b653d1ebfe"
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 166728,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          68.8851,
+          72.06649999999999,
+          115.79889999999999
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:49c04257cd9e2e4fd3488c13bd09e4edd7c1ac7d892ba84995d5ab48c4ad2595",
-      "camera": {
-        "name": "karakoy-south-front",
+      "hash": "sha256:c57129065f213a6f6cd14ee4ffee0dce57b4f1b03d8b14ca8bf26e2697919fd7",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 166728,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
         "position": [
-          -331,
-          4,
-          -13
+          68.8851,
+          72.06649999999999,
+          115.79889999999999
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:1c2f508e4fb42414b83909064d31b1f2b7df482be5ebd0f1373b0d2b05f9ca74",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:77e939ee200d48c55a3ee618e984e2e431632a3fbab7695410070f80dec5504e",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 139844,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:e92358206301f3c1c8e81b5d2905bb97f877161b69bc3617d0c2a0224d8f8aef",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:77e939ee200d48c55a3ee618e984e2e431632a3fbab7695410070f80dec5504e",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 139844,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:3392f6140f574c7c4212b47dbe258dd666edce500fc5aaf9c43f56b0ee27512a",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:77e939ee200d48c55a3ee618e984e2e431632a3fbab7695410070f80dec5504e",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 139844,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:b115f28720b0f96b22fd13e493c85036c1f37a1e4b69d1f131c2e4d6e1fec188",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:77e939ee200d48c55a3ee618e984e2e431632a3fbab7695410070f80dec5504e",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 139844,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:3759989a4b0fe9b0bd4db77c364fafb74ab75543ae9eff7f7a0bf3862dc1288b",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 137337,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          273.28509999999994,
+          175.66649999999998,
+          469.9989
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:c5300ee22f2dac6a6aa5dd1d68b21b0ee678c1f1f8751a693591e0bf72bf03c8",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 137337,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          273.28509999999994,
+          175.66649999999998,
+          469.9989
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:d4de27fc17b708b77d3e4f297664526c72f202297740a7c6c25e4821a71ad84c",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 137337,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          273.28509999999994,
+          175.66649999999998,
+          469.9989
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:5eef02961d138ac7b37c5428a708ba599c2963d1c8f2bee70000067da9cef9b7",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 137337,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          273.28509999999994,
+          175.66649999999998,
+          469.9989
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:4cc747716ee2b55c08fa7e0dc1ded8e0711df8755e593ab7183788aa48115e46",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 131641,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          273.28509999999994,
+          175.66649999999998,
+          469.9989
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/beyoglu-metrohan-north-east-corner.png",
+      "hash": "sha256:3047c6edd05f6745036083064bc1c789fe0010f7c68e7d3eabb5e32f07ee5612",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 167824,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          360,
+          95,
+          65
+        ],
+        "lookAt": [
+          295,
+          65,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/beyoglu-open-entry-and-canopy.png",
+      "hash": "sha256:1e72a71ea6ef919c0b6502e0fbf6d70f10b3e71bb2e9552ac41754e5ef6cb43c",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 167824,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          334,
+          58,
+          25
+        ],
+        "lookAt": [
+          310,
+          57,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/karakoy-south-west-entrance.png",
+      "hash": "sha256:d1da16203291e6162b9d0044808950e317ff30e18aecba9d877b4270ad66a0f3",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 166728,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          -346,
+          12,
+          -38
         ],
         "lookAt": [
           -306,
-          5,
-          0
+          4,
+          -5
         ],
-        "fov": 62,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 458391,
-        "visibleMemberDraws": {
-          "tunel": 7
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "hits": [
-          {
-            "name": "worldgen_6",
-            "parent": "worldgen",
-            "material": "worldgen:matgraph:molen.worldgen.material.window_grid:glass",
-            "point": [
-              -308.8611034047193,
-              4.885555863811227,
-              -1.4877737704540301
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -291.58079012669907,
-              5.576768394932039,
-              7.497989134116512
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -263.19265928017785,
-              6.712293628792885,
-              22.259817174307518
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -245.34475697416804,
-              7.426209721033281,
-              31.540726373432634
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -223.49360665648305,
-              8.300255733740677,
-              42.90332453862881
-            ]
-          },
-          {
-            "name": "worldgen:16/0/0:buildings",
-            "parent": "worldgen:16/0/0:architecture",
-            "point": [
-              -221.7461313100962,
-              8.370154747596153,
-              43.812011718750014
-            ]
-          }
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
         ],
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/approximate-buried-route-profile.png",
+      "hash": "sha256:1ef8cdc69089d1b6caf7bdab79f02c375f150b55ed234a207ffddde5ea0c3880",
       "state": {
-        "level": "closeup",
-        "time": "late",
-        "mode": "high",
-        "distance": "street",
         "assetId": "molen.worldgen.structure.tunel",
         "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
-        "lodHash": "sha256:6f3faa418222ce644c47fdb594f87e9f0b5557ec1dce034759c102b653d1ebfe"
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 166728,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          -40,
+          2,
+          95
+        ],
+        "lookAt": [
+          -5,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/both-tunel-terminals-skyline.png",
+      "hash": "sha256:c7956698ffaffb5908334159dbcf402777ddd16ff92dd7f1408abdba30f647f1",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 137337,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          550,
+          360,
+          490
+        ],
+        "lookAt": [
+          0,
+          29,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/both-tunel-terminals-district.png",
+      "hash": "sha256:b3e229688e98ca06da1da339b1177a32dc7289530b668116251a5c8267d16fb3",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:77e939ee200d48c55a3ee618e984e2e431632a3fbab7695410070f80dec5504e",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 139854,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          550,
+          360,
+          490
+        ],
+        "lookAt": [
+          0,
+          29,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/both-tunel-terminals-street.png",
+      "hash": "sha256:21db76c3b065b2bc02f16f00e93564e15897a375d99820cf213d8ed7ae0f4652",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:dafef6bb7fbcbba8b236eb4ecf556d056e640de35304d6962eba04cb5a63c3ad",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 152778,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          550,
+          360,
+          490
+        ],
+        "lookAt": [
+          0,
+          29,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/both-tunel-terminals-closeup.png",
+      "hash": "sha256:4c3629a8aa11c4f5e603e6b52e1907e037dd149785f04faaf203ac9732a6d41e",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 167824,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          550,
+          360,
+          490
+        ],
+        "lookAt": [
+          0,
+          29,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:8f14c2e538d24326ea4ceadee242f013f873587d289423d6b3faf7cf1da95193",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:7ff1564e5426a957211069e64c08bf6b027e1c558c6e3adf78bc6c955886fc62",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 137337,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:e92358206301f3c1c8e81b5d2905bb97f877161b69bc3617d0c2a0224d8f8aef",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:77e939ee200d48c55a3ee618e984e2e431632a3fbab7695410070f80dec5504e",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 139844,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:44c154c4cecf899879e50dddcd56f32f0bd048a7ed3c2e3cbc66a65392172e77",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:dafef6bb7fbcbba8b236eb4ecf556d056e640de35304d6962eba04cb5a63c3ad",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 151850,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:2677ef4c4a81b70c49dd665bd4f9ce52f6e2040b0e86ecfed177ccdebccf19ab",
+      "state": {
+        "assetId": "molen.worldgen.structure.tunel",
+        "runtimeHash": "sha256:cb45f39b56634e6dde42b6bcbfdaa09b819d460238655af66cb631a547637f91",
+        "lodHash": "sha256:84cc75f45241a67db3c99c8c272de683a21e0b318eb36cbeac00dc72c6bbb704",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 166728,
+        "groundY": -17.8102388,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sx/sxk/tunel/terrain-review.height.png"
+        },
+        "position": [
+          137.4851,
+          122.4665,
+          234.79889999999997
+        ],
+        "lookAt": [
+          1.6851,
+          51.0665,
+          -0.4011
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 1.4,
+        "reviewCenter": [
+          1.6851,
+          35.6665,
+          -0.4011
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 11,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],
-  "errors": [],
-  "context": "The native PMTiles fixture shows the two terminal blocks at their mapped locations on the signed hillside axis."
+  "errors": []
 }

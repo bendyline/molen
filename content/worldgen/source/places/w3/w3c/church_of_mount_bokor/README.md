@@ -14,4 +14,4 @@ The weathered stone and orange moss are represented procedurally. Interior furni
 
 The hill grade comes from the original regional open elevation source. Individual rocks and adjacent landscaping are simplified.
 
-Build: `node content/worldgen/source/places/w3/w3c/church_of_mount_bokor/models/generate-church-of-mount-bokor.mjs`. Add `--check` to verify exact regeneration. 3580 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w3/w3c/church_of_mount_bokor/models/generate-church-of-mount-bokor.mjs`. Add `--check` to verify exact regeneration. 3590 triangles; 6 materials; no embedded photographs.

@@ -114,6 +114,8 @@ function frameLight(out, F, u, y, w, h, level, door = false) {
   }
 }
 
+/** The log walls end under the roof, which comes down lower over the two corners of the chancel's end. */
+const wallTop = ([u]) => (u > 7.2 ? 2.7 : u > 6.9 ? 2.97 : 3.06);
 function churchWalls(out, level) {
   const walls = outwardRing([[porchPlane, f[0][1]], [porchPlane, f[1][1]], ...f.slice(2)]);
   for (const [i, a] of walls.entries()) {
@@ -135,8 +137,8 @@ function churchWalls(out, level) {
       'log',
       at(a, g0 + 0.19),
       at(b, g1 + 0.19),
-      at(b, 3.06),
-      at(a, 3.06),
+      at(b, wallTop(b)),
+      at(a, wallTop(a)),
       tint(log, 1 - 0.044 * (i % 3)),
     );
     if (a[0] === porchPlane && b[0] === porchPlane) {

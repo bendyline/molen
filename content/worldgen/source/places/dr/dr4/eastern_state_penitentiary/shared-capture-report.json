@@ -1,15 +1,17 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.eastern_state_penitentiary",
-  "inputHash": "sha256:77b779056961e7717471ca1d8de1f464403a014db07d6321b913bad7131710b3",
-  "sourceHash": "sha256:18cb0e4ebdb452bee828cf722f76176ccd0b98494c95189c9f459b80d5443424",
-  "runtimeHash": "sha256:e1f6a4373b9c39e40eb6d9c4fe28e4496268aee9072821b8b43c51f6e55d2b4b",
+  "inputHash": "sha256:1a1e6c0ed95b5f90ebf8e9e92991aa2f2002bb76af85a755e48c26f0f1687272",
+  "sourceHash": "sha256:1c1c3b88f3a324bef99dc82181c032bc85ab7dab748de7f6f72c7a1b125055a4",
+  "runtimeHash": "sha256:7de2ff5d84180a1d63786db77820d7b6d5bd1ade6313d0dbb5a22b252f96deb4",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:3d4e062a0d69434f9993eeb088d730adfac8f59898924a503c68798bd8cf5ea1",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:7e6739f3e7aeabc0726b40753ec5430b0514bcb44d660eb020b4a815bfaf6efe",
   "footprintLabel": "Reviewed prison outline; generalized, not surveyed",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:101e625218e4a5ac59c20d436b4c1976a514b15d5a8a57460d4be56f953fdd3e",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
@@ -36,7 +38,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:e05c7dc8365b523dc2121839525b9bcbfba9a25b978f3d41909522afdd608312",
+      "hash": "sha256:99c3506c60bce1fe9437a985299c31904ef8b07905a5e8d2c53c62c53e2bba7a",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -52,11 +54,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -67,11 +69,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -99,19 +101,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:3d08016773874aced194f63325d37d7b2e1151866bcb0b013fe832f761f19d01",
+      "hash": "sha256:05e566a8a1340c7fbdf1a11f15f531a4096a8e069d2a84cfe46c7b1dce8a4e9e",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -127,11 +135,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -142,11 +150,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -174,19 +182,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:fdc1956b700b813e5f9cb614a1b18fecd76d33da76c9c70b5a2ddc1b4d813016",
+      "hash": "sha256:0a29b1b3ad22db17f0f6bf3659718f9ce8a5f57c691ee81b0e5af82bdf7dd057",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -202,11 +216,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -217,11 +231,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -249,19 +263,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:12617074a50e3f03bae27a2795029f603e40e64616fa5eb4e2c1e79ced35a694",
+      "hash": "sha256:541a2d01f9e978493c53440863f532b79136601cad0252ed5d84e4c1cb89ceac",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -277,11 +297,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -292,11 +312,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -324,19 +344,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/front.png",
-      "hash": "sha256:1b3cbd1f676ac21288629e2a2eef381a80f7625722eb6e827a177c11c2280658",
+      "hash": "sha256:27539e08051672716f59edf90ed74b4ab3853f698c5e07ec99be2269a9716194",
       "camera": {
         "name": "front",
         "position": [
@@ -361,11 +387,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -376,11 +402,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -408,19 +434,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/back.png",
-      "hash": "sha256:d11ceea2477c402d897a7708cd25fe24d6a36918539bd31e91cf49b94d8954d3",
+      "hash": "sha256:81c1dcb01958b6c626960bc930d5f3ea71c4c05309a0cf854d1a79fb44af3ae7",
       "camera": {
         "name": "back",
         "position": [
@@ -445,11 +477,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -460,11 +492,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -492,19 +524,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/barbican-entry.png",
-      "hash": "sha256:d24a93e6a29fad5542d3c61339ba0051c902291547587cbe0c0a82622a856abb",
+      "hash": "sha256:a7a8d784a845a13e8a2c74830f78695cffd52b45a33febeb85d9343c7a2a3221",
       "camera": {
         "name": "barbican-entry",
         "position": [
@@ -529,11 +567,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -544,11 +582,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -576,19 +614,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/entrance-depth.png",
-      "hash": "sha256:c68aef865b165d6570d4e8f65e2a600a482a25250f96fff213a9bd1c7dcbee83",
+      "hash": "sha256:e52e2e43b09e1fe5771ac8efcc3938236dd2902889782c74ff25905911a1b421",
       "camera": {
         "name": "entrance-depth",
         "position": [
@@ -613,11 +657,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -628,11 +672,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -660,19 +704,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/portcullis-surround.png",
-      "hash": "sha256:8fa9a81115136fc34f2074a578003d0c895cb6ecef18bf2e12d406b4b6c187cc",
+      "hash": "sha256:43d962f0e54f7282cc5a302ce92eaa2eafbd84ca27f9bfa4746c8e1ed365fabb",
       "camera": {
         "name": "portcullis-surround",
         "position": [
@@ -697,11 +747,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -712,11 +762,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -744,19 +794,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 7,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:451d116903974a40836e2f9a0432532440d389ad1ac6e35063ecf83d39c4b610",
+      "hash": "sha256:370751a7d939f6ac49853596e73f2625d826405acbd488af8a37268117810148",
       "camera": {
         "name": "placement",
         "placement": true
@@ -772,11 +828,11 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 25395,
+        "triangles": 25434,
         "bounds": {
           "min": [
             -101.19999694824219,
-            -3,
+            -3.0299999713897705,
             -108.5
           ],
           "max": [
@@ -787,11 +843,11 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f173a865-87e2-425a-9b44-0c10d3341572",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2c4bba0a-871f-45e6-92fd-db3035e8c406",
-          "worldgen:matgraph:molen.worldgen.material.slate": "0138284c-762f-4348-bd52-effac6b75de6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ab82cee-dde3-425d-9845-9ca87181c93b",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "26a12588-3620-45d0-9d46-cef6b8bd8a00"
+          "worldgen:matgraph:molen.worldgen.material.brick": "3db9313c-947b-4c47-b97d-335ca751f94e",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "020c2eac-85d6-4cdd-84a6-3131207c5695",
+          "worldgen:matgraph:molen.worldgen.material.slate": "0f4653b6-cb46-4aae-92a7-75507704db17",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d90efe33-93bf-49b6-85d2-7c0961b3cc98",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "c94dd673-568d-4c66-8104-e219999e2438"
         },
         "loads": [
           "molen.worldgen.structure.eastern_state_penitentiary"
@@ -819,14 +875,20 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 8,
-        "renderedTriangles": 25397
+        "renderedTriangles": 25436
       }
     }
   ],

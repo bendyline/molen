@@ -9,7 +9,11 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const openingShape = (h, d) =>
   h.shape === 'round' && d === -1
@@ -1160,10 +1164,22 @@ function build(target, d = 4) {
     }
   }
 }
-export const buildStPierreSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
-  buildStPierreDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
-  buildStPierreStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
-  buildStPierreCloseup = outward((o) => build(o, 3), { grade: -3 });
+export const buildStPierreSkyline = layered(
+    outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+    { over: LAYERS },
+  ),
+  buildStPierreDistrict = layered(
+    outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
+    { over: LAYERS },
+  ),
+  buildStPierreStreet = layered(
+    outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
+    { over: LAYERS },
+  ),
+  buildStPierreCloseup = layered(
+    outward((o) => build(o, 3), { grade: -3 }),
+    { over: LAYERS },
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const stPierreStudy = {
   id: 'st_pierre_cathedral',
@@ -1174,7 +1190,10 @@ export const stPierreStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: outward((o) => build(o, 4), { grade: -3 }),
+  build: layered(
+    outward((o) => build(o, 4), { grade: -3 }),
+    { over: LAYERS },
+  ),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

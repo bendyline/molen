@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:a869056561fa21460e3798ead5b534b3320155e3f322a75b4e81cc2a89221f5d",
   "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,65 +18,72 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
   },
-  "neighborTriangles": 2720,
+  "neighborTriangles": 2460,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
-      "bytes": 60180,
-      "gzipBytes": 10991,
-      "triangles": 724,
-      "cpuBytes": 55140,
-      "gpuBytes": 55140,
+      "hash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
+      "bytes": 63972,
+      "gzipBytes": 11827,
+      "triangles": 780,
+      "cpuBytes": 58932,
+      "gpuBytes": 58932,
       "errorMeters": 0.9,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:09fdd3e28b5f55bde32cd6db14da978df892b81184e223bb5e6d549ca8cbaad2",
-      "bytes": 240776,
-      "gzipBytes": 44603,
-      "triangles": 3084,
-      "cpuBytes": 235692,
-      "gpuBytes": 235692,
+      "hash": "sha256:bcca17fcd0e17bf8f24e43c1afc1cd0ac1a988e7b27aea6f5499bd5f5e0da906",
+      "bytes": 250640,
+      "gzipBytes": 46614,
+      "triangles": 3234,
+      "cpuBytes": 245556,
+      "gpuBytes": 245556,
       "errorMeters": 0.35,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ce1bbd5d9512f4249dc178741e65c3ba197625b4384ca0a4600fb84f8c50d982",
-      "bytes": 837072,
-      "gzipBytes": 142485,
-      "triangles": 10800,
-      "cpuBytes": 831996,
-      "gpuBytes": 831996,
+      "hash": "sha256:b5964599b78d785178726f34beb1d4923efbcbdced901ff5c50dc691db6fa81c",
+      "bytes": 855624,
+      "gzipBytes": 147167,
+      "triangles": 11096,
+      "cpuBytes": 850548,
+      "gpuBytes": 850548,
       "errorMeters": 0.12,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
-      "bytes": 1087784,
-      "gzipBytes": 198568,
-      "triangles": 14160,
-      "cpuBytes": 1082700,
-      "gpuBytes": 1082700,
+      "hash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
+      "bytes": 1113536,
+      "gzipBytes": 205360,
+      "triangles": 14570,
+      "cpuBytes": 1108452,
+      "gpuBytes": 1108452,
       "errorMeters": 0.04,
       "drawCalls": 4
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a650ff458bcbd4423759a0f416b167dd4e81a8486b90484efcee8420decc869f",
+      "hash": "sha256:e525288f6657a9a04df81ba1fbe3878d294846778c72d3e64d23aabf6c1257de",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -161,10 +168,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -180,17 +187,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:881e3f20030b295a96e913ded1600402f26c9c89f9c7690d6c2a84ab8b25f46f",
+      "hash": "sha256:eb0e3c885c84ce27516b664a6835dc1c7ace359f098484a588601ee42d716f7d",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -233,10 +240,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -252,17 +259,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1b5605d98921db2aba84d2bcc19835a322db6be5b29812d6761ca8e50df58cb7",
+      "hash": "sha256:7af788e423561e043c18940ecb5e031369463952e923714d60a6d924e601025e",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -305,10 +312,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -324,17 +331,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a93a703dbd018a0bc6d420f269d198a85818c8e9dffdaf1962a597bb1254678b",
+      "hash": "sha256:19509257a58559a3753dab2beb14f3cd8b7d2924f8ad5168c48a8d0407571106",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -377,10 +384,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -396,17 +403,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:309e297ad2cf5f1eb29baf3d34b284b93e71e7c01917d0d9f6864e08668f4e93",
+      "hash": "sha256:0635002ab83530b0950af882610726567d0e4e7326835c4909700b990bd573d1",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:09fdd3e28b5f55bde32cd6db14da978df892b81184e223bb5e6d549ca8cbaad2",
+        "lodHash": "sha256:bcca17fcd0e17bf8f24e43c1afc1cd0ac1a988e7b27aea6f5499bd5f5e0da906",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37560,
+        "triangles": 38412,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -449,10 +456,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -468,17 +475,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1d675bb668e03e6f9a54a04dd4a377ca98b5997344398710aafb70834863ba29",
+      "hash": "sha256:8695494e4d7164b5161efd8d7a4ce65ce0931834ddd17b40320a7443e76b5303",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:09fdd3e28b5f55bde32cd6db14da978df892b81184e223bb5e6d549ca8cbaad2",
+        "lodHash": "sha256:bcca17fcd0e17bf8f24e43c1afc1cd0ac1a988e7b27aea6f5499bd5f5e0da906",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37560,
+        "triangles": 38412,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -521,10 +528,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -540,17 +547,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8a457b63c44300c0708b140d0bc5b07ac10393f0e502d48211e5bc648942df5f",
+      "hash": "sha256:8af8c5664d451b1f7c271d1b8c2d50c46c5705ce177982982a31183898328b0b",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:09fdd3e28b5f55bde32cd6db14da978df892b81184e223bb5e6d549ca8cbaad2",
+        "lodHash": "sha256:bcca17fcd0e17bf8f24e43c1afc1cd0ac1a988e7b27aea6f5499bd5f5e0da906",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37560,
+        "triangles": 38412,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -593,10 +600,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -612,17 +619,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2cf2544b0baa9a34d8665b8b3b5fb7d9cba7fc71a78deedf95c57b5b6181c52c",
+      "hash": "sha256:c47c33fee6708b9d5ed1e8b1bf221c99e853e27daf3d1c220ac3401054675a23",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:09fdd3e28b5f55bde32cd6db14da978df892b81184e223bb5e6d549ca8cbaad2",
+        "lodHash": "sha256:bcca17fcd0e17bf8f24e43c1afc1cd0ac1a988e7b27aea6f5499bd5f5e0da906",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37560,
+        "triangles": 38412,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -665,10 +672,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -684,17 +691,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1c72694e9a72caa1b11a35e70519d1d6424262a8fecabee2ace425bb9d4d815d",
+      "hash": "sha256:7e00699904b43af4373bd03b9c05b1a304cedebc52920fa5a58ed11d503060a5",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
+        "lodHash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35200,
+        "triangles": 35958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -737,10 +744,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -756,17 +763,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f123fefd37d7bd78e4fa656f3bffa4ee70f7dbd7c6f10c5121732c7a562266e0",
+      "hash": "sha256:b684bc41a1728b11788e7deb9dddc3cab1d0c3664ab001aabeb5d7a6b853f4f4",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
+        "lodHash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35200,
+        "triangles": 35958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -809,10 +816,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -828,17 +835,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1bc0869f4d48ad0b4c98d8e695458b4925d4d79b1f392959cce29cf79e1b4bf0",
+      "hash": "sha256:31c89dd9068a2453bd856a9c5b5fca7df65dee58fadb48dc37316054f4dab308",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
+        "lodHash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35200,
+        "triangles": 35958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -881,10 +888,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -900,17 +907,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a3bdff546832cd11a73557706cc34fb98d9b4bf7f6e22c0ca27a1e335267bd9d",
+      "hash": "sha256:7a386830dfd77e4cd34da5f78db8cc47d20c3f3578d1dec4577ef476d7613d30",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
+        "lodHash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35200,
+        "triangles": 35958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -953,10 +960,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -972,17 +979,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:17a8c42a1b44dcf238a02442f8ecd154908b68e790626f7e94baf9a9c64bc185",
+      "hash": "sha256:cfe90f56fbe1b1be0b21807a40a09101e339e17d2879fac99f9b6bb58018d74f",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
+        "lodHash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 32480,
+        "triangles": 33498,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1025,10 +1032,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1044,17 +1051,17 @@
     },
     {
       "path": "medium-fi/northwest-road.png",
-      "hash": "sha256:e1085d4790ad233445fc1063774d7d89490cfe160b7901bfdd7745be1ecf26da",
+      "hash": "sha256:27e756fe34c4948c7ac9a35323fac088ce7ec39f9e704c6e85e81734dc16d339",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1097,10 +1104,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1116,17 +1123,17 @@
     },
     {
       "path": "medium-fi/open-vault.png",
-      "hash": "sha256:7b0d679e8d7d146c07848fd45ce75c90e5658dd7ca0c69bb71e73a8bb21c9c9d",
+      "hash": "sha256:fb513e7e659335b22c459235d665994dcfb1c0ac87324ed981a5f3368d943e1d",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1169,10 +1176,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1188,17 +1195,17 @@
     },
     {
       "path": "medium-fi/parapet-detail.png",
-      "hash": "sha256:5bbfe0163914ab5c881752d66bc49b4d656b345df0eabac858db689f9386d492",
+      "hash": "sha256:3bf20631ac74646f9daaf1b7303f9c42c44362448b8797355881652c43dc1b5c",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1241,10 +1248,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1260,17 +1267,17 @@
     },
     {
       "path": "medium-fi/cambered-deck.png",
-      "hash": "sha256:494bc5399a387f39da8d5f2ee23d0e45b3cbe7b11c93ca07d3a6c8908a890981",
+      "hash": "sha256:b574c3709a67d5e4eaa3c296e9411faa3e486579dd2ae68aae5c678cc69da728",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1313,10 +1320,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1332,17 +1339,17 @@
     },
     {
       "path": "medium-fi/opposite-canal.png",
-      "hash": "sha256:453528d4a00918e98da5503bc6317ececfaabac7851140193e53273a90fd595c",
+      "hash": "sha256:68967ff42a3c6caf5bf6b9a7e058710becf6d1f42aafdda4ab7dbeb55ad75da1",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1385,10 +1392,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1404,17 +1411,17 @@
     },
     {
       "path": "medium-fi/stone-bridge-skyline.png",
-      "hash": "sha256:850e88800b785ff3f07e4f332ca7a14405d423440ebb0f75bce0359df0129bfd",
+      "hash": "sha256:94b7c57d33040b228f45afb6e699ce7a138b304c0ef184a2452d530b6be8cf2a",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
+        "lodHash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35200,
+        "triangles": 35958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1457,10 +1464,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1476,17 +1483,17 @@
     },
     {
       "path": "medium-fi/stone-bridge-district.png",
-      "hash": "sha256:cf6ed6a3d96b6b04413b1d824f003db1b1f3087c217e851ed8c7ccbec2712477",
+      "hash": "sha256:153914eea3d92a817a50007a3154fb6e11ded4e68e8d3a930c552c93ed603f85",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:09fdd3e28b5f55bde32cd6db14da978df892b81184e223bb5e6d549ca8cbaad2",
+        "lodHash": "sha256:bcca17fcd0e17bf8f24e43c1afc1cd0ac1a988e7b27aea6f5499bd5f5e0da906",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37560,
+        "triangles": 38412,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1529,10 +1536,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1548,17 +1555,17 @@
     },
     {
       "path": "medium-fi/stone-bridge-street.png",
-      "hash": "sha256:bb42860c3ea15d12d9b80630ba3f005b2401351b05b5abdf67fd41837d61f36a",
+      "hash": "sha256:770860f333b83ce6db621975dbf2f49ff924df9d3dc87dd3a40f8aeddea4a6fa",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:ce1bbd5d9512f4249dc178741e65c3ba197625b4384ca0a4600fb84f8c50d982",
+        "lodHash": "sha256:b5964599b78d785178726f34beb1d4923efbcbdced901ff5c50dc691db6fa81c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45276,
+        "triangles": 46274,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1601,10 +1608,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1620,17 +1627,17 @@
     },
     {
       "path": "medium-fi/stone-bridge-closeup.png",
-      "hash": "sha256:2af90b1c746cb35f54b3b08ce4b19cdad1e8873fa9f098e92f02f1072881f5b9",
+      "hash": "sha256:a5f8b3d4f0e40d8e86481902f1778220bba6843a4477a202a633f40101f12e87",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1673,10 +1680,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1692,17 +1699,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:14f5688a42cfb5a19bef31ba5448c05a36cf79c810973b8dd78d6ed474ebcae6",
+      "hash": "sha256:8d64465e56da9d76760ac068a6cf3914a0dda8a541b76d6ce7f5af6c455df5cd",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:2d9a51040e1ad509da72451ba24fc20e6647dd5bbc49e7b707c2b147fdf0b781",
+        "lodHash": "sha256:89e32b522a65a5393ee2ac15b0404b54b86a0328c1f5290da44f89561df2c865",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35200,
+        "triangles": 35958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1745,10 +1752,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1764,17 +1771,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1d675bb668e03e6f9a54a04dd4a377ca98b5997344398710aafb70834863ba29",
+      "hash": "sha256:8695494e4d7164b5161efd8d7a4ce65ce0931834ddd17b40320a7443e76b5303",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:09fdd3e28b5f55bde32cd6db14da978df892b81184e223bb5e6d549ca8cbaad2",
+        "lodHash": "sha256:bcca17fcd0e17bf8f24e43c1afc1cd0ac1a988e7b27aea6f5499bd5f5e0da906",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37560,
+        "triangles": 38412,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1817,10 +1824,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1836,17 +1843,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:cc7d20317719e118649996860f14c4b8a5a99d658dad8947c0b04f798a95830d",
+      "hash": "sha256:0a4f2e50b706e8bf40e73334c5d4deda36255fb1084933a2f4f47891b9e2e06d",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:ce1bbd5d9512f4249dc178741e65c3ba197625b4384ca0a4600fb84f8c50d982",
+        "lodHash": "sha256:b5964599b78d785178726f34beb1d4923efbcbdced901ff5c50dc691db6fa81c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45276,
+        "triangles": 46274,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1889,10 +1896,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,
@@ -1908,17 +1915,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8fbfd51cd332077b5b986887263491cc1454a413bcbdca015583b4bdaafe9272",
+      "hash": "sha256:6a3ccb5cf1f01e5e98d830f696b307ef682ad51b91b768556268c1562bc9bcbc",
       "state": {
         "assetId": "molen.worldgen.structure.stone_bridge",
         "runtimeHash": "sha256:91dcf54ffc41a1640ebd593de1407d0b72fd3f47a19e846d08fb39a50bbbbad7",
-        "lodHash": "sha256:8ac55f4d084a446bb55f52ce44a2e38ef76495f765c6f64d4312fd490b18d9fd",
+        "lodHash": "sha256:daad19a5ff92194324fe941888352ebe435deb62cfcef33386b210ce7e3b08ad",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48636,
+        "triangles": 49748,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/stone_bridge/terrain-review.terrain.json",
@@ -1961,10 +1968,10 @@
           "holes": 0,
           "triangles": 4,
           "shorelineCutouts": true,
-          "bankTriangles": 468
+          "bankTriangles": 1424
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 13,
           "outlines": 1,

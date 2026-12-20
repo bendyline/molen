@@ -17,7 +17,7 @@ Five existing cached256-square ashlar,marble,standing-seam metal,cast bronze and
 
 ## Model and axes
 
-38,142 triangles; 114,426 vertices; 7 material groups; 4,581,180 bytes. Native bounds: -19.985, -0.606, -13.280 to 15.320, 45.750, 11.743. Source hash: `sha256:18133f3d2fd2580443b4da2d2b7f4fc803ed8c398d061c13e1ccad5a044ce048`.
+38,341 triangles; 115,023 vertices; 7 material groups; 4,605,060 bytes. Native bounds: -19.985, -0.606, -13.280 to 15.320, 45.750, 11.743. Source hash: `sha256:4ae7a27067c8282864ac054a7f6166c7a0e7308d419101c726d1faca41740d9f`.
 
 {"x":"northeast toward ornate side rose/portal","y":"up","z":"southeast apse from northwest low entrance;tower at-X/-Z"}
 

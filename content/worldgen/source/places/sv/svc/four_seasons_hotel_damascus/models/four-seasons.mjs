@@ -1,4 +1,5 @@
 import { box, prism } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'stone_limestone', slot: 'wall', roughness: 0.84, metallic: 0 },
@@ -107,12 +108,12 @@ function hotel(out, level) {
       box(out, 'base', [x - 0.38, -2.2, 16.12], [x + 0.38, 5.2, 16.86], base);
   }
 }
-export function buildMaster(out) {
+export const buildMaster = layered(function buildMaster(out) {
   hotel(out, 2);
-}
-export function buildDistrict(out) {
+});
+export const buildDistrict = layered(function buildDistrict(out) {
   hotel(out, 1);
-}
-export function buildSkyline(out) {
+});
+export const buildSkyline = layered(function buildSkyline(out) {
   hotel(out, 0);
-}
+});

@@ -11,6 +11,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -446,10 +447,10 @@ function build(out, lod) {
   tower(out, lod);
 }
 
-export const museumSkyline = (out) => build(out, 0);
-export const museumDistrict = (out) => build(out, 1);
-export const museumStreet = (out) => build(out, 2);
-export const museumCloseup = (out) => build(out, 3);
+export const museumSkyline = layered((out) => build(out, 0));
+export const museumDistrict = layered((out) => build(out, 1));
+export const museumStreet = layered((out) => build(out, 2));
+export const museumCloseup = layered((out) => build(out, 3));
 
 const recipe = 'canadian-museum-for-human-rights-model.mjs';
 const camera = [128, 83, 173];

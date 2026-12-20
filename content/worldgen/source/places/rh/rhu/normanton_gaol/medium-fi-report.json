@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.normanton_gaol",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.normanton_gaol",
-    "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e"
+    "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6"
   },
-  "sourceHash": "sha256:2be08ed03b0d71dec156b92a4e0fa736c2525db4697e0c8912eabcfecdd38657",
-  "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:032445ac4fce9d224313ba342397f947d426890432916b4e6fa7db6f19b44a27",
+  "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
-      "bytes": 78152,
-      "gzipBytes": 20923,
-      "triangles": 892,
-      "cpuBytes": 68352,
-      "gpuBytes": 68352,
+      "hash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
+      "bytes": 86072,
+      "gzipBytes": 22468,
+      "triangles": 1000,
+      "cpuBytes": 76272,
+      "gpuBytes": 76272,
       "errorMeters": 2.2,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3c18e16f321ecdc59c2b799d9a54546e90aa2cf7b4c101af5f753957c55e3643",
-      "bytes": 101712,
-      "gzipBytes": 27860,
-      "triangles": 1194,
-      "cpuBytes": 91908,
-      "gpuBytes": 91908,
+      "hash": "sha256:dc14c7f3482dcb9bb8dfa64a9e2caccf383e28ea8b0aa4cba5aa18a4010c8549",
+      "bytes": 127792,
+      "gzipBytes": 33267,
+      "triangles": 1564,
+      "cpuBytes": 117960,
+      "gpuBytes": 117960,
       "errorMeters": 0.9,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e89f377e7922a8a783082bc852d7e60cd9c65071d1057ecaece2155fd8785586",
-      "bytes": 145572,
-      "gzipBytes": 39994,
-      "triangles": 1756,
-      "cpuBytes": 135744,
-      "gpuBytes": 135744,
+      "hash": "sha256:74da197aa14bed4b65fcb221597530fdd510f9c34c579ca534d5105240d71fba",
+      "bytes": 176948,
+      "gzipBytes": 46535,
+      "triangles": 2194,
+      "cpuBytes": 167100,
+      "gpuBytes": 167100,
       "errorMeters": 0.36,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
-      "bytes": 167412,
-      "gzipBytes": 45886,
-      "triangles": 2036,
-      "cpuBytes": 157584,
-      "gpuBytes": 157584,
+      "hash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
+      "bytes": 203000,
+      "gzipBytes": 53415,
+      "triangles": 2528,
+      "cpuBytes": 193152,
+      "gpuBytes": 193152,
       "errorMeters": 0.12,
       "drawCalls": 8
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2a7ebe364f36b7fe24838d9645f3a1f2efdc288ff84ef2cc55e9426686f691d4",
+      "hash": "sha256:5f06cbe540ca2326163a22e81263e09a9897e498b8c6c8c3e7c4259fb36a7174",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -153,22 +160,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e2f49b08d1131440e0683e75ec70e8e500cf41ec5bef10ab73b7107e344c430c",
+      "hash": "sha256:4f53a2a740616714160b9d30f887475e02078e706b2a3f070f12ebfe2879cb8e",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -207,22 +214,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e8822ac52f4bc2f4b94bc7807831afd3c0e33586e14eed28cd5dbd383e9ed866",
+      "hash": "sha256:c3b81b440b3ad178e3040874ffb8d9b964edca4c88e0f318f7b8f32372f16657",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -261,22 +268,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bf50a25b90a4f24bd700d43f83f1fdb83c09335beeb3b9b873a745086de4a780",
+      "hash": "sha256:dba24aed4fa8c5d46eb9cc20b9d7a4eb1139002b83490c8a7e065dc7cb0097af",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -315,22 +322,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3b46f5d062231833be887914cb762011d7875ee4c693df66c7ea914a408fa076",
+      "hash": "sha256:0303733e9ff1fa0a747b78d5a4c441b8963ac5c51bfdcd6b141a3b3c7c7c46d9",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:3c18e16f321ecdc59c2b799d9a54546e90aa2cf7b4c101af5f753957c55e3643",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:dc14c7f3482dcb9bb8dfa64a9e2caccf383e28ea8b0aa4cba5aa18a4010c8549",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 25868,
+        "triangles": 26238,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -369,22 +376,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:564bcced2ec1e23dc04e537fa571d09a7f62ad041381418e28a0e0b5b53de0da",
+      "hash": "sha256:b350b1159235b6bb32a154bead9b6daf56e10f11527d8a534f34da79696b3b2a",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:3c18e16f321ecdc59c2b799d9a54546e90aa2cf7b4c101af5f753957c55e3643",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:dc14c7f3482dcb9bb8dfa64a9e2caccf383e28ea8b0aa4cba5aa18a4010c8549",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25868,
+        "triangles": 26238,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -423,22 +430,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:74d371ba894af22a9c0cd7c3477db534a1ea369aee3c116aeee569793cf194dd",
+      "hash": "sha256:49d9f7ed3b4815ea269159c1fea68675b0692ece1acb3dcfa730ecf7e4fb7097",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:3c18e16f321ecdc59c2b799d9a54546e90aa2cf7b4c101af5f753957c55e3643",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:dc14c7f3482dcb9bb8dfa64a9e2caccf383e28ea8b0aa4cba5aa18a4010c8549",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 25868,
+        "triangles": 26238,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -477,22 +484,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9a716d80c14062077fed3c0b9c043e0b2f64cc7c00ac1951d85b30efe70f82a5",
+      "hash": "sha256:7ed94e96be0ca7ca76eff069c2d17aa91bffdbacd7682cd6b20e1c48fd0f4948",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:3c18e16f321ecdc59c2b799d9a54546e90aa2cf7b4c101af5f753957c55e3643",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:dc14c7f3482dcb9bb8dfa64a9e2caccf383e28ea8b0aa4cba5aa18a4010c8549",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25868,
+        "triangles": 26238,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1b3818aa8deb0b660430acaacdc74bea391c75c1aadd25dc8d921059d084a4fb",
+      "hash": "sha256:bfdbefffccb98d2a9a0f8479e882c64da4805ba2b9d48b164e065c43409ee058",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 25566,
+        "triangles": 25674,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -585,22 +592,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0bafa5b7093db31457ad2ce262665e8edfc267b33cb410f50228ffcfd6c2dbc1",
+      "hash": "sha256:4ffe7870536650edfa357e6d250d7ccecfe2c13d47b5522ebc19effc9c7cd3b5",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25566,
+        "triangles": 25674,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -639,22 +646,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:040fb077be889ca4978917c378d3293c1163969b498107b0d7ffa1f7f54eac7f",
+      "hash": "sha256:4876c36b22b859a8d8ae616e4f0fb5ca751a39dccee17069543face1104cefa6",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 25566,
+        "triangles": 25674,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -693,22 +700,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:85b7c9201f56aa36891f12a624460990fbefb306f737fd87d03017e419c0fb3c",
+      "hash": "sha256:3ac1e51e88b74d594778f919ac4e7989f80522437a8b8ac03050563f402bde7b",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25566,
+        "triangles": 25674,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -747,22 +754,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:aea7e8b86e76795a8a8c8f2bb44bfc3215055f9441ebafc28009e36dbab0575f",
+      "hash": "sha256:8f4065d7f39bb2b2a8eb635c894b1ddd0123c51a1cc295edf7f138b25e9f141a",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 19326,
+        "triangles": 19434,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -801,22 +808,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/compound-terrain-and-yard-walls.png",
-      "hash": "sha256:5322c136aa1829dbc2b38a8ff319a80c53a48debbd022dd1c80036fbd1af65c4",
+      "hash": "sha256:020305a4a90ef3b8b9efae8161a1543f6dc6d9adcb0921f8162008d179729059",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -855,22 +862,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/concrete-range-and-ridge-vents.png",
-      "hash": "sha256:9452bab23af86a5455a0138427dea164d24167c123c15ac4ec8fb12d9cf357dd",
+      "hash": "sha256:73aa0e6c0cf2c3ea8ed87bfc67001aa0e375eb105c4eed706f3b24a79e63324d",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -909,22 +916,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/exercise-yard-iron-doors.png",
-      "hash": "sha256:61d742660ca14db4cb6e9b8b9e488fa9ad4558e3bb835d7c7f37a3d239a62ca2",
+      "hash": "sha256:399d0bdd37d30f018950efdb6bfcaded93c482954bf2f4989cf709410566e09c",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -963,22 +970,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/trackers-quarters-and-porch.png",
-      "hash": "sha256:567094ea90bd2d90eb9f1c9002a17658ce4a7cdb2df5b04caa60bd16d3fa9035",
+      "hash": "sha256:ce999616e7b3fcc572900e70c77ab9ba00bbf973c3cabb1efb0cc32723f2a277",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/normanton-gaol-skyline.png",
-      "hash": "sha256:f471cb2cbc96ea145177e957772c60f121e72f2ffd6a0e2823cff51ca4df880e",
+      "hash": "sha256:b15cf0c39c9a31db23fd53fd757c88a0866e26c6dc6192b482e5d971efc0c22e",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25566,
+        "triangles": 25674,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1071,22 +1078,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/normanton-gaol-district.png",
-      "hash": "sha256:249e64f807b00c646b1c4d86268f3e2c0ba3ae9523f864e5c740e3f7a9c71cfb",
+      "hash": "sha256:87c769344df0e917b07dc1bde10140a5f79c9cbf2b87179a8f1196fff6677528",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:3c18e16f321ecdc59c2b799d9a54546e90aa2cf7b4c101af5f753957c55e3643",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:dc14c7f3482dcb9bb8dfa64a9e2caccf383e28ea8b0aa4cba5aa18a4010c8549",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25868,
+        "triangles": 26238,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1125,22 +1132,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/normanton-gaol-street.png",
-      "hash": "sha256:8927c9a543a7b19d6aed50f7f16d674066754891308bedc86ae499110a29513f",
+      "hash": "sha256:ee7c6e48506dea733be303719f63519b6033a189fc07b5b40470cafaa1002c42",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:e89f377e7922a8a783082bc852d7e60cd9c65071d1057ecaece2155fd8785586",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:74da197aa14bed4b65fcb221597530fdd510f9c34c579ca534d5105240d71fba",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26430,
+        "triangles": 26868,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1179,22 +1186,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/normanton-gaol-closeup.png",
-      "hash": "sha256:ea11401eaacc7835bb03fe6f8a994abe809ffdf2ae84fc1a436d668ef197433e",
+      "hash": "sha256:f79edf387dd058c4d4294b1f5ad5eac25ac46e487b4533064558b112b8a47b58",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1233,22 +1240,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:92ef7d6420bb4cebbfa954d0b6bb0642a8a07a3964f16d2ad7507fec952e0065",
+      "hash": "sha256:06f09f36a80116e34529eddf68bf42c547caf1acf70fdb987ddff3d74e409d1c",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:048e1695298182d243ddc5d35b4bf99e5de687bdd595f56e101f133814d13cbf",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:f12ecb9acd87680fb49a6e8fee2f5f89ef7e1c03f0612b18724b7a0879c26c31",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25566,
+        "triangles": 25674,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1287,22 +1294,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:564bcced2ec1e23dc04e537fa571d09a7f62ad041381418e28a0e0b5b53de0da",
+      "hash": "sha256:b350b1159235b6bb32a154bead9b6daf56e10f11527d8a534f34da79696b3b2a",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:3c18e16f321ecdc59c2b799d9a54546e90aa2cf7b4c101af5f753957c55e3643",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:dc14c7f3482dcb9bb8dfa64a9e2caccf383e28ea8b0aa4cba5aa18a4010c8549",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25868,
+        "triangles": 26238,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1341,22 +1348,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d60240c54872db3eb4e58faa362ac327377739ef021db825500bd1671e91ea1e",
+      "hash": "sha256:6057bafc3177b78b851a3ce95ad82830d55a3a049bceb0e4ceba9281d763c9de",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:e89f377e7922a8a783082bc852d7e60cd9c65071d1057ecaece2155fd8785586",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:74da197aa14bed4b65fcb221597530fdd510f9c34c579ca534d5105240d71fba",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26430,
+        "triangles": 26868,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1395,22 +1402,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:25dc4e6ee21adbde3ca2ea559b65b76866d078def6c39cda2883787c7f6b8f81",
+      "hash": "sha256:0f3cfacb99d71a254d011426c005624480b527b04de8ee1b2da8724db3b6bccc",
       "state": {
         "assetId": "molen.worldgen.structure.normanton_gaol",
-        "runtimeHash": "sha256:75734c0f4e6099ae2582dd819eccc7ff806884adbb1f221806d970002d078e8e",
-        "lodHash": "sha256:d2f6b67505521d5a1d3108c404c28df5dbd6196e50c8c74e3a3c934c84b720ed",
+        "runtimeHash": "sha256:88cc75a719ff1a7850a58c8cd0c84dcf4f4d10b0b33e4b1a491bc539235b3dd6",
+        "lodHash": "sha256:2f5fc7a9aa31560ddbeeb73e742507c7e132f59522e7d51a0d214cef3b3499a2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26710,
+        "triangles": 27202,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/rh/rhu/normanton_gaol/terrain-review.terrain.json",
@@ -1449,7 +1456,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

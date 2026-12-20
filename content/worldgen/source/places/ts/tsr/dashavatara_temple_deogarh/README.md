@@ -16,7 +16,7 @@ Specific standing Dashavatara Temple at Deogarh: reddish sandstone square sanctu
 
 ## Model and axes
 
-6,760 triangles; 20,280 vertices; 3 material groups; 813,704 bytes. Native bounds: -11.578, -1.027, -11.578 to 11.578, 9.639, 11.578. Source hash: `sha256:8f629b6ce7dd12db38e02067ed519fcc1c46cbb21b6d4d02a1f6f1284731486e`.
+6,790 triangles; 20,370 vertices; 3 material groups; 817,304 bytes. Native bounds: -11.578, -1.027, -11.578 to 11.578, 9.639, 11.578. Source hash: `sha256:d8bb3947efafdbec3673e7ddd4e82761ee93bffe1780ab6b622047222213a306`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -14,7 +14,7 @@ const concrete = [0.59, 0.57, 0.51],
   white = [0.92, 0.93, 0.87],
   dark = [0.038, 0.045, 0.05],
   glass = [0.14, 0.22, 0.25];
-const sectors = [
+export const sectors = [
   [0.42, 0.08, 0.51],
   [0.81, 0.025, 0.08],
   [0.98, 0.36, 0.045],
@@ -36,10 +36,10 @@ function ray(poly, a) {
   if (!hits.length) throw Error(`Mineirao outline misses ray ${a}`);
   return Math.max(...hits);
 }
-const outer = (a) => ray(mineiraoPlan.outer, a),
+export const outer = (a) => ray(mineiraoPlan.outer, a),
   inner = (a) => ray(mineiraoPlan.inner, a);
-const radial = (a, r, y) => [r * Math.sin(a), y, r * Math.cos(a)];
-function rounded(a, hx, hz, r, y = 0) {
+export const radial = (a, r, y) => [r * Math.sin(a), y, r * Math.cos(a)];
+export function rounded(a, hx, hz, r, y = 0) {
   const dx = Math.abs(Math.sin(a)),
     dz = Math.abs(Math.cos(a));
   let t = Math.min(hx / (dx || 1e-9), hz / (dz || 1e-9));
@@ -81,7 +81,7 @@ function ringRail(out, fn, n = 176) {
   for (const p of ps.slice(0, -1))
     beam(out, 'metal', p, [p[0], p[1] + 1.05, p[2]], 0.038, 0.045, steel);
 }
-function roofPoint(a, t) {
+export function roofPoint(a, t) {
   const r = inner(a) + (outer(a) - inner(a)) * t;
   return radial(a, r, 21.1 - 5.75 * t);
 }

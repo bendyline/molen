@@ -16,6 +16,7 @@ import { prism } from '../../../../../../../../packages/worldgen/scripts/khmer-s
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { lettering } from '../../../../../../../../packages/worldgen/scripts/stadium-lettering.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -420,10 +421,10 @@ function build(out, lod) {
   wing(out, plan.wings.south, false, lod);
   wing(out, plan.wings.north, true, lod);
 }
-export const templeSkyline = (out) => build(out, 0);
-export const templeDistrict = (out) => build(out, 1);
-export const templeStreet = (out) => build(out, 2);
-export const templeCloseup = (out) => build(out, 3);
+export const templeSkyline = layered((out) => build(out, 0));
+export const templeDistrict = layered((out) => build(out, 1));
+export const templeStreet = layered((out) => build(out, 2));
+export const templeCloseup = layered((out) => build(out, 3));
 const recipe = 'sri-mahamariamman-model.mjs';
 const camera = [-48, 27, 93],
   lookAt = [-1, 9.4, 2.5];

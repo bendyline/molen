@@ -622,7 +622,10 @@ function mainBody(out, face, d) {
   for (const h of hs) finish(face, h, d);
   band(face, r, 0.18, 0.22, 'trim', 1.005);
   band(face, r, 10.7, 0.45, 'trim', 1.005);
-  band(face, r, 11.65, 0.35, 'trim', 1.008);
+  // The cornice is only a rim round the roof: two sheets at one height would flicker.
+  const rim = scaled(r, 1.008);
+  sides(face, rim, 11.65, 12, 'trim');
+  cap(face, rim, 12, 'trim', [r]);
   if (d >= 2) {
     for (const e of edges(r)) {
       if (e.length < 20) continue;

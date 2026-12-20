@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:05ce985eb75f79f4e77001d7a74f40fa972ec74c271f31c0a432d59574e7b074",
   "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
-      "bytes": 69612,
-      "gzipBytes": 17163,
-      "triangles": 786,
-      "cpuBytes": 68184,
-      "gpuBytes": 68184,
+      "hash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
+      "bytes": 78572,
+      "gzipBytes": 19572,
+      "triangles": 875,
+      "cpuBytes": 77144,
+      "gpuBytes": 77144,
       "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ff55c612275ac0b1401223cfee6dc9abac494fd2143353a7683fa101429a2a36",
-      "bytes": 329524,
-      "gzipBytes": 76520,
-      "triangles": 3654,
-      "cpuBytes": 322128,
-      "gpuBytes": 322128,
+      "hash": "sha256:4081c88c972174bd758a40dee80919e7effd3cb5f937213fde8bb1894c7ef538",
+      "bytes": 364120,
+      "gzipBytes": 83334,
+      "triangles": 4000,
+      "cpuBytes": 356720,
+      "gpuBytes": 356720,
       "errorMeters": 1.2,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f38afce9f7f752e88a76e04443c679829c5465872b1bb023f74efd356f2ab429",
-      "bytes": 753756,
-      "gzipBytes": 174944,
-      "triangles": 8316,
-      "cpuBytes": 746352,
-      "gpuBytes": 746352,
+      "hash": "sha256:f5dcadf23aebd8d9654c205914b918946e6622a44fe559e7768d994725b1bfc0",
+      "bytes": 848756,
+      "gzipBytes": 191066,
+      "triangles": 9310,
+      "cpuBytes": 841348,
+      "gpuBytes": 841348,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
-      "bytes": 2365328,
-      "gzipBytes": 515497,
-      "triangles": 26360,
-      "cpuBytes": 2356716,
-      "gpuBytes": 2356716,
+      "hash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
+      "bytes": 2497840,
+      "gzipBytes": 541648,
+      "triangles": 27768,
+      "cpuBytes": 2489220,
+      "gpuBytes": 2489220,
       "errorMeters": 0.18,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f7b903734a1ca8cdc15478aea8fca4ecd28ad932c6ee8e4229e7de0b86d79c26",
+      "hash": "sha256:6babb49abccebfa435016a62aea71a17694e7b73c2758221e3a6d0fe2058a0c9",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 163217,
+        "triangles": 164613,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -146,7 +153,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -162,17 +169,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d2787be9e2fb33ee33b4dc26a8600ebb9b5d652134e4c439db3012c31a847665",
+      "hash": "sha256:a255699b2142c4b44354d700c11b235c0bd8203cea968cd4bcdd58020b74e40c",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163217,
+        "triangles": 164613,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -211,7 +218,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -227,17 +234,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e2d2ba2ef0034e3dbb9f9e7522623ac4770cfba536cf93ffb7656e2cbcc8554d",
+      "hash": "sha256:fe225747c0d9ffdba7d22e06700b33cdc270a9f6006997e4e9525a689b01702d",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 163217,
+        "triangles": 164613,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -276,7 +283,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -292,17 +299,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9b016d653099a55e2100a54106aec6f5059aaf1433c16649fc532a4107e7f8c1",
+      "hash": "sha256:d82325e1994a6ca5596d5d69767eef13bc4f220a49dca23e74027c403b98f4e5",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163217,
+        "triangles": 164613,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -341,7 +348,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -357,17 +364,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9cf57a055adaae284233eed6e04330d04f2b3cdeb476416afc046b58a7be4ff5",
+      "hash": "sha256:f2e5cef2f3915918adeeb4eb951fd5dbdcd1fa78697de59ac73d4e8e63e8627f",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:ff55c612275ac0b1401223cfee6dc9abac494fd2143353a7683fa101429a2a36",
+        "lodHash": "sha256:4081c88c972174bd758a40dee80919e7effd3cb5f937213fde8bb1894c7ef538",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140521,
+        "triangles": 140865,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -406,7 +413,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -422,17 +429,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a386f32dd2063084e9c8a21e1310f0197812f2f898029f50f63d7ce0ae94ebf9",
+      "hash": "sha256:c12902ffee6c9f0ec0f3496ca79e410105a822e4f34a30233d2228c41ee512c8",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:ff55c612275ac0b1401223cfee6dc9abac494fd2143353a7683fa101429a2a36",
+        "lodHash": "sha256:4081c88c972174bd758a40dee80919e7effd3cb5f937213fde8bb1894c7ef538",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140521,
+        "triangles": 140865,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -471,7 +478,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -487,17 +494,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c567882f56e8be27481f17dc82c28d6fedf668722c365b89ec526abb5920bf5c",
+      "hash": "sha256:a1d0265b1c1d3564d1902678fc0672e76fc5bc454ab090d98e089ea69d36349e",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:ff55c612275ac0b1401223cfee6dc9abac494fd2143353a7683fa101429a2a36",
+        "lodHash": "sha256:4081c88c972174bd758a40dee80919e7effd3cb5f937213fde8bb1894c7ef538",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140521,
+        "triangles": 140865,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -536,7 +543,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -552,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ed7ea7eae8d5848260c7b8ea990ee608a84f2310a0a3e7360f1b634642681879",
+      "hash": "sha256:ddab981f4e4aedcb2ed50cda3fc40228e7acbf0956ac57e494211e8d351f522d",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:ff55c612275ac0b1401223cfee6dc9abac494fd2143353a7683fa101429a2a36",
+        "lodHash": "sha256:4081c88c972174bd758a40dee80919e7effd3cb5f937213fde8bb1894c7ef538",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140521,
+        "triangles": 140865,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -601,7 +608,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -617,17 +624,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b0fb6b37efc8fc82c201108eed66d50f0bb364f2ea33345c9b760ab185ec4096",
+      "hash": "sha256:85d50af9c2673b0145b359fa02240c78be575fe280fcfb9f5275cfc1287eb255",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
+        "lodHash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137653,
+        "triangles": 137740,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -666,7 +673,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -682,17 +689,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c1e3384cc0284bab81f72be3f0186ac2849c0af10548591b00b0fcb77e0fc092",
+      "hash": "sha256:145b0cf1c7c82dbf1744e8bb5cee4bea753e25ae5fc10c60882a692db2697769",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
+        "lodHash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137653,
+        "triangles": 137740,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -731,7 +738,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -747,17 +754,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:68e2b040a5bea8a0d55c0e613d83238b059535be1586fb0c3c32491c208ca5aa",
+      "hash": "sha256:4382635d6251dbe5d08a8ac826f707bd03d5ef7cbf5551ff06bc10234b50428a",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
+        "lodHash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137653,
+        "triangles": 137740,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -796,7 +803,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -812,17 +819,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:65e6a879c63c2c4cbb9c9ef61a71133644ef0e048c9f830d120167eea2b5ebac",
+      "hash": "sha256:4fa84274bbc850e8e0ba4be2748416799076a865c5a461f4740e14aaed87e751",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
+        "lodHash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137653,
+        "triangles": 137740,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -861,7 +868,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -877,17 +884,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e131ab3ea9d66fae127705fd5c5ad303dc9a9a221cd8663cd0d5f5fde0c5379d",
+      "hash": "sha256:4c62ffeda724eabdb08bda7b2e3a6c1cae92eef1db2c5fcab60f369add78a2f3",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
+        "lodHash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 131957,
+        "triangles": 132044,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -926,7 +933,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -942,17 +949,17 @@
     },
     {
       "path": "medium-fi/front-porch-and-tile-awnings.png",
-      "hash": "sha256:1ee33f8aa20c9f2128ba001a6e69f18da5be7c037426ce1564842be3f1231235",
+      "hash": "sha256:2bb5a3094f5dba5ba4b5ca64ad86f4dae3c5a5cec28f328dcfac3818bbb32812",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 163227,
+        "triangles": 164633,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -991,7 +998,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1007,17 +1014,17 @@
     },
     {
       "path": "medium-fi/whole-station-and-platforms.png",
-      "hash": "sha256:be676cdf9a14883a7dd118fbbe216ae7ad83ef65bcce49a19a269ac76fe3ce37",
+      "hash": "sha256:c72a10757437a66233c3ffae42139d078319a3f680096d47c51e7600e131b97a",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 163227,
+        "triangles": 164633,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1056,7 +1063,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1072,17 +1079,17 @@
     },
     {
       "path": "medium-fi/western-crossing-and-stairs.png",
-      "hash": "sha256:722344eb470a3da28c3c57008bfebec36657e3070e3f5c955c1311ba04ff5bde",
+      "hash": "sha256:721b5db2dd3896bad978adaf83f930b1db17810d3d33869ca8d49c35f1e9f620",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 163227,
+        "triangles": 164633,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1121,7 +1128,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1137,17 +1144,17 @@
     },
     {
       "path": "medium-fi/rail-shed-and-platform-canopy.png",
-      "hash": "sha256:0aa14166894f2305fabd2b3431cdb3697f678518f57c15b78fdd78fa7bfcc9fd",
+      "hash": "sha256:6ee8cfffa2b4435f71d089a861684ad3f03170dbc178abbad74d04cb2bf3945d",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163217,
+        "triangles": 164613,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1186,7 +1193,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1202,17 +1209,17 @@
     },
     {
       "path": "medium-fi/island-bridge-and-stairs.png",
-      "hash": "sha256:344c9a37fb8737e9c5c3c428e5f08fb3e71af3f6ae63915248c3eb975cc05633",
+      "hash": "sha256:5d82458440f6e37dadd0f3eb49eb72dbe5bec87110d4419f8c31b1c3a04d7565",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 163227,
+        "triangles": 164633,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1251,7 +1258,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1267,17 +1274,17 @@
     },
     {
       "path": "medium-fi/whole-kollam-skyline.png",
-      "hash": "sha256:131124ab33fdd8be80b92fa21a9d7a919e83501d7e6d47508f9004f6db8e331b",
+      "hash": "sha256:72f48485b6bb1615ece253c8ed78fffd489a4057a8c247002fb0ea8661753491",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
+        "lodHash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137653,
+        "triangles": 137740,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1332,17 +1339,17 @@
     },
     {
       "path": "medium-fi/whole-kollam-district.png",
-      "hash": "sha256:6df99f4e4cab33b566e2b9b16591a704e369af75f644042442e837f5c2171b40",
+      "hash": "sha256:0dd7280e55f9161778193748ad35e7fcaecf4b8f5d0b0e9559b7a66d674103a5",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:ff55c612275ac0b1401223cfee6dc9abac494fd2143353a7683fa101429a2a36",
+        "lodHash": "sha256:4081c88c972174bd758a40dee80919e7effd3cb5f937213fde8bb1894c7ef538",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140521,
+        "triangles": 140865,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1381,7 +1388,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1397,17 +1404,17 @@
     },
     {
       "path": "medium-fi/whole-kollam-street.png",
-      "hash": "sha256:f5646d3947a0b7d6fd49944d3afed4599a76dc1ec40072e6ba96e79d14d35cb3",
+      "hash": "sha256:146ae106b5437dc238af5d8fd255008152a69aa76624ff4ea59f06d02dac6704",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:f38afce9f7f752e88a76e04443c679829c5465872b1bb023f74efd356f2ab429",
+        "lodHash": "sha256:f5dcadf23aebd8d9654c205914b918946e6622a44fe559e7768d994725b1bfc0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145183,
+        "triangles": 146175,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1446,7 +1453,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1462,17 +1469,17 @@
     },
     {
       "path": "medium-fi/whole-kollam-closeup.png",
-      "hash": "sha256:be676cdf9a14883a7dd118fbbe216ae7ad83ef65bcce49a19a269ac76fe3ce37",
+      "hash": "sha256:c72a10757437a66233c3ffae42139d078319a3f680096d47c51e7600e131b97a",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 163227,
+        "triangles": 164633,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1511,7 +1518,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1527,17 +1534,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f95058aaf02cbc377d8aa4f9317dbe57414410cb474ff18b790587f9088b4b0c",
+      "hash": "sha256:e1ac496ba0850fa471065e498ee559d474388b0882c55ac07776f1e634a43246",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:3c8918d490de51fbdfd85e3c04506643aa11bd4141bca45ee1863a72776ebc4a",
+        "lodHash": "sha256:133ab7bd6f519964b587941518020d5633e289012e2f35251ec21e8ce9fa754d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137653,
+        "triangles": 137740,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1576,7 +1583,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1592,17 +1599,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a386f32dd2063084e9c8a21e1310f0197812f2f898029f50f63d7ce0ae94ebf9",
+      "hash": "sha256:c12902ffee6c9f0ec0f3496ca79e410105a822e4f34a30233d2228c41ee512c8",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:ff55c612275ac0b1401223cfee6dc9abac494fd2143353a7683fa101429a2a36",
+        "lodHash": "sha256:4081c88c972174bd758a40dee80919e7effd3cb5f937213fde8bb1894c7ef538",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140521,
+        "triangles": 140865,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1641,7 +1648,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1657,17 +1664,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d5247876a5a2c599c20208d2cb0b1ddd63e5bb6a455f5ab615a45d97d5034d90",
+      "hash": "sha256:85f45e906af95786a2bd8cab7cb2cba6d45276143286f210f290f3181038e8f5",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:f38afce9f7f752e88a76e04443c679829c5465872b1bb023f74efd356f2ab429",
+        "lodHash": "sha256:f5dcadf23aebd8d9654c205914b918946e6622a44fe559e7768d994725b1bfc0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 145183,
+        "triangles": 146175,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1706,7 +1713,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,
@@ -1722,17 +1729,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:737c0ee262eb593622a72d8f767198c616ddcefa39d0f06c90ca2f91d6c46581",
+      "hash": "sha256:236dd50898c4bf8434810dff08fe1249fcf22107ef0e62daedcca0548b507df8",
       "state": {
         "assetId": "molen.worldgen.structure.kollam_junction_railway_station",
         "runtimeHash": "sha256:1e3a8c0c94b10ecaf65e30d18a0fcd77a533a18dd32771a5919727755a71327a",
-        "lodHash": "sha256:4d82442523561aa9e407225264e1aecb6b8a2a4ae95ea913a221891820e14730",
+        "lodHash": "sha256:f4984574776fa1373c56eb2e703271809db8e0153c47dbe32a110b411785ebd5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 163227,
+        "triangles": 164633,
         "groundY": -11.715573555555558,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t9/t9w/kollam_junction_railway_station/terrain-review.terrain.json",
@@ -1771,7 +1778,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 3,

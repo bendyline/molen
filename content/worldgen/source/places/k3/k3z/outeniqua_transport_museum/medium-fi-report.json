@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-    "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722"
+    "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0"
   },
-  "sourceHash": "sha256:037d027eb75d904258004f0498749b4e761826e7b015c6b17f29899e76883f2c",
-  "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:bc12d23a0dff5908e73a9b21ba77d64dadbfe4f025c59b7b4f1493a7f7af9c25",
+  "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+      "hash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
       "bytes": 26932,
-      "gzipBytes": 7355,
+      "gzipBytes": 7347,
       "triangles": 280,
       "cpuBytes": 18384,
       "gpuBytes": 18384,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:837721657b9247cdac733af464199afd87f224009810935f6c09b65db0f25d98",
+      "hash": "sha256:f7623e7d92d751ec8585a7c576487812d9c27d5944cc1e4bedbe4dcd29b4047b",
       "bytes": 71168,
-      "gzipBytes": 20535,
+      "gzipBytes": 20529,
       "triangles": 1040,
       "cpuBytes": 62616,
       "gpuBytes": 62616,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:bfcf3cd5b65df5c299e79e2f5f2ae66a3c6951901c1b5f7865c84643f80b79ab",
+      "hash": "sha256:e9d5e846093983eed6a20377c9c0ae90019286e1c51c7ce1f50ab6a0c693a218",
       "bytes": 93344,
-      "gzipBytes": 26529,
+      "gzipBytes": 26555,
       "triangles": 1338,
       "cpuBytes": 84780,
       "gpuBytes": 84780,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+      "hash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
       "bytes": 109264,
-      "gzipBytes": 30976,
+      "gzipBytes": 30995,
       "triangles": 1542,
       "cpuBytes": 100692,
       "gpuBytes": 100692,
@@ -104,11 +111,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:457ff6ef51412bfa37b6f680eed7ee2535cf1517764eeccda7e8e1bc335a90c5",
+      "hash": "sha256:6c443d3639ee4c8d85c18cd74738bccde0dfd696cba63351897e5c0a7730c15b",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -152,16 +159,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4ef1b72b32394c088e9ba68018d538dfc8e812d7c32831734a88d955ef3caf90",
+      "hash": "sha256:237aeb4549cf5e62959e9cc53951b42391109f8213f48283ec1adb5d70e335e5",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -205,16 +212,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:efc5ae95ec097fdc36cc376ea95d4b5be1c3655782fe61b07fa90e3f85240aa6",
+      "hash": "sha256:9674d9c0d56df38a0e9e8a773d2f5eaaff63d2d23a24518194e88ee2d4660eb0",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -258,16 +265,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:10a391a9bf2c2b09a307eea42febc3700ce2bf25713538cc0a2e062f8fe4f500",
+      "hash": "sha256:83413d804660b6a3c0e8ec93ec79b211c845db386beffdc60f1af6c573b3d080",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -311,16 +318,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:797e76315c123141cf516bf274e7923f1dccda6f50e82569583c07e81489ff3d",
+      "hash": "sha256:f858f41a6f1a81e674b9351145f0f791529763a46a21f4ff48a39a8d5d0a7a98",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:837721657b9247cdac733af464199afd87f224009810935f6c09b65db0f25d98",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:f7623e7d92d751ec8585a7c576487812d9c27d5944cc1e4bedbe4dcd29b4047b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -364,16 +371,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4e62e29e071a5da495541927edbf70625a0be41fb77a0c0feccec37cd1c30d69",
+      "hash": "sha256:ea9b765018482a0ae91412bbc77b7d7f96ba18e6253b438649d4b6c1ad09c21e",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:837721657b9247cdac733af464199afd87f224009810935f6c09b65db0f25d98",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:f7623e7d92d751ec8585a7c576487812d9c27d5944cc1e4bedbe4dcd29b4047b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -417,16 +424,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:390b84234773fc7b6729e4bd21beea3df8738a8ca68fdf7ac54cfa04c0b3e2f8",
+      "hash": "sha256:31518d504086b759531bdf54b48433c132a5b0c638b369814d6d7c3544ec0779",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:837721657b9247cdac733af464199afd87f224009810935f6c09b65db0f25d98",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:f7623e7d92d751ec8585a7c576487812d9c27d5944cc1e4bedbe4dcd29b4047b",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -470,16 +477,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9dcf2186b9da4604cd2ff795a3f438851c75b3935aa4662329dfdcb7a3dd2029",
+      "hash": "sha256:c3838824f560c9c98709c55fbeff9e95a3738dd9d9b78a684a5676854ef4fcc7",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:837721657b9247cdac733af464199afd87f224009810935f6c09b65db0f25d98",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:f7623e7d92d751ec8585a7c576487812d9c27d5944cc1e4bedbe4dcd29b4047b",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -523,16 +530,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:727a58993cb4ed97793849c5bdb0c841ffd95e20f528e9008e27f50be6ffc243",
+      "hash": "sha256:4ead5931f1ccae63e8ec23db4ee1e092f679759193be31735a034fac13a38a72",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -576,16 +583,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:90feeaa440d3b1f9993fb3731528f91976f863e78a60ff868d6559a92b4d5296",
+      "hash": "sha256:c411e6cf6318830622261d7aec7ab43422af387408ad14a0b83adb271fbdfc96",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -629,16 +636,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1ba04e234ab4071fd0999391159f8f4f15060527e7f3c8882b2e197fbedf4e44",
+      "hash": "sha256:61db5f168d9b622afd94dca03302c7359393defd7363974b795fbd91150c02cf",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -682,16 +689,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b1f4c40cd37535eda5a55d344f53f3de03ad12c8a74e9fcc640a0e4e016d0425",
+      "hash": "sha256:a4b736f0eaf509e6fdf0df35a589ff2c24cb11192c3ded5d7f8f265df06693e1",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -735,16 +742,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a3fb60b030fd468e55385a7835131304c68790388af8295fe7a88b0ccfe19cd9",
+      "hash": "sha256:003924eab7ace1f640e3ffae5ba0a163e717536b06a23fc336f3f748bfa54ea6",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -788,16 +795,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/visitor-entry-and-terrain.png",
-      "hash": "sha256:506d62327eb44230ef85a71ccdfb0aa8bcca58849a8bbbbd2c63507a17378e2b",
+      "hash": "sha256:77db1b4df955114bee590f98e137639a8af8dd6669708556a824691500dc50b7",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -841,16 +848,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rail-doors-and-ribbed-cladding.png",
-      "hash": "sha256:722bfd088ed05dbbee3e6a2d6aa9f9c4d12e280fcdf3c689653aa7357f628894",
+      "hash": "sha256:56757b39d3c1206182f8644b5f08a926a931a78df7147b0c5a443c5bd758dfd5",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -894,16 +901,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shed-profile-and-roof.png",
-      "hash": "sha256:48e441cd9b420693f87c2a83d2ecaa9d704decfad50c298eae9907509c67a737",
+      "hash": "sha256:59221f27ebb0310a13fb65ecddd680791369be057e0779ef0c9f1cb5d52cc5a2",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -947,16 +954,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-sign-and-brickwork.png",
-      "hash": "sha256:32f52daea5bf22bd826117793825e76de769de356d634ce03b9e68a9034f7502",
+      "hash": "sha256:a196453b6d08d9e142d5dbd63d433639931c8bce42fdc69d1cf2a0e60ee9da2e",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1000,16 +1007,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/outeniqua-transport-museum-skyline.png",
-      "hash": "sha256:4ae723f68320359995d45731e54d1ec44bfc11b845230e6db022f7126f99c11b",
+      "hash": "sha256:b53d8aa67e5d9470dada15a66d1123e9f05319c6d2269881f23d0f7e7e7f72c2",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -1053,16 +1060,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/outeniqua-transport-museum-district.png",
-      "hash": "sha256:8c9a53e22f0cc1101b4f480f6e7fc6e4ac1756cc52ea1c47a5fa0d8e4394922b",
+      "hash": "sha256:13d4d19451dfc6dacb7509963aa8830e3e9ac801c1b9f7b9b69dab14998d22a8",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:837721657b9247cdac733af464199afd87f224009810935f6c09b65db0f25d98",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:f7623e7d92d751ec8585a7c576487812d9c27d5944cc1e4bedbe4dcd29b4047b",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1106,16 +1113,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/outeniqua-transport-museum-street.png",
-      "hash": "sha256:6ce9b0bf417b12f42012ec15e5bb280dbe25969d7895f4b32df1fcde73ef9c52",
+      "hash": "sha256:5d3eaeab88132ccaccb7b65434c3a73e359bc97f93119b24fa21254498ec70c4",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:bfcf3cd5b65df5c299e79e2f5f2ae66a3c6951901c1b5f7865c84643f80b79ab",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:e9d5e846093983eed6a20377c9c0ae90019286e1c51c7ce1f50ab6a0c693a218",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1159,16 +1166,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/outeniqua-transport-museum-closeup.png",
-      "hash": "sha256:8d576c3d049ce8bbdcb101877c5944c392d2ed8b0c687a9c943d46924f0156e4",
+      "hash": "sha256:ac4032fb7f8abb36670868ce650354c67dce22d6101397cd624018f7358cf4e4",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1212,16 +1219,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:62bbbbd67fe9d527de07ffb00257ca836a8f20bb9b5882f9f3160a15ec8b2485",
+      "hash": "sha256:29c0357c39ffa68812a0f31923e0a8f9fc2b4c58fd639fb26ea6519d822d7069",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:834c08c0e5f3eb46d852a0792846f770b7fa5402cd53558e734b2dc2f199b364",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:1eee4a8adb4db39d81d1c48c7a220c086571902dd0362c1ade2eb392f31a9b4d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1265,16 +1272,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4e62e29e071a5da495541927edbf70625a0be41fb77a0c0feccec37cd1c30d69",
+      "hash": "sha256:ea9b765018482a0ae91412bbc77b7d7f96ba18e6253b438649d4b6c1ad09c21e",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:837721657b9247cdac733af464199afd87f224009810935f6c09b65db0f25d98",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:f7623e7d92d751ec8585a7c576487812d9c27d5944cc1e4bedbe4dcd29b4047b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1318,16 +1325,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:301c31d4a62026bddc056ba62ae3459c49533a3aa4a2f0673c53d8b1abc8e5bf",
+      "hash": "sha256:ac18676fa598a73d1b931e32bb1d26251661290c686f084e38defecd1fafbe3b",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:bfcf3cd5b65df5c299e79e2f5f2ae66a3c6951901c1b5f7865c84643f80b79ab",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:e9d5e846093983eed6a20377c9c0ae90019286e1c51c7ce1f50ab6a0c693a218",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1371,16 +1378,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9fce5f3715215bf17632c5ceeaf8ca0a8195d63702285fc024e191c67b874af6",
+      "hash": "sha256:88619bacebe69fc74985dd308de31bd493aa52a77bc20dd7e67a50a5702aaa28",
       "state": {
         "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-        "runtimeHash": "sha256:60f895d43e0921939312c771154cf64448b787039707a75784aa42a6cd0c3722",
-        "lodHash": "sha256:60e0c8e56194ad0d79ad7b1f1fe22542dde02c3f0d9ca7654caf672b64cbd971",
+        "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+        "lodHash": "sha256:46b9a9c770a7a756d83ec0d17c05a81124323470a588e6fc11bc5248210409bf",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1424,7 +1431,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.73,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -4,78 +4,87 @@
   "assetId": "molen.worldgen.structure.tribune_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tribune_tower",
-    "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c"
+    "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46"
   },
-  "sourceHash": "sha256:b9261b42e16bf7a770fdd605dd261ef36e153a58a0721c1985c820aeffb9f1d5",
-  "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-  "fixtureHash": "sha256:dfc8344766522965b2ffc519d70b36f118775d0b3113ca62ecf08bc69163caff",
+  "sourceHash": "sha256:71b42606753574251ccbf757703ee03faf19be9156a90b5d3567839c9020bb47",
+  "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:76db48f9417e6871d8e85c3f94c7f24f2d32b1e41e9203952a0934f1c51077d0",
-      "bytes": 70644,
-      "gzipBytes": 16202,
+      "hash": "sha256:b3eb699db16a05db2bf199682cab739df6d5c8a378d46b040cbdbcf8f5b72a0b",
+      "bytes": 75280,
+      "gzipBytes": 18474,
       "triangles": 935,
       "cpuBytes": 69224,
       "gpuBytes": 69224,
       "errorMeters": 2.5,
-      "drawCalls": 1
+      "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4c023530c641187879bd3f527a949dfa87234248651cbf505eba59db7ae4e733",
-      "bytes": 304748,
-      "gzipBytes": 89121,
-      "triangles": 3921,
-      "cpuBytes": 298676,
-      "gpuBytes": 298676,
+      "hash": "sha256:6e19bd9f09e2c40b17f2ac674c0cedd6d7c42fad7b85acb7d9802bd97fd7df98",
+      "bytes": 311392,
+      "gzipBytes": 91687,
+      "triangles": 4000,
+      "cpuBytes": 305308,
+      "gpuBytes": 305308,
       "errorMeters": 1,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:96456d53ea9cc5f4a9fb97b5ee384abfe4ec6c37bcc47ac1308d163ab8070989",
-      "bytes": 1147560,
-      "gzipBytes": 299475,
-      "triangles": 15386,
-      "cpuBytes": 1141432,
-      "gpuBytes": 1141432,
+      "hash": "sha256:490db5b9c21eaed4b5411c0f931daef909fb24a6d48d23c7007c5d44b27008ba",
+      "bytes": 1197052,
+      "gzipBytes": 321431,
+      "triangles": 16000,
+      "cpuBytes": 1190908,
+      "gpuBytes": 1190908,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
-      "bytes": 7138376,
-      "gzipBytes": 1485364,
-      "triangles": 59462,
-      "cpuBytes": 7135440,
-      "gpuBytes": 7135440,
-      "errorMeters": 0,
+      "hash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
+      "bytes": 5854096,
+      "gzipBytes": 1362545,
+      "triangles": 58970,
+      "cpuBytes": 5847964,
+      "gpuBytes": 5847964,
+      "errorMeters": 0.03701594232992409,
       "drawCalls": 5
     }
   ],
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f18d0e7270dc807955ebaef0df338aa1e7cc69f8345fe52c07e62800f3dd84fb",
+      "hash": "sha256:1c13b385de97fcd72d4aa5700549e2abf20567d90847bf1e4c507fadec753c98",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -113,12 +122,12 @@
         },
         "position": [
           96.0064,
-          122.9,
+          122.915,
           166.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -131,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:330bb5959ea3a43ea5c63432c0c86945300c58780a85902c63dcebcbb3de87c3",
+      "hash": "sha256:7088f077546646cc8b6fb7fa48cfc32e219781e3c638eba0e6be2e38f10d0479",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -155,12 +172,12 @@
         },
         "position": [
           96.0064,
-          122.9,
+          122.915,
           166.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -173,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d04e320cac4308669f052f0bcd11f0e415eecfc2ee3173dd61aaf99359a4a64c",
+      "hash": "sha256:5db877ed80c9d9027ba61fa8e514d13cb53ff787f02f0f74c50a826ad504dc2b",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -197,12 +222,12 @@
         },
         "position": [
           96.0064,
-          122.9,
+          122.915,
           166.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -215,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:25738a3c088d7c296b95dd6652129d3fca6e7cf8340a309710e6fe72b75b5480",
+      "hash": "sha256:2f781a611daa8cb91f997c299f1b28a13f5a40c0a2af85725326ea9879decaad",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -239,12 +272,12 @@
         },
         "position": [
           96.0064,
-          122.9,
+          122.915,
           166.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -257,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:08419c4d8d7d2231b519287cdbc7bf9f22d614802e8167e3932fd6e80e006ddb",
+      "hash": "sha256:472b11082053d93427c4e43f640a4629ef8c30f7eb4b1ce16f4e3da7971703b9",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:4c023530c641187879bd3f527a949dfa87234248651cbf505eba59db7ae4e733",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:6e19bd9f09e2c40b17f2ac674c0cedd6d7c42fad7b85acb7d9802bd97fd7df98",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 18355,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -281,12 +322,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -299,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1433512f2682e78e97bb8667394daeec63bc9ca2026ec68f24c1fd4b9a916bdd",
+      "hash": "sha256:0b06858b5d7e735b4174593a8e8a1bb14921928997d47629cb93538b7b890a77",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:4c023530c641187879bd3f527a949dfa87234248651cbf505eba59db7ae4e733",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:6e19bd9f09e2c40b17f2ac674c0cedd6d7c42fad7b85acb7d9802bd97fd7df98",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18355,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -323,12 +372,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -341,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:27f37fa0b2a374d5b2b2ccc9e640f1e144c4e610a3912022fac962edad154f5c",
+      "hash": "sha256:0e349acdd9ecb863aff685b5fad49dc66c8b72ce9a8a1f19bff25104ab11cc13",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:4c023530c641187879bd3f527a949dfa87234248651cbf505eba59db7ae4e733",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:6e19bd9f09e2c40b17f2ac674c0cedd6d7c42fad7b85acb7d9802bd97fd7df98",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 18355,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -365,12 +422,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -383,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:12ed80748399fdaa27e64dacdc6ad5b1a985cc3c884f5fd5bb2880207050a90b",
+      "hash": "sha256:3b2ec85fe61a7bda5daa658acc5ef14835630c35cb7d0b63a64f20d0dc50a922",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:4c023530c641187879bd3f527a949dfa87234248651cbf505eba59db7ae4e733",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:6e19bd9f09e2c40b17f2ac674c0cedd6d7c42fad7b85acb7d9802bd97fd7df98",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18355,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -407,12 +472,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -425,22 +490,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b4b8824806f2a918980ea78ca5811437167e513c65246806c5b3ca2ceb5fb6d9",
+      "hash": "sha256:6f09f854eacdf772e1f7b7b63b17ec21487415242359176748bd07757a18976d",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:76db48f9417e6871d8e85c3f94c7f24f2d32b1e41e9203952a0934f1c51077d0",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:b3eb699db16a05db2bf199682cab739df6d5c8a378d46b040cbdbcf8f5b72a0b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
+        "drawCalls": 11,
         "triangles": 15369,
         "groundY": -2,
         "terrainFixture": {
@@ -449,12 +522,12 @@
         },
         "position": [
           388.0064,
-          270.9,
+          270.915,
           672.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -467,22 +540,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:437646074c5d4ef6749f445ec29c3477f7f9af028f4a7e0b2046207cc88ff874",
+      "hash": "sha256:ff4b664e7670fe3b97d5e4947d7e90a01ef82716e1a0d1556c48e33181b7bd7d",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:76db48f9417e6871d8e85c3f94c7f24f2d32b1e41e9203952a0934f1c51077d0",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:b3eb699db16a05db2bf199682cab739df6d5c8a378d46b040cbdbcf8f5b72a0b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
+        "drawCalls": 11,
         "triangles": 15369,
         "groundY": -2,
         "terrainFixture": {
@@ -491,12 +572,12 @@
         },
         "position": [
           388.0064,
-          270.9,
+          270.915,
           672.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -509,22 +590,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9ef2a1cfd4469bc897360eea2b050198b16da0a0ad3ee7784da44c2ccb59f07d",
+      "hash": "sha256:7c7d61d0990f37c1ccf16570a843483004ba5e5dc86d5d5c22f7e7fb832e7cc8",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:76db48f9417e6871d8e85c3f94c7f24f2d32b1e41e9203952a0934f1c51077d0",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:b3eb699db16a05db2bf199682cab739df6d5c8a378d46b040cbdbcf8f5b72a0b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
+        "drawCalls": 11,
         "triangles": 15369,
         "groundY": -2,
         "terrainFixture": {
@@ -533,12 +622,12 @@
         },
         "position": [
           388.0064,
-          270.9,
+          270.915,
           672.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -551,22 +640,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0add20e61d38ba4f84ada9ef187db2def2fbc1827d028654b85a7482fcfd4779",
+      "hash": "sha256:0f5d09ea4da829ec98035e08fe6602ec90e671b75b0504c22a822be1adcfc145",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:76db48f9417e6871d8e85c3f94c7f24f2d32b1e41e9203952a0934f1c51077d0",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:b3eb699db16a05db2bf199682cab739df6d5c8a378d46b040cbdbcf8f5b72a0b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
+        "drawCalls": 11,
         "triangles": 15369,
         "groundY": -2,
         "terrainFixture": {
@@ -575,12 +672,12 @@
         },
         "position": [
           388.0064,
-          270.9,
+          270.915,
           672.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -593,22 +690,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ce99dfca36be0f5237663dcc5396ecee72c698c62c3d6dadee5930dd63fbd24f",
+      "hash": "sha256:7583ae560ae0f07cc9c439bdcd4ef60b5d2ee810d01818a999f85f6be1f555c0",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:76db48f9417e6871d8e85c3f94c7f24f2d32b1e41e9203952a0934f1c51077d0",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:b3eb699db16a05db2bf199682cab739df6d5c8a378d46b040cbdbcf8f5b72a0b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
+        "drawCalls": 7,
         "triangles": 9129,
         "groundY": -2,
         "terrainFixture": {
@@ -617,12 +722,12 @@
         },
         "position": [
           388.0064,
-          270.9,
+          270.915,
           672.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -635,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front.png",
-      "hash": "sha256:05c3cb9294eac91d136a66b53970244455cd96ed51a8220bc2e6b0aee72049bd",
+      "hash": "sha256:a316c4d9a9dad6dd38aad194b5cc962b9bfc41bae5ef07520e06afca7e54364a",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -677,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-detail.png",
-      "hash": "sha256:0cfb803c0ea07359084719795b9d670194c030596205f40af546d83fed5fe17c",
+      "hash": "sha256:6732cb44de7d5d3aa8825d2b5740dd687d126a8419cf27f26bbaa22bc8b7816d",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -719,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-detail.png",
-      "hash": "sha256:eec7ed06e5c461d5413b1d843b69677cc5ea35e6178364bb41294cb5f15df7cf",
+      "hash": "sha256:46544b947d74b48a494de0dbcf8bb4941d845c238806b782e6339855f64ce125",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -761,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shaft-detail.png",
-      "hash": "sha256:734bf477197b1d3c5afca2de075121d2aef4f68b645f90a8c4a9e216f1b364b4",
+      "hash": "sha256:8122987cdb17c4fbfd2b7d70873ee066c180502912009f9c54b030ca65d4ca3f",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -803,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crown-detail.png",
-      "hash": "sha256:2ad8b9fbc2b2ca067c87464509a1ccde4702d645e35335f3736cae9f094c6fbe",
+      "hash": "sha256:521da43419549f939a1de0516b71339c7e488d80ab7b026c066afcb9dfb1be04",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 65704,
+        "triangles": 65212,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -845,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/buttress-detail.png",
-      "hash": "sha256:12e3a62c9bc94b713af63ef7498547f2d4f373c9a31d180cf2c255bcd041e25e",
+      "hash": "sha256:a5754e92530bdf964a8bd8a0172f32dfc6185575d35fdb5edb6135997622c578",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -887,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-detail.png",
-      "hash": "sha256:7833296689032fa1c2dae4033c15d26208088fbce4f8be2e8682655d14372a53",
+      "hash": "sha256:05ab62c9c0d2cd7b97eca8bf4b87a6f7c5693225af3e65fd2c59d8b534598bf6",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -929,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/back.png",
-      "hash": "sha256:e4df687837d7aeeae7fe323ccec5ccf351a3368cea563c0719d3f631fd6cfad8",
+      "hash": "sha256:e79549aae00c3fdfecac96e9ff7cda838d2ec7ed9804f10bbb539bd56c74856a",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -971,22 +1140,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:25579f6d4edc9b8239c4f335840582b6ca1c211ad0da43b8e0431e3d784ca94c",
+      "hash": "sha256:67c1124e3e8ad686ed122767edc36b9d40cbc9b21dd15286bdacbadd1a6af83f",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:76db48f9417e6871d8e85c3f94c7f24f2d32b1e41e9203952a0934f1c51077d0",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:b3eb699db16a05db2bf199682cab739df6d5c8a378d46b040cbdbcf8f5b72a0b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
+        "drawCalls": 11,
         "triangles": 15369,
         "groundY": -2,
         "terrainFixture": {
@@ -995,12 +1172,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -1013,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1433512f2682e78e97bb8667394daeec63bc9ca2026ec68f24c1fd4b9a916bdd",
+      "hash": "sha256:0b06858b5d7e735b4174593a8e8a1bb14921928997d47629cb93538b7b890a77",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:4c023530c641187879bd3f527a949dfa87234248651cbf505eba59db7ae4e733",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:6e19bd9f09e2c40b17f2ac674c0cedd6d7c42fad7b85acb7d9802bd97fd7df98",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18355,
+        "triangles": 18434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -1037,12 +1222,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -1055,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9c83885049df1d39832739d842c94b8ce01c8687b05b4cfcb90a2764b3a05ae7",
+      "hash": "sha256:e398a28b0a896fb582f61df4adf08b2afdcc8565c955008b72c11b1d368ab904",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:96456d53ea9cc5f4a9fb97b5ee384abfe4ec6c37bcc47ac1308d163ab8070989",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:490db5b9c21eaed4b5411c0f931daef909fb24a6d48d23c7007c5d44b27008ba",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 29820,
+        "triangles": 30434,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -1079,12 +1272,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -1097,23 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3727ef8e8daf2a077c43b551bd4d6ae6877e258811f1b479ab0021b053b15eb5",
+      "hash": "sha256:d9eb12d7a9ae9336722292cb52c9bd11db4395ed7db6f6ef75c7f1b7adcdc84f",
       "state": {
         "assetId": "molen.worldgen.structure.tribune_tower",
-        "runtimeHash": "sha256:e420853e592dc6c3c6924a5279fe02cac27eed4cecb2a85ba1764053f917a08c",
-        "lodHash": "sha256:d0c63e9e6402b1af55ade945a911839c09f6283cf04c1cda99a8660a3351f41e",
+        "runtimeHash": "sha256:7cf0d33db4849134ab4aa70cf6beac7ec632b6409b0b7d94e3f035baf23c1d46",
+        "lodHash": "sha256:75dc15da0fd14267136fb007656570e3d4d73b173ec93d634cc7e67982f68346",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73896,
+        "triangles": 73404,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dp3/tribune_tower/terrain-review.terrain.json",
@@ -1121,12 +1322,12 @@
         },
         "position": [
           194.0064,
-          194.9,
+          194.91500000000002,
           336.0062
         ],
         "lookAt": [
           0.0064,
-          92.9,
+          92.915,
           0.0062
         ],
         "graphReads": {
@@ -1139,17 +1340,18 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0064,
+          70.915,
+          0.0062
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "referenceOnlyRebind": {
-    "originalInputHash": "sha256:a8184c96f3a3d29f3fe07537709f5b8b6ef3b2b22aa22907fa0e2f4fa434854e",
-    "newReviewInputHash": "sha256:a8666c0e0d2cae7347ce560fbbc4171150aa2668c1588ee1a3ed75e0b57433bb",
-    "sourceRuntimeUnchanged": true,
-    "renderedImagesUnchanged": true,
-    "newCapture": false
-  }
+  "errors": []
 }

@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.hotel_corones",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hotel_corones",
-    "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747"
+    "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79"
   },
-  "sourceHash": "sha256:41fb5ef3a097435e4ff7c9cb3a1bc1b908f1348395d3ea45264e7276c21bdf9f",
-  "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:e56679819133c27150befc42b8e669679ab01cb8a8d0a17bb5f1a08f4cfc4923",
+  "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
-      "bytes": 89808,
-      "gzipBytes": 16924,
+      "hash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
+      "bytes": 90568,
+      "gzipBytes": 17325,
       "triangles": 1000,
-      "cpuBytes": 82536,
-      "gpuBytes": 82536,
+      "cpuBytes": 83296,
+      "gpuBytes": 83296,
       "errorMeters": 1,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ed637a1fc4cb6062ee542e3d439a1d51c12fcebd9d8e68aca373fda02122d592",
-      "bytes": 300704,
-      "gzipBytes": 52559,
-      "triangles": 3724,
-      "cpuBytes": 293424,
-      "gpuBytes": 293424,
+      "hash": "sha256:01639ad90d60828646103d49658b540b63238b09f6179e2f29f707616aef082b",
+      "bytes": 303396,
+      "gzipBytes": 53143,
+      "triangles": 3746,
+      "cpuBytes": 296116,
+      "gpuBytes": 296116,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:befce8e6a489eb90b84eeba5f3c397c61bebe0c4b226b49703e55e7d16a36808",
-      "bytes": 1106220,
-      "gzipBytes": 184100,
-      "triangles": 13110,
-      "cpuBytes": 1098900,
-      "gpuBytes": 1098900,
+      "hash": "sha256:6c91b52f9dd1a78cce44a424c4e1b466c63fe3a1ba40bea6004371e22e807f33",
+      "bytes": 1113700,
+      "gzipBytes": 185806,
+      "triangles": 13186,
+      "cpuBytes": 1106380,
+      "gpuBytes": 1106380,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
-      "bytes": 1351608,
-      "gzipBytes": 220795,
-      "triangles": 16026,
-      "cpuBytes": 1344276,
-      "gpuBytes": 1344276,
+      "hash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
+      "bytes": 1360684,
+      "gzipBytes": 222924,
+      "triangles": 16115,
+      "cpuBytes": 1353348,
+      "gpuBytes": 1353348,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2678315335a254a79183c420865339f9bc14f04487a05cbc3a23cd0aeb8d0c26",
+      "hash": "sha256:c540c6b190bb514ff7168a794258ad5b6110c73816cdd21c475181fd341c556b",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -133,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cb5dbbe81b18c8359a15b1690c9172fb711b23a8ac5ab58b9dc8d45c2c7316ba",
+      "hash": "sha256:8645902d82debe2abf6264b18afa1319688c3fab38241d9e34fcd5adab56f644",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -177,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5171c0a07e522b395ff4c4c318d119051894ae1c3a148f78110bb327ca35cc38",
+      "hash": "sha256:7bdfcb53bd75575dd85b4448cf4a2e0e369d4e11032a20eea381ef35043410dd",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -221,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:803d0bcbedbb2aadc5c17361b49f64ecdf9c65cceaa67f4aac1c95018efc0a31",
+      "hash": "sha256:08be477c148624e567ee7f7af2559e8abcfc597eb2148904015b959aa6890d32",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -265,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:08fe0bc83f579dfb4347ad0ebcaf30cc3e3923a7e434b23f65a28adfa1bc82e2",
+      "hash": "sha256:3871d693d7ebfdfe00c7335331af6d24dc4762eecb7396ce995e135bed07f22d",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ed637a1fc4cb6062ee542e3d439a1d51c12fcebd9d8e68aca373fda02122d592",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:01639ad90d60828646103d49658b540b63238b09f6179e2f29f707616aef082b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42734,
+        "triangles": 42756,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -309,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a8dc5f3b8d5154db255b087d5387bd1aafeba487ca1d86bf1c103482d77bd2f1",
+      "hash": "sha256:1e0865c822bbc8147d54cabcf066a8b7018572f765dfa4301e59233b2cabf30e",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ed637a1fc4cb6062ee542e3d439a1d51c12fcebd9d8e68aca373fda02122d592",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:01639ad90d60828646103d49658b540b63238b09f6179e2f29f707616aef082b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42734,
+        "triangles": 42756,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -353,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:010a2aa715a9f9609afd6df7638509f60d4a5b767586e2ab4ced1ad83843fd92",
+      "hash": "sha256:d6d2e2903b0c5fd4a0ae501d1280901e419f3e613a9fa81deb5da6b97b6d1495",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ed637a1fc4cb6062ee542e3d439a1d51c12fcebd9d8e68aca373fda02122d592",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:01639ad90d60828646103d49658b540b63238b09f6179e2f29f707616aef082b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42734,
+        "triangles": 42756,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -397,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b05ac1f16f7c52d98227b32aaa4f8ced0a999f21aebf944d2cab9c292a0b79ca",
+      "hash": "sha256:5f04a3b19b84fceae76727c95d6415aedb901280e9e242fb00086683c3fa61b9",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ed637a1fc4cb6062ee542e3d439a1d51c12fcebd9d8e68aca373fda02122d592",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:01639ad90d60828646103d49658b540b63238b09f6179e2f29f707616aef082b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42734,
+        "triangles": 42756,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -441,17 +506,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:14551fbc9dba133eeac3b46b6c6c42e53fc442110221ff1512b29e7b155e386b",
+      "hash": "sha256:a4f6f67e5ee377d42b18762d830af2d1d0b2fd94adbdfd9daba5d98077eed45c",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -485,17 +558,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d2700dd83c224ee69238d25169c766bcceb4b490573b125591c29f0705c77748",
+      "hash": "sha256:cc5e24cbabf8731bb6c4be7074335c725bbd15d0cd342e57a9524eaf546f6025",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -529,17 +610,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c444bb673f8d0c18b427a0c956661db22e0428c498b95aa056f78b00e92c758e",
+      "hash": "sha256:c5dafb601afcbf3ba70ceb5c2dfc3a746e2bd1fee03ae82ed1cd5493fc04d508",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -573,17 +662,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:97f9fdbde7d347ca5e72574abf7018d1d8d69087f2231b21e0ae72716b1a2d16",
+      "hash": "sha256:1aecf46eef459962fdfe0980f54a764044053342b393e6843bbb12ba0431e33f",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -617,17 +714,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8082a04ab35dc1cb23938a974fb5d9862ad9b5c4b5d4b535f86af224f9ff2199",
+      "hash": "sha256:13c76acd3424dd031c3e73cbdf2d4ededbacdabb99778322776b6831e13a40e8",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -661,17 +766,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-wills-galatea-verandas-and-intrinsic-ballroom-hall.png",
-      "hash": "sha256:29a516596d0aa89495861cc038269ce9977387a2076d49dcd5788ce907cf5219",
+      "hash": "sha256:b42864cd8b48da02f67b0fbfd376b3e0ee205731ffcc0a1cea9e80201431298d",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -705,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/genuinely-open-two-storey-verandah-battens-brackets-and-french-doors.png",
-      "hash": "sha256:ce5a4f981675ff83c4d3dd7ca9c13d25683df3b01460010b2cf65a8427f999c6",
+      "hash": "sha256:3dd8f5f9adec8cee7492968d4b5fff82f97599709968ed7c93b8c8e6c3a52428",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -749,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/high-shaped-parapets-relief-name-panels-dentils-and-skillion-roof.png",
-      "hash": "sha256:418e2fa2541104d547c1b10ce19922c2b1d6c830dbaabf7bc6693050d8631f1b",
+      "hash": "sha256:29c4e4214d0b83382960f439aba3dd3ebc116f3e4ba9c15e5df632f8d327aafa",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -793,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/galatea-return-ballroom-round-windows-and-stepped-corones-hall.png",
-      "hash": "sha256:4ccbea0ca6897732c77905626e6cd37e2efd570ed9bf0ebe692729c2497d279f",
+      "hash": "sha256:37c3431db8a5674a3a34087a31b95ce14645f1ea08f9cf5afcca8ba38cb16def",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -837,17 +974,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a7ea5c51b71eec3d5d95de2768f6c0dd3d8f99110abe1c0da09bbc03e3e57194",
+      "hash": "sha256:dbd9cd460836e34a202cd98e943ea77fa23785ee6c9b1e6475cb5e2443383477",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ab78b9d035457785fb387de85ab8717ba796659bf7218813f7321177b7d866bf",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:5bd28d48ebe5a2398e727b6535acfa27a6e30e22e4c43c38acb1df55a0a953a8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -881,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a8dc5f3b8d5154db255b087d5387bd1aafeba487ca1d86bf1c103482d77bd2f1",
+      "hash": "sha256:1e0865c822bbc8147d54cabcf066a8b7018572f765dfa4301e59233b2cabf30e",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:ed637a1fc4cb6062ee542e3d439a1d51c12fcebd9d8e68aca373fda02122d592",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:01639ad90d60828646103d49658b540b63238b09f6179e2f29f707616aef082b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42734,
+        "triangles": 42756,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -925,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a8fdf5e645e3d8cde44c3f288c0a8f76147425ffe2567c1712c8d567b01e6e57",
+      "hash": "sha256:22021b8642ad32e3a5c35e32e7eec520f0a81d96b5391d2789f53e1f235a1944",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:befce8e6a489eb90b84eeba5f3c397c61bebe0c4b226b49703e55e7d16a36808",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:6c91b52f9dd1a78cce44a424c4e1b466c63fe3a1ba40bea6004371e22e807f33",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52120,
+        "triangles": 52196,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -969,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ff5ca624b2dc0055b5cad04c1a0bc16ecce8e2cadf6e22e8de6c7552310988cd",
+      "hash": "sha256:dd088b76d5f44e041678c5fbb508eb294bd01d69023cde4ee3355cc89d47f28b",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_corones",
-        "runtimeHash": "sha256:645e708ca59c724738b8dc7c1d0804ca127566819a5c11bdef11a2f8cc719747",
-        "lodHash": "sha256:32cd1bfbfa9cfb880b0d3e42e21deea5b77d1249a2d70223e83bd6488e341da3",
+        "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
+        "lodHash": "sha256:b86cde706f3081a579d3b8aaf086f7fa21559b362f8fa2ce80182d74ddccf7e2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55036,
+        "triangles": 55125,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r5r/hotel_corones/terrain-review.terrain.json",
@@ -1013,6 +1182,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          1.425,
+          5.87,
+          -21.44
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

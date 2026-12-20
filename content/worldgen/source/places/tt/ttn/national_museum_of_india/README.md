@@ -14,4 +14,4 @@ The sculpture plinths are schematic and the collection, staff areas and gallery 
 
 The original elevation surface crosses the mapped circular court and low side facades. The viewer clears terrain only within the native court boundary, and neither the field nor grades outside the court were altered.
 
-Build: `node content/worldgen/source/places/tt/ttn/national_museum_of_india/models/generate-national-museum-of-india.mjs`. Add `--check` to verify exact regeneration. 13694 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttn/national_museum_of_india/models/generate-national-museum-of-india.mjs`. Add `--check` to verify exact regeneration. 15438 triangles; 8 materials; no embedded photographs.

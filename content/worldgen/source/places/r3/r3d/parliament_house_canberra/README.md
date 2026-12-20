@@ -20,4 +20,4 @@ Flag top is81m above an estimated20m roof deck, based on the Parliamentary Servi
 
 Bounded source-relative placement;the retained[-7,128]nominal forecourt reference yields596mAHD from original ACTcontours,not an independently surveyed deck elevation. Source terrain can interpolate beneath structural decks. Another live host field needs its own contact review. Footprint replacement disabled;no physical-device performance claim.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=parliament_house_canberra`. Add `--check` to verify exact regeneration. 54197 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=parliament_house_canberra`. Add `--check` to verify exact regeneration. 54316 triangles; 6 materials; no embedded photographs.

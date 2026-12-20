@@ -14,4 +14,4 @@ Shared stone and metal materials approximate marble joints, gilding, lattice and
 
 The original elevation tile represents the present shore and stays unchanged. Exact vertical contact and ground below the terraces are approximate at available DEM resolution.
 
-Build: `node content/worldgen/source/places/tw/twj/hazratbal_shrine/models/generate-hazratbal-shrine.mjs`. Add `--check` to verify exact regeneration. 13610 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tw/twj/hazratbal_shrine/models/generate-hazratbal-shrine.mjs`. Add `--check` to verify exact regeneration. 13824 triangles; 6 materials; no embedded photographs.

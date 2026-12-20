@@ -356,9 +356,10 @@ function lantern(out, lod) {
 }
 
 function modelMesh(out, lod) {
-  extrude(out, 'brick', outline, -0.42, 0.53, shell, { holes: [court], top: false });
   for (const [i, range] of ranges.entries()) {
-    extrude(out, 'brick', range.ring, 0.5, range.eave, range.tint, { top: false });
+    // Each range stands on its own plinth; the mapped outline runs up to 2.5 m clear of the walls.
+    extrude(out, 'brick', range.ring, -0.42, 0.53, shell, { top: false });
+    extrude(out, 'brick', range.ring, 0.53, range.eave, range.tint, { top: false });
     rangeRoof(out, range);
     if (lod >= 2) {
       for (const end of [0, 2]) {

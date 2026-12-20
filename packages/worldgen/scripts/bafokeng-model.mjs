@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildBafokengStadium } from './bafokeng-stadium-model.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 const source = new URL(
@@ -70,10 +71,12 @@ function build(out, detail) {
   };
   buildBafokengStadium(emit, detail, r);
 }
-export const buildBafokengSkyline = outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }),
-  buildBafokengDistrict = outward((o) => build(o, 1), { grade: -4 }),
-  buildBafokengStreet = outward((o) => build(o, 2), { grade: -4 }),
-  buildBafokengCloseup = outward((o) => build(o, 3), { grade: -4 });
+export const buildBafokengSkyline = layered(
+    outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }),
+  ),
+  buildBafokengDistrict = layered(outward((o) => build(o, 1), { grade: -4 })),
+  buildBafokengStreet = layered(outward((o) => build(o, 2), { grade: -4 })),
+  buildBafokengCloseup = layered(outward((o) => build(o, 3), { grade: -4 }));
 export const bafokengStudy = {
   id: 'royal_bafokeng_stadium',
   key: 'royal_bafokeng_stadium',

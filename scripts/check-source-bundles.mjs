@@ -6,6 +6,12 @@ import { parseArgs } from 'node:util';
 import { validate } from '../packages/schema/dist/index.mjs';
 import { checkTrackedReferenceMaterial, isReferenceMaterial } from './reference-material.mjs';
 import { checkTrackedReviewCaptures, isReviewCapture } from './review-captures.mjs';
+import {
+  readModelChecks,
+  structureModels,
+  uncheckedModels,
+  uncheckedProblem,
+} from './structure-model-checks.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ignoredDirectories = new Set([
@@ -229,6 +235,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error(error.message);
     process.exitCode = 1;
   }
+  // A model rebuilt since it last passed check-structure-models.mjs.
+  const problem = uncheckedProblem(
+    uncheckedModels(await structureModels(root), await readModelChecks(root)),
+  );
+  if (problem) {
+    console.error(problem);
+    process.exitCode = 1;
+  } else
+    console.log(
+      'Every structure model has passed the model check since its last build, or stands with known faults.',
+    );
   // The authoring index is checked whatever the bundles showed, so one run reports both.
   const index = spawnSync(
     process.execPath,

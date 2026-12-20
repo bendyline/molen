@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { beam, cross, loft, normalize, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { hashEvidenceText } from './evidence-text-hash.mjs';
 import { annulus, archBay, face, tau, transform, triangle } from './heritage-tower-detail-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -768,7 +769,7 @@ export const finalHeritageTowers = [
     planId: 'vasco_da_gama_tower',
     title: 'Vasco da Gama Tower',
     wikidata: 'Q1756313',
-    build: buildVasco,
+    build: layered(buildVasco),
     authoringFile: 'final-heritage-tower-models.mjs',
     brief:
       'The current Lisbon caravel-shaped observation tower and attached MYRIAD hotel: tall concrete mast, bowed outer spar, seven curved rigging ribs, crossed bracing, open emergency stairs, panoramic lifts, circular viewing room and the modern hexagon-jointed glass dome.',

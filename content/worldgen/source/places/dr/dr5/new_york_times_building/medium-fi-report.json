@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.new_york_times_building",
-  "sourceHash": "sha256:27f1515a5aac779df976e836c16bcb1a3f8cf401538c1689636f5ad0fdd161a1",
-  "runtimeHash": "sha256:240f6d391d1e514f0c45543af4c0a6b0f350473e2113289b1ea202ba88c57a11",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.new_york_times_building",
+    "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa"
+  },
+  "sourceHash": "sha256:e9c16dcf6e02fb483028071de511323b3c5edbc84f7ced97305d82799443574a",
+  "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 12752,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:979320eedd299f9d89be2f7b5b3d8452bad9235a96c8183bb0a3ba7b3e495e1b",
-      "bytes": 84560,
-      "gzipBytes": 14240,
-      "triangles": 899,
-      "cpuBytes": 83156,
-      "gpuBytes": 83156,
+      "hash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
+      "bytes": 94308,
+      "gzipBytes": 16042,
+      "triangles": 1000,
+      "cpuBytes": 92904,
+      "gpuBytes": 92904,
       "errorMeters": 2.6,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b63a7f60b3d29db9fe5c58998f56b8dfa09a90f1c5195f7af2ea1d634e5249fc",
-      "bytes": 301360,
-      "gzipBytes": 65406,
-      "triangles": 3695,
-      "cpuBytes": 291920,
-      "gpuBytes": 291920,
+      "hash": "sha256:8aa1bdad51ec0f516250b9854dd57c0128c963e1a89d2c099364e98be035f7c3",
+      "bytes": 326556,
+      "gzipBytes": 69841,
+      "triangles": 4000,
+      "cpuBytes": 317116,
+      "gpuBytes": 317116,
       "errorMeters": 1.7,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d8427dec20df0ed73ad9db5dc2a3217cddc942b29188492155f2272cc433ec52",
-      "bytes": 1047828,
-      "gzipBytes": 200454,
-      "triangles": 12527,
-      "cpuBytes": 1038344,
-      "gpuBytes": 1038344,
+      "hash": "sha256:9ee95b9ad9a83f78184ab7d26137478b638d88a0e812403b641088175d1ac099",
+      "bytes": 1053408,
+      "gzipBytes": 201778,
+      "triangles": 12581,
+      "cpuBytes": 1043924,
+      "gpuBytes": 1043924,
       "errorMeters": 0.7,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:866982f6c795c96292c3ec2be473559ae9dc22ec3dea5bba616600972ec2aa1e",
-      "bytes": 4350444,
-      "gzipBytes": 769812,
-      "triangles": 51643,
-      "cpuBytes": 4340900,
-      "gpuBytes": 4340900,
+      "hash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
+      "bytes": 4406400,
+      "gzipBytes": 784765,
+      "triangles": 52281,
+      "cpuBytes": 4396856,
+      "gpuBytes": 4396856,
       "errorMeters": 0.08,
       "drawCalls": 8
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e816aef15c1102a2ad0431a7a0622abf6aa3dc291744cb1b7aa6aaf9176b4c86",
+      "hash": "sha256:dbc26d8e6429e07397bc944e8b195186f05140df1bac805350bbe5ddf8b2ab15",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -113,19 +130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:085dfd3420ae76228339ebc518d4b7c24ffcae0dcd5e798b705b4827798ab315",
+      "hash": "sha256:17d8eaab91cfe22f3ba86c2d5aac35bd38f6837a640b4a39d7f7cc5e0a85f92d",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -150,19 +179,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2cf43a57779b985ec27c21cfe71cabfd0f4c286a674dd72cf32ab8610646cf6a",
+      "hash": "sha256:eafc4999e743172cf6faa82c73391149e95e6e9bdc1ab3665b307fdc8ca8985a",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -187,19 +228,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ecf9328b2284b4043cf3a3aef04649945bfbbdf6c316d5d6f6cd207a6441ceb5",
+      "hash": "sha256:2930e2d32c18d903b17fdcebf83203e8e297d3fc34a3866245d7b4633416cb2a",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -224,19 +277,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d4506344612d44808ba3d6a9fcbfaf79a39d999bf96da60af9ebfc2d1f78c3e0",
+      "hash": "sha256:1c122961d56ad171f79fab62ec194160cdbc57b9964b6672c49062f6e25d3e1d",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:8aa1bdad51ec0f516250b9854dd57c0128c963e1a89d2c099364e98be035f7c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 16449,
+        "triangles": 16754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -261,19 +326,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:be395d61836042d4230fd1130785d30c79e4cc1be93993686bdeaedc25613e61",
+      "hash": "sha256:11c9974e265fd79078f30399e3de5f17e4b0eda3e2f8dd5e7f6619c807818f83",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:8aa1bdad51ec0f516250b9854dd57c0128c963e1a89d2c099364e98be035f7c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16449,
+        "triangles": 16754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -298,19 +375,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0da887b79d2dba0e6c563de738fdaa3a2cf60604b34974bc311b1bdba1bc036d",
+      "hash": "sha256:ed0943c3c8a6f2f68c15552ee30adf143e035e4a7482e2b6ef93e67f2b016677",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:8aa1bdad51ec0f516250b9854dd57c0128c963e1a89d2c099364e98be035f7c3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 16449,
+        "triangles": 16754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -335,19 +424,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:504e2cf7dab6123b35b376b090ca7c2582a02446cb329d600ff9bb70d31345d0",
+      "hash": "sha256:60413f9a18b30d7d7fc1322ab4beb941c376d7e58248466047d51c19db105a2e",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:8aa1bdad51ec0f516250b9854dd57c0128c963e1a89d2c099364e98be035f7c3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16449,
+        "triangles": 16754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -372,19 +473,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cf09aeea00eb1dea88880513103dfa091b161b8ea90814d25a6e2d7bb783ca91",
+      "hash": "sha256:40883ea56489e3a6b7b1107bdbb34f335b64414b3ca143542c6a95299df3a02a",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 13653,
+        "triangles": 13754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -409,19 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:671a1dae2686014afb1658988abb5318f6697f92d50f2777d2b5c37b765274df",
+      "hash": "sha256:4bf0b0bcfcdaa792c7a289f158cb25f154b43d1cfe00b1e4a0c6709e2b3d2345",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13653,
+        "triangles": 13754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -446,19 +571,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f1946c3bb4fcd5bdf7e9eea0321771cd054c1cac45881eecedf7f466ffca7190",
+      "hash": "sha256:bd1ca1d50993dc318ce808143f93c739ad3501a465a44d54c5a3d55729348dcf",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 13653,
+        "triangles": 13754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -483,19 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5a5a4454136729e6e903fb7a15c95ad726aac681664119e96ef3502d1474c9e9",
+      "hash": "sha256:64d16383490f09b6de298ae908c71ffba7f3cc186cc69293c68ca32e3eea9325",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13653,
+        "triangles": 13754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -520,19 +669,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:48057ab9e7df9dd5f7addbf4a4b27cb20c1fd590ac5e66b2de2e9d4adbc99286",
+      "hash": "sha256:db343cf167afc6ab4474a43888afd89c98a77ffcff7757ea18fe510eb0b926ce",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 901,
+        "triangles": 1002,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -557,19 +718,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ceramic-rods.png",
-      "hash": "sha256:34a2a30f4a9552a6f3da4fc2a56412d6147cf1e03d6bc7d3db80560821678997",
+      "hash": "sha256:78f44c2d3cb8626eb750e1f09c6748c69195b485eb9531415b2496f59b1e93e2",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62727,
+        "triangles": 63365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -594,19 +767,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/exposed-bracing.png",
-      "hash": "sha256:5a117c712529b5c8261dea038a5bf43dbddd88c985a6496bb817517b1592be9e",
+      "hash": "sha256:f7613f131e5287a0865c2044f066580716c6ad98b7116aa185c32b6acb2a17e3",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64385,
+        "triangles": 65023,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -631,19 +816,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fading-crown.png",
-      "hash": "sha256:6330dcce091f82764cb3704c0385cdb7ba1c3348dec103584ef2b2dc7ec4797c",
+      "hash": "sha256:2ab9c5d765fb7000dee2367c5fabf6bd1dd29a762bac22c30b88383bdb195f8e",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 62587,
+        "triangles": 63225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -668,19 +865,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-podium.png",
-      "hash": "sha256:9dfd7a529448e195099e9b6aad389e6bb225b5c91bb2c2b4b93bea1185b81867",
+      "hash": "sha256:f487b0c2d186a88946f4474a6ad531392422e143fb994351105bc0d3cc25bac2",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -705,19 +914,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:d7eb632e1de95126a862ad4e294837d148d5bf5d3ad02ef9690687ea9cbe8fed",
+      "hash": "sha256:80366e0b32525a7596a155161a1e29a643c3b90ae97cf2f023e50f2bf1dbf2a6",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -742,19 +963,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-grove.png",
-      "hash": "sha256:e66d180cf9a2efa007c7e9a1d49ce4d99e6e302064151b9f0208c49b29caa678",
+      "hash": "sha256:919b772ae1ae6ba69c5322da05907f5c0fe8c9a51c83923f02ba0646306eb266",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -779,19 +1012,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-glass-strip.png",
-      "hash": "sha256:5d55c24bcdcd81ea37dd7e4d9166f31447301edfe903a0b6d86269d5a89972f3",
+      "hash": "sha256:7dc8e8961ff6a0e75e406b04504c51fdc587b0b8a1bd4a039170440da082088f",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -816,19 +1061,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-east-parcel.png",
-      "hash": "sha256:147745441580bb144ced879696b34a4e12bcb5ae0b95cb94377883523162e29d",
+      "hash": "sha256:238089b1fc7cc7e75790a090a08af0c3bc0b7b4d3899ec79edfea93db4d02b23",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -853,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-skyline.png",
-      "hash": "sha256:1b8649e61edaf4df65d1c7178278b60c368b34111669692fa88244df7eb7f919",
+      "hash": "sha256:0176b542dce90a04a505d2d27f229a3b1cb2300ce52943a721d26894a36dac68",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13653,
+        "triangles": 13754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -890,19 +1159,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-district.png",
-      "hash": "sha256:a610a012b902451e6bce139aab4680f40258ce15ac862b3fe6f536fbfbdbe484",
+      "hash": "sha256:d16729ab982d4610ff181d8da431c5f0fa9d6e490dfa60269ae74bd3daed5e25",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:8aa1bdad51ec0f516250b9854dd57c0128c963e1a89d2c099364e98be035f7c3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16449,
+        "triangles": 16754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -927,19 +1208,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-street.png",
-      "hash": "sha256:77aaf8774a884049a8266507d1e2e058848749ba9d4412c264b04fe25b0ed794",
+      "hash": "sha256:dacbec566d76de91e8b1df2404fc28da466be9b661a36f5c664b384f0285b025",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:9ee95b9ad9a83f78184ab7d26137478b638d88a0e812403b641088175d1ac099",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25281,
+        "triangles": 25335,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -964,19 +1257,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-closeup.png",
-      "hash": "sha256:510b84461fa751d7e8aaa59d89080a0fd3496533dd1e65bac81b77485246a5c4",
+      "hash": "sha256:5b300f02d7fa86c2dc80fe3fc39339c1f0498ae5a68facb87ff18e8ecc3c2af4",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1001,19 +1306,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-screen.png",
-      "hash": "sha256:c1352c7bd4f01ecee31facb8a6e385aab2757cea606d0684c7087029426cae24",
+      "hash": "sha256:84b527a3f74d74dde51d0de84b20adcd8e78d6b63406b0cb4e03116dd9284a1c",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:9ee95b9ad9a83f78184ab7d26137478b638d88a0e812403b641088175d1ac099",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 23971,
+        "triangles": 24025,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1038,19 +1355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-screen.png",
-      "hash": "sha256:e176a5f25a491105908151d6cc91962527154361f655fa6f975cc199bf18bd64",
+      "hash": "sha256:ddb15e96f27c9f344cf6220d3574c3f59ea3f8c56b8991fa525c72b16f879513",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62727,
+        "triangles": 63365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1075,19 +1404,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-open-courtyard.png",
-      "hash": "sha256:f03d7c6f86c81e822dfd5d17f63f61beeab1597c01357e3106ca30582c931446",
+      "hash": "sha256:c4c9e7ba724ea0ee0315f958b55294f22c1f8a903c724db252bbd92a02a04149",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:9ee95b9ad9a83f78184ab7d26137478b638d88a0e812403b641088175d1ac099",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25281,
+        "triangles": 25335,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1112,19 +1453,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-birch-grove.png",
-      "hash": "sha256:685c5d5ee5a90792ce027dcefc88780f2dfc4cff0e4b1012dc7506a790b45593",
+      "hash": "sha256:63d3b8ac08f663a74b684fed4ec8da8323566c7420ed03b950a1f5704f6ca0dc",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1149,19 +1502,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-fading-screen.png",
-      "hash": "sha256:e331b756d6f9ecd9564ce4ae6eab0255d01f99ac993948fe7930341226eaf610",
+      "hash": "sha256:72fd2eface64de4b5fb02b39a8855cee67bf7f272e12833aa3c6c45c2ac0e5d0",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 62587,
+        "triangles": 63225,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1186,19 +1551,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cce01ae3ae6501d904586d8009671105ed8cbbd390431dda2129bb0a3b5c61b3",
+      "hash": "sha256:cbe890bac94ccbfba5aea6799d17f2423018318b6708dbba446506bca293a0ca",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:2270614adf57f1a52bb1605f596b86c4da79e927322620884c223c60f97412db",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13653,
+        "triangles": 13754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1223,19 +1600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:be395d61836042d4230fd1130785d30c79e4cc1be93993686bdeaedc25613e61",
+      "hash": "sha256:11c9974e265fd79078f30399e3de5f17e4b0eda3e2f8dd5e7f6619c807818f83",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:8aa1bdad51ec0f516250b9854dd57c0128c963e1a89d2c099364e98be035f7c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16449,
+        "triangles": 16754,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1260,19 +1649,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f64fee41691cf104db223214576327e9b3a262ac3c343a4ff3a97f694b9077d5",
+      "hash": "sha256:858c919f2f9e0ad7067454a89aebcc68663b44c5d7431ff1690226630c46642f",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:9ee95b9ad9a83f78184ab7d26137478b638d88a0e812403b641088175d1ac099",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25281,
+        "triangles": 25335,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1297,19 +1698,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e583c76e3e35f0ab8ebb31f875688ea9b77b7feab790bf57b744dfb9cb89e603",
+      "hash": "sha256:29d1ced114aee4fd7fa456646f8ace58cb5c58d450059eadd1c51a995a104c2a",
       "state": {
+        "assetId": "molen.worldgen.structure.new_york_times_building",
+        "runtimeHash": "sha256:dec6c2926e34426b10dbc2c6700608b19a5192dd2a763e6e4e70339309b359aa",
+        "lodHash": "sha256:f117639eb0bddd32077c026bfd7e0de4514f2a0c2d7b317acacad2c1f164e2de",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64397,
+        "triangles": 65035,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1334,7 +1747,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

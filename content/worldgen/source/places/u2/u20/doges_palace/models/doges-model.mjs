@@ -1,4 +1,5 @@
 /** 'doges_palace': original complete mapped palace and attached range. Model +X SSE,+Z WSW. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -705,7 +706,7 @@ export function buildDogesLevel(o, level = 'master') {
   }
   cap(o, c, [a.court.outline], a.court.floorY, 'base', C.paving);
 }
-export const buildDogesSkyline = (o) => buildDogesLevel(o, 'skyline');
-export const buildDogesDistrict = (o) => buildDogesLevel(o, 'district');
-export const buildDogesStreet = (o) => buildDogesLevel(o, 'street');
-export const buildDogesCloseup = (o) => buildDogesLevel(o, 'closeup');
+export const buildDogesSkyline = outward((o) => buildDogesLevel(o, 'skyline'), { grade: -2, maxTriangles: 1000 });
+export const buildDogesDistrict = outward((o) => buildDogesLevel(o, 'district'), { grade: -2, maxTriangles: 4000 });
+export const buildDogesStreet = outward((o) => buildDogesLevel(o, 'street'), { grade: -2, maxTriangles: 16000 });
+export const buildDogesCloseup = outward((o) => buildDogesLevel(o, 'closeup'), { grade: -2, maxTriangles: 64000 });

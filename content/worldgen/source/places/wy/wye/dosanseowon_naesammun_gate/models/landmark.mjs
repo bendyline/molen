@@ -51,7 +51,7 @@ const red = rgb('a05346'),
   charcoal = rgb('423d32');
 
 function platform(out, level) {
-  box(out, 'stone', pad.left, pad.right, pad.bottom, pad.top, pad.back, pad.front, stone[0]);
+  box(out, 'stone', pad.left, pad.right, pad.bottom, pad.top - 0.04, pad.back, pad.front, stone[0]);
   box(
     out,
     'tread',
@@ -128,6 +128,8 @@ function platform(out, level) {
 }
 
 const pillars = [-3.181, -1.067, 1.074, 3.183];
+/** How far the ceiling runs past the end walls, under the gables. */
+const CEILING = 3.3;
 const bays = [-2.122, 0.006, 2.124];
 function structure(out, level) {
   box(out, 'tread', deck.left, deck.right, D - deck.thickness, D, deck.back, deck.front, stone[2]);
@@ -138,8 +140,8 @@ function structure(out, level) {
     deck.right + 0.024,
     pad.top,
     D - 0.019,
-    deck.back,
-    deck.front,
+    deck.back + 0.03,
+    deck.front - 0.03,
     stone[1],
   );
   box(
@@ -276,8 +278,8 @@ function structure(out, level) {
   box(
     out,
     'timber',
-    wall.left - 0.118,
-    wall.right + 0.123,
+    -CEILING - 0.01,
+    CEILING + 0.018,
     D + 2.015,
     D + 2.101,
     -1.876,
@@ -351,7 +353,7 @@ function gate(out, level) {
     y = D + 0.097,
     h = D + 1.806;
   const sideY = D - 0.018,
-    sideTop = D + 1.9;
+    sideTop = D + 2.03;
   for (const [i, u] of pillars.entries()) {
     box(
       out,
@@ -427,6 +429,8 @@ function gate(out, level) {
       true,
     );
     const d = v - 0.009;
+    // The closed leaves meet: no daylight between them.
+    box(out, 'board', u - 0.012, u + 0.012, y, h, d - 0.07, d - 0.01, darkBoard, true);
     for (const side of [-1, 1]) {
       const p = side < 0 ? a + 0.018 : u + 0.009,
         z = side < 0 ? u - 0.009 : b - 0.024;
@@ -623,9 +627,22 @@ function cover(out, level) {
       face(out, 'board', verts, i % 2 === 0 ? red : garnet, [s, 0, 0]);
       const start = T(s, t, -1),
         end = T(s, t, 1),
-        toStart = [s * (length - 0.573), D + 2.238, start[2] * 0.81],
-        toEnd = [s * (length - 0.573), D + 2.238, end[2] * 0.81];
-      if (t === 0) face(out, 'timber', [start, end, toEnd, toStart], cedar[3], [0, -1, 0]);
+        toStart = [s * CEILING, D + 2.09, -1.87],
+        toEnd = [s * CEILING, D + 2.09, 1.87];
+      // The gable is lined back to the edge of the ceiling, and the two eaves end against it.
+      if (t === 0) {
+        face(out, 'timber', [start, end, toEnd, toStart], cedar[3], [0, -1, 0]);
+        for (const [outer, inner, k] of [
+          [start, toStart, -1],
+          [end, toEnd, 1],
+        ]) {
+          const low = [s * length, D + 2.101, k * 2.085],
+            back = [s * 3.325, D + 2.014, k * 1.684];
+          face(out, 'timber', [outer, T(s, 0, k, -0.054), low], garnet, [s, 0, 0]);
+          face(out, 'timber', [outer, low, back], garnet, [s, 0, 0]);
+          face(out, 'timber', [outer, back, inner], garnet, [s, 0, 0]);
+        }
+      }
     }
   }
   for (const [i, u] of us.slice(0, -1).entries()) {
@@ -637,8 +654,8 @@ function cover(out, level) {
         out,
         'tile',
         [
-          [a[0], a[1] - 0.065, 0.137 * s],
-          [b[0], b[1] - 0.065, 0.137 * s],
+          [a[0], a[1] - 0.13, 0.137 * s],
+          [b[0], b[1] - 0.13, 0.137 * s],
           [b[0], b[1] + 0.141, 0],
           [a[0], a[1] + 0.141, 0],
         ],

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.airavatesvara_temple",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.airavatesvara_temple",
-    "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe"
+    "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f"
   },
-  "sourceHash": "sha256:0f957eb14cce2bf9aa64b9a98443458a05bea94ec89df77466f37b280c45ea48",
-  "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:692ed6cf4c9f03c3adb43c67e22d17d1b13b0afc838df311eede76bc9c04ec3f",
+  "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
-      "bytes": 78440,
-      "gzipBytes": 22543,
-      "triangles": 952,
-      "cpuBytes": 70980,
-      "gpuBytes": 70980,
+      "hash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
+      "bytes": 79732,
+      "gzipBytes": 23318,
+      "triangles": 1000,
+      "cpuBytes": 72280,
+      "gpuBytes": 72280,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f87b6d171eb1a96cb23a542a7cb8609b81a66dbbdc51219b1e9130ba3b8532a1",
-      "bytes": 283428,
-      "gzipBytes": 71776,
-      "triangles": 3771,
-      "cpuBytes": 275924,
-      "gpuBytes": 275924,
+      "hash": "sha256:aaeddbbe460f991895bf2121e4a9e2500ee93f6983c9a4e9c1061c70020398fd",
+      "bytes": 292616,
+      "gzipBytes": 77869,
+      "triangles": 4000,
+      "cpuBytes": 285112,
+      "gpuBytes": 285112,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:729252c6d6b32e7d3e54f8b0ff7ed4a658951b191ddaabc089b77fc6256b2a04",
-      "bytes": 1100152,
-      "gzipBytes": 288955,
-      "triangles": 14672,
-      "cpuBytes": 1092616,
-      "gpuBytes": 1092616,
+      "hash": "sha256:89624a6f68936eb69cc364c9b89acf102c8e01e70b1b8fb6b6782835f844bdfb",
+      "bytes": 1186828,
+      "gzipBytes": 316220,
+      "triangles": 16000,
+      "cpuBytes": 1179284,
+      "gpuBytes": 1179284,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
-      "bytes": 4208136,
-      "gzipBytes": 935239,
-      "triangles": 51151,
-      "cpuBytes": 4200584,
-      "gpuBytes": 4200584,
+      "hash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
+      "bytes": 4576188,
+      "gzipBytes": 1045768,
+      "triangles": 56047,
+      "cpuBytes": 4568628,
+      "gpuBytes": 4568628,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:85e300ea902afab0e06d72dabdf233d4adead1d688bedf23da26a2977c6af00f",
+      "hash": "sha256:f1d4572264363fa100dd55e01283238b4d8768c203e7a970f18137d44cd7c37b",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:87d64da3f042c2866a3ae369447a21474944cf98c509e43a5fe0554c73e44e08",
+      "hash": "sha256:bff2d0e0c74e399b8f4c2c113b24a0788394ee2130bb8c57bc5ee4b9a366bd54",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:130e5f20e2925aecab892351a9a2586d0872514c9a77b489e439e967d26a2c43",
+      "hash": "sha256:72fe78f862039d96f80efb1e0f8f460224942fb8b0d4d23598bae4ffd9fd930a",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a11686582c2b723617963110f1c2f31bca7a7be5cc160b62e9bc3de9318ca641",
+      "hash": "sha256:ac644e8ffa242db14434f8338afa1c8e927ad2954e2302ccc13aaec5a7542035",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4419ad01cfffd321f705f64ab8978ebbe19d76b3e7ed01614fb7bdd66acf9d36",
+      "hash": "sha256:eba8d65a08edb5fb30da2aecee5ec735da336e88e5abf7f3733a2573c27af625",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:f87b6d171eb1a96cb23a542a7cb8609b81a66dbbdc51219b1e9130ba3b8532a1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:aaeddbbe460f991895bf2121e4a9e2500ee93f6983c9a4e9c1061c70020398fd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 38813,
+        "triangles": 39042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d83c22b73d77c5e4369f7dba41b6be31c6cbdc3736854b32c96cf687c9d68603",
+      "hash": "sha256:fe9ee044f2982291fd489a8fc7ddd16cb85d14bca59a5e6473c3876f78324529",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:f87b6d171eb1a96cb23a542a7cb8609b81a66dbbdc51219b1e9130ba3b8532a1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:aaeddbbe460f991895bf2121e4a9e2500ee93f6983c9a4e9c1061c70020398fd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 38813,
+        "triangles": 39042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:17c631281ff96a691566bb4ab5e22e352fae3973f909fcb6cd4c54d27679568e",
+      "hash": "sha256:0b80f7d87998d78815b270385531ed6462f7b8ac5013152a2eb461f07bc3f2c0",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:f87b6d171eb1a96cb23a542a7cb8609b81a66dbbdc51219b1e9130ba3b8532a1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:aaeddbbe460f991895bf2121e4a9e2500ee93f6983c9a4e9c1061c70020398fd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 38813,
+        "triangles": 39042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6dda4fd2b81015c128a72498f812f5bc7efc166d2f894fb3b6fa864fbc84910e",
+      "hash": "sha256:83378582432ac39e3b83c23973c3132de564996c0c038198f6aa141b661cfff4",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:f87b6d171eb1a96cb23a542a7cb8609b81a66dbbdc51219b1e9130ba3b8532a1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:aaeddbbe460f991895bf2121e4a9e2500ee93f6983c9a4e9c1061c70020398fd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 38813,
+        "triangles": 39042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:db889610381672d6449a36ad4174494e3f418f9f9fc2ab96dcea7fb2c3a41182",
+      "hash": "sha256:bd170ce2a017860a3ecbe2728902d51f0c6ca4d67fd75eeba164fcf16aa6eeaa",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35994,
+        "triangles": 36042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3bbdace7f8f97b3f64d4cff46abf21fb4dfce441db7291ec9ded9aaddec072c6",
+      "hash": "sha256:c1c1dd4d7bb6836a02c13faa663a290b2b5bd1ea8c293aa7b310d2fff4cd2b6d",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35994,
+        "triangles": 36042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e08ee4f5e40187df9582f03481c71e5534b77486f6155a8627e2ffe4ac1ac0b9",
+      "hash": "sha256:8e8be0dfa88a852b75b69f450c7bbc9b50b846fb3e67906dae3e84dc4eadb2b7",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35994,
+        "triangles": 36042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3c0a0f62cdd3380ed98b9b41be2d397eec7003d4bf7586cd3a7686adf223def0",
+      "hash": "sha256:415c15db4b66ec7e599bbb16b1ad2a05d2c27c26191f17b0d62503bd59be7309",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35994,
+        "triangles": 36042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:efeb602cb640e6d69d8f041979bd88363d13de569799b2974a83206932bb5b74",
+      "hash": "sha256:74dd1acaee6de2304df15866e26a86de0c84cfd7d1829b46f350465c3cd6d15b",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 29754,
+        "triangles": 29802,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/five-tier-vimana-and-molded-sanctuary.png",
-      "hash": "sha256:28e4163f2e3338561e37c47b83f77b54aa43e37058a70f73b78a925f1e1b274b",
+      "hash": "sha256:d05d0dad5940ef08f45e0d2370fc37e336da0bf4912a2ed7b718d2585f454eb2",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pillared-hall-and-south-chariot.png",
-      "hash": "sha256:ecbecfcbfaa281e7b6f97e66ee8fdcc4759d79373f01d6483c65bc899aeed745",
+      "hash": "sha256:081b3e50f2eed8c13eff26412f17575fa912ed28670345d47849aecc4bf0fb5c",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 86129,
+        "triangles": 90997,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-court-and-cloister.png",
-      "hash": "sha256:11b65de5a1f9bb798c822a58fa34f53b58da406dc78b7383064e763ee8a85f9c",
+      "hash": "sha256:386c8c5d9a5aef82ece7046d6cb7dcd464ac7d025b2352d20f452b8032d5b061",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airavatesvara-temple-skyline.png",
-      "hash": "sha256:c13eab62f75444845633f457ea0d74100dfc4dc5357f2e7a1482b5f593bf1466",
+      "hash": "sha256:28e620b9a45881dd7b00c56e8ad3c27b5255869e2b2c8196185ff907dacd3fd9",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35994,
+        "triangles": 36042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airavatesvara-temple-district.png",
-      "hash": "sha256:df2192bb24d1d7a53f40e9be45b1c15f0c530cc000d20de19d33fcf8c846cef9",
+      "hash": "sha256:ad7023e2a322910ea897013c7ed3b4b008b2c06506fb6fb3e029350aabe8d337",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:f87b6d171eb1a96cb23a542a7cb8609b81a66dbbdc51219b1e9130ba3b8532a1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:aaeddbbe460f991895bf2121e4a9e2500ee93f6983c9a4e9c1061c70020398fd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 38813,
+        "triangles": 39042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airavatesvara-temple-street.png",
-      "hash": "sha256:6e4290542cdefdd428d6996b244434bf8da966fcf067394129ad359a63b11c46",
+      "hash": "sha256:198d303ba77d359b6a132d1606e31b066bd6c44974be8d9e5072c88949e8f572",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:729252c6d6b32e7d3e54f8b0ff7ed4a658951b191ddaabc089b77fc6256b2a04",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:89624a6f68936eb69cc364c9b89acf102c8e01e70b1b8fb6b6782835f844bdfb",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49714,
+        "triangles": 51042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/airavatesvara-temple-closeup.png",
-      "hash": "sha256:af66945568cb756c542d6dd5494779a2879d3bd76a167fc9288c8080f5a1d138",
+      "hash": "sha256:d01cdf0b4052d58838da1c5b71a4691a32b338b472e509fa41f05b6fc9692e67",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b964fdad1fe54d49370042ca0352c54d37a6729c2cd84d71fbb580ffdc2f1004",
+      "hash": "sha256:677981c5da82c35aa3a9e56e5ce24122920cb2907935395311209a8ca8ce714f",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:c20ecf743e3a9af5329eb0c61e7a30c2ad53c6bcd51dcee522b8e4ee0be96cc1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:b9e348352a3a8110bb0ebb6c91edc47e20bdb0b23c318a0af88cef094ef9423e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35994,
+        "triangles": 36042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d83c22b73d77c5e4369f7dba41b6be31c6cbdc3736854b32c96cf687c9d68603",
+      "hash": "sha256:fe9ee044f2982291fd489a8fc7ddd16cb85d14bca59a5e6473c3876f78324529",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:f87b6d171eb1a96cb23a542a7cb8609b81a66dbbdc51219b1e9130ba3b8532a1",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:aaeddbbe460f991895bf2121e4a9e2500ee93f6983c9a4e9c1061c70020398fd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 38813,
+        "triangles": 39042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:aeaaedb02f6ad12105aee6287c5a4c3f4582795d109b197649eb7be3f2f970b6",
+      "hash": "sha256:e0b20b1a9a891e0ca4a23bc34074ada3b5f05fa6e27f31d089d56ae42a1558d3",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:729252c6d6b32e7d3e54f8b0ff7ed4a658951b191ddaabc089b77fc6256b2a04",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:89624a6f68936eb69cc364c9b89acf102c8e01e70b1b8fb6b6782835f844bdfb",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49714,
+        "triangles": 51042,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:463543068f15c8d259651c934ea377650a5ef492646dfa21820b4b9ce5a3ef5b",
+      "hash": "sha256:1c893b1be4cd68402579d4bf256291b75826a75f6c2fc71581c09ae36edf371b",
       "state": {
         "assetId": "molen.worldgen.structure.airavatesvara_temple",
-        "runtimeHash": "sha256:991f425435906c3a35dedb1282f11558ae0795d310667d29502c69b497dd11fe",
-        "lodHash": "sha256:4c1ffa590642d29fa55dea9fd065fc5189b649176662e0540baf37d28a7c4500",
+        "runtimeHash": "sha256:caffff4988cdb2c52fa50422ec26ad9e9b181c83d15706f32b920fe6f12b5d5f",
+        "lodHash": "sha256:9dd385e72222c7749a00ed2de2c202c0c9edc1d66d53f57b305e8712fa840f90",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86193,
+        "triangles": 91089,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tc/tcb/airavatesvara_temple/terrain-review.terrain.json",
@@ -1323,7 +1330,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,6 +1,7 @@
 /** The new civic building's independent glazed eave and office enclosure. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   glass: {
@@ -69,11 +70,13 @@ function roofPenthouses(out, edge) {
     [-8.0, 17.8, 14.9, 50.65],
     [22.4, 47.8, 14.1, 49.9],
   ]) {
-    box(out, 'zinc', [left, 44.8, -22.55], [right, height, front], pale);
+    // The skylight stands 3 cm proud of its roof, and reaches the published height.
+    const roof = edge ? height - 0.03 : height;
+    box(out, 'zinc', [left, 44.8, -22.55], [right, roof, front], pale);
     if (!edge) continue;
     box(out, 'frame', [left + 0.45, height - 0.60, front], [right - 0.45, height - 0.18, front + 0.12], dark);
     const x = left + (right - left) * 0.62;
-    box(out, 'glass', [x - 2.5, height - 0.006, -21.7], [x + 2.5, height, front - 1.6], facade);
+    box(out, 'glass', [x - 2.5, roof - 0.006, -21.7], [x + 2.5, height, front - 1.6], facade);
   }
 }
 
@@ -209,6 +212,6 @@ function build(out, columns, floors, mode) {
     }
   }
 }
-export const buildSkyline = (out) => build(out, 12, 7, 'skyline');
-export const buildDistrict = (out) => build(out, 19, 10, 'district');
-export const buildMaster = (out) => build(out, 36, 13, 'master');
+export const buildSkyline = layered((out) => build(out, 12, 7, 'skyline'), { grade: 0 });
+export const buildDistrict = layered((out) => build(out, 19, 10, 'district'), { grade: 0 });
+export const buildMaster = layered((out) => build(out, 36, 13, 'master'), { grade: 0 });

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-    "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957"
+    "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a"
   },
-  "sourceHash": "sha256:720c4211a332faf943a0ff3ef4efb8b537f0dc178ab48f318522b1484cafbdd7",
-  "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:623d3493e74ab21e84cf81f74c44ea1a79501eefed4b38cf67eb0525c5e830d9",
+  "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
-      "bytes": 14144,
-      "gzipBytes": 4799,
-      "triangles": 132,
-      "cpuBytes": 10296,
-      "gpuBytes": 10296,
+      "hash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
+      "bytes": 20712,
+      "gzipBytes": 6458,
+      "triangles": 216,
+      "cpuBytes": 16848,
+      "gpuBytes": 16848,
       "errorMeters": 0.7,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e692f8d61d95599296a4b1c8d95138611026381332f4be02b9f83d7230b64b09",
-      "bytes": 52440,
-      "gzipBytes": 17210,
-      "triangles": 572,
-      "cpuBytes": 48576,
-      "gpuBytes": 48576,
+      "hash": "sha256:468dbb899b72df490cac0406dd364c510d3dc2bd3a937fe6e53039bdb40e20f6",
+      "bytes": 97120,
+      "gzipBytes": 28620,
+      "triangles": 1097,
+      "cpuBytes": 93236,
+      "gpuBytes": 93236,
       "errorMeters": 0.4,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:363c7ca6610d6631fe0ff7c953d4faaccf2c7fdc5b37395f839353da13e1a92c",
-      "bytes": 137080,
-      "gzipBytes": 46795,
-      "triangles": 1632,
-      "cpuBytes": 130824,
-      "gpuBytes": 130824,
+      "hash": "sha256:7a040bc4f8f34a94b8f6db5b2094d4f9aef0fd6e4d8a9b3bf322a1e894195ff2",
+      "bytes": 210744,
+      "gzipBytes": 67842,
+      "triangles": 2525,
+      "cpuBytes": 204476,
+      "gpuBytes": 204476,
       "errorMeters": 0.2,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
-      "bytes": 593548,
-      "gzipBytes": 185043,
-      "triangles": 7432,
-      "cpuBytes": 587256,
-      "gpuBytes": 587256,
+      "hash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
+      "bytes": 640844,
+      "gzipBytes": 204700,
+      "triangles": 7946,
+      "cpuBytes": 634552,
+      "gpuBytes": 634552,
       "errorMeters": 0.01,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:491f323a7c35e9627863abc58e39b6c1277ba3c9cf610486d7185324a2d65048",
+      "hash": "sha256:2b8de1c28552a3f5075a2506b5a6ef4fcd6b878c7778762fc6a3ae5fb5c5bdfa",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0130fec2d462feb03ba5452a5c0aeb7a65bb0656f4176ee7d194721bfc488fa4",
+      "hash": "sha256:529b484a498b0ace022df4f1cf47ed1c7b3197fd459668dfc1498d3a17d4f66e",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4e95f0de7b8f85fcd6c139516efdb79b544b615048fda6695d6f57a82e8d8ba1",
+      "hash": "sha256:d7f693382ac3111b54066bfacf1594d440eeb8b075e7d5da53f38cbf5ed9b1d0",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ee91336e877a2857be0cc9a92c74b9ee02b5a137c3056a46631dc1726b86348b",
+      "hash": "sha256:42a6b567a9031ea28aa1a28453778cfd7fa144385c003046967cd2ac9169865f",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f15c99505e00ae0818e68842ddca99045ac28f99cbb60ea7cfef396d4bd8c0d9",
+      "hash": "sha256:8da0aa1c6c0255cb6e504f8fdc584df4b9eb07979d87d4a87f64c919b6dcede2",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:e692f8d61d95599296a4b1c8d95138611026381332f4be02b9f83d7230b64b09",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:468dbb899b72df490cac0406dd364c510d3dc2bd3a937fe6e53039bdb40e20f6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39582,
+        "triangles": 40107,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0b48916d576f1170fffc0c965433d19363d28f56e6a84a2cc350d355a06918b8",
+      "hash": "sha256:330f82b8ae5f8623eded39351d6578a10e0ff16699b64981a9d78ab2c97172fb",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:e692f8d61d95599296a4b1c8d95138611026381332f4be02b9f83d7230b64b09",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:468dbb899b72df490cac0406dd364c510d3dc2bd3a937fe6e53039bdb40e20f6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39582,
+        "triangles": 40107,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:621d29434fac40faffce734aeb96e45a327d8114c0d2c308015ef985c6d59063",
+      "hash": "sha256:3a039238a5e0765a468b7f6d944db79c9002fbc507fbb7ef8db1f85551b6d924",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:e692f8d61d95599296a4b1c8d95138611026381332f4be02b9f83d7230b64b09",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:468dbb899b72df490cac0406dd364c510d3dc2bd3a937fe6e53039bdb40e20f6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39582,
+        "triangles": 40107,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1f5575a3cb47444b2f0d1ed8b5b4677c792a61268ad5f0dc3ba54a6eaa6fcb6b",
+      "hash": "sha256:fce9289207f052527ac924372a59ef9dcdc024d6980031e015537e46d5e21cf4",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:e692f8d61d95599296a4b1c8d95138611026381332f4be02b9f83d7230b64b09",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:468dbb899b72df490cac0406dd364c510d3dc2bd3a937fe6e53039bdb40e20f6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39582,
+        "triangles": 40107,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ead54237195a9ad3b74d339a137c5e0d7acf326942d2970a6f3a02b1ee590dff",
+      "hash": "sha256:24f1a9b2c94b881efaa2df9a883c12675ca245af29503c81acdecae4da6b7709",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39142,
+        "triangles": 39226,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d9828770b247fd5623ad28ca42d8bf7657dcb69d7e27601053e9d88aecfbc6bd",
+      "hash": "sha256:06c00bf8f2abc170b9f1e5de0f0952f102a840b072458f873d1942447d6ef889",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39142,
+        "triangles": 39226,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1c79d7ef2f4cc8efb624f864fb3b0641bab6fcc4290b00b91cd1188231b0c1d6",
+      "hash": "sha256:9e90f88b0656d11598a8fbee1667de995f30cbe8cdccf1ceb5995ce5f7ffebb7",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39142,
+        "triangles": 39226,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fe78dcb21a122d9500e09752c5ebdd4ba25476ffe1795f6ecf0ac87ec482c7e3",
+      "hash": "sha256:f4a1a4c719a9a06ce5a976633a7d96c906ef5b5ef5b1e641ecef34b33c0f3439",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39142,
+        "triangles": 39226,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:509254ba0ecbeb20f6928407a42040114dc685e342bc3043d7d4c46a6e643f51",
+      "hash": "sha256:7e37596ed0cbe1bbbbe2ae977baf40923d24fbe0eb0a4c7d9a6778ad598daca2",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 32902,
+        "triangles": 32986,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-end-opening-and-whole-covered-roof.png",
-      "hash": "sha256:6f5d4c3e83a47f7354e2df2a63920772fb50d6168c2e4a27277eb2ac46025223",
+      "hash": "sha256:9470a1b7cf988ab09eb6372f7b87f7c2df23d6953be3f30e59aeabab3bfacea8",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-original-bends-and-junctions.png",
-      "hash": "sha256:9dc11ee21d4d403b37dcab640be07a87954a3dbf00d8ccc091d25121bc5a3ad5",
+      "hash": "sha256:dbb72e8faff2ba0bfb865f6afca2adec0e62a12de7b622586f93326661199d50",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-crossstreet-portals-and-oculus-vaults.png",
-      "hash": "sha256:2c22d772890b846cfd59e51cbae0216de13230462b78f90b32ede10d5f27f1a7",
+      "hash": "sha256:d2456d12009a06b939d858425eb7fd4201d1fbedfcb1adfaa694b2ed47086a30",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-skyline.png",
-      "hash": "sha256:27171978a923f52614d3ba3e028518b2e32388f5af9bae5b787085fb9a706779",
+      "hash": "sha256:4762de039b982726d58a09ec34f68459722ad572fac191946a33cb702e9d1817",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39142,
+        "triangles": 39226,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-district.png",
-      "hash": "sha256:08b89d8b7e4519ff3a882955af2c059264e1f9bb6d4d979fc1be8dab910e5a3a",
+      "hash": "sha256:4c961d1e4d1d385fdd8ebbdf5949d9038a1ad6407107d1ec546f527731c53ad2",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:e692f8d61d95599296a4b1c8d95138611026381332f4be02b9f83d7230b64b09",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:468dbb899b72df490cac0406dd364c510d3dc2bd3a937fe6e53039bdb40e20f6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39582,
+        "triangles": 40107,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-street.png",
-      "hash": "sha256:ea0364f707460756150f5fdd7fabea7130036b36ee39bf217ded5a1e7857fe3d",
+      "hash": "sha256:1bd4f9fe421f27c9ab516b4c74963991bf629fef3521d9fe159002ca0585e72f",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:363c7ca6610d6631fe0ff7c953d4faaccf2c7fdc5b37395f839353da13e1a92c",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7a040bc4f8f34a94b8f6db5b2094d4f9aef0fd6e4d8a9b3bf322a1e894195ff2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40642,
+        "triangles": 41535,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-closeup.png",
-      "hash": "sha256:9340605c2c9a6174ad2a7f3b2cd99e70a819d6bd9fae46b7b551698a1e37eead",
+      "hash": "sha256:166e0a0f42d31e2045122a4a81b8e1bb7674e11b813f315cfc1ffe092900245c",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:59b3fe9a6362cfb91e3e55570d05907440eec6a74296b4895ce83cd59065405a",
+      "hash": "sha256:ded49a72d7a2ade43eea84de567bbc5ee9a4a7dc12e1b8fcc29580cef3e9bd2e",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:0e65edc7838a8f1483643d2e2c04a32c46abb70edf03851edc779700f93f8aba",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:4610966f39bdff80919bc63b163c9247dbc98adc96b1a514606df53686519138",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39142,
+        "triangles": 39226,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0b48916d576f1170fffc0c965433d19363d28f56e6a84a2cc350d355a06918b8",
+      "hash": "sha256:330f82b8ae5f8623eded39351d6578a10e0ff16699b64981a9d78ab2c97172fb",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:e692f8d61d95599296a4b1c8d95138611026381332f4be02b9f83d7230b64b09",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:468dbb899b72df490cac0406dd364c510d3dc2bd3a937fe6e53039bdb40e20f6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39582,
+        "triangles": 40107,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:20a9735ee3257a5a4706580ea6212c3420938184e62c53a308e9431e9c04b7de",
+      "hash": "sha256:084beb7a08432349f1b119248048652c5c5448d6e1ef55d23f7e21fc009a419d",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:363c7ca6610d6631fe0ff7c953d4faaccf2c7fdc5b37395f839353da13e1a92c",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7a040bc4f8f34a94b8f6db5b2094d4f9aef0fd6e4d8a9b3bf322a1e894195ff2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40642,
+        "triangles": 41535,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:561e6905e9d27c71fc14bccb3409f11e009654f73a1c3a7b48b5f509fa11ede2",
+      "hash": "sha256:538a9e78510d44a353838e4331eebfddd829c9e99c9982bc491b7df369a29923",
       "state": {
         "assetId": "molen.worldgen.structure.qeysarieh_northwest_passage_isfahan",
-        "runtimeHash": "sha256:e8547056de9de1d5539e4ad49c189b4285a6ffd5e8537eb5186213167f675957",
-        "lodHash": "sha256:9656baf6a2a4f198e9cadee2fa6a49d7bddb7917fee99b305070bce55fe1f6fc",
+        "runtimeHash": "sha256:d6c3af58c66e999f7c9aab8f1678dd8d60934c97c37ef99b1b998f929d41910a",
+        "lodHash": "sha256:7cae4e2ead88aad307a2420ddbe4dc12b9fce1c7ddfc7b2171441be6bbe81a45",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46442,
+        "triangles": 46956,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.121,
+          4.6123,
+          -0.0407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

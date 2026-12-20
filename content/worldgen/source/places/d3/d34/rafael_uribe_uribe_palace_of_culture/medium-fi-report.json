@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-    "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084"
+    "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb"
   },
-  "sourceHash": "sha256:5af78f72f14db8a13ce52474355e5c7db00e71fb712483123519e9dc39aab540",
-  "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:7aaf8d63e129c5a4300929df6e6f448d3192633beda011bf593cf39480d28584",
+  "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
-      "bytes": 74648,
-      "gzipBytes": 19511,
-      "triangles": 864,
-      "cpuBytes": 68512,
-      "gpuBytes": 68512,
+      "hash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
+      "bytes": 85832,
+      "gzipBytes": 22221,
+      "triangles": 1000,
+      "cpuBytes": 79696,
+      "gpuBytes": 79696,
       "errorMeters": 0.34,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:989172a851bb3a8515972db64cbec7fe3bac9cb74b7aab680cf421e163d6644b",
-      "bytes": 262320,
-      "gzipBytes": 62212,
-      "triangles": 3233,
-      "cpuBytes": 256140,
-      "gpuBytes": 256140,
+      "hash": "sha256:c9cd9563ca983552a1249512674812bce524ba8d45ec041bc06c152bf0893da8",
+      "bytes": 299388,
+      "gzipBytes": 70415,
+      "triangles": 3704,
+      "cpuBytes": 293204,
+      "gpuBytes": 293204,
       "errorMeters": 0.19,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:282f9a7bd8f95969d8b1582c95d9b2e0c5d5d91f95f7ff00d482d94baae4c4d9",
-      "bytes": 1139400,
-      "gzipBytes": 295091,
-      "triangles": 14156,
-      "cpuBytes": 1133188,
-      "gpuBytes": 1133188,
+      "hash": "sha256:1b34a9a02054d4e0f64e75baa5c162bf46d5fe4bf611e06b33bade7b3e36f2b5",
+      "bytes": 1222296,
+      "gzipBytes": 321581,
+      "triangles": 15209,
+      "cpuBytes": 1216080,
+      "gpuBytes": 1216080,
       "errorMeters": 0.079,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
-      "bytes": 2103452,
-      "gzipBytes": 524266,
-      "triangles": 26214,
-      "cpuBytes": 2097220,
-      "gpuBytes": 2097220,
+      "hash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
+      "bytes": 2224144,
+      "gzipBytes": 555364,
+      "triangles": 27747,
+      "cpuBytes": 2217912,
+      "gpuBytes": 2217912,
       "errorMeters": 0.026,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f3abbecb6291655fc95a262e85ab69b45baeca798e2dcee95e7eeadb87ef2e85",
+      "hash": "sha256:afab68e01d459c199759c8b15209fe8d24a94a5ab1edc0a1bf0692128fdff92c",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -134,8 +141,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -151,17 +166,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ecb311cbe7053f12a96f936ae355b2a598e8e05294ba4fe8f711563c42a6e097",
+      "hash": "sha256:969e96ba62c87ab296b48496975dd2cd4621ef8fdfddff8c0e711021864d5769",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -188,8 +203,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -205,17 +228,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3e9975c9d451d3c9b6d33bf92718bbf5876a5aa6e8fb1ff90632dabbe7307fec",
+      "hash": "sha256:a8bd25f418252d56d5a7be1ccdf8db1d1ffa3da08d3cfaabfede3c99b896d923",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -242,8 +265,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -259,17 +290,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:81792907fd2c9d65a87915b8b56bf591c41585f25f226b045f50e42984ef12b7",
+      "hash": "sha256:c172a426012841082336fd745029eae9f46fcc7ce7e943fae089dafe95b7981c",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -296,8 +327,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -313,17 +352,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8bba89331ad056215b760a7b65e0e93aab7908ff1c70be39690436e500b0c4dc",
+      "hash": "sha256:d7f272b347840c3ee19ff2b1a1c46668dbd70c9a18996265178d76809e8eb05a",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:989172a851bb3a8515972db64cbec7fe3bac9cb74b7aab680cf421e163d6644b",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:c9cd9563ca983552a1249512674812bce524ba8d45ec041bc06c152bf0893da8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41991,
+        "triangles": 42461,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -350,8 +389,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -367,17 +414,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a22df913692590d26297194cd5df47b0e7d982a9b69148a20029059c07fd539e",
+      "hash": "sha256:7a93f7dd301a2a984fb0fa317128441e6d6879eaff4adfa34022d40cc44f89c3",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:989172a851bb3a8515972db64cbec7fe3bac9cb74b7aab680cf421e163d6644b",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:c9cd9563ca983552a1249512674812bce524ba8d45ec041bc06c152bf0893da8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41991,
+        "triangles": 42461,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -404,8 +451,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -421,17 +476,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3a3084074c77e5e6d93faf9ec78e61ec56cb57109aec3b1ebe65ae73d5c4a5d5",
+      "hash": "sha256:6ef58df25d57a505bdd1b4cd1472d48876cf0afb5fd1f761966e5d1d8b3633b1",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:989172a851bb3a8515972db64cbec7fe3bac9cb74b7aab680cf421e163d6644b",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:c9cd9563ca983552a1249512674812bce524ba8d45ec041bc06c152bf0893da8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41991,
+        "triangles": 42461,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -458,8 +513,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -475,17 +538,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:10af657d82bd52b06f44882602914269f7819f060477d62039eae7b00bf47a1f",
+      "hash": "sha256:87d7dcd81c3b256852b38e01fd66710d8ade0a13384dbbc13aeaff3378c32aa7",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:989172a851bb3a8515972db64cbec7fe3bac9cb74b7aab680cf421e163d6644b",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:c9cd9563ca983552a1249512674812bce524ba8d45ec041bc06c152bf0893da8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41991,
+        "triangles": 42461,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -512,8 +575,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -529,17 +600,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e707b14383ce37404fda44431e93906effade23c8af0acaac84f84a2675fe868",
+      "hash": "sha256:9ccc66cd57d473acec1756a5df81b02dc6af0b0c70034daa5d3b8773da59cfef",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39622,
+        "triangles": 39757,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -566,8 +637,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -583,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:445ab730d1088b5a40ba0be32634f09f80fdff25e285df1b80f5ce47da7d364b",
+      "hash": "sha256:69b8f996716ab2cd6fe77d9dbcb1ad99ee59097c1dbc988fb35434070c4f938c",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39622,
+        "triangles": 39757,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -620,8 +699,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -637,17 +724,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:65bad06e8107ccf688a6d1ee00d055d1923755f0bc1349285b607aef3c380289",
+      "hash": "sha256:91ef43319374b297b7dd4a77f8d33605c2cb35bac1ea044f78b5282ac22ab2c1",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39622,
+        "triangles": 39757,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -674,8 +761,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -691,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1e37fba24e80759680e41dd7260b1c0b5e748c6f8aad8a8ded5ade589e2ef7c2",
+      "hash": "sha256:7e873971753adf56554d55c6f2d83789eb006961a7146a6af44f892b187bd7a3",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39622,
+        "triangles": 39757,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -728,8 +823,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -745,17 +848,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7bec683be4157ff81ad057a407b4eac877ce39ce59ea083addfe6911057ce437",
+      "hash": "sha256:61ff25854c30cddcf2e91ac4aa078892dd88d67d8f87a7368531f61728498df6",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33382,
+        "triangles": 33517,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -782,8 +885,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -799,17 +910,17 @@
     },
     {
       "path": "medium-fi/street-checker-masonry-and-south-gable.png",
-      "hash": "sha256:9f9ef95ff59da40b92a3f45ba7c373e42c9720c1b2464c3962799b1ebdc1c919",
+      "hash": "sha256:8751222839343db4db72ea8e82cf3be3774e55cef4079b98806e0af6fe39cd4d",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -836,8 +947,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -853,17 +972,17 @@
     },
     {
       "path": "medium-fi/cupola-and-lantern.png",
-      "hash": "sha256:f048e65083c27e71298a5bff043200adeacd224a94cf20828ba0c31048a17207",
+      "hash": "sha256:f09ae8fd2d0002b629cb942602de6fef0fd3a796951217da84da97701033b77c",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -890,8 +1009,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -907,17 +1034,17 @@
     },
     {
       "path": "medium-fi/open-court-and-plaza-wing.png",
-      "hash": "sha256:6218ba77ee979955d5ca8befa7a5f972f6e542de90f04bd81d046bf2d5a6d3a7",
+      "hash": "sha256:8b1373e02d4c1462304919d3a6d4e2b86069b6e8aa8facd175eeed62b525cfb6",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -944,8 +1071,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -961,17 +1096,17 @@
     },
     {
       "path": "medium-fi/whole-medellin-palace-skyline.png",
-      "hash": "sha256:7e1e297654e5639b5a267acfcafa3fc22d5f543dd8c5798c18038b4f77617bda",
+      "hash": "sha256:99f4ca8fe5aa0f42c5b3928775ce5da27824460f574b0c472904b4edbe038126",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39622,
+        "triangles": 39757,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -998,8 +1133,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -1015,17 +1158,17 @@
     },
     {
       "path": "medium-fi/whole-medellin-palace-district.png",
-      "hash": "sha256:e0a49da30db3d6a7210ad41af482bd368c0544a2e727c8fe23deae8b233efff1",
+      "hash": "sha256:90648595860750842fb95417d2addd90c994f60563622b158c222567431e151a",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:989172a851bb3a8515972db64cbec7fe3bac9cb74b7aab680cf421e163d6644b",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:c9cd9563ca983552a1249512674812bce524ba8d45ec041bc06c152bf0893da8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41991,
+        "triangles": 42461,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -1052,8 +1195,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -1069,17 +1220,17 @@
     },
     {
       "path": "medium-fi/whole-medellin-palace-street.png",
-      "hash": "sha256:a87f627080496b59248c8909cf9729a180905a74a4f51b5bba20d76591469169",
+      "hash": "sha256:73b37b62fe0d744796d44b5ecb2975df3d1560ed3bd79f15b08922c3a610bc70",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:282f9a7bd8f95969d8b1582c95d9b2e0c5d5d91f95f7ff00d482d94baae4c4d9",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:1b34a9a02054d4e0f64e75baa5c162bf46d5fe4bf611e06b33bade7b3e36f2b5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52914,
+        "triangles": 53966,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -1106,8 +1257,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -1123,17 +1282,17 @@
     },
     {
       "path": "medium-fi/whole-medellin-palace-closeup.png",
-      "hash": "sha256:1cc3c0a83f24e24070eb03d47734f07612bd412e7704b06a5b2e868dd79f6579",
+      "hash": "sha256:10782b38d85a60bc39501fb6afe136544a8624284043a787722805717a0326c7",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -1160,8 +1319,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -1177,17 +1344,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:22c9b00cb979330dc7dbb39cf94e6430e39e503997a7803274bf6e34d869224e",
+      "hash": "sha256:1de1135a847d2286af3883678544a8373b307dc44041c8519a7c4f7e6c40c705",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:98981113ccb00e8fff2805f3c7c9514f4c21b06a61f7d3cad6dc275694c8aae4",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:888736c5d53d00364941bc2c506df8ca50f3392bd3f26dffa0686c342a5f94d9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39622,
+        "triangles": 39757,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -1214,8 +1381,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -1231,17 +1406,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a22df913692590d26297194cd5df47b0e7d982a9b69148a20029059c07fd539e",
+      "hash": "sha256:7a93f7dd301a2a984fb0fa317128441e6d6879eaff4adfa34022d40cc44f89c3",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:989172a851bb3a8515972db64cbec7fe3bac9cb74b7aab680cf421e163d6644b",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:c9cd9563ca983552a1249512674812bce524ba8d45ec041bc06c152bf0893da8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41991,
+        "triangles": 42461,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -1268,8 +1443,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -1285,17 +1468,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9d9f6f74b13322b48c0e1db40d0b5802e720a9fd7a3dd182d78ea8b900a83272",
+      "hash": "sha256:bba90d753cccba1cc97f432975e6317117bf46131ba9edb110112217aec5f9c2",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:282f9a7bd8f95969d8b1582c95d9b2e0c5d5d91f95f7ff00d482d94baae4c4d9",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:1b34a9a02054d4e0f64e75baa5c162bf46d5fe4bf611e06b33bade7b3e36f2b5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52914,
+        "triangles": 53966,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -1322,8 +1505,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,
@@ -1339,17 +1530,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:34626e0c970c5e5afd5e5b79eac77d9afd6f3a6dedf73dad3e6a425d84ce065b",
+      "hash": "sha256:ad4a9896fdc69b8c5dc9ee83dda66983334dae0360164ea7ef8055e78c8465e9",
       "state": {
         "assetId": "molen.worldgen.structure.rafael_uribe_uribe_palace_of_culture",
-        "runtimeHash": "sha256:5557615264a2891574d97d716f562abd76f46933b274fab9ee94117f25c67084",
-        "lodHash": "sha256:a6c520b84f4a6890d77185c7e54b4f7e7945a0d10922ee6b2b51726f80f84fc2",
+        "runtimeHash": "sha256:26da02aa8f2f411eb0e483e0921ba92df7e91f5f7ae412c62687cff0e14d89bb",
+        "lodHash": "sha256:77d8c76f2b62aee7054699dcc8c1170e813a746070066578b65a8ad5a9b1f244",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64972,
+        "triangles": 66504,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/terrain-review.terrain.json",
@@ -1376,8 +1567,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.9801,
+          20.05,
+          -3.0602
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 4,
           "outlines": 1,

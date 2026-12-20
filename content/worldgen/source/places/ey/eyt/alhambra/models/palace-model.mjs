@@ -9,6 +9,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { prism } from '../../../../../../../../packages/worldgen/scripts/khmer-structure-geometry.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['masonry', 'marble', 'timber', 'tile'];
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url), 'utf8'));
 export const surfaces = {
@@ -371,10 +375,12 @@ function gate(out, g, level) {
     opening = Math.min(w * 0.41, 4.35),
     spring = h * 0.208,
     rise = opening * 0.48;
+  // The walls end inside the slab that covers them, where the level has one.
+  const top = level === 0 ? h : h - 0.1;
   arch(o, 0, 0, 0, opening, rise, spring, d, level >= 2 ? level : 0, 'masonry', ochre);
   for (const s of [-1, 1])
-    block(o, 'masonry', s * (w + opening) * 0.25, -0.63, 0, (w - opening) / 2, h + 0.63, d, red);
-  block(o, 'masonry', 0, spring + rise + 0.28, 0, w, h - (spring + rise + 0.28), d, ochre);
+    block(o, 'masonry', s * (w + opening) * 0.25, -0.63, 0, (w - opening) / 2, top + 0.63, d, red);
+  block(o, 'masonry', 0, spring + rise + 0.28, 0, w, top - (spring + rise + 0.28), d, ochre);
   if (level === 0) return;
   block(o, 'masonry', 0, h - 0.28, 0, w + 0.52, 0.28, d + 0.52, trim);
   for (const s of [-1, 1]) {
@@ -683,8 +689,8 @@ function build(out, level) {
   lionsCourt(out, level);
   myrtlesCourt(out, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
-export const buildMaster = (out) => build(out, 4);
+export const buildSkyline = layered((out) => build(out, 0), { over: LAYERS });
+export const buildDistrict = layered((out) => build(out, 1), { over: LAYERS });
+export const buildStreet = layered((out) => build(out, 2), { over: LAYERS });
+export const buildCloseup = layered((out) => build(out, 3), { over: LAYERS });
+export const buildMaster = layered((out) => build(out, 4), { over: LAYERS });

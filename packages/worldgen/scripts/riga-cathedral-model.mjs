@@ -9,6 +9,10 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['foundation', 'trim', 'slate'];
 
 const source = new URL(
   '../../../content/worldgen/source/places/ud/ud1/riga_cathedral/',
@@ -845,10 +849,10 @@ function build(out, d) {
     );
   }
 }
-export const buildRigaSkyline = (out) => build(out, 0);
-export const buildRigaDistrict = (out) => build(out, 1);
-export const buildRigaStreet = (out) => build(out, 2);
-export const buildRigaCloseup = (out) => build(out, 3);
+export const buildRigaSkyline = layered((out) => build(out, 0), { over: LAYERS });
+export const buildRigaDistrict = layered((out) => build(out, 1), { over: LAYERS });
+export const buildRigaStreet = layered((out) => build(out, 2), { over: LAYERS });
+export const buildRigaCloseup = layered((out) => build(out, 3), { over: LAYERS });
 export const rigaStudy = {
   id: 'riga_cathedral',
   key: 'riga_cathedral',
@@ -858,7 +862,7 @@ export const rigaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: layered((out) => build(out, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual Riga cathedral exterior: arcaded brick western shaft, brown copper clock roof/open lantern/bulb cap, long gray nave/aisle/transept roofs, lower eastern choir/apses/ranges, mapped roof dormers, circular west window, closed portal and approximate steps.',

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { CatmullRomCurve3, Vector3 } from 'three';
 import { beam, loft, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   clockwise,
   face,
@@ -608,8 +609,8 @@ function build(out, detail, m) {
       );
   buildBitexco(target, m);
 }
-export const buildBitexcoReviewedMaster = (out, m) => build(out, 'closeup', m);
-export const buildBitexcoSkyline = (out) => build(out, 'skyline');
-export const buildBitexcoDistrict = (out) => build(out, 'district');
-export const buildBitexcoStreet = (out) => build(out, 'street');
-export const buildBitexcoCloseup = (out) => build(out, 'closeup');
+export const buildBitexcoReviewedMaster = layered((out, m) => build(out, 'closeup', m));
+export const buildBitexcoSkyline = layered((out) => build(out, 'skyline'));
+export const buildBitexcoDistrict = layered((out) => build(out, 'district'));
+export const buildBitexcoStreet = layered((out) => build(out, 'street'));
+export const buildBitexcoCloseup = layered((out) => build(out, 'closeup'));

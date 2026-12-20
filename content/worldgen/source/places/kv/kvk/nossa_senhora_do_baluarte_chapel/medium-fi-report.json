@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-    "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239"
+    "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da"
   },
-  "sourceHash": "sha256:21fb17da63f7471df6905efffdc2ecdb50d36c1c7eefc28e445fc9d65e732e25",
-  "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:4a2d21098f06594d9fe2398585c7d9fb069fdae7f39c15c031f2dea357d9a99a",
+  "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d1b0ff85b931affe354e1196abcfcd3191a7a084670de435502a6046b0e0ce3e",
-      "bytes": 48836,
-      "gzipBytes": 13322,
-      "triangles": 601,
-      "cpuBytes": 43748,
-      "gpuBytes": 43748,
+      "hash": "sha256:a735451faf710f96c061e8800d4027b7378c840175795b425640d6cf7f5afe48",
+      "bytes": 56644,
+      "gzipBytes": 15205,
+      "triangles": 701,
+      "cpuBytes": 51548,
+      "gpuBytes": 51548,
       "errorMeters": 0.53,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:be6e4673cafb5074392f94c0d4d4955b86c13559446dedf23aac68ce3fea1733",
-      "bytes": 81264,
-      "gzipBytes": 21795,
-      "triangles": 1033,
-      "cpuBytes": 74996,
-      "gpuBytes": 74996,
+      "hash": "sha256:a64ea0797fcb8795387ff34f68ac28471eba9c158f28470607c4e928f0f6bc65",
+      "bytes": 91404,
+      "gzipBytes": 24121,
+      "triangles": 1163,
+      "cpuBytes": 85136,
+      "gpuBytes": 85136,
       "errorMeters": 0.175,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8fd70735590e1547b3dad78cd7272829e7fb042085839cdf1b3862972f947d25",
-      "bytes": 109772,
-      "gzipBytes": 29902,
-      "triangles": 1439,
-      "cpuBytes": 103496,
-      "gpuBytes": 103496,
+      "hash": "sha256:4250b3a619af9ca824d28ea8e47d94258aa277cfdaec91c27ef8ca36228678e5",
+      "bytes": 121944,
+      "gzipBytes": 32803,
+      "triangles": 1595,
+      "cpuBytes": 115664,
+      "gpuBytes": 115664,
       "errorMeters": 0.061,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
-      "bytes": 120672,
-      "gzipBytes": 33384,
-      "triangles": 1623,
-      "cpuBytes": 114392,
-      "gpuBytes": 114392,
+      "hash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
+      "bytes": 132844,
+      "gzipBytes": 36242,
+      "triangles": 1779,
+      "cpuBytes": 126560,
+      "gpuBytes": 126560,
       "errorMeters": 0.02,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:51ae932c20344154d9a970639430ebea2d73eb859b011feb40c1fdefd9f01dbf",
+      "hash": "sha256:a5db94d43d8f6148de5173b484832a301c450c8635b12426621302e842d1a18d",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -163,7 +170,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -171,17 +178,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3992875f492a678f2a694aee955c1240c08b856ba9223ddc5dc863b841a48f2d",
+      "hash": "sha256:5e216fac12eb5d79c85c28a056cc786a6f2dd31a7c4e9570c635094a8bea4229",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -226,7 +233,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -234,17 +241,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d1d4e5b7b217a8f88a27cbb7a473d080b94564b039e8389be119acd8f13700a3",
+      "hash": "sha256:dcf755279d7392a3da9191060565e2d4ad08c6704a52508b8954d53dba52afd5",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -289,7 +296,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -297,17 +304,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bf5351477e893f4b81d88ea9b45be8e91a84bb266676c169be6a0b17b87b4763",
+      "hash": "sha256:a53990412f90fe377384bf6e0a8b9326de585acecc43357facf86aa3a746b678",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -352,7 +359,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -360,17 +367,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d4e08362b3d2fbf74787e807de1b3329099c49472a69f2bfb30df61d774d4ce6",
+      "hash": "sha256:2308d019552e15e0c1b45b0709e8401c1aadb3cfd4bbf9b3f19bb8db2583ee55",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:be6e4673cafb5074392f94c0d4d4955b86c13559446dedf23aac68ce3fea1733",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a64ea0797fcb8795387ff34f68ac28471eba9c158f28470607c4e928f0f6bc65",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 13591,
+        "triangles": 13906,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -415,7 +422,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -423,17 +430,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:97e9b13132be36b3debbfd47e25bb690b5d30d565019080cc74a85f974b485e2",
+      "hash": "sha256:379e996d33b8065540f4c08933e900d7cfb4875590e11032807138644fc36c43",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:be6e4673cafb5074392f94c0d4d4955b86c13559446dedf23aac68ce3fea1733",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a64ea0797fcb8795387ff34f68ac28471eba9c158f28470607c4e928f0f6bc65",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13591,
+        "triangles": 13906,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -478,7 +485,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -486,17 +493,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8375ae67b9e65d931a888e55f96e11257ce60e2e9fc0af118a898d9a690d5205",
+      "hash": "sha256:f75d1a3663feb635387b1a562e3953ec8fe794fb500d8cb76b040911caee92bf",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:be6e4673cafb5074392f94c0d4d4955b86c13559446dedf23aac68ce3fea1733",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a64ea0797fcb8795387ff34f68ac28471eba9c158f28470607c4e928f0f6bc65",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 13591,
+        "triangles": 13906,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -541,7 +548,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -549,17 +556,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:40a4d503049ade5d1afb148575f61d2f4a60a36ce1976468244621e0e599fef1",
+      "hash": "sha256:4b804fbbcbfb3c103449d8f49c958ba73fadd5f466a4cda8bf8bf11a95e245b7",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:be6e4673cafb5074392f94c0d4d4955b86c13559446dedf23aac68ce3fea1733",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a64ea0797fcb8795387ff34f68ac28471eba9c158f28470607c4e928f0f6bc65",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13591,
+        "triangles": 13906,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -604,7 +611,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -612,17 +619,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7b80dd521e2d35c62e98025d762d53c02f6098269ba70636f1742158e4ae1c47",
+      "hash": "sha256:8b8e59cb13c7fd64ec4912233fa09bbe6c9669a0784e6a6d2153209964b0b45a",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:d1b0ff85b931affe354e1196abcfcd3191a7a084670de435502a6046b0e0ce3e",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a735451faf710f96c061e8800d4027b7378c840175795b425640d6cf7f5afe48",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 13159,
+        "triangles": 13444,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -667,7 +674,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -675,17 +682,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ea2d35b3413cfbd3034c9c4fc1ace7a4d2e2172b7880fc1df549206fbfda9468",
+      "hash": "sha256:c44b0f3f65522ad64037076da95f3f421ddcdf156a695749c31387434a2c2fdf",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:d1b0ff85b931affe354e1196abcfcd3191a7a084670de435502a6046b0e0ce3e",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a735451faf710f96c061e8800d4027b7378c840175795b425640d6cf7f5afe48",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 13159,
+        "triangles": 13444,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -730,7 +737,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -738,17 +745,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:086984a2a1815a474c738306a3ed7374b64e768416e2abb7d895541268ae25a7",
+      "hash": "sha256:b1074f2e93b4b20042685b992a07fec46af3da1301ffc2d098e6f601b0f60e81",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:d1b0ff85b931affe354e1196abcfcd3191a7a084670de435502a6046b0e0ce3e",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a735451faf710f96c061e8800d4027b7378c840175795b425640d6cf7f5afe48",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 13159,
+        "triangles": 13444,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -793,7 +800,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -801,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:586fa814639766d6334309754a85d7ecc20f13dcb12e4cb4e3b2fef6963b5627",
+      "hash": "sha256:9dc4fa54c5b346557e2ca42cb415103259cd86e8d1b17c8d14fbad228624acca",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:d1b0ff85b931affe354e1196abcfcd3191a7a084670de435502a6046b0e0ce3e",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a735451faf710f96c061e8800d4027b7378c840175795b425640d6cf7f5afe48",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 13159,
+        "triangles": 13444,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -856,7 +863,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -864,17 +871,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b99ec7e2ba5c1e7cebeee740795ff7eb332363912e5d6761fc4f961d69b817c7",
+      "hash": "sha256:5e015e627c55c1352da8fc1760219f891881af6da3aebfce1b7d81e69306f705",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:d1b0ff85b931affe354e1196abcfcd3191a7a084670de435502a6046b0e0ce3e",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a735451faf710f96c061e8800d4027b7378c840175795b425640d6cf7f5afe48",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 6919,
+        "triangles": 7204,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -919,7 +926,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -927,17 +934,17 @@
     },
     {
       "path": "medium-fi/chapel-at-the-tide-line.png",
-      "hash": "sha256:1ccece69a8bbb91a2b0d7f732db5b2e505c73496c382f017ce05c41dce550fe9",
+      "hash": "sha256:8f4906377b661b331c202669a96663132977aaaec40fb8117084a8f0e670696e",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -982,7 +989,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -990,17 +997,17 @@
     },
     {
       "path": "medium-fi/open-manueline-arcades.png",
-      "hash": "sha256:cfe48f9f9c3229cfc96bf407926f9039075260e0987c7ea39fbe72bca0f8c552",
+      "hash": "sha256:6c94073f27c817c1a2ebd8317075854ebc20da55b9daf44e1b91f691ff74516e",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1045,7 +1052,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1053,17 +1060,17 @@
     },
     {
       "path": "medium-fi/side-vault-and-bellcote.png",
-      "hash": "sha256:2e1e024fe95f61dc48c4f8a04759c5c9d971caa7bf81cfb64f1f03a162b4d1bb",
+      "hash": "sha256:8c228ad6c183aa0764391bd663313baf25b2aa278b3a94bfc6399e77673ace44",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1108,7 +1115,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1116,17 +1123,17 @@
     },
     {
       "path": "medium-fi/restored-apse-and-parapet.png",
-      "hash": "sha256:38573c0ef3d39a1b766c384f8485eef983f5370ea7867f9bbc3ac5ff8814241a",
+      "hash": "sha256:0c9fdad89f40bba10f456338a72455b78bb8f4b8be6012a7388a7aa0309db27c",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1171,7 +1178,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1179,17 +1186,17 @@
     },
     {
       "path": "medium-fi/independent-cape-footprint.png",
-      "hash": "sha256:866b77c852912228c374e1a26a5f8d11136ab317774e6a709b2b21987aad1919",
+      "hash": "sha256:2c804ff021be76b5c6b2c3cd4eed39c99ab329f3944c3c3856b35d5366b851f0",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1234,7 +1241,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1242,17 +1249,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d64505fe8a8e65d94cefcd96eb136c833aaaa56247dfd330ab386f23c7d2a9a1",
+      "hash": "sha256:5f4d80449b5ce63cb45e7124eb224c2111a40eaf933e45a135bbaffd7043ddd9",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:d1b0ff85b931affe354e1196abcfcd3191a7a084670de435502a6046b0e0ce3e",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a735451faf710f96c061e8800d4027b7378c840175795b425640d6cf7f5afe48",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 13159,
+        "triangles": 13444,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1297,7 +1304,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1305,17 +1312,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:97e9b13132be36b3debbfd47e25bb690b5d30d565019080cc74a85f974b485e2",
+      "hash": "sha256:379e996d33b8065540f4c08933e900d7cfb4875590e11032807138644fc36c43",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:be6e4673cafb5074392f94c0d4d4955b86c13559446dedf23aac68ce3fea1733",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:a64ea0797fcb8795387ff34f68ac28471eba9c158f28470607c4e928f0f6bc65",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13591,
+        "triangles": 13906,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1360,7 +1367,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1368,17 +1375,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5aa375a3cc39cf5bd921be07c5e314b0eb68a95f858f6016bcb1a0b44cb6289a",
+      "hash": "sha256:40fce3f6e4cc5461702ae2b2c6b23c6c6c1bfaedb109721ca0127b696898992f",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:8fd70735590e1547b3dad78cd7272829e7fb042085839cdf1b3862972f947d25",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:4250b3a619af9ca824d28ea8e47d94258aa277cfdaec91c27ef8ca36228678e5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13997,
+        "triangles": 14338,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1423,7 +1430,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1431,17 +1438,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9c938b15c9a7ff789167e8dad07555304f29cb597524d85acd188b9b3ac21ca3",
+      "hash": "sha256:7a16c0e1f1f41e0396eaa0e9def396866ee0a9360457e61551a20a3ff2f6d688",
       "state": {
         "assetId": "molen.worldgen.structure.nossa_senhora_do_baluarte_chapel",
-        "runtimeHash": "sha256:6ceabd736dc4ba3207fdd318bcefca9e925237df4612d570219b7804971b0239",
-        "lodHash": "sha256:e463165d68ce95ca79bdcd1afead08a2c0ec3a0936212d91d2e8eafdfbedf37f",
+        "runtimeHash": "sha256:6e6f0c174146a76cf7d43f135ba3b895aa534589306ff601acaf68e3034f36da",
+        "lodHash": "sha256:1e8c7587c515c9e20e80e2f570cd78315d2716fe383e834f6c0ee2d2fad90e9f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 14181,
+        "triangles": 14522,
         "groundY": -150,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kv/kvk/nossa_senhora_do_baluarte_chapel/terrain-review.terrain.json",
@@ -1486,7 +1493,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 576
+          "bankTriangles": 812
         },
         "cameraYaw": 0,
         "reflections": "none"

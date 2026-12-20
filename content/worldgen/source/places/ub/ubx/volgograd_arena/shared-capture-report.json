@@ -1,13 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.volgograd_arena",
-  "inputHash": "sha256:83b600376f6e3bb3ad3164c41aa7eff34410586c7a36ef7fb673dcb255909c14",
+  "inputHash": "sha256:cfb99b93bd565301651c894856df5a93a5ea20b310cb61f569a68378f6256b6b",
   "sourceHash": "sha256:fb5ece642721b1055d24d1269b4561d4145b77df3fd5f4a528b3c199da7f13c4",
   "runtimeHash": "sha256:4a27a0e74e456eee460c9807da8d3acedc06119092c4622891981565f0ee6883",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
-  "clippingMode": "legacy",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:d445251e18bf5f0005d151296cff246e6e09efb96bf0f464f5a79d07d4f2197b",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.membrane": {
@@ -26,7 +28,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:4728e12a3ec7f55a9c2dbbb612d4140f96479e28a732a403ce0b8d0c00ae2241",
+      "hash": "sha256:f72a068288cca51e6e48ac1ef4f32b73bc1538c24e478e2f86aec5bd2e6ba683",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,16 +59,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -78,11 +80,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -90,7 +93,7 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8f259aefe7d8d99c19f29cc35107d84a16f91b33dd4285183034a4ad1f59fdc3",
+      "hash": "sha256:4a1b735545b36991fdec060578eeeb179dfa5d6225c32c3d9bcdf218f1c74ffd",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -121,16 +124,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -142,11 +145,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -154,7 +158,7 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:5dcce2b81a687de96f44033a57ac6479da786405a29753264dec9e14346d7a5a",
+      "hash": "sha256:8f3dfdb21d074bbae18ddde7cd50ec5f7c599586d6583ea462ed89850bc6a13d",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -185,16 +189,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -206,11 +210,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -218,7 +223,7 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:56f93b3b071f265afa6d5ccd1d8b3e3522b6e56d641c56c747b3efc5e4a068a4",
+      "hash": "sha256:191ab3d66ad8e5c7462ec3ed425deb0b79d0b14f237171842801a3985b20a350",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -249,16 +254,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -270,11 +275,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -282,7 +288,7 @@
     },
     {
       "path": "shots/shared/near-fireworks-grid.png",
-      "hash": "sha256:b4d39d968a73f3f217b177a3c7a635ff3542b0ca8a2182f22d9a049f279e705f",
+      "hash": "sha256:33558e32100acc7f5301ade226a3ed74b34810cfdd97f2d720698e7e83de931e",
       "camera": {
         "name": "near-fireworks-grid",
         "position": [
@@ -322,16 +328,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -343,11 +349,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -355,7 +362,7 @@
     },
     {
       "path": "shots/shared/near-branch-joint.png",
-      "hash": "sha256:7dac14328aebc19b5857444c0aef5acf171f56da9b6980bf688cc40dcd475215",
+      "hash": "sha256:739e87576f0b3b17cbfae778fc32ebae6f9597bb18641c1fd7a103c616c1a75f",
       "camera": {
         "name": "near-branch-joint",
         "position": [
@@ -395,16 +402,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -416,11 +423,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -428,7 +436,7 @@
     },
     {
       "path": "shots/shared/near-access-deck.png",
-      "hash": "sha256:3f247c5589f1412da309a8eddd5a511c1fd232c6b2257391e9b489084caac963",
+      "hash": "sha256:6b3c4dc959d4977dd39ae1e3106d7fb291ab774079112d303e4462a90437791e",
       "camera": {
         "name": "near-access-deck",
         "position": [
@@ -468,16 +476,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -489,11 +497,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -501,7 +510,7 @@
     },
     {
       "path": "shots/shared/near-foyer-stairs.png",
-      "hash": "sha256:634e409603020d95bec83edbddb366a2d9d77cebaadf1974aed555bc50f3cdfd",
+      "hash": "sha256:b15ebdb894b30b4c26f6e8701b1566497d35703632c36e9783c6e86331aaecc1",
       "camera": {
         "name": "near-foyer-stairs",
         "position": [
@@ -541,16 +550,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -562,11 +571,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -574,7 +584,7 @@
     },
     {
       "path": "shots/shared/near-membrane-arches.png",
-      "hash": "sha256:c0d76dd3f3edf222f5245eccd8ff6394e6d5b7016b4f8f0336b2745560c18927",
+      "hash": "sha256:bc991baa1466c62c6c9845e3472a6b9f67c2afba2939f39adb6913acfda6d348",
       "camera": {
         "name": "near-membrane-arches",
         "position": [
@@ -614,16 +624,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -635,11 +645,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -647,7 +658,7 @@
     },
     {
       "path": "shots/shared/near-bowed-mast.png",
-      "hash": "sha256:b41480de844dca47e99e0744e63506e9b5faa249d1b35177fe83c5911dbe7ea8",
+      "hash": "sha256:6237e477e160187d595c90dfe8e2d4e1224c41e19d0c2d043d59a9b1b3bc46af",
       "camera": {
         "name": "near-bowed-mast",
         "position": [
@@ -687,16 +698,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -708,11 +719,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -720,7 +732,7 @@
     },
     {
       "path": "shots/shared/near-cable-bundles.png",
-      "hash": "sha256:f6e5e53de227ae6666d50c449c6cf421f84102e36c3e3e4fd292f0afdc670c01",
+      "hash": "sha256:20ad8fefb2853b1cf690fb2bdaaa19961270c2ab93b559ff585ca5c154b205fe",
       "camera": {
         "name": "near-cable-bundles",
         "position": [
@@ -760,16 +772,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -781,11 +793,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -793,7 +806,7 @@
     },
     {
       "path": "shots/shared/near-roof-trusses.png",
-      "hash": "sha256:b98075a33da880b4c7121fd10f98b62cd2928ecf760438a0d52e25198aa46993",
+      "hash": "sha256:efcc22db3bd1680c752cf8b905db0f5779a211333cf40a5cf8f158c46f42d748",
       "camera": {
         "name": "near-roof-trusses",
         "position": [
@@ -833,16 +846,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -854,11 +867,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -866,7 +880,7 @@
     },
     {
       "path": "shots/shared/near-blue-white-tiers.png",
-      "hash": "sha256:eea61567d6de5b0e6310ec1055aae69213a0b4951fa8c21317663dcd4e80d73a",
+      "hash": "sha256:583b856cbbe5cc732f6721e72cf763fdc0507b10926c2aa4f34e05b2da21cad5",
       "camera": {
         "name": "near-blue-white-tiers",
         "position": [
@@ -906,16 +920,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -927,11 +941,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -939,7 +954,7 @@
     },
     {
       "path": "shots/shared/near-west-vip.png",
-      "hash": "sha256:987fa1d112dedc7cf2996d67b9aaf29c94879cc5611ea26dca9b14f65f15c45a",
+      "hash": "sha256:10cd4d491e27b08f5f01d764894a77de1a4cc13685c66ca90406b38b11d88725",
       "camera": {
         "name": "near-west-vip",
         "position": [
@@ -979,16 +994,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -1000,11 +1015,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -1012,7 +1028,7 @@
     },
     {
       "path": "shots/shared/near-goal-screen.png",
-      "hash": "sha256:85f5fed990732b52027f4e67e06fbd9a7e5187d8217b5df9252529e061a13ee0",
+      "hash": "sha256:ee94cb7f71ec846d73a529fb79ecb12b758676ad3466c1d3b06a5a4c05b5dbe8",
       "camera": {
         "name": "near-goal-screen",
         "position": [
@@ -1052,16 +1068,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -1073,11 +1089,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -1085,7 +1102,7 @@
     },
     {
       "path": "shots/shared/far-volga-silhouette.png",
-      "hash": "sha256:5a030154d0063cfe851de037d64bff0e067a44fac8f5a34df57237d04285636d",
+      "hash": "sha256:5f09473b80656a407497a364c3391877211cfc9f8c5f701c6025fa04b17cf037",
       "camera": {
         "name": "far-volga-silhouette",
         "position": [
@@ -1125,16 +1142,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -1146,11 +1163,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 13,
         "renderedTriangles": 1347324
@@ -1158,7 +1176,7 @@
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:9c632587e715cf8c16da3e7943386fdb6b40bd7010d711ddb5b6ecd33988ce5e",
+      "hash": "sha256:95ec4f00536d00d48f419376e70ff1439681e227564352f67bb96f599f43a092",
       "camera": {
         "name": "placement",
         "placement": true
@@ -1189,16 +1207,16 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2df2e17d-436a-494f-82eb-5efc7c26c68b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bcb20c4c-6aa1-45e4-977d-85f6ea88adcb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ab883c22-68ed-4a6e-81f3-94217811c0be"
         },
         "loads": [
           "molen.worldgen.structure.volgograd_arena"
         ],
         "selectionBounds": [
           44.54681957614693,
-          48.73322934328716,
+          48.73322934328713,
           44.55030632385308,
           48.735529030414526
         ],
@@ -1210,11 +1228,12 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1,
-          "molen.worldgen.material.metal_standing_seam": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 14,
         "renderedTriangles": 1347324

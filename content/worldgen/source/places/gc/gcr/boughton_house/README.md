@@ -20,4 +20,4 @@ Only four exact1909CharlesLatham public-domain original book photographs adopted
 
 Original512m129field/fourrawtiles/frame frozen before fixed floor/mainsections/geometry. No field/floor fitting, flattening, replacement, reframing, reacquisition or raising. Exact threshold/courtyard/foundation contact unverified; preview/replacement false.
 
-Build: `node content/worldgen/source/places/gc/gcr/boughton_house/models/generate-boughton-house.mjs`. Add `--check` to verify exact regeneration. 31006 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gcr/boughton_house/models/generate-boughton-house.mjs`. Add `--check` to verify exact regeneration. 31394 triangles; 5 materials; no embedded photographs.

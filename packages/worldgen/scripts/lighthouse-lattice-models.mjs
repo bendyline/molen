@@ -129,7 +129,7 @@ function buildAdziogol(out) {
       pale,
     );
 }
-function keeperHouse(out, x) {
+export function keeperHouse(out, x) {
   // The mapped main house is about 10.8 by 10.3 m, with lower front/rear extensions.
   const target = transformed(out, 0, [x, 0, -0.25]);
   const p = ([a, b, c]) => [a, b * 1.25, c * 1.1];
@@ -269,7 +269,11 @@ function keeperHouse(out, x) {
   });
   box(target, 'granite', [-1.94, 3.1, 4.5], [1.94, 3.24, 7.12], gray);
 }
-function buildWesterhever(out) {
+/** The banded tower; its browser levels draw it with fewer segments and, from afar, no fastenings. */
+export function westerheverTower(
+  out,
+  { round = 128, smooth = 96, fastenings = [24, 8, 4], rails = 48 } = {},
+) {
   lathe(
     out,
     'plaster',
@@ -279,7 +283,7 @@ function buildWesterhever(out) {
       [1.5, 4.45],
     ],
     pale,
-    96,
+    smooth,
   );
   const r = (y) => 4.45 - ((y - 1.5) * 2.15) / 31.5;
   const bands = [
@@ -311,25 +315,27 @@ function buildWesterhever(out) {
       holes,
       slot: 'metal',
       color,
-      segments: 128,
+      segments: round,
     });
   }
   // Cast-iron panels and fastening rings distinguish the structure from painted masonry.
   for (let y = 1.6; y < 32.9; y += 0.86) {
     if (Array.from({ length: 9 }, (_, i) => 3 + i * 3.5).some((w) => y > w - 0.1 && y < w + 0.7))
       continue;
+    if (!fastenings) break;
     const color = bands.find(([lo, hi]) => y >= lo && y < hi)[2];
-    ring(out, 'metal', y, r(y) - 0.005, r(y) + 0.018, 0.022, color, 128);
-    for (let i = 0; i < 24; i++) {
-      const a = (i * Math.PI) / 12;
+    const [count, around, along] = fastenings;
+    ring(out, 'metal', y, r(y) - 0.005, r(y) + 0.018, 0.022, color, round);
+    for (let i = 0; i < count; i++) {
+      const a = (i * Math.PI * 2) / count;
       sphere(
         out,
         'metal',
         [Math.sin(a) * (r(y) + 0.025), y + 0.055, Math.cos(a) * (r(y) + 0.025)],
         [0.025, 0.025, 0.025],
         color,
-        8,
-        4,
+        around,
+        along,
       );
     }
   }
@@ -343,9 +349,9 @@ function buildWesterhever(out) {
       [33.8, 3.15],
     ],
     dark,
-    96,
+    smooth,
   );
-  railRing(out, 33.85, 3.05, 1.05, dark, 48);
+  railRing(out, 33.85, 3.05, 1.05, dark, rails);
   shell(out, {
     profile: [
       [33.8, 2.05],
@@ -353,7 +359,7 @@ function buildWesterhever(out) {
     ],
     slot: 'metal',
     color: dark,
-    segments: 96,
+    segments: smooth,
     holes: [{ angle: 0, y: 33.86, w: 0.65, h: 1.32, trimSlot: 'metal', trimColor: dark }],
   });
   lantern(out, {
@@ -365,6 +371,9 @@ function buildWesterhever(out) {
     roofHeight: 1.4,
   });
   tube(out, 'metal', [0, 39.4, 0], [0, 40, 0], 0.035, dark, 8);
+}
+function buildWesterhever(out) {
+  westerheverTower(out);
   keeperHouse(out, -17.0);
   keeperHouse(out, 16.95);
 }

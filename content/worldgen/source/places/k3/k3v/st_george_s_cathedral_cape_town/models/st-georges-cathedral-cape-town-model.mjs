@@ -331,7 +331,23 @@ function nave(out, lod) {
     tint.stone,
   );
   pitched(out, at, -32.0, 3.95, 0, 15.76, 19.96, 27.7, { trim: lod > 0 });
-  pitched(out, at, 3.95, 28.6, 0, 15.76, 19.96, 27.7, { trim: lod > 0 });
+  // The chancel roof ends at its walls, on a gable that stands over the lower roof of the apse.
+  pitched(out, at, 3.95, 27.45, 0, 15.76, 19.96, 27.7, { trim: lod > 0 });
+  area(
+    out,
+    'stone',
+    (v, y, d) => at(27.2 + d, y, v),
+    [
+      [-7.8, 17.8],
+      [7.8, 17.8],
+      [7.8, 20.0],
+      [0, 27.66],
+      [-7.8, 20.0],
+    ],
+    0,
+    east,
+    tint.stone,
+  );
 }
 
 function northFront(out, lod) {
@@ -549,7 +565,7 @@ function crossAndChancel(out, lod) {
       reveal(out, wall, window, 0.24, tint.darkStone);
       area(out, 'glass', wall, window, -0.24, normal, tint.glass);
     }
-    panel(out, 'clay', [at(u, 18.5, v), at(b[0], 18.5, b[1]), at(27, 26.6, 1.2)], up, tint.clay);
+    panel(out, 'clay', [at(u, 18.5, v), at(b[0], 18.5, b[1]), at(27, 26.5, 1.2)], up, tint.clay);
   });
 }
 

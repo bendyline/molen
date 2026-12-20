@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, cleanRing, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
@@ -853,23 +854,29 @@ export function getty(o, _frame, d = 3) {
   }
   terrace(o, d);
 }
-export const gettySkyline = outward(
-  function gettySkyline(o) {
-    getty(o, undefined, 0);
-  },
-  { grade: -9, maxTriangles: 1000 },
+export const gettySkyline = layered(
+  outward(
+    function gettySkyline(o) {
+      getty(o, undefined, 0);
+    },
+    { grade: -9, maxTriangles: 1000 },
+  ),
 );
-export const gettyDistrict = outward(
-  function gettyDistrict(o) {
-    getty(o, undefined, 1);
-  },
-  { grade: -9, maxTriangles: 4000 },
+export const gettyDistrict = layered(
+  outward(
+    function gettyDistrict(o) {
+      getty(o, undefined, 1);
+    },
+    { grade: -9, maxTriangles: 4000 },
+  ),
 );
-export const gettyStreet = outward(
-  function gettyStreet(o) {
-    getty(o, undefined, 2);
-  },
-  { grade: -9 },
+export const gettyStreet = layered(
+  outward(
+    function gettyStreet(o) {
+      getty(o, undefined, 2);
+    },
+    { grade: -9 },
+  ),
 );
 const surfaces = {
   wall: { slot: 'wall', graph: 'stucco', roughness: 0.92, metallic: 0 },
@@ -896,7 +903,7 @@ export const gettyModel = {
     { name: 'pool-coping', position: [-1.2, 3.8, -11], lookAt: [-1.2, 1.3, -4.5] },
     { name: 'pool-profile', position: [-7.8, 2.6, -8.8], lookAt: [-2.3, 1.2, -4.8] },
   ],
-  build: outward(getty, { grade: -9, maxTriangles: 64000, dropUnseen: true }),
+  build: layered(outward(getty, { grade: -9, maxTriangles: 64000, dropUnseen: true })),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

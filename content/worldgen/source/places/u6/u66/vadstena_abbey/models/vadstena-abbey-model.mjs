@@ -519,9 +519,24 @@ function villageRange(out, range, level) {
   });
   if (key === 'brothers') {
     const [a, b, c, d, e, f, g, h] = outline;
-    rangeRoof(out, [b, c, e, f, g, h], 0, top, ridge, rslot, rtint, wslot, wtint, level);
-    rangeRoof(out, [a, b, g, h], 0, top, ridge - 0.66, rslot, rtint, wslot, wtint, 0);
-    rangeRoof(out, [d, c, f, e], 0, top, ridge - 0.66, rslot, rtint, wslot, wtint, 0);
+    // The long range lies between its outer wall and the line of its court wall. The two short
+    // wings' roofs run on under its slope as far as its ridge.
+    const along = (p, q, t) => [mix(p[0], q[0], t), mix(p[1], q[1], t)];
+    const onCourtLine = (p, q) => {
+      const side = ([x, z]) => (x - g[0]) * (f[1] - g[1]) - (z - g[1]) * (f[0] - g[0]);
+      return along(p, q, side(p) / (side(p) - side(q)));
+    };
+    const [north, south] = [onCourtLine(a, b), onCourtLine(d, c)];
+    const [northRidge, southRidge] = [along(north, b, 0.5), along(south, c, 0.5)];
+    const depth = Math.hypot(g[0] - north[0], g[1] - north[1]);
+    const run = Math.hypot(southRidge[0] - northRidge[0], southRidge[1] - northRidge[1]);
+    const depthSouth = Math.hypot(f[0] - south[0], f[1] - south[1]);
+    rangeRoof(out, [b, c, south, north], 0, top, ridge, rslot, rtint, wslot, wtint, level);
+    for (const wing of [
+      [a, northRidge, along(northRidge, southRidge, depth / run), h],
+      [d, southRidge, along(southRidge, northRidge, depthSouth / run), e],
+    ])
+      rangeRoof(out, wing, 0, top, ridge - 0.66, rslot, rtint, wslot, wtint, 0);
   } else {
     const axis = key === 'west' ? 3 : 1;
     rangeRoof(out, outline, axis, top, ridge, rslot, rtint, wslot, wtint, level);

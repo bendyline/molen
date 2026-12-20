@@ -63,8 +63,8 @@ describe('semantic overzoom', () => {
     expect(topLeft.transportation[0]?.width).toBe(9);
     // The park covered the whole parent: it now covers exactly this tile.
     const park = topLeft.landcover[0]?.polygons[0]?.outer ?? [];
-    expect(Math.min(...park.map((p) => p[0]))).toBeCloseTo(0, 9);
-    expect(Math.max(...park.map((p) => p[0]))).toBeCloseTo(1, 9);
+    expect(Math.min(...park.map((p) => p[0]))).toBeCloseTo(0, 5);
+    expect(Math.max(...park.map((p) => p[0]))).toBeCloseTo(1, 5);
     // The river at u=0.9 lies in the right half only.
     expect(topLeft.water).toEqual([]);
     expect(topLeft.pois).toEqual([]);

@@ -18,7 +18,7 @@ Published dimensions and reconstruction assumptions are separated in spec.json. 
 
 ## Source
 
-97785 triangles; 11676504 bytes; 2 material groups. SHA256: sha256:26f963059b554ecdf60bca826b6281f85c30003b440232f45df17bd93e621701.
+97791 triangles; 11677296 bytes; 2 material groups. SHA256: sha256:dd54944b83e5a0347661e23fdc0b94819e103da5302bce70826368ce539d624c.
 
 Shared surfaces (gravel, stone_limestone_weathered) are loaded through the central library; any transparent materials use local PBR parameters. Axis and provisional vertical datum are in spec.json.
 

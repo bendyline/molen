@@ -17,7 +17,7 @@ Four shared256²stone/lime-plaster graphs and one explicit matte floor constant;
 
 ## Model and axes
 
-38,363 triangles; 115,089 vertices; 5 material groups; 4,606,876 bytes. Native bounds: -146.556, -3.011, -47.810 to 184.900, 33.381, 68.000. Source hash: `sha256:b66e57d07d0302e45dd3b5f04702f496fc4ec10ccf8cd1ab926ab3fca57c75e6`.
+38,401 triangles; 115,203 vertices; 5 material groups; 4,611,436 bytes. Native bounds: -146.556, -3.011, -47.840 to 184.900, 33.381, 68.000. Source hash: `sha256:99f97c140967de0a3c374069b0c1077429b8f9308368e519a18ef1c1e974caee`.
 
 {"x":"southwest into the temple","y":"up","z":"northwest across the colonnade"}
 

@@ -15,7 +15,7 @@ Five existing 256-square lime plaster,raw limestone,ceramic tile,copper and wood
 
 ## Model and axes
 
-8,964 triangles; 26,892 vertices; 7 material groups; 1,079,920 bytes. Native bounds: -38.614, -5.161, -19.060 to 38.661, 89.400, 19.182. Source hash: `sha256:60fc42dfb7233fb2c05935af7e444835bfdde3cdfe629a477814d5bb7e065577`.
+8,974 triangles; 26,922 vertices; 7 material groups; 1,081,120 bytes. Native bounds: -38.614, -5.161, -19.060 to 38.661, 89.400, 19.182. Source hash: `sha256:46f8c375bd9b9891445ffdaea2f9ae349fa1bb277a931f30a8f3a5c739baa4da`.
 
 {"x":"east-northeast toward polygonal chancel","y":"up","z":"south-southeast toward vestibule"}
 

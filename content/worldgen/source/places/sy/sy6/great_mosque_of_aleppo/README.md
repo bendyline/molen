@@ -17,7 +17,7 @@ Five existing shared256² ashlar,limestone,standing-seam metal,plain wood and mo
 
 ## Model and axes
 
-12,055 triangles; 36,165 vertices; 7 material groups; 1,450,840 bytes. Native bounds: -50.520, -0.350, -39.628 to 50.604, 47.385, 39.673. Source hash: `sha256:bf79d8c314839dc9c5c8c5e2b1f2afe24da638d80157b20d8f11cbd6f8d09d18`.
+12,227 triangles; 36,681 vertices; 7 material groups; 1,471,480 bytes. Native bounds: -50.520, -0.350, -39.628 to 50.604, 47.385, 39.673. Source hash: `sha256:be3b63564505d9e61b4bcb07530de36dd2b44fac4f4938b65a8ef4443d534880`.
 
 {"x":"approximately east,opposite west court arcade","y":"up","z":"south/model prayer range,opposite north arcade and estimated northwest minaret"}
 

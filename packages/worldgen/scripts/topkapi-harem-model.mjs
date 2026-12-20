@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildTopkapiHarem } from './topkapi-harem-geometry.mjs';
 
 const source = new URL(
@@ -96,10 +97,10 @@ function build(out, detail) {
   };
   buildTopkapiHarem(emit, detail, r);
 }
-export const buildTopkapiHaremSkyline = (o) => build(o, 0),
-  buildTopkapiHaremDistrict = (o) => build(o, 1),
-  buildTopkapiHaremStreet = (o) => build(o, 2),
-  buildTopkapiHaremCloseup = (o) => build(o, 3);
+export const buildTopkapiHaremSkyline = layered((o) => build(o, 0)),
+  buildTopkapiHaremDistrict = layered((o) => build(o, 1)),
+  buildTopkapiHaremStreet = layered((o) => build(o, 2)),
+  buildTopkapiHaremCloseup = layered((o) => build(o, 3));
 export const topkapiHaremStudy = {
   id: 'imperial_harem_topkapi_palace',
   key: 'harem',

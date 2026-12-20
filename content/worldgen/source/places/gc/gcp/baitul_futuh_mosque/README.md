@@ -16,7 +16,7 @@ Five existing shared256² raw/coursed/weathered limestone,standing-seam metal an
 
 ## Model and axes
 
-6,432 triangles; 19,296 vertices; 7 material groups; 776,160 bytes. Native bounds: -79.887, -2.527, -31.841 to 79.887, 25.718, 31.841. Source hash: `sha256:6c8974284641f6a0a70d8e79dc6f35199d2ae68af0642f3a158224108257dc08`.
+6,435 triangles; 19,305 vertices; 7 material groups; 776,520 bytes. Native bounds: -79.887, -2.527, -31.841 to 79.887, 25.718, 31.841. Source hash: `sha256:e0d4a505cea503c78858b652149e75a749ba126c213fd56ffb65592642bd2348`.
 
 {"x":"estimated southern prayer hall","y":"up","z":"estimated western side"}
 

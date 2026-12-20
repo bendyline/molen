@@ -123,7 +123,7 @@ it('reproduces the original detailed castle and independently projects every map
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   neuschwansteinStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(273075);
+  expect(m.triangleCount).toBe(279245);
   execFileSync(
     process.execPath,
     [

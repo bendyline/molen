@@ -10,6 +10,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   cream: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.8 },
@@ -268,6 +269,6 @@ function emit(out, detail) {
       B(out, 'metal', x, 12.55, 20.07, 1.64, 1.56, 0.12, shaded);
   }
 }
-export const buildSkyline = (out) => emit(out, 0);
-export const buildDistrict = (out) => emit(out, 1);
-export const buildMaster = (out) => emit(out, 2);
+export const buildSkyline = layered((out) => emit(out, 0));
+export const buildDistrict = layered((out) => emit(out, 1));
+export const buildMaster = layered((out) => emit(out, 2));

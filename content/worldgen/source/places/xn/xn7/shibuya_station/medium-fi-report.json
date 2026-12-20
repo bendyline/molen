@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:7ad8ce55ccb409c050829f7154165b1b36453bdf11cb1c1e611e5d14c3bfdc79",
   "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
-      "bytes": 86660,
-      "gzipBytes": 25897,
-      "triangles": 971,
-      "cpuBytes": 85244,
-      "gpuBytes": 85244,
+      "hash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
+      "bytes": 93060,
+      "gzipBytes": 28394,
+      "triangles": 1000,
+      "cpuBytes": 91644,
+      "gpuBytes": 91644,
       "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cb1d3ff385d3b38310c9be127780d6803937906373d3e9a22ff28d5eb7d15ece",
-      "bytes": 347656,
-      "gzipBytes": 84053,
-      "triangles": 3986,
-      "cpuBytes": 340252,
-      "gpuBytes": 340252,
+      "hash": "sha256:ceae895dd704688fe07c29e572142e23fade333307a6780b45995e10a54545e8",
+      "bytes": 351160,
+      "gzipBytes": 86443,
+      "triangles": 4000,
+      "cpuBytes": 343756,
+      "gpuBytes": 343756,
       "errorMeters": 1.2,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:07b5ba1dd72090b321a8bade02bebd143e00a36fadbf8924f2c94348ba603d30",
-      "bytes": 910820,
-      "gzipBytes": 214045,
-      "triangles": 10438,
-      "cpuBytes": 903412,
-      "gpuBytes": 903412,
+      "hash": "sha256:4d6a553d74a272fead2040b636c34e5a93a0e50d8733defabd6356784a7a67b3",
+      "bytes": 972260,
+      "gzipBytes": 229330,
+      "triangles": 11173,
+      "cpuBytes": 964848,
+      "gpuBytes": 964848,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
-      "bytes": 2340252,
-      "gzipBytes": 549856,
-      "triangles": 26284,
-      "cpuBytes": 2332828,
-      "gpuBytes": 2332828,
+      "hash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
+      "bytes": 2768104,
+      "gzipBytes": 680441,
+      "triangles": 33203,
+      "cpuBytes": 2760656,
+      "gpuBytes": 2760656,
       "errorMeters": 0.18,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0485c4c8f436202498c2e22b57b190c887cc2598289cfc01aa7f10450aebfbb4",
+      "hash": "sha256:a9625599b7afc2ab258ff5cf8ad5bc921892f7772462b61a2b9c85c15e97433a",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -135,8 +142,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -152,17 +167,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:90b82197a6669b188a8d1214f7117bef5dc7bdffe6e2ad5a01a5128a714c890b",
+      "hash": "sha256:85c190cf712b6b0fa67ee4835cfa8696d736a746ef6059b169b56c16fd544555",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -190,8 +205,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -207,17 +230,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:59991fedbb87dfc32facaed2ec507b21cca1c58c699923f599a5aacd6ac505b6",
+      "hash": "sha256:2bf563ea1dd2588166a126d3c0ae8ac7871b9076112565e1b7c114c40ac64a17",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -245,8 +268,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -262,17 +293,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:33d2ef5dfde94e3e2d6c9c1b37070d06b7b8c415e2541bf19596599cc6781d3a",
+      "hash": "sha256:a7ce7863e82f639891c5a5084846e9038bcaaf44a0b96919e390c1186f9e4179",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -300,8 +331,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -317,17 +356,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9ceb7cc14cfcff6345b55d546bb0042fbfbffae5917882a3ec183141579ce59e",
+      "hash": "sha256:19f35897869f532f6736875971cfc1422745d63734ad11f6d638c5e8e5b7435d",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:cb1d3ff385d3b38310c9be127780d6803937906373d3e9a22ff28d5eb7d15ece",
+        "lodHash": "sha256:ceae895dd704688fe07c29e572142e23fade333307a6780b45995e10a54545e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140911,
+        "triangles": 140905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -355,8 +394,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -372,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d7d7391be68fadf13486fd45f19cbd0aead8c306287f6c150927d2334b8b363d",
+      "hash": "sha256:f2a7a69ef777c6836561c29a5f0846017755267766f1d8ac3cd1c524646c6011",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:cb1d3ff385d3b38310c9be127780d6803937906373d3e9a22ff28d5eb7d15ece",
+        "lodHash": "sha256:ceae895dd704688fe07c29e572142e23fade333307a6780b45995e10a54545e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140911,
+        "triangles": 140905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -410,8 +457,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -427,17 +482,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8a7b33cf0a26f99fca968043996a8ffd506530a749a155020f4af9b66353c70e",
+      "hash": "sha256:535fecf62d63e640d5af89daccf83aa6556cd71dd7a98b75aefbe4a67a758fb0",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:cb1d3ff385d3b38310c9be127780d6803937906373d3e9a22ff28d5eb7d15ece",
+        "lodHash": "sha256:ceae895dd704688fe07c29e572142e23fade333307a6780b45995e10a54545e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140911,
+        "triangles": 140905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -465,8 +520,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -482,17 +545,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3824f3c59db966d1fd5988383f0690fdbcfafa8d312fa09d68eb873eb6e4b961",
+      "hash": "sha256:fb50f5e3025d6d691aa961d86d6af0f6f39fa69b82e100fc40b659712edbc04d",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:cb1d3ff385d3b38310c9be127780d6803937906373d3e9a22ff28d5eb7d15ece",
+        "lodHash": "sha256:ceae895dd704688fe07c29e572142e23fade333307a6780b45995e10a54545e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140911,
+        "triangles": 140905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -520,8 +583,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -537,17 +608,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5cf5d9471778cb5166e9fb8a7cde13160bc3559d913298c92615c03ea0191170",
+      "hash": "sha256:9b3ee57596309998a501e0e180e444c73d87f3003b27bedcc139945076d8c039",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
+        "lodHash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137896,
+        "triangles": 137905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -575,8 +646,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -592,17 +671,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0fac5df1700924fdaa86e210b4e021b36b33036e01ce1a61f110f7f839af2cd5",
+      "hash": "sha256:f74fcfe717b111607454c01919508aae712c7e154c78e71bbd3685d3b8f18d5e",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
+        "lodHash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137896,
+        "triangles": 137905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -630,8 +709,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -647,17 +734,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ff007f947d7d52a28964b823ef6d2b81f70c49f4e390354491bcef6d9304467d",
+      "hash": "sha256:19d764f629879e138133a4ff8e9c48d7c2265528119f747c0da90a56e0fb9a71",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
+        "lodHash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137896,
+        "triangles": 137905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -685,8 +772,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -702,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1bc9103afbb0aa6aad3b0199fc416f909662dc993f24db79525310ea15a8f23a",
+      "hash": "sha256:c9d039e388ccad2651356097264dac8330d46e7dc6039759719d621e416cc556",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
+        "lodHash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137896,
+        "triangles": 137905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -740,8 +835,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -757,17 +860,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1e834688b2dddc784cfa4d3b2b7c9c7a735ac6fc3a18e883dd36b5bcbd4e4b2f",
+      "hash": "sha256:ed6d7db5f106ead44246845f64c9c0b96a6cd9fb33b25268d8553be76444c7c1",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
+        "lodHash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 132200,
+        "triangles": 132209,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -795,8 +898,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -812,17 +923,17 @@
     },
     {
       "path": "medium-fi/ginza-m-roof.png",
-      "hash": "sha256:aff76fb8a08b40b2b7c7e6936c1a30b687d2ea3483f4c542b1beed53eac57d20",
+      "hash": "sha256:1bf80eb775e22c52f322292422f17f1078a59ccde134f5f902011ce808a673a5",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -850,8 +961,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -867,17 +986,17 @@
     },
     {
       "path": "medium-fi/hachiko-frontage.png",
-      "hash": "sha256:e064adc7de6d3b6b04a50d25d17808250b9c1ee1345898f5812445177cb0b031",
+      "hash": "sha256:0f7ad713c4eba7dc142d281c4d2458f178967b2f0f74c96b86ab134f91431227",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -905,8 +1024,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -922,17 +1049,17 @@
     },
     {
       "path": "medium-fi/south-raised-hall.png",
-      "hash": "sha256:b007aab907c944f6959a7af48f3b93ce267c67940d31e5aeaa2aac4d9ffb5fe8",
+      "hash": "sha256:ec9c313990d3b17f02803d76a509bb1fe2ad715f0052f77663ea0a60f6f52aef",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -960,8 +1087,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -977,17 +1112,17 @@
     },
     {
       "path": "medium-fi/jr-platform-canopies.png",
-      "hash": "sha256:ada0b74d3bf6da89157316163b099eb0faf662b77c376bbcd1a265ad6b59acfd",
+      "hash": "sha256:0228d506a8c3447ec056c8f62ac96a51144839c0ac986dd647ecc06af1f4ea0e",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1015,8 +1150,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1032,17 +1175,17 @@
     },
     {
       "path": "medium-fi/east-deck-and-ginza-ribs.png",
-      "hash": "sha256:03fc3455d0a47ad2d72a435891bde36d99653b6974bff648ac8c6e1587b2a362",
+      "hash": "sha256:628a4f6daa7d6dcb6626b15b73757543c4293ba25f518bc80857607930bf6e49",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1070,8 +1213,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1087,17 +1238,17 @@
     },
     {
       "path": "medium-fi/whole-shibuya-skyline.png",
-      "hash": "sha256:97760d08e118249d34266bfea04289e5ee9f43352b823aceeff50d7e56678389",
+      "hash": "sha256:a31effedd08c18dfc76646e73139dbed08b1bb6263e06772922048e5480198c9",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
+        "lodHash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137896,
+        "triangles": 137905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1125,8 +1276,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1142,17 +1301,17 @@
     },
     {
       "path": "medium-fi/whole-shibuya-district.png",
-      "hash": "sha256:4a5b3d6c10c3afc98e1b0d4fc61efbdeda587c51aa5b3dad7cd71643ca305a66",
+      "hash": "sha256:c6771e218b47d9ab7098277bbf84a761de89e4ff0d5fbdc42443995d7096724a",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:cb1d3ff385d3b38310c9be127780d6803937906373d3e9a22ff28d5eb7d15ece",
+        "lodHash": "sha256:ceae895dd704688fe07c29e572142e23fade333307a6780b45995e10a54545e8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140911,
+        "triangles": 140905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1180,8 +1339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1197,17 +1364,17 @@
     },
     {
       "path": "medium-fi/whole-shibuya-street.png",
-      "hash": "sha256:49e69e9f2af6fb88fd4b760077a61945bc4071ed7914ccb61060f0abd1fd7ba1",
+      "hash": "sha256:db6a61dbdfcd22f8f1017425c19c7f19d5e987261b0bad01e9e4e85e889159ab",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:07b5ba1dd72090b321a8bade02bebd143e00a36fadbf8924f2c94348ba603d30",
+        "lodHash": "sha256:4d6a553d74a272fead2040b636c34e5a93a0e50d8733defabd6356784a7a67b3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 147363,
+        "triangles": 148078,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1235,8 +1402,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1252,17 +1427,17 @@
     },
     {
       "path": "medium-fi/whole-shibuya-closeup.png",
-      "hash": "sha256:8b07ee0044ef9cdbf562c29d8fed0534ad69cc8c0560c52dda0cc504823730ea",
+      "hash": "sha256:aca141ba186b65977ec74f04704a04c1f766123d9cbdb87d4d450db9306937a5",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1290,8 +1465,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1307,17 +1490,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8abea4e6394abc3f148dd129925426c8483f800e6964852a212be08ed9bb7237",
+      "hash": "sha256:5b94996524983ed28f6975689ac58f8e933222e41e1e8623ed0deca22a194a3c",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:0b9e0f0f6e3158c547f27869379e0024269a9c0a9503682c2f75a4f0afd8fba4",
+        "lodHash": "sha256:894962252ac09b201d26a87e73a798d4920289b389b87c8129b354c0aea1d4cb",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137896,
+        "triangles": 137905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1345,8 +1528,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1362,17 +1553,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d7d7391be68fadf13486fd45f19cbd0aead8c306287f6c150927d2334b8b363d",
+      "hash": "sha256:f2a7a69ef777c6836561c29a5f0846017755267766f1d8ac3cd1c524646c6011",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:cb1d3ff385d3b38310c9be127780d6803937906373d3e9a22ff28d5eb7d15ece",
+        "lodHash": "sha256:ceae895dd704688fe07c29e572142e23fade333307a6780b45995e10a54545e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140911,
+        "triangles": 140905,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1400,8 +1591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1417,17 +1616,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:358fde21f110bb8b6f64d2592613f50e723847ee8764f76ec68c64b29b8fca9c",
+      "hash": "sha256:5f472ee156c13e7095eb667b6185d4541c19c8d543f1773b1cc711c509e87792",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:07b5ba1dd72090b321a8bade02bebd143e00a36fadbf8924f2c94348ba603d30",
+        "lodHash": "sha256:4d6a553d74a272fead2040b636c34e5a93a0e50d8733defabd6356784a7a67b3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 147363,
+        "triangles": 148078,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1455,8 +1654,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,
@@ -1472,17 +1679,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9fb55554c47ae36306ab007ccfba7600852b904f08e10a324308b7b39baaaccf",
+      "hash": "sha256:8cfac7665fd0088c792fd693094d0233181e3b089caa05dfaf820ea7057c5c71",
       "state": {
         "assetId": "molen.worldgen.structure.shibuya_station",
         "runtimeHash": "sha256:1628bbb095871f3f572f66eec5a7ca0912561c3f4a5cc901d5f4225683611e14",
-        "lodHash": "sha256:d41813ca196e864d13c6f987a403a36fc9d4e9a5f623f935e07e0cebde28d427",
+        "lodHash": "sha256:e3da8c29702d6e864b7105d9473eac52cd412307fb2eae3a1f649f19e826b250",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 163209,
+        "triangles": 170108,
         "groundY": -17.911285999999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/shibuya_station/terrain-review.terrain.json",
@@ -1510,8 +1717,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          65.5141,
+          7.5,
+          -37.7998
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 27,
           "outlines": 2,

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
-  "sourceHash": "sha256:38825707555cf6b1699d35d1d464f3c432888f9e3fa1dfb1709bfff99ce5d212",
-  "runtimeHash": "sha256:7ed77b5585e853e9ecf4858feda7f99fad9de2600c5bfaf94004ad7c9f797fa3",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+    "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d"
+  },
+  "sourceHash": "sha256:173235195c750bda79b46dbe0cd98224a71dd05f1b0b8efb4196bdf09bf72317",
+  "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 13320,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ee0ad82ab4eb0635e97739cc9ca789813d6a00ad206764a8dbaefd17e6b1a346",
-      "bytes": 97208,
-      "gzipBytes": 17877,
-      "triangles": 920,
-      "cpuBytes": 95772,
-      "gpuBytes": 95772,
+      "hash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
+      "bytes": 107912,
+      "gzipBytes": 20893,
+      "triangles": 1000,
+      "cpuBytes": 106476,
+      "gpuBytes": 106476,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:50973df8d0c66c2af48ae802ad1113a6be9a8843cbe354b29944d9957391372a",
-      "bytes": 352024,
-      "gzipBytes": 102243,
-      "triangles": 3832,
-      "cpuBytes": 343544,
-      "gpuBytes": 343544,
+      "hash": "sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7",
+      "bytes": 379980,
+      "gzipBytes": 107851,
+      "triangles": 4000,
+      "cpuBytes": 371512,
+      "gpuBytes": 371512,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:96c3589064deeafc541f255f082f4343eccca395479e070dd772776aa94fec53",
-      "bytes": 1238796,
-      "gzipBytes": 346704,
-      "triangles": 14797,
-      "cpuBytes": 1230276,
-      "gpuBytes": 1230276,
+      "hash": "sha256:f01a375093a8624570384b8d6df06048aac2a1f98bf7e48c4e48e17e2faabdf6",
+      "bytes": 1357228,
+      "gzipBytes": 381423,
+      "triangles": 16000,
+      "cpuBytes": 1348704,
+      "gpuBytes": 1348704,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:aea9b471c98c42cf332e06be0fdc815d291ffa733a5626bf096720825ab0e5b8",
-      "bytes": 2687000,
-      "gzipBytes": 764761,
-      "triangles": 31686,
-      "cpuBytes": 2678444,
-      "gpuBytes": 2678444,
+      "hash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
+      "bytes": 2947468,
+      "gzipBytes": 840770,
+      "triangles": 34381,
+      "cpuBytes": 2938912,
+      "gpuBytes": 2938912,
       "errorMeters": 0.05,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e78992891ed57b4f2b7fa877ca1670952bd4c475052c17a82d302bd29eb9e231",
+      "hash": "sha256:404dffc7d3682c3a1095ffa526d6dc098c6d7e6f61127d82dfb14757df24785a",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -125,20 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:186c4aacdf64a424e7384eeeff359ab6baa11a09dbb18c4171be1553eb4faa18",
+      "hash": "sha256:470ebce92c9cdd76e52213dc6f5108a3cc3da42ea0996d9a9d59d39dfc8817cb",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -166,20 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d8459dee623cfbd70eea8f5643b79321079a5586c5974d14f0f3756aad4e784a",
+      "hash": "sha256:f9114cbf36bc797b4b0fe0b3c7aed95c539dc525717ebb91a74bdebb910389fb",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -207,20 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:eaeb0648e479efa2ce756f6f78415e188dd65243732e72594097c4054ae683b7",
+      "hash": "sha256:a9d8bdc5c2784065fc5a75fd1267abf5716f61d9964d2cbc4b52b38123ea2e8b",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -248,20 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2828453657e7239dfca8de47c0a9e9022f7a9298fb5bee00ef2cab5801d2130b",
+      "hash": "sha256:159033c78791242e5761979399a04b34e0d2465e83b22ac5edc27688535b8056",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 37954,
+        "triangles": 38122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -289,20 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9af15d72b919b8a7fee475843265149a97ec2c3a60bd6407bce7672cddb0b4f9",
+      "hash": "sha256:a4255109640295cf0df9c9807eba9dac38f81f3bd2f31225bdb42548bafb70ed",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37954,
+        "triangles": 38122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -330,20 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:51798d33999dc127cb33a24b488f6cd69f2c835d7a8b18ce1024a4ebc2c35e32",
+      "hash": "sha256:de9a54730ad2a3462b7e7db84a8bc36721e3dc807af5dbbbaa20bd433513b016",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 37954,
+        "triangles": 38122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -371,20 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c1b0a2f837697c37e79cf3496e0d914b199b517e6fc6a61923dab4c85d5be595",
+      "hash": "sha256:d446bd268cfeb7387f64635b04206c0c3ee932897bfe3e18809b3ad9fa819a16",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37954,
+        "triangles": 38122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -412,20 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e690a8f6c3c780051f8e237c16f3cb0b55b96de19f0f3dbe709a9132b29aefb1",
+      "hash": "sha256:4a6005649986e74bce342170533c9f469b0e92883ff432f10ec2fd77467b6e8b",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 35042,
+        "triangles": 35122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -453,20 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:350667339750f23a8299fcec040cacf81ac4697a284aa847c691f67487f25c84",
+      "hash": "sha256:58e946181acfa65cedeb3186c60f07e84ad49e2df3141aa31dc6c86f6032a1bf",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 35042,
+        "triangles": 35122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -494,20 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e086eb937a1645f245f4e863b7b08f44b5bfdcb88e39a98fc978a94df9028aca",
+      "hash": "sha256:3d8b547808cec2a794c3b929bf7e3bd0bfc026df6550f653ff865c87bedf0e33",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 35042,
+        "triangles": 35122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -535,20 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ba24abe89fbad28a469bac65e73776cf157b1046112a254ce7bd104f88fa4162",
+      "hash": "sha256:af5b8f84dc209d3d7e47107de6edb7abdf47faaeff1ec26f879ec4df2260ae93",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 35042,
+        "triangles": 35122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -576,20 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8b109b4ec07f8cc1e16bed2f993969d0f0e35c5f36501cba9f14915944e2052c",
+      "hash": "sha256:9e61f0823b14b43d4cc45efaf30438e0a8eb8adb0d839e94309d45094d8c0cad",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21722,
+        "triangles": 21802,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -617,20 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-clock-onion-crown.png",
-      "hash": "sha256:e778592d492f2ad9406d22552c9833d6eb482fc25ea7726eb17dcbc7a7934711",
+      "hash": "sha256:909f7e7410c8c5488721a31d83d88ae1806bb51fe3e1ff9576a211db81363312",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -658,20 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-portal-and-unequal-towers.png",
-      "hash": "sha256:41421aebbc984eb34ac5e0d2a30097e0e8228c9b6ecfe365ad0753e5e8f86d93",
+      "hash": "sha256:aa77b78a20d2cda3f6fc4b76350ef2b8b668cba07745dbe3774fbe16797e146c",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -699,20 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-transept-portal-and-gable.png",
-      "hash": "sha256:1c8730d2dbc4da3b43eaf6bd6bbf162f6bbfa5e8a0be63b2a47282cb4ff91a02",
+      "hash": "sha256:d044121ed3275e7637265c9409d5db47a7f00486484e0d802a476772d331969f",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -740,20 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southern-portal-and-aisles.png",
-      "hash": "sha256:25265c45e7056b51ea247ed6dc39d0cab2bb5be5fd23a2c5f8c04a4664e57214",
+      "hash": "sha256:8536c8d7d9c57e0c37c8a541a10b3cb0fa7e7fbe42ae665328a4ae6779727529",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -781,20 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/patterned-choir-roof-and-central-fleche.png",
-      "hash": "sha256:e379f9a90005fb08a73bbf9972bc1634f705103cc59d326ed840f3c856409293",
+      "hash": "sha256:c110adb1b9a25c6d5fadab686acfa83c47fb14fa0bb6ec3acb40ae0fbab8db89",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -822,20 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-roof-plan.png",
-      "hash": "sha256:9084983cf0323df6491343039cf0588ec910223bde281c481e7e6a2ce0a03f85",
+      "hash": "sha256:ea45b024867c30d444b8c57e4ec211e6c97a17ca3fb04a976a07324a874dbff9",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -863,20 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-kosice-cathedral-skyline.png",
-      "hash": "sha256:0211eb29481c24ee0ba06a3491ec27a289ba618fffe3f9e5a384c7b47d50087a",
+      "hash": "sha256:6d619c0899e3becfc5f884e81524d550ca55ffce1eb0c8415e69623f725fe33a",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 35042,
+        "triangles": 35122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -904,20 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-kosice-cathedral-district.png",
-      "hash": "sha256:bc7a2e22fe8252ad77756fc8e7cfd3229e9c0a519adfc84fd07ffe73c1e2e73a",
+      "hash": "sha256:039a38ee9a5ea454a5befedbd58a9877741d221a6dd599e9b573c224dd7b8673",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37954,
+        "triangles": 38122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -945,20 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-kosice-cathedral-street.png",
-      "hash": "sha256:eeb0db5c8c65b311d0b847b65b5ed92628e9fda580362ff308fe1bb593f2d723",
+      "hash": "sha256:ff7175dc8ecb5829d084cdec1eb92652386d890a27511d30dd149dc606cf9e15",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:f01a375093a8624570384b8d6df06048aac2a1f98bf7e48c4e48e17e2faabdf6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48919,
+        "triangles": 50122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -986,20 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-kosice-cathedral-closeup.png",
-      "hash": "sha256:60f6a6e6188836d5eec957a1b1bad6647edbf3fad805e2d494e52a0fab10a0b0",
+      "hash": "sha256:4888a7ad349dfd6af7f19fe4f0b6faf45ef91b84ae942964d17d14c56a10a87a",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -1027,20 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1fee09506b9a432f4a9b80d568a9671e1647c9aee4b1c6b817d8c72e86b84e38",
+      "hash": "sha256:a28a9211bef546eb69452396f1b863e488b5cc24a24a18096fc2d3ac4a6ed1e3",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 35042,
+        "triangles": 35122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -1068,20 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9af15d72b919b8a7fee475843265149a97ec2c3a60bd6407bce7672cddb0b4f9",
+      "hash": "sha256:a4255109640295cf0df9c9807eba9dac38f81f3bd2f31225bdb42548bafb70ed",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37954,
+        "triangles": 38122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -1109,20 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5df2ba20e19c128de5f390d642b658ee43fd487a7f729220a104c67fd14249d4",
+      "hash": "sha256:914582dd89703f5e4d613319466a4604895d27e1c94fafe3b9ac244c23123d5d",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:f01a375093a8624570384b8d6df06048aac2a1f98bf7e48c4e48e17e2faabdf6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48919,
+        "triangles": 50122,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -1150,20 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:583ad54d170e47bbc87c91b27c07b7cb9e0f50b0ad6cef89f621e6dc3cae9ec8",
+      "hash": "sha256:6d49c2c4de491f7a1fa9fbd1e04300fd7678ed49ebb245bc8c1a083f9e177898",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
+        "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+        "lodHash": "sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65808,
+        "triangles": 68503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/terrain-review.terrain.json",
@@ -1191,8 +1494,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.austrian_inn",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0.0239,
+          29.4081,
+          -0.1903
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

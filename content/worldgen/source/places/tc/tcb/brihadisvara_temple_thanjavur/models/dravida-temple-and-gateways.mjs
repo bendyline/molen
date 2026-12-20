@@ -13,6 +13,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../temple-plan.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.94 },
@@ -460,7 +461,7 @@ function build(target, level) {
     extrude(out, 'relief', r, y + 0.41, y + height, light);
   }
 }
-export function buildSkyline(target) {
+export const buildSkyline = layered(function buildSkyline(target) {
   const out = architecturalCaps(target);
   extrude(out, 'paving', rings.main, -1.75, 4.16, shade);
   extrude(out, 'stone', ring(-0.2, 0.22, 12.8, 12.84), 4.16, 12.37, red);
@@ -493,8 +494,8 @@ export function buildSkyline(target) {
     ['karuvarur', 2.09, 5.2],
   ])
     extrude(out, 'stone', rings[id], y - 2.5, y + h, red);
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+});
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

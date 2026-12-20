@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-    "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8"
+    "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045"
   },
-  "sourceHash": "sha256:2c43345b1fe7d9d099af17c5cb74a01babaef8bf4ee96df634281b33da8de590",
-  "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:ade8f7315d94264b77a3621a1a87dbd9b977aaaf88a6a568d298c50152cab639",
+  "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
-      "bytes": 78980,
-      "gzipBytes": 23633,
-      "triangles": 945,
-      "cpuBytes": 72812,
-      "gpuBytes": 72812,
+      "hash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
+      "bytes": 83516,
+      "gzipBytes": 24763,
+      "triangles": 999,
+      "cpuBytes": 77348,
+      "gpuBytes": 77348,
       "errorMeters": 0.48,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7a867ad194624b947d2e33594790a8dfc1ef39a7aaab2b11db68fe32c2778539",
-      "bytes": 225200,
-      "gzipBytes": 71946,
-      "triangles": 2821,
-      "cpuBytes": 218996,
-      "gpuBytes": 218996,
+      "hash": "sha256:1e08341f5664ff6ebcaf18e2204c59cef3082c6169fee1e640954abfd20e659f",
+      "bytes": 249580,
+      "gzipBytes": 78203,
+      "triangles": 3134,
+      "cpuBytes": 243372,
+      "gpuBytes": 243372,
       "errorMeters": 0.24,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:11d32210b870527cec98e357c24747cc2e62de505db40be205f9fbb3bf43aa8d",
-      "bytes": 1200144,
-      "gzipBytes": 325818,
-      "triangles": 15271,
-      "cpuBytes": 1193912,
-      "gpuBytes": 1193912,
+      "hash": "sha256:81b2f3c3bfc84e19d334cb161390743fac284390def0edc161922bf7941a12e2",
+      "bytes": 1256972,
+      "gzipBytes": 343425,
+      "triangles": 16000,
+      "cpuBytes": 1250736,
+      "gpuBytes": 1250736,
       "errorMeters": 0.085,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
-      "bytes": 1255056,
-      "gzipBytes": 343743,
-      "triangles": 15975,
-      "cpuBytes": 1248824,
-      "gpuBytes": 1248824,
+      "hash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
+      "bytes": 1355412,
+      "gzipBytes": 374247,
+      "triangles": 17262,
+      "cpuBytes": 1349172,
+      "gpuBytes": 1349172,
       "errorMeters": 0.03,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dfcf5720423ed7542013dfb6c6b4764d97f7856b4e9463f8537cc632193202bc",
+      "hash": "sha256:d5fbbf41631aefe55b60e090b0bb8e271ccae1d3f45b0285ed308c201a2e26ba",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -133,8 +140,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -150,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2ce5a0623845a13de24cbb4cc75fe2ffedbe183a1367b37b0c325b34f07f8450",
+      "hash": "sha256:914e11358731b4e9fc0537fadab3a35409d1fcbd5801e8521c93922b00d776cb",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -186,8 +201,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -203,17 +226,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c2d90f2d97f17a512dd6dab96cb176653fe72e8c05aaab9fd3bc0252a97fa9da",
+      "hash": "sha256:af950c9c795ecb8a32796ad8be42f4dcfccd348526987c375f0ca51e50c7eeb8",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -239,8 +262,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -256,17 +287,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:43fe80b951a1282ae17ac6268d14eb1fd7ab83efcc1d2b0e71cce597bcbbfdc9",
+      "hash": "sha256:c7992c02bea93617e74be6de8d4da1d17021b2eb25a8ec2bca85ee7a68f7d98e",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -292,8 +323,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -309,17 +348,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2d7cd6c8de5e32c85590f67f444d321be7e59eb2205910b4813538d65a64f302",
+      "hash": "sha256:5911449f22f7f94e1a66be078d9f92412e70d3dfde650d1037ce8e61fe1a31f6",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:7a867ad194624b947d2e33594790a8dfc1ef39a7aaab2b11db68fe32c2778539",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:1e08341f5664ff6ebcaf18e2204c59cef3082c6169fee1e640954abfd20e659f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 31778,
+        "triangles": 32069,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -345,8 +384,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -362,17 +409,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5f1463c664c4363acdfc46bb52e5c56b62a97c15b6ac8a7330dc5dae426cd198",
+      "hash": "sha256:c70d17e1a1d7ea74425bdc909017e8aadaf68829cda3f033936be4d3813f2f89",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:7a867ad194624b947d2e33594790a8dfc1ef39a7aaab2b11db68fe32c2778539",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:1e08341f5664ff6ebcaf18e2204c59cef3082c6169fee1e640954abfd20e659f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 31778,
+        "triangles": 32069,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -398,8 +445,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -415,17 +470,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0c396517c069ce4fa5c5a727e79744db52fc0cdb73bc49aff7f31626d75a8659",
+      "hash": "sha256:60b14fa95dadc730311a70941c7dc7d0e33b54243ae280030fc3fedffa4ebab8",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:7a867ad194624b947d2e33594790a8dfc1ef39a7aaab2b11db68fe32c2778539",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:1e08341f5664ff6ebcaf18e2204c59cef3082c6169fee1e640954abfd20e659f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 31778,
+        "triangles": 32069,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -451,8 +506,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -468,17 +531,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1260b367b73484f43e81eb905b245393a19ccd01442f6e72cb70a0592fefb9f1",
+      "hash": "sha256:1dc298113847a475d58c25f294fbe91e612277c30ed79a6a7235270392728a2e",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:7a867ad194624b947d2e33594790a8dfc1ef39a7aaab2b11db68fe32c2778539",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:1e08341f5664ff6ebcaf18e2204c59cef3082c6169fee1e640954abfd20e659f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 31778,
+        "triangles": 32069,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -504,8 +567,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -521,17 +592,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2c6b30f7ec7fb67792c48c7e8bc38a3e18703c7521b0fd9e6d7db68fc7b47af0",
+      "hash": "sha256:647f56fccbb3fab25a18071f7f9b78b324017df7deea6a9c779f140dc2890041",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 29902,
+        "triangles": 29934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -557,8 +628,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -574,17 +653,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:fb5dd14cfc7b5253b28f6d2140c8fafdad9b9a0cf51fa87e1e9de986b97ac7fd",
+      "hash": "sha256:9673bd31410fadf34556e502b0e1c0262633cb7ad1bd39def2ab6e5e3c7f2174",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 29902,
+        "triangles": 29934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -610,8 +689,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -627,17 +714,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b5ca47c4f5e6318c81325ca474c58f82af75055e10db375441b856b8cd15cff4",
+      "hash": "sha256:c4a694fdb5daa6fa81e32fbbea1695fe9eee8aa2fdcfa87c1aa5cdaf2b898bf3",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 29902,
+        "triangles": 29934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -663,8 +750,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -680,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:790645f32489fbbf8cc9b7aa54222cc14f1ae445321d72aad3cf014eeb8c7d7d",
+      "hash": "sha256:fe9d9248310ec6bd526dd4e36fa67c0d0f41210e56f91edde284855232996434",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 29902,
+        "triangles": 29934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -716,8 +811,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -733,17 +836,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:00d2c7a15a90cade176893449d4d7415fbfc035513a8c62317188963bcdd86d6",
+      "hash": "sha256:30957ae123d6ab0f5b15e28fb87b7816e5e77abefc84b6ce6d1726779337d835",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 23662,
+        "triangles": 23694,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -769,8 +872,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -786,17 +897,17 @@
     },
     {
       "path": "medium-fi/south-portico-and-octagonal-crown.png",
-      "hash": "sha256:dd7e85654dc972139ade8d02926cb731c63f0752ea5ecb111491c080910f5f32",
+      "hash": "sha256:9e34247c1101aaa3de5517ca28413a576bd66650aef9114e9997047bebf4e3d7",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -822,8 +933,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -839,17 +958,17 @@
     },
     {
       "path": "medium-fi/gabled-range-and-painted-brackets.png",
-      "hash": "sha256:281c912b18982de843507c0fe5763f6dabc10ad9ba32cb13facd6dea1451689f",
+      "hash": "sha256:a4dcddb14a9ad39276bb7f502bed81b83725b43767190e0d31f8fcc1ea3b35df",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -875,8 +994,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -892,17 +1019,17 @@
     },
     {
       "path": "medium-fi/blue-glazed-eaves-and-finial.png",
-      "hash": "sha256:7f5454de468de9bc3ab60639849cf1d17fa041010e9c40778db235b4c7284caf",
+      "hash": "sha256:673e0eaa279c8c3849031a5db7b5b696995eda1955e63105459a32111c91a8d4",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -928,8 +1055,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -945,17 +1080,17 @@
     },
     {
       "path": "medium-fi/whole-guangzhou-memorial-hall-skyline.png",
-      "hash": "sha256:ec8f4808db6acdd6de0a0ac21b2c547da7756aa7e91ec1a2530de4a2e345daf3",
+      "hash": "sha256:253919a7c0579b236fd5ee83f0d8366f93e6d37ac7e075ebf0ab3adeafd103dd",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 29902,
+        "triangles": 29934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -981,8 +1116,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -998,17 +1141,17 @@
     },
     {
       "path": "medium-fi/whole-guangzhou-memorial-hall-district.png",
-      "hash": "sha256:0b14741e0cf1bb07f1c74059d51f4c1bdcc75dffe75994fc25a7490cc93ad557",
+      "hash": "sha256:5073dd471c14e87d27cb24bace4580756f149d0aac8e0c548e0a3728687f2cfc",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:7a867ad194624b947d2e33594790a8dfc1ef39a7aaab2b11db68fe32c2778539",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:1e08341f5664ff6ebcaf18e2204c59cef3082c6169fee1e640954abfd20e659f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 31778,
+        "triangles": 32069,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -1034,8 +1177,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1051,17 +1202,17 @@
     },
     {
       "path": "medium-fi/whole-guangzhou-memorial-hall-street.png",
-      "hash": "sha256:7851f927feb5d6ac602778f5b66313844033415080d83be1b622a6ffdd589663",
+      "hash": "sha256:8f2377587dfadf25a487f0ee7706ce7b59c9c168673082eb6100e9a1679d6502",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:11d32210b870527cec98e357c24747cc2e62de505db40be205f9fbb3bf43aa8d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:81b2f3c3bfc84e19d334cb161390743fac284390def0edc161922bf7941a12e2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44228,
+        "triangles": 44935,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -1087,8 +1238,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1104,17 +1263,17 @@
     },
     {
       "path": "medium-fi/whole-guangzhou-memorial-hall-closeup.png",
-      "hash": "sha256:decc8fac1e42c3f3a61e88d697fa26f47b220aedd18c689176506287e19ada89",
+      "hash": "sha256:2fb428c7cbaa6e66207f74586e9fe01a46b06e49fe426c24aa4d66012d699952",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -1140,8 +1299,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1157,17 +1324,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bb2b7ae4e86820965f3f7706b633a6deb2d801ad496979b6b9b97c2bfdcbacf4",
+      "hash": "sha256:caf5408120b28fd16254124b38dc49643a4945dea52728d6d2d512e45e42416d",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:3304671e731c456c6e0ec3d45ba75ccf97d10e176b157fd273999e32305be09d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:f37133a88e03aa90a1dc0e2c5aeeaaac3d1717c04f06e3a571e0d8912bf2bf21",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 29902,
+        "triangles": 29934,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -1193,8 +1360,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1210,17 +1385,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5f1463c664c4363acdfc46bb52e5c56b62a97c15b6ac8a7330dc5dae426cd198",
+      "hash": "sha256:c70d17e1a1d7ea74425bdc909017e8aadaf68829cda3f033936be4d3813f2f89",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:7a867ad194624b947d2e33594790a8dfc1ef39a7aaab2b11db68fe32c2778539",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:1e08341f5664ff6ebcaf18e2204c59cef3082c6169fee1e640954abfd20e659f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 31778,
+        "triangles": 32069,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -1246,8 +1421,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1263,17 +1446,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:edec6719722df662b9bbd1eb3a0c0298c4d27c779558bb27408528ca115d2f57",
+      "hash": "sha256:a8352189185642353991df0e8b4cf1e3291315b2f4b4d77e6d18ea0c7814489d",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:11d32210b870527cec98e357c24747cc2e62de505db40be205f9fbb3bf43aa8d",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:81b2f3c3bfc84e19d334cb161390743fac284390def0edc161922bf7941a12e2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44228,
+        "triangles": 44935,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -1299,8 +1482,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,
@@ -1316,17 +1507,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e29128a33259832dbc2594cb7f3b8883bc620fdffa9b1e6893503eb0eb53275a",
+      "hash": "sha256:720b03a89887c37ecb9b09ca03c7cb67c1ca6712bc128337d2178cbff382c9f2",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_guangzhou",
-        "runtimeHash": "sha256:e00c1fc25290a408cb0daac87d334a78bbf93765d37f8040e2f1f1771756b4a8",
-        "lodHash": "sha256:f3b12ae4d4b6bb49d2136a55dc9a28e66e6d125d25b9a391c60f29d8efc147e1",
+        "runtimeHash": "sha256:649dcc23d493b864e32181eeaaca4bfc6cca2836fa4f9fe3822dea5157871045",
+        "lodHash": "sha256:05707010f0463c64b66b49c091a2feee3e4731c2db117ed947acd9e190fb1558",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44932,
+        "triangles": 46197,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/terrain-review.terrain.json",
@@ -1352,8 +1543,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.65,
+        "reviewCenter": [
+          0.1489,
+          18.015,
+          1.8442
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 16,
           "outlines": 1,

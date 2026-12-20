@@ -18,7 +18,7 @@ Specific SoFi Stadium connected canopy complex: native swept fish-shaped pale ri
 
 ## Model and axes
 
-39,834 triangles; 119,502 vertices; 6 material groups; 4,783,992 bytes. Native bounds: -149.654, -25.188, -205.737 to 292.440, 56.791, 268.060. Source hash: `sha256:02c15fc85159d6965be3840e3e0f668231273c0618f26318af334da71c3770d6`.
+39,953 triangles; 119,859 vertices; 6 material groups; 4,798,272 bytes. Native bounds: -149.654, -25.188, -205.737 to 292.440, 56.791, 268.060. Source hash: `sha256:e450f0ab8994d3e3613e306cec22dbf9ff352c7de0b56195f1423be827944a8f`.
 
 {"x":"east","y":"up","z":"south"}
 

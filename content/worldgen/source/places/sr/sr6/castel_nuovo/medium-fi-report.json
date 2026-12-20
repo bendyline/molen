@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.castel_nuovo",
-  "sourceHash": "sha256:ddc907beb6d25929c6d0b664f65919ce33ef6a5e9ae28ba3633385e634281cce",
-  "runtimeHash": "sha256:a342dfa1a8e46bdd910921298733f51ed49d7c3860212eff861a7d62466c280d",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.castel_nuovo",
+    "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65"
+  },
+  "sourceHash": "sha256:9bc869842a57a10cde0384f6c7c57ed13590f7f5a816240a96403eb42e7e4975",
+  "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 9870,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:daadf18912a7e9aca2e4645a166846df0d09e1c91a1fad4ac35e7b1a9d468b9d",
-      "bytes": 82580,
-      "gzipBytes": 12551,
-      "triangles": 821,
-      "cpuBytes": 81176,
-      "gpuBytes": 81176,
+      "hash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
+      "bytes": 101476,
+      "gzipBytes": 15903,
+      "triangles": 1000,
+      "cpuBytes": 100068,
+      "gpuBytes": 100068,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4463ff777720532cb6650ea20afeba15c3fb5e0e0023723dc27e6eea29960fd0",
-      "bytes": 119800,
-      "gzipBytes": 28201,
-      "triangles": 1374,
-      "cpuBytes": 112756,
-      "gpuBytes": 112756,
+      "hash": "sha256:e593988962befe7b7beba79a746507f3d94b369beda7a88315fe6407e914fd55",
+      "bytes": 159328,
+      "gzipBytes": 36480,
+      "triangles": 1844,
+      "cpuBytes": 152264,
+      "gpuBytes": 152264,
       "errorMeters": 0.7,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:17f9982f6f57bb3b2d50a9d7b3a7c8f3724da6263e0bd1514845567cfa83539d",
-      "bytes": 464156,
-      "gzipBytes": 98493,
-      "triangles": 5946,
-      "cpuBytes": 457028,
-      "gpuBytes": 457028,
+      "hash": "sha256:280a6ca4368e420cbdd9e769dde490ff366dd5d7618cb110871bfd2e6413a855",
+      "bytes": 592324,
+      "gzipBytes": 128267,
+      "triangles": 7303,
+      "cpuBytes": 585192,
+      "gpuBytes": 585192,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2190acbbb706b35e9f542fc49cff663f017c3ef8a61871f4d5e5f0fe5f20305a",
-      "bytes": 605800,
-      "gzipBytes": 123941,
-      "triangles": 7590,
-      "cpuBytes": 598652,
-      "gpuBytes": 598652,
+      "hash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
+      "bytes": 777508,
+      "gzipBytes": 162387,
+      "triangles": 9417,
+      "cpuBytes": 770352,
+      "gpuBytes": 770352,
       "errorMeters": 0.1,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:60137040848ebed9a59adf45af6dddfa36b84942e9e056adbef3d22374306d76",
+      "hash": "sha256:cd13b85fbc26a762c3d276d35bf6d7e025e03da0a57b5ad975688abf7f9947bc",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -125,19 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b2c06eb630d1ee95d214de05d7916e039a1ace91fc2d50589e146052abd2482e",
+      "hash": "sha256:3de90148885753cfdf91e78c05b1e4d56b4e640ca215875f4bf7ccfff6e76c13",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -165,19 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d012b27c3111dfe686770282b289d651822ee6ee00b78ea4aad2cc8b5fa7d493",
+      "hash": "sha256:ad0135e69d585740f1d3990da72369ee0158c573df1de0fbcd7867ddba3537fb",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -205,19 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:eb90d687b750ef01ce9323f49877be6a86649ed70f9ce1a1cf52ce711743c515",
+      "hash": "sha256:5b50e10c7be0845dd922310b305c3e0d57c38d7658dbc9ea086d184c28c0b324",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -245,19 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:99a8f7cb697e4080f0ab6befb6089c59aa47e9e4a658dba15a2b016e5fa8a64a",
+      "hash": "sha256:9fc895afcd3fc6f83d840e9f9d9f4ecc86acccb9a82fcaf548512d59cd3f6470",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:e593988962befe7b7beba79a746507f3d94b369beda7a88315fe6407e914fd55",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 63726,
+        "triangles": 64196,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -285,19 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:680f8c0827ed9df4ebbc956256abc1aec89f02ef9f8f34a248d0f18277100570",
+      "hash": "sha256:c357d58d224077b1d05ac0c1409e2041181d100ef600778044e5e00e0761835e",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:e593988962befe7b7beba79a746507f3d94b369beda7a88315fe6407e914fd55",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 63726,
+        "triangles": 64196,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -325,19 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:95254998ee4750db507039e674634b672e3fcef46c022881d2470ce1a56211e2",
+      "hash": "sha256:7d2a81410b3f788b0752c9b86ccf01d2e6812d8696ae62eae0b86ae6a92ae328",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:e593988962befe7b7beba79a746507f3d94b369beda7a88315fe6407e914fd55",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 63726,
+        "triangles": 64196,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -365,19 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:34ec30297cee636c77d3954815bf47e1575ea0eddc611f6e1c53701172b16b1e",
+      "hash": "sha256:ad2179f77523d1fa9328e5ddc5d721eb00cfa876b81d453477d7c7e41b43a849",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:e593988962befe7b7beba79a746507f3d94b369beda7a88315fe6407e914fd55",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 63726,
+        "triangles": 64196,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -405,19 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cd1069879ba4496353dbde23513beb063355019daf87fd643394cf3b94732977",
+      "hash": "sha256:19d293e325bf2fa0676ac94d6b3f817018f95d6bbca191fffd5a0baa8c4f158e",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 63173,
+        "triangles": 63352,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -445,19 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d12be6a58b828860c89cd1e558400332288dea9ddca0c6da2e4b12d25af29514",
+      "hash": "sha256:9a483a9d2a8909b5225dddede4a89542d3724b7d15f2f27a8a5b2c117b67a72f",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 63173,
+        "triangles": 63352,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -485,19 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0c310f5da9cc0c8887d73728ff64b8170d7c8da0bafbf6bff3ab360aad0a0b62",
+      "hash": "sha256:f0d83a8246ccdc001339c1a7560460703279e7e6a9d51dba092477881703dadb",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 63173,
+        "triangles": 63352,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -525,19 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:44d6b15919eeb4a93fff3458555b845a56966640e7ad15c1bb65e10f372aa554",
+      "hash": "sha256:f01d2f65ce6dd1ced9bf49bd8f2175b5d174e8bef737e5a489b3f19b7750aa4c",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 63173,
+        "triangles": 63352,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -565,19 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f2e603abd2433ae1e602720801a9a009f8b6a673e02ce5c97501a0764fd3f82a",
+      "hash": "sha256:a6a74f75f78e0563dd826e6782aae0b575344ff38b416e3bedb008cc14c19afb",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53303,
+        "triangles": 53482,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -605,19 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-gate-and-five-towers.png",
-      "hash": "sha256:be04678a64f35c474a5c671c826039793b00346e79517116c82514c09f814fd0",
+      "hash": "sha256:00ca589df5c2d45ff245b04209ea86feeabf78b0f54cbfc46b78d96f4c76aec2",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -645,19 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-stacked-marble-gate-openings.png",
-      "hash": "sha256:9e3144d44b1462dc3e04232af3028029a864607061e283e039f5d88767918b9b",
+      "hash": "sha256:59438afc0edb7f56d0f2589aff5814c6167c8fbbdc4621244420876db511bd60",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -685,19 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-court-hall-and-flat-tower-crowns.png",
-      "hash": "sha256:a2c073fdd3e8757e2b312fa4393b007edd80ebe49175e17aeb7c25d2da729e04",
+      "hash": "sha256:21cdb054eec142bbab0a912019e38fa6015039492c7c4ecdff98630a14ccb989",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -725,19 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/court-chapel-rose-and-portal.png",
-      "hash": "sha256:59d3a74e8c8ae36c69ae744437562f2fabd2138e6f1a369611c8169ade0f3069",
+      "hash": "sha256:9ac91a542c3dec6bad000959e03854da5c856152ac385fa7177c532ec06fad22",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69932,
+        "triangles": 71751,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -765,19 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nine-court-arcades.png",
-      "hash": "sha256:ee08f2f7bdf0e62ba598e39e930a6ab0cbd9df5e9052a47d9f16a98595db7676",
+      "hash": "sha256:ff2a782f96e202d38c866bd06f3261a68e34197af7e69c9439027f8c1a5a053a",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69932,
+        "triangles": 71751,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -805,19 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/marine-elevation-and-glazed-loggias.png",
-      "hash": "sha256:a06091f546182fb1437570d72c1e0fd9faee0a89458aaf62b9dc18d7a59cc64d",
+      "hash": "sha256:b929f6bd5a5c8471dd73bcacdfaf8c6980be64ccfcde822aae043a1549c6df2c",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -845,19 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-castelnuovo-skyline.png",
-      "hash": "sha256:d113520c49b0012cfc5e581dffebecb07d53f93fd95554b19ec06227474a5625",
+      "hash": "sha256:816073413860568d45fd4c2be63704acaf411b121d48dddf01a2c981a7c1a788",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 63173,
+        "triangles": 63352,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -885,19 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-castelnuovo-district.png",
-      "hash": "sha256:b2c15035bb8a2def1e6a63da41a907efad683d9beff342e3cbe97a44cd0a469f",
+      "hash": "sha256:c3cbac45fe84af1c936b18388cc89a7a4999b9081ba322390acd1d7576c1a166",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:e593988962befe7b7beba79a746507f3d94b369beda7a88315fe6407e914fd55",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 63726,
+        "triangles": 64196,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -925,19 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-castelnuovo-street.png",
-      "hash": "sha256:0553808924869daff87b8aa243b93c8fc86093057eee96fe26202a63436f414d",
+      "hash": "sha256:680ec0a187305065e937f9b04a20dd9c4fd611eb65394ad8f7ec6194e13d28eb",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:280a6ca4368e420cbdd9e769dde490ff366dd5d7618cb110871bfd2e6413a855",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68298,
+        "triangles": 69655,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -965,19 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-castelnuovo-closeup.png",
-      "hash": "sha256:32812af8ffad76cc6eccbdcdbfe9df4cf31c3be33a8b41cde57b881947f90da5",
+      "hash": "sha256:418f68fcef9accb833a9bc00a283a3faf6dfee8e449257971a415891e57c497e",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -1005,19 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2eeee146dad330d4e8ad13e26b7899f469a7b9da2a916b22750f52d534bd0f4b",
+      "hash": "sha256:87d9e2d3151f8e81c79d5d983ed19a3cb652046e61cc3f7aa0072c4c41095d51",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a819ca1d58be698ace650604ac0501bd802995c36017ea5c270a1f13a5445d16",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 63173,
+        "triangles": 63352,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -1045,19 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:680f8c0827ed9df4ebbc956256abc1aec89f02ef9f8f34a248d0f18277100570",
+      "hash": "sha256:c357d58d224077b1d05ac0c1409e2041181d100ef600778044e5e00e0761835e",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:e593988962befe7b7beba79a746507f3d94b369beda7a88315fe6407e914fd55",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 63726,
+        "triangles": 64196,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -1085,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:30bff70efe4327818753b93e27d801ea448b5a5337913640fad0d2ee2baa965c",
+      "hash": "sha256:5b9a1aad0331f0cebed149544e9fd0e8979c274feaaf74daf0e12d9af3c3905a",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:280a6ca4368e420cbdd9e769dde490ff366dd5d7618cb110871bfd2e6413a855",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68298,
+        "triangles": 69655,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -1125,19 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9063c8168182a742df0dbec698ce18097c91e6b081c412b123eb0abb41e740c1",
+      "hash": "sha256:5ea6a68e7b7cfbf9a9b4f4277970e82f6ff8935f98473dbd1d84f78d1ea0a41e",
       "state": {
+        "assetId": "molen.worldgen.structure.castel_nuovo",
+        "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+        "lodHash": "sha256:a3769e8c3655f74e495a24778ab3be3af227d3227e9e3a009b32e393f426fc72",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 69942,
+        "triangles": 71769,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr6/castel_nuovo/terrain-review.terrain.json",
@@ -1165,7 +1494,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -6.55,
+          17.4273,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

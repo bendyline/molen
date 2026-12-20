@@ -1915,7 +1915,7 @@ export const jeronimosMonasteryDistrict = outwardFaces(
     northernRooms(o, 0);
     nave(o, 0);
   },
-  { grade: -6 },
+  { grade: -6, maxTriangles: 4000 },
 );
 export const jeronimosMonasteryStreet = outwardFaces(
   function jeronimosMonasteryStreet(o) {

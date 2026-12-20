@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { tubePath } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const museumSurfaces = {
@@ -960,7 +961,7 @@ export function buildMuseumLevel(out, level) {
   canopy(out, detail);
   fountain(out, detail);
 }
-export const buildMuseumSkyline = outward((out) => buildMuseumLevel(out, 'skyline'), { grade: -3, open: ['curtain'], maxTriangles: 1000 });
-export const buildMuseumDistrict = outward((out) => buildMuseumLevel(out, 'district'), { grade: -3, open: ['curtain'] });
-export const buildMuseumStreet = outward((out) => buildMuseumLevel(out, 'street'), { grade: -3, open: ['curtain'] });
-export const buildMuseumCloseup = outward((out) => buildMuseumLevel(out, 'closeup'), { grade: -3, open: ['curtain'] });
+export const buildMuseumSkyline = layered(outward((out) => buildMuseumLevel(out, 'skyline'), { grade: -3, open: ['curtain'], maxTriangles: 1000 }));
+export const buildMuseumDistrict = layered(outward((out) => buildMuseumLevel(out, 'district'), { grade: -3, open: ['curtain'] }));
+export const buildMuseumStreet = layered(outward((out) => buildMuseumLevel(out, 'street'), { grade: -3, open: ['curtain'] }));
+export const buildMuseumCloseup = layered(outward((out) => buildMuseumLevel(out, 'closeup'), { grade: -3, open: ['curtain'] }));

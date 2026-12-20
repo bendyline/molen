@@ -259,7 +259,7 @@ function masked(out, holes) {
     },
   };
 }
-function shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
+function shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null, capped = true) {
   const hs = holes.map((h) => prepareOpening(h, 0, d)),
     face = writer(masked(out, hs), d);
   const apertureBounds = (h) => {
@@ -270,7 +270,7 @@ function shell(out, d, r, b, t, holes = [], slot = 'wall', inner = null) {
   const apertureBoxes = hs.map(apertureBounds);
   sides(face, r, b, t, slot);
   if (inner) sides(face, inner, b, t, slot, true);
-  if (inner) cap(face, r, t, slot, [inner]);
+  if (inner && capped) cap(face, r, t, slot, [inner]);
   const cavity = inner
     ? {
         planes: inner.map((a, i) => {
@@ -626,7 +626,8 @@ function build(target, d) {
   for (const r of [ring.outline, ...ring.holes])
     sides(face, d === 0 ? r : subdivide(r, 3), bottom, 0.35, 'paving', r !== ring.outline);
   cap(face, ring.outline, 0.35, 'paving', ring.holes);
-  shell(out, d, ring.outline, 0.35, 4, hs, 'wall', ring.holes[0]);
+  // The roof closes the top; a cap of the wall's own at the same height would flicker through it.
+  shell(out, d, ring.outline, 0.35, 4, hs, 'wall', ring.holes[0], false);
   const lowRoof = writer(masked(out, [prepared[0]]), d);
   if (d >= 1) underside(lowRoof, ring.outline, 3.8, 'roof', ring.holes);
   cap(lowRoof, ring.outline, 4, 'roof', ring.holes);

@@ -16,6 +16,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -494,10 +495,10 @@ function build(out, detail) {
   pediment(out, detail);
 }
 
-export const skyline = outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 });
-export const district = outward((out) => build(out, 1), { grade: -7, maxTriangles: 4000 });
-export const street = outward((out) => build(out, 2), { grade: -7, maxTriangles: 16000 });
-export const closeup = outward((out) => build(out, 3), { grade: -7 });
+export const skyline = layered(outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 }));
+export const district = layered(outward((out) => build(out, 1), { grade: -7, maxTriangles: 4000 }));
+export const street = layered(outward((out) => build(out, 2), { grade: -7, maxTriangles: 16000 }));
+export const closeup = layered(outward((out) => build(out, 3), { grade: -7 }));
 
 const recipe = 'falaknuma-palace-model.mjs';
 const camera = [106, 121, -219],

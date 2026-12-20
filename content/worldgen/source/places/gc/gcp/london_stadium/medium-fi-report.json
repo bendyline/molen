@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.london_stadium",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.london_stadium",
-    "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26"
+    "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3"
   },
-  "sourceHash": "sha256:7c578a8c80f01fcecf25d2888805c94b46eea52beffd0a32dd1fb6e36a52791d",
-  "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:759497ccc34fd6d9abe39952770916d995a66c3cd896e765191149b8be67d3c4",
+  "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
-      "bytes": 79196,
-      "gzipBytes": 26127,
-      "triangles": 964,
-      "cpuBytes": 71016,
-      "gpuBytes": 71016,
+      "hash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
+      "bytes": 82004,
+      "gzipBytes": 26986,
+      "triangles": 1000,
+      "cpuBytes": 73824,
+      "gpuBytes": 73824,
       "errorMeters": 1.15,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b444872efef49007312cb0bbc0a0a620dcd19a2660fc8b1f3987b22e0138c8fb",
-      "bytes": 301428,
-      "gzipBytes": 98001,
-      "triangles": 3911,
-      "cpuBytes": 292064,
-      "gpuBytes": 292064,
+      "hash": "sha256:e0ecbc41be9b43f4722c7d17ba3695f3b9217cfc6774b60f39e57aa75bf6c20e",
+      "bytes": 306068,
+      "gzipBytes": 99571,
+      "triangles": 3999,
+      "cpuBytes": 296696,
+      "gpuBytes": 296696,
       "errorMeters": 0.54,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7f4ce3b28e2721f13756fb8afc317d539f87e205a7224a591bb2b76f02cceed9",
-      "bytes": 1194524,
-      "gzipBytes": 367659,
-      "triangles": 15458,
-      "cpuBytes": 1185096,
-      "gpuBytes": 1185096,
+      "hash": "sha256:5880586ac04700e7e702cb4c2f92552d42fcc062fb646293500b04976ca23bb0",
+      "bytes": 1232916,
+      "gzipBytes": 382546,
+      "triangles": 16000,
+      "cpuBytes": 1223484,
+      "gpuBytes": 1223484,
       "errorMeters": 0.21,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
-      "bytes": 4110060,
-      "gzipBytes": 1264311,
-      "triangles": 53733,
-      "cpuBytes": 4100600,
-      "gpuBytes": 4100600,
+      "hash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
+      "bytes": 4880184,
+      "gzipBytes": 1590554,
+      "triangles": 64000,
+      "cpuBytes": 4870720,
+      "gpuBytes": 4870720,
       "errorMeters": 0.097,
       "drawCalls": 8
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a0325f438423d949f7e8a008a0409ed488bd0680f3cee1dcac2fcc01faa68edf",
+      "hash": "sha256:32a4c3900cb24f812ceb8622b9a204eada6cdc501bffdcc67d5944ae5c68692e",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:22ab1dba895670ce03956591710b2a98da3ba7bc55070e8d2c73c5c158849131",
+      "hash": "sha256:ac785e40d0a2b05bc950bd2112185e032476ab68da2dedbdb66bd30ab3af5712",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:71a700c69a433ab87a864de2f4ee797381a26a4eb7a616d9da12f0780c16907e",
+      "hash": "sha256:2904104292e5a7f7c02d6a161cb9663a4970a8e62bdc124c2aa7aea6d334144e",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4bffd5c80cb2550fafd1903fe4bfc9a1de60ef182604b1062765463e6d7e4c3c",
+      "hash": "sha256:36488a9b515b2c7bc7a628ae2c5ea8799ef6f9aff7cd923d80f1271037e2e213",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c628fd724f02006d876f57bd35c19781551ce9501ed87a6359125cb9a975c1f0",
+      "hash": "sha256:4baab90a3667334f2f71434e0db8b18f6d29bb2677f4ead5ae15d0a9cfeb55fb",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:b444872efef49007312cb0bbc0a0a620dcd19a2660fc8b1f3987b22e0138c8fb",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:e0ecbc41be9b43f4722c7d17ba3695f3b9217cfc6774b60f39e57aa75bf6c20e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 141225,
+        "triangles": 141313,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9abb22490427bd4b637208114b77a60904ebb94e227a1fced6ca78384fb193ba",
+      "hash": "sha256:33530352ca0ebb9b5646c65dbf75be9f075dfdb6117450ec88e38e8d9ae0dc1f",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:b444872efef49007312cb0bbc0a0a620dcd19a2660fc8b1f3987b22e0138c8fb",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:e0ecbc41be9b43f4722c7d17ba3695f3b9217cfc6774b60f39e57aa75bf6c20e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141225,
+        "triangles": 141313,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ef5f4992425d3486b940d2e52974f02afcfaae2989b3592f8d832b5dc84148b0",
+      "hash": "sha256:4f1d9cf393f5d5b7c1a6ee6b4d5604f81507105d07b5aa41e4a848c7147118d4",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:b444872efef49007312cb0bbc0a0a620dcd19a2660fc8b1f3987b22e0138c8fb",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:e0ecbc41be9b43f4722c7d17ba3695f3b9217cfc6774b60f39e57aa75bf6c20e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 141225,
+        "triangles": 141313,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:eb898d63c7dc6c0447179cedc7f3d91eb7e5d209f8795e04691e5c2f0c2ac869",
+      "hash": "sha256:2480bd6ff1f85f0953d2a7317efe563b681f313b659c3a7537fc1afd8f36652b",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:b444872efef49007312cb0bbc0a0a620dcd19a2660fc8b1f3987b22e0138c8fb",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:e0ecbc41be9b43f4722c7d17ba3695f3b9217cfc6774b60f39e57aa75bf6c20e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141225,
+        "triangles": 141313,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3f26031270e5adb77cd5db807ac58f672158f06f9563a4f09048bcef3ab38024",
+      "hash": "sha256:c0dde130d5fe2e86e80d69b3e85dea27d9537fad3a192e102a2f00c93594a78a",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 138278,
+        "triangles": 138314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e2d568e51ce8add2375977a95f481c5cff2901563a9dfb7afcc124ef809de5ef",
+      "hash": "sha256:a807a0369bbe33232d79f9ad04cf484381b020c49db35ea2d41434ea3768d24e",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138278,
+        "triangles": 138314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:696b48a53f09360a4527eb020d2905eb9843674c67f9689efa82bc377bd04bc6",
+      "hash": "sha256:7f9f6834028912298c5a9872c2f6f1b0cf0ab4b270e4fc1cf2bd0874d1114804",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 138278,
+        "triangles": 138314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:854cfea1b3df5cc55a1a02fbbfcf7a269cb1c14d01c890d1520ad3315e41bb71",
+      "hash": "sha256:a632df597837d853618c1ddb1b0c6bab887b6ee2cf6383ad9b7ad2c24b1dbf54",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138278,
+        "triangles": 138314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5995f4700860caabeed5097c3d56fc1a818b50620db8827dec0d8197a3ed05a7",
+      "hash": "sha256:22665a3c3ce9742e1dd8c829d83ca19ccbd489a6e87dbd6c1403131c207b258a",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 132038,
+        "triangles": 132074,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-opening-and-oval.png",
-      "hash": "sha256:da444b572b4287cc5d52eeae90bdc4428f660196761e71190d678bec4dc174c1",
+      "hash": "sha256:68b10024368923fecd8a3ebd032a022ca936f2301f3c118a19a5a0c4e1342e13",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-truss-and-concourse.png",
-      "hash": "sha256:5442ac498a95be27ba3e94b13fba606fd78d4e84db1777029fcc10032a59f2dc",
+      "hash": "sha256:fec83586b6fb0412c1621dc4429b37f025e56d46c53dad20a58c9bb95d30d6ca",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/field-and-cable-roof.png",
-      "hash": "sha256:2b34e53c94f922e9223f1fb1cf28141aac537cfc0deb00dd6baefc2c5f6b9f9a",
+      "hash": "sha256:d1c61009ec3b3609b2a7b6e07bb07f012c3165065f174b377fedfec04ab5e34c",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/london-stadium-skyline.png",
-      "hash": "sha256:90ce64509246fa04c974d7912ea4b565f5f5a9a588c197f73ff356e73225df4b",
+      "hash": "sha256:c711ab38e7f5199cc677f78e494efaf19d0474b8da0163df667dab59fc3071cd",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138278,
+        "triangles": 138314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/london-stadium-district.png",
-      "hash": "sha256:b3aa9da11a278b15f3d74ec229b998c858474e58a08f0149a9a9aa9e9ed282ea",
+      "hash": "sha256:b97c61d0e78239a42c54d41001749c394d0b468f653b28a9fa022ad43b828d48",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:b444872efef49007312cb0bbc0a0a620dcd19a2660fc8b1f3987b22e0138c8fb",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:e0ecbc41be9b43f4722c7d17ba3695f3b9217cfc6774b60f39e57aa75bf6c20e",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141225,
+        "triangles": 141313,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/london-stadium-street.png",
-      "hash": "sha256:911a20c3be34d2fadb534b38eec6c40abc296b970be078b9597904d5acb7597c",
+      "hash": "sha256:383184f578e5ccaf41b693734ee22404b332b8b5ff393f82799a27662f27d64b",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:7f4ce3b28e2721f13756fb8afc317d539f87e205a7224a591bb2b76f02cceed9",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:5880586ac04700e7e702cb4c2f92552d42fcc062fb646293500b04976ca23bb0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 152772,
+        "triangles": 153314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/london-stadium-closeup.png",
-      "hash": "sha256:964ed6b6815a9f743746d8a4443e035fa995a8982b1984ba363e30c91f49fe78",
+      "hash": "sha256:8e141d1189229e18e00a02b9aea0b6b993b02b1395ab7c9b21bba2e9691009bf",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:30492140db951c86e69a65c73570d3e58f490c4c972674360007d70c0e8fd295",
+      "hash": "sha256:a84723ce95cebce5e534ba8d5fa5c01e39150efe2445aa943c0936950849ee48",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:0f2851e182af1d7c24158768a26c31581650489bf67530cbbbded09b3398fda5",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:cfedbf13a4b7a8e0a476bb4e522cae7c579fdb5d1d5273d781ce597ff7960eab",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138278,
+        "triangles": 138314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9abb22490427bd4b637208114b77a60904ebb94e227a1fced6ca78384fb193ba",
+      "hash": "sha256:33530352ca0ebb9b5646c65dbf75be9f075dfdb6117450ec88e38e8d9ae0dc1f",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:b444872efef49007312cb0bbc0a0a620dcd19a2660fc8b1f3987b22e0138c8fb",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:e0ecbc41be9b43f4722c7d17ba3695f3b9217cfc6774b60f39e57aa75bf6c20e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 141225,
+        "triangles": 141313,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e456bddc08acca9ff6388a78e05d5b774d2f4507e10ac9c354508a3b6dab7c74",
+      "hash": "sha256:4689e6773a63fd78b596074d31907d0e64f65bc12d93ff71c62dee3ade34b417",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:7f4ce3b28e2721f13756fb8afc317d539f87e205a7224a591bb2b76f02cceed9",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:5880586ac04700e7e702cb4c2f92552d42fcc062fb646293500b04976ca23bb0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 152772,
+        "triangles": 153314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2f1bdcf1ac9b30acb080d268a2aa23e956f6a163e1269cbb1a59ce3e769e50b1",
+      "hash": "sha256:8eb30f8f6c5f8aed3136acd6783e26df9bf64030ba19a9f89d4135cb4f6a6d9e",
       "state": {
         "assetId": "molen.worldgen.structure.london_stadium",
-        "runtimeHash": "sha256:96f22bbe74a8060d48bd08b93c33339f8debad15e271d9ecd643a270cb47dd26",
-        "lodHash": "sha256:bf071c88ebf0945ca7322e86e7043ebe4113bcbe65dc4ef4797b9df90511d22b",
+        "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+        "lodHash": "sha256:7de750505ac2dac6d109518403da7f8ee476bea9899d42f3471d693d36f29a6a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 191047,
+        "triangles": 201314,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_stadium/terrain-review.terrain.json",
@@ -1275,7 +1282,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

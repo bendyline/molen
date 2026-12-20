@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -904,10 +905,10 @@ function build(target, d) {
     }
   }
 }
-export const buildSultanAhmedSkyline = (o) => build(o, 0),
-  buildSultanAhmedDistrict = (o) => build(o, 1),
-  buildSultanAhmedStreet = (o) => build(o, 2),
-  buildSultanAhmedCloseup = (o) => build(o, 3);
+export const buildSultanAhmedSkyline = layered((o) => build(o, 0)),
+  buildSultanAhmedDistrict = layered((o) => build(o, 1)),
+  buildSultanAhmedStreet = layered((o) => build(o, 2)),
+  buildSultanAhmedCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const sultanAhmedStudy = {
   id: 'sultan_ahmed_mosque',
@@ -918,7 +919,7 @@ export const sultanAhmedStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

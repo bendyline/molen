@@ -441,12 +441,24 @@ function entrance(out, lod) {
       [
         s.at(u + sign * 6.8, roofLine - 0.2, 0.17),
         s.at(u + sign * 6.8, roofLine - 0.2, -5.0),
-        s.at(u, roofLine + 4.48, -5.0),
+        s.at(u, roofLine + 6.62, -5.0),
         s.at(u, roofLine + 6.62, 0.17),
       ],
       [0, 1, 0],
       tint.slate,
     );
+  // A plain rendered gable closes it toward the court, as behind the palace's other roofs.
+  face(
+    out,
+    'plaster',
+    [
+      s.at(u - 6.8, roofLine - 0.2, -5.0),
+      s.at(u + 6.8, roofLine - 0.2, -5.0),
+      s.at(u, roofLine + 6.62, -5.0),
+    ],
+    s.normal.map((v) => -v),
+    tint.court,
+  );
   const center = s.at(u, 0, -0.46);
   radial(
     out,

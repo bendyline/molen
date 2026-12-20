@@ -14,4 +14,4 @@ The abbey church’s two eastern portals, pointed tracery and tiered slate roofs
 
 The former palace and nuns’ wings are based on mapped ranges and owner material descriptions. Their exact window spacing, minor roof details and individual ruins’ surviving heights are approximations.
 
-Build: `node content/worldgen/source/places/u6/u66/vadstena_abbey/models/generate-vadstena-abbey.mjs`. Add `--check` to verify exact regeneration. 10729 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u6/u66/vadstena_abbey/models/generate-vadstena-abbey.mjs`. Add `--check` to verify exact regeneration. 10728 triangles; 8 materials; no embedded photographs.

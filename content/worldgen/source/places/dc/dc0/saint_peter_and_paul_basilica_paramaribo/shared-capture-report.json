@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo",
-  "inputHash": "sha256:7ea643b9fb09e9164fe246dc62fb2e9fd007e02d70a1dda85ee03791871d9241",
-  "sourceHash": "sha256:1696aabdae1285449a06f7421855d73f013ef2203df9f880448498e35315909d",
-  "runtimeHash": "sha256:93f35c8529517730e68c089691366a5230eb2f4bec22914e64bd9e307e539ada",
+  "inputHash": "sha256:70f5500a4097d597efda2d7582b16718ab33e16a64ef3412051cb3e5673dbe23",
+  "sourceHash": "sha256:65dc77af30a8120418036c6f715817ca145898f6cbfb45ca617a33d6bb94160b",
+  "runtimeHash": "sha256:0d689d5baaf6c8b9cb4481964471fcd06a8732e766f98d7256c3552580673819",
   "reviewGroundY": 8.366,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:63a5a9259b2ca3ecd854dea206431f182b0e46cecb604e89ab38f1575852c887",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:4497992acfe867be2b1b24872697c4ceb480a542732ebf5d5e63e4d1946a5375",
@@ -37,7 +37,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:517c7139a4354703a80c5960b66c4e5d0baeb579a58f3699f1a7f18769f96842",
+      "hash": "sha256:36378f4caec5727846a63ec4500a861c947d3f5c6530863e5fe45481a0050d5f",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -53,15 +53,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -70,21 +70,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -93,7 +93,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -103,19 +103,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 7,
-        "renderedTriangles": 18448
+        "renderedTriangles": 18532
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:814077dd6abcfefcc9c07899732eddfc10421d63e7f83c31080348f837ef943b",
+      "hash": "sha256:9cd6edd1b726596a82c5d85651ecfa3ff066b708795c1bc86a028aa0aa429abe",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -131,15 +142,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -148,21 +159,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -171,7 +182,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -181,19 +192,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 7,
-        "renderedTriangles": 18448
+        "renderedTriangles": 18532
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:3c8f625f51017b7442909322f98f674e955bfb62548d9a4b5145a666e497e028",
+      "hash": "sha256:6545ff2c14dca215f82eefdad5fb75927ab16c00bff03d096d15abe1ba8630c5",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -209,15 +231,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -226,21 +248,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -249,7 +271,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -259,19 +281,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 7,
-        "renderedTriangles": 18448
+        "renderedTriangles": 18532
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:30d15add4830cb0629eadbee5c0d2d6218c2272705d0d256414160078f3c7b2a",
+      "hash": "sha256:536b3d3ae0d74affd91f9c5e184b61d90281afb310119e038e8a4024654f6a63",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -287,15 +320,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -304,21 +337,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -327,7 +360,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -337,19 +370,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 7,
-        "renderedTriangles": 18448
+        "renderedTriangles": 18532
       }
     },
     {
       "path": "shots/shared/twin-spires-and-painted-timber-front.png",
-      "hash": "sha256:ec51f32a467636b66daf5d1ac12a35b7156aad752f1f362b45f5cd9fc6f284b3",
+      "hash": "sha256:a1b95793841c7afadf7b5cd00393dc9c5642308463522c453ba3f0c984d0fef4",
       "camera": {
         "name": "twin-spires-and-painted-timber-front",
         "position": [
@@ -375,15 +419,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -392,21 +436,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -415,7 +459,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -425,19 +469,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 7,
-        "renderedTriangles": 18448
+        "renderedTriangles": 18532
       }
     },
     {
       "path": "shots/shared/rose-window-and-three-arch-entrance.png",
-      "hash": "sha256:8db69a8a0eb823cb1ef7ada664a1450fd2f79b6792142dfe7d87462764489961",
+      "hash": "sha256:bdfd1d9f8d8ff820a3b2c4d0721fbc4e088892fe725f0cf8eb68190501f813a2",
       "camera": {
         "name": "rose-window-and-three-arch-entrance",
         "position": [
@@ -463,15 +518,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -480,21 +535,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -503,7 +558,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -513,19 +568,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 6,
-        "renderedTriangles": 17704
+        "renderedTriangles": 17788
       }
     },
     {
       "path": "shots/shared/blue-grey-belfries-and-gold-crosses.png",
-      "hash": "sha256:52032dadb7d5c0f2b007350fa401989efaf78149693d5e12d114caf5c1fa35bd",
+      "hash": "sha256:c0e16ee730936a137c2f5dbed8bfe9ca5e804b00763c61e7816d418ba54f1401",
       "camera": {
         "name": "blue-grey-belfries-and-gold-crosses",
         "position": [
@@ -551,15 +617,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -568,21 +634,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -591,7 +657,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -601,19 +667,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 7,
-        "renderedTriangles": 18448
+        "renderedTriangles": 18532
       }
     },
     {
       "path": "shots/shared/wooden-aisle-and-crossing.png",
-      "hash": "sha256:d57a6d2ed42ed0eb24200a7be564c0e0e1a07300ed6d9a0143ac50ad4702dd1d",
+      "hash": "sha256:3faf466c0e972b0c177ace0184896fa43604ba806ff46cfd0a5dcbb4cd7efcb5",
       "camera": {
         "name": "wooden-aisle-and-crossing",
         "position": [
@@ -639,15 +716,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -656,21 +733,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -679,7 +756,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -689,19 +766,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 6,
-        "renderedTriangles": 17704
+        "renderedTriangles": 17788
       }
     },
     {
       "path": "shots/shared/transepts-apse-and-attached-rear-wing.png",
-      "hash": "sha256:e515193e223860eae27fe8adf13b28104c9917afacfb4bed0dbd530e7297c082",
+      "hash": "sha256:276cd8f2058770b78cdc6125aa3f7dad71400691f9ee851eb9be533d03a3e455",
       "camera": {
         "name": "transepts-apse-and-attached-rear-wing",
         "position": [
@@ -727,15 +815,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -744,21 +832,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -767,7 +855,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -777,19 +865,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 6,
-        "renderedTriangles": 17704
+        "renderedTriangles": 17788
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:16c512f6449f194040c83703b80f1930105d0c1453e7f4be121b9d784fad8bcb",
+      "hash": "sha256:037ae3f0face116f381ac7b3a93574dfefa564785257ecbf3c6d736463af4c23",
       "camera": {
         "name": "placement",
         "placement": true
@@ -805,15 +904,15 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 18446,
+        "triangles": 18530,
         "bounds": {
           "min": [
             -25.549437769688666,
             5.526000022888184,
-            -32.568241164670326
+            -32.594512984738685
           ],
           "max": [
-            19.114834538660944,
+            19.141102544032037,
             52.41600036621094,
             33.64141841174569
           ]
@@ -822,21 +921,21 @@
           "min": [
             -25.549436569213867,
             5.526000085830688,
-            -32.568241119384766
+            -32.594512939453125
           ],
           "max": [
-            19.11483383178711,
+            19.14109992980957,
             52.41599923706055,
             33.641414642333984
           ]
         },
         "reviewGroundY": 8.366,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "d6f235ac-80db-495b-8021-823b8efb84a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6a19adaa-3483-48f8-a7b7-ec8a0a5686f5",
-          "worldgen:matgraph:molen.worldgen.material.slate": "cd2a9a77-54f6-442b-b05e-d0daaac1f1ba",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "8470e346-1ffb-4457-b4c4-8ff9361f5812",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "96c055cb-6dbf-4835-9dc5-8d25e1df6d37"
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "f1087977-5338-4b4d-9ba7-faee72a282cb",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c543ee72-066e-4514-9d26-78bdaf97e0aa",
+          "worldgen:matgraph:molen.worldgen.material.slate": "da0cbd6a-258a-45ba-bb93-39d524a6db4e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ba99a276-4180-488a-86aa-5ef18ab0d143",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "5c3994b2-2a9d-4e1f-b38b-40fe07cf2149"
         },
         "loads": [
           "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo"
@@ -845,7 +944,7 @@
           -55.15452062504797,
           5.8281476215606185,
           -55.153364805795995,
-          5.829297465139201
+          5.829297465139215
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -855,14 +954,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.slate": 1
         },
         "draws": 8,
-        "renderedTriangles": 18448
+        "renderedTriangles": 18532
       }
     }
   ],

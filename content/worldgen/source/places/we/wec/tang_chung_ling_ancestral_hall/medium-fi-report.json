@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-    "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5"
+    "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185"
   },
-  "sourceHash": "sha256:a897902d3a0521d3f93b14b5acc32a80cbbf5ec54b6e10223629fa192f503cd2",
-  "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:d8c72d3f18b7f1cd861ba3d9f0030b88e0029bbf917371a01a553e4c60e73dab",
+  "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
-      "bytes": 79848,
-      "gzipBytes": 18069,
-      "triangles": 964,
-      "cpuBytes": 72456,
-      "gpuBytes": 72456,
+      "hash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
+      "bytes": 81720,
+      "gzipBytes": 21505,
+      "triangles": 1000,
+      "cpuBytes": 74328,
+      "gpuBytes": 74328,
       "errorMeters": 0.92,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3d6bc060a247d04fb5520fc23681caedb3d867bb5a4f5028fbb8e369a35f1244",
-      "bytes": 216196,
-      "gzipBytes": 46025,
-      "triangles": 2696,
-      "cpuBytes": 207552,
-      "gpuBytes": 207552,
+      "hash": "sha256:9b3caa2698996ae2923638e53cee0a3502da90f4f620b9bc0806646adf664938",
+      "bytes": 257192,
+      "gzipBytes": 58139,
+      "triangles": 3228,
+      "cpuBytes": 248544,
+      "gpuBytes": 248544,
       "errorMeters": 0.41,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5c409c2cc52db3ebe0a9853045592ff674d27ee4a95d149a6e7b3236fda8689d",
-      "bytes": 520100,
-      "gzipBytes": 111504,
-      "triangles": 6592,
-      "cpuBytes": 511440,
-      "gpuBytes": 511440,
+      "hash": "sha256:6b1053811e42051b6578dedb092ca83ea08ebf1f5bd39359c87b7322f01f6e95",
+      "bytes": 568656,
+      "gzipBytes": 127530,
+      "triangles": 7220,
+      "cpuBytes": 559992,
+      "gpuBytes": 559992,
       "errorMeters": 0.14,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
-      "bytes": 955660,
-      "gzipBytes": 207506,
-      "triangles": 12176,
-      "cpuBytes": 946992,
-      "gpuBytes": 946992,
+      "hash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
+      "bytes": 1020684,
+      "gzipBytes": 232624,
+      "triangles": 13016,
+      "cpuBytes": 1012008,
+      "gpuBytes": 1012008,
       "errorMeters": 0.06,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8b3edeba7a3006af96c2addbf743245d83e598b69cb7a801bb5a439d84235003",
+      "hash": "sha256:007a7f1a9fe7271a92b5fd75bd9b96f20f35899a5df42b9548b5ec2077ee3f7c",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -146,22 +153,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e4d59104475100b4a72c4433bc660d0839683ed84c8a32e5be80732274298d01",
+      "hash": "sha256:e3febcf52cc9a733a18bad8177987d52432e77fcd1f09d306cd741f264d93fb4",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -200,22 +207,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b70f2a25075ec5abd445a84ab254461a70f27cd2625a0933f1a308e76505895a",
+      "hash": "sha256:638d886707e7ce6abf9d313d942b298d74c1d9e3908d5fcb64503de3e47af139",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -254,22 +261,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a82d961dbf5e640d03f0afe51f6809e0dba2f40d126a94bf792029a41ca071ff",
+      "hash": "sha256:8e7f8d5985d561de5e3bf9e5869f9e31ff19a4927d891b5b605aff2450aae1c0",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -308,22 +315,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ea2960ea2ce9576ebd8ba2bc98c0a125a91b25e38295683eb107e394136a3e47",
+      "hash": "sha256:c157ccf72bac83c33fb0fe72fd5a2d3c1f586bb59269daa10ec9b8365499ba8e",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:3d6bc060a247d04fb5520fc23681caedb3d867bb5a4f5028fbb8e369a35f1244",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:9b3caa2698996ae2923638e53cee0a3502da90f4f620b9bc0806646adf664938",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41706,
+        "triangles": 42238,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -362,22 +369,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ec492fabf339f8143629f33738df8013e8e0c465728311fa1376cbe075761dbc",
+      "hash": "sha256:c5554fccb9475235819257c8789bde4caf4f049c6b79d5885790f1c96b53898c",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:3d6bc060a247d04fb5520fc23681caedb3d867bb5a4f5028fbb8e369a35f1244",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:9b3caa2698996ae2923638e53cee0a3502da90f4f620b9bc0806646adf664938",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41706,
+        "triangles": 42238,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -416,22 +423,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:91e0da4cbfa32a926c4e9ed4147e5242f783ac6e26df41b17b07039341516118",
+      "hash": "sha256:320a030fa40f40858f62454294295cd5348da3440591b7e8c0138fca9131004b",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:3d6bc060a247d04fb5520fc23681caedb3d867bb5a4f5028fbb8e369a35f1244",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:9b3caa2698996ae2923638e53cee0a3502da90f4f620b9bc0806646adf664938",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41706,
+        "triangles": 42238,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3e5231b56de5c8e9f9ab37c3a510e40ff2918e0627198ea2c33d13aba3f6a3b5",
+      "hash": "sha256:e229c255da8e4e568ddb19e69610e7474cfd9993a7ed0c23baed9a2fac74301c",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:3d6bc060a247d04fb5520fc23681caedb3d867bb5a4f5028fbb8e369a35f1244",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:9b3caa2698996ae2923638e53cee0a3502da90f4f620b9bc0806646adf664938",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41706,
+        "triangles": 42238,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -524,22 +531,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:93569342de8cfa4a346ea212533a09d05f9d6a9b2234c82b79a5e03a9948025c",
+      "hash": "sha256:d7f46dfcef6943ab8016c82e4ddf8fea9238a5a6411f49c8d5ac2bc327408bb6",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -578,22 +585,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b254bb296b48910df31dc3a12c0db456449d83d5ecfb1763e950e11b0bf5dbe7",
+      "hash": "sha256:d8fec654d3b563c4c7960a8cde829a27cf2b36309bd1e3a51d09967b3aac5957",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -632,22 +639,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c90ec3992417726a83daba5ffd9ae2a8caaf95e4ae6fa5bf837f2a1ad8ceb945",
+      "hash": "sha256:c2a8835f7bffebaa4a16d2d3b7d89ac1fbd3c61cc5cba7b1564faacecc2f4c21",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -686,22 +693,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ef859003075ca9fd7e5b7ccb08ac419bc813a8b1ea4417ae96a21edb5fc2c6b3",
+      "hash": "sha256:06dea78e809da7af4a8b867c67ba697816afa39790b56e28f1282cb184b59fe9",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -740,22 +747,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bd2a92cfd920056d245289716e95f8664b507246eabf357100b610de6df1b7ed",
+      "hash": "sha256:9ea5f8e2e8e46083b3ecc936540f798d396ae787f833c3d38356f04832f5add0",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33734,
+        "triangles": 33770,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -794,22 +801,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-halls-and-two-courtyards.png",
-      "hash": "sha256:a4cbd43c7b092d36e6c717e63bcca4301184411a46e6c686bdfc4e6172c03c18",
+      "hash": "sha256:bb8eaecbaca4fbf7fefa069ede481746bb81874889159c00fe0f7b53e44214f6",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -848,22 +855,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entrance-tile-and-ridge-detail.png",
-      "hash": "sha256:e81a3c9ba2fd4d70cc2aa9c49652299773d4339afc7a233185781c82dead94c5",
+      "hash": "sha256:a8d752486117131db24ea2705799f35409ce01693df8acadf808c1704e24d3f0",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -902,22 +909,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-axes-and-rose-tiles.png",
-      "hash": "sha256:79b6fbac9ac67d24417d7b97fbe67d42ef55dba7691b047050d97dd2b40139fb",
+      "hash": "sha256:6ea1d41cf3ea55e699865b11cae8dec51358f5234acae7e18cd80624ca0ed0ce",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -956,22 +963,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tang-chung-ling-ancestral-hall-skyline.png",
-      "hash": "sha256:69e2854bb5b691856f1ba6dd73fa8e9d3e6c1ef466cfca60ce205d02d7b6d9dc",
+      "hash": "sha256:b292b5ea72e45f1d62946555991c43c1666d1553d00d4f279400638b42e8a8c3",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tang-chung-ling-ancestral-hall-district.png",
-      "hash": "sha256:bb1f3879a6ceefeb68c3247833226a275bbe2f805c769a88823fad6084464ca0",
+      "hash": "sha256:0427f5f6bfcfa8f6f395fcc31c097eb65cc8b0396d70e88904f3e851f4983435",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:3d6bc060a247d04fb5520fc23681caedb3d867bb5a4f5028fbb8e369a35f1244",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:9b3caa2698996ae2923638e53cee0a3502da90f4f620b9bc0806646adf664938",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41706,
+        "triangles": 42238,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1064,22 +1071,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tang-chung-ling-ancestral-hall-street.png",
-      "hash": "sha256:eb42cd84f876ae3abb35ba7b9db79add53906c7d54f7f028ca9231820da952e0",
+      "hash": "sha256:996d509c23380596a63e62bc0863138865287055846e4346850916550e28a67f",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:5c409c2cc52db3ebe0a9853045592ff674d27ee4a95d149a6e7b3236fda8689d",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:6b1053811e42051b6578dedb092ca83ea08ebf1f5bd39359c87b7322f01f6e95",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45602,
+        "triangles": 46230,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1118,22 +1125,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tang-chung-ling-ancestral-hall-closeup.png",
-      "hash": "sha256:a4cbd43c7b092d36e6c717e63bcca4301184411a46e6c686bdfc4e6172c03c18",
+      "hash": "sha256:bb8eaecbaca4fbf7fefa069ede481746bb81874889159c00fe0f7b53e44214f6",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1172,22 +1179,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:971536789d159eb1915115a9eef22afa434bcc3d99a39138129a3f7cd1a40e7d",
+      "hash": "sha256:0fc308bea2507bdb9f77803a01a7d57f08dc5f9dae7b453c44eec61afe464fff",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:faf2b31ce4c92e6f931da5124e0223b825585b84cb757fb0d5b9a2fd38304513",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:dc7027c9263dccc7e5f13aeb1a24700d0e5bfe7442cadb7bcc90971295247f6d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ec492fabf339f8143629f33738df8013e8e0c465728311fa1376cbe075761dbc",
+      "hash": "sha256:c5554fccb9475235819257c8789bde4caf4f049c6b79d5885790f1c96b53898c",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:3d6bc060a247d04fb5520fc23681caedb3d867bb5a4f5028fbb8e369a35f1244",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:9b3caa2698996ae2923638e53cee0a3502da90f4f620b9bc0806646adf664938",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41706,
+        "triangles": 42238,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1280,22 +1287,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c63bc585f478c810b15a369277a1a88a040a500eb0d7d65388a9937dc0927a59",
+      "hash": "sha256:6292a2bd03d0b0dcc480c7a2b4828fac005205b53c01a8219802d06f53f5a664",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:5c409c2cc52db3ebe0a9853045592ff674d27ee4a95d149a6e7b3236fda8689d",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:6b1053811e42051b6578dedb092ca83ea08ebf1f5bd39359c87b7322f01f6e95",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45602,
+        "triangles": 46230,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1334,22 +1341,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:09b1455a3141e415540e43c86088e92e62a69d1bbef1b36b087007576582e3a7",
+      "hash": "sha256:18abf97da098bf4d0c05caf67633cdd6479aa39b911b5db5ce46c30309ec4342",
       "state": {
         "assetId": "molen.worldgen.structure.tang_chung_ling_ancestral_hall",
-        "runtimeHash": "sha256:355dc2e1446f5cb3fbb67bb0fbe2feea0bba7be9d2d497b105d7b18068dea3e5",
-        "lodHash": "sha256:bab834c62193075528fcda35193f4270658ec4a8d2e86570591de144c76c7359",
+        "runtimeHash": "sha256:ca703d519faa2d51dd5f0dbe039b81485769d781a32cc4f6536ee1afe0710185",
+        "lodHash": "sha256:7c647c0d55535daa376f862cd260cd7fdfa5146ff49c65937e6d3b7451ad6fb2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51186,
+        "triangles": 52026,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tang_chung_ling_ancestral_hall/terrain-review.terrain.json",
@@ -1388,7 +1395,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

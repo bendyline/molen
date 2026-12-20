@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-    "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f"
+    "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1"
   },
-  "sourceHash": "sha256:897bc9cc8726d5b32f6946b65d3d78032b8299e6e956b63054c0e3ed1050490b",
-  "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:f6ff76dd78974ba7624d3508c91517a74f6575d903fbc183e6c18e3ce8b8f869",
+  "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
-      "bytes": 14412,
-      "gzipBytes": 4434,
-      "triangles": 150,
-      "cpuBytes": 10548,
-      "gpuBytes": 10548,
+      "hash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
+      "bytes": 15052,
+      "gzipBytes": 4531,
+      "triangles": 160,
+      "cpuBytes": 11184,
+      "gpuBytes": 11184,
       "errorMeters": 2.2,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0d3c4f1d8c67752ca876526e711daedbbb30c0923c4bf7a4a5f90ba0e19cae30",
-      "bytes": 18876,
-      "gzipBytes": 5729,
-      "triangles": 220,
-      "cpuBytes": 15000,
-      "gpuBytes": 15000,
+      "hash": "sha256:ab0795f8aa32a45250ecbf79afdaad47a9b2556b08ca9b09dfa36bafbe59bd52",
+      "bytes": 19224,
+      "gzipBytes": 5837,
+      "triangles": 230,
+      "cpuBytes": 15348,
+      "gpuBytes": 15348,
       "errorMeters": 0.9,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6161f12a8751d6516ef7d1d6647da427b524b87f7f80a1e1d1a4c30857d04c05",
-      "bytes": 27648,
-      "gzipBytes": 8265,
-      "triangles": 360,
-      "cpuBytes": 23760,
-      "gpuBytes": 23760,
+      "hash": "sha256:f0aa1fd12e52f118ab4a9b1b179c8561eeba15545cfa13541cfa693bad8b477b",
+      "bytes": 27564,
+      "gzipBytes": 8334,
+      "triangles": 370,
+      "cpuBytes": 23676,
+      "gpuBytes": 23676,
       "errorMeters": 0.36,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
-      "bytes": 40716,
-      "gzipBytes": 12045,
-      "triangles": 570,
-      "cpuBytes": 36828,
-      "gpuBytes": 36828,
+      "hash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
+      "bytes": 40332,
+      "gzipBytes": 12075,
+      "triangles": 578,
+      "cpuBytes": 36444,
+      "gpuBytes": 36444,
       "errorMeters": 0.12,
       "drawCalls": 3
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8e42d9828a4f341d98282890cdfc66c6059fc54407898ad789ffc86578d4d227",
+      "hash": "sha256:0409e6ecd1a37016577fc9546df9355b8d3064e98ef37001a9ac13c667394638",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -149,22 +156,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d091258ea6fec5b8a10ee703a34a82a25504f38a4cc6c5ecc0a09b358c8baa97",
+      "hash": "sha256:efbfbf7c3fb107d03ec78f480dd513e3c8a0f7cfe43cf6e53133134e4b32d994",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -199,22 +206,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0143d454f97fd36706296d0500ea421b10d6a496dffa65b51975d7a92adffe95",
+      "hash": "sha256:1613aabdaffcbf7296307ba7970faaea6f3f90199df31e72d25f6815580a1bc1",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -249,22 +256,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0f8ffdd276221deb989e0154a9666b51fcf3350f02ed3b70e82d2d13659bba2f",
+      "hash": "sha256:8cc3ed351b0105dcd5bb28e92213e5fe12ca370623565c182beaa99b05ff99ba",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -299,22 +306,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7acf08d0df7e364a172223d81c321d1d3f0f070f8810f7d5a1ba77e1d2bfef28",
+      "hash": "sha256:6b9d41c7d8d0d0143a5fde8b909ece4ca315590e795904282f72f3aa60898f77",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:0d3c4f1d8c67752ca876526e711daedbbb30c0923c4bf7a4a5f90ba0e19cae30",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:ab0795f8aa32a45250ecbf79afdaad47a9b2556b08ca9b09dfa36bafbe59bd52",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39230,
+        "triangles": 39240,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -349,22 +356,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:aeec26d6920d0cbd789ad5baf3382f9fcc4046b6ce802f7f2c2dac47c5e8e3e0",
+      "hash": "sha256:628f5b930601185dded78686e3af519de13e081609805d3dfac3017fe4968869",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:0d3c4f1d8c67752ca876526e711daedbbb30c0923c4bf7a4a5f90ba0e19cae30",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:ab0795f8aa32a45250ecbf79afdaad47a9b2556b08ca9b09dfa36bafbe59bd52",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39230,
+        "triangles": 39240,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -399,22 +406,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3a158c4fcf4a7aea53221468c5600df97fc892c6444bec1ecf7e6f6d2b510fcc",
+      "hash": "sha256:cebf95c593d1b1bd16a7cb10ebd88dc38afa98a469bd48ef24bb908736b23dc1",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:0d3c4f1d8c67752ca876526e711daedbbb30c0923c4bf7a4a5f90ba0e19cae30",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:ab0795f8aa32a45250ecbf79afdaad47a9b2556b08ca9b09dfa36bafbe59bd52",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39230,
+        "triangles": 39240,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3e2a5ffaa86120521b936ada333e8d572c97fb08094ede9ed47082dfeebaabff",
+      "hash": "sha256:4d5bca78814ef35568ea5fd3e2a5dce439ed27a6a9475655fe347e0070edc8ce",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:0d3c4f1d8c67752ca876526e711daedbbb30c0923c4bf7a4a5f90ba0e19cae30",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:ab0795f8aa32a45250ecbf79afdaad47a9b2556b08ca9b09dfa36bafbe59bd52",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39230,
+        "triangles": 39240,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -499,22 +506,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b669ece3374eb0d2e98bb64635129f61dfa40328a7defc831cd06b407ca750e4",
+      "hash": "sha256:cef9b746ecb84d4a2761d08391cadc73557b1a7743befc5f1d27a7d56ebc9f7e",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39160,
+        "triangles": 39170,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -549,22 +556,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:904d4a58e3122c36f029e547e7de46ece8eb97c1ba3c8a9a4c57cff5458f5385",
+      "hash": "sha256:c457627aed710ae34d6c125a42146d2915a46a8ecd8f16ead6da1cd613dc31f2",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39160,
+        "triangles": 39170,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -599,22 +606,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8d16b4cd8839d73936ad037bd5667b838ba55157a6e242fe8dda24dc53225886",
+      "hash": "sha256:2c556c41cb306c551589eb0dee5065be549f5444d32334367910298870c3cf47",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39160,
+        "triangles": 39170,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -649,22 +656,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:51065f87adaa6e71c159335653659217d9c9a6afbbbe67217e16e69dfa16c57c",
+      "hash": "sha256:e93f740fe6bed40592d5e3e5b778742c5b2bffca76d42c78e0b3028756c002d5",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39160,
+        "triangles": 39170,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -699,22 +706,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:833ddb543d9327bdeffa99c92c57c6b23434324e83f3865c85f912581d13f5e4",
+      "hash": "sha256:40b3233d7a691481b23c851d7d3790affa57d86d15285a8c6a15acb1b3ab5900",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 32920,
+        "triangles": 32930,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -749,22 +756,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/broken-masonry-by-the-arcade.png",
-      "hash": "sha256:8c88b0de2d5e256331f3c3b27ddc66902ef187221c56f80ce125025e9a94f3c4",
+      "hash": "sha256:a619a60236c7ad2d6b26da5cc9d4110eeecdd9ab1c973187154427e49a94e60d",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -799,22 +806,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/exposed-low-alignment.png",
-      "hash": "sha256:2acd48de0c80800eb4df25305c912f2a27e0fc3384b4c4b00b19c65aae8f04aa",
+      "hash": "sha256:ba5ff7516b4c517e82e359a16327535450c4886a19338302a8b7338eeb157804",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -849,22 +856,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tytuvenai-monastery-novitiate-remains-skyline.png",
-      "hash": "sha256:346e75ab02720af307093851b1859b247a63395614efaea1f9de4a9410d150c5",
+      "hash": "sha256:ab525ece0545c280a76793b90ae24e7f7335418859a6bad5d7431bd6b57b3f93",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39160,
+        "triangles": 39170,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -899,22 +906,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tytuvenai-monastery-novitiate-remains-district.png",
-      "hash": "sha256:3fc4a208a691def3f2567e51443f0bb31246172542204b4ec402e7487b45f87d",
+      "hash": "sha256:2cd43383a377fed8b8c747577ba3e11f1680cac795d7c31ed416c3980e96003a",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:0d3c4f1d8c67752ca876526e711daedbbb30c0923c4bf7a4a5f90ba0e19cae30",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:ab0795f8aa32a45250ecbf79afdaad47a9b2556b08ca9b09dfa36bafbe59bd52",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39230,
+        "triangles": 39240,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -949,22 +956,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tytuvenai-monastery-novitiate-remains-street.png",
-      "hash": "sha256:a73f0515a1609b07df8392992ac691b4997fd583545ff036c8e536f047171000",
+      "hash": "sha256:5a50ad7d6a57419b7d05ae265661f32c726e87adb46e966874a9461648ab38e4",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:6161f12a8751d6516ef7d1d6647da427b524b87f7f80a1e1d1a4c30857d04c05",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:f0aa1fd12e52f118ab4a9b1b179c8561eeba15545cfa13541cfa693bad8b477b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39370,
+        "triangles": 39380,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -999,22 +1006,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tytuvenai-monastery-novitiate-remains-closeup.png",
-      "hash": "sha256:ac8023c355ebf47c8e1e062a572259e1bedbe42fdad0461f604cb16bf512a075",
+      "hash": "sha256:f0a1f901c66ba97785860db3f3db562cea1da088d1372dc7e80008636ea84c41",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -1049,22 +1056,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:968f916ace2ebda37b21957dc22476005f2a8b91ce1c852c40fe5579b3a578fd",
+      "hash": "sha256:f77c87065ba114e802cc36fe0749a951e99de382fbbcb044bb628880d4fd03bd",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:da4d4780822ecb58df4bc2d577c84995587c483163bb3d320cbfcf379f3c9c10",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:8d814721c4ebc55d93884cb44b9d40f6ce592aad670a06fbe91a13036f3ac383",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39160,
+        "triangles": 39170,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:aeec26d6920d0cbd789ad5baf3382f9fcc4046b6ce802f7f2c2dac47c5e8e3e0",
+      "hash": "sha256:628f5b930601185dded78686e3af519de13e081609805d3dfac3017fe4968869",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:0d3c4f1d8c67752ca876526e711daedbbb30c0923c4bf7a4a5f90ba0e19cae30",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:ab0795f8aa32a45250ecbf79afdaad47a9b2556b08ca9b09dfa36bafbe59bd52",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39230,
+        "triangles": 39240,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -1149,22 +1156,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:69c14e48582545dfdf3e8060fc1fcbd408f1b1b75b475c2f01ce1b6b821eba73",
+      "hash": "sha256:3e5bb554e685d5cdb60f9f5365410cd8a2373ae8fb98a84f1a8f65e9eabcaa2e",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:6161f12a8751d6516ef7d1d6647da427b524b87f7f80a1e1d1a4c30857d04c05",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:f0aa1fd12e52f118ab4a9b1b179c8561eeba15545cfa13541cfa693bad8b477b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39370,
+        "triangles": 39380,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -1199,22 +1206,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1a1b7ed59cb7e6d0938d5e965059a2e5937e388ae286cad3d9848e71f45325b5",
+      "hash": "sha256:faea9fd0ce39d07d9f9ceb697f60877ead360daa5d7a7b34cba66c7e16b16b5b",
       "state": {
         "assetId": "molen.worldgen.structure.tytuvenai_monastery_novitiate_remains",
-        "runtimeHash": "sha256:0ff2320f6d9523eefa02624a688b362f548257f90e0f1a2ce23a5b24b31aec5f",
-        "lodHash": "sha256:065463fdc5aa5f6225bdeeefe2c2754d2e44db898fd8d111dd98679a50347927",
+        "runtimeHash": "sha256:d28be94f9513dca93abb6b3441ad0fb1580975523ca541704ff1d2f25c035ba1",
+        "lodHash": "sha256:7ecf14d652c7ad9ed42760d1205d121cd2f662b10ada5334359859edd7eedb64",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39580,
+        "triangles": 39588,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9b/tytuvenai_monastery_novitiate_remains/terrain-review.terrain.json",
@@ -1249,7 +1256,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

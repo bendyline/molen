@@ -14,4 +14,4 @@ Upper deck heights, precise row positions, stair bays and WestZone side elevatio
 
 Scope covers the standing stadium complex. Separate parking and the opposite memorial park are outside the structure envelope.
 
-Build: `node content/worldgen/source/places/dn/dnj/memorial_stadium_clemson/models/generate-memorial-stadium-clemson.mjs`. Add `--check` to verify exact regeneration. 38243 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnj/memorial_stadium_clemson/models/generate-memorial-stadium-clemson.mjs`. Add `--check` to verify exact regeneration. 39589 triangles; 7 materials; no embedded photographs.

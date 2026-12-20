@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import {
   beam,
@@ -289,8 +290,8 @@ function build(out, detail) {
   buildDome(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -8, open: ['skin', 'canopy'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -8, open: ['skin', 'canopy'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -8, open: ['skin', 'canopy'], maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -8, open: ['skin', 'canopy'], maxTriangles: 64000 });
 export const buildMaster = buildCloseup;

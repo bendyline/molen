@@ -16,6 +16,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof', 'trim'];
 
 export const surfaces = {
   white: { slot: 'wall', graph: 'stone_limestone', roughness: 0.88 },
@@ -405,8 +409,8 @@ function build(out, d) {
   for (const x of site.features.slice(1)) minaret(out, mesh, x, d);
   if (d) caps(out, d);
 }
-export const buildSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, 1), { grade: -4 });
-export const buildStreet = outward((out) => build(out, 2), { grade: -4, maxTriangles: 16000 });
-export const buildCloseup = outward((out) => build(out, 3), { grade: -4 });
+export const buildSkyline = layered(outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 }), { over: LAYERS });
+export const buildDistrict = layered(outward((out) => build(out, 1), { grade: -4 }), { over: LAYERS });
+export const buildStreet = layered(outward((out) => build(out, 2), { grade: -4, maxTriangles: 16000 }), { over: LAYERS });
+export const buildCloseup = layered(outward((out) => build(out, 3), { grade: -4 }), { over: LAYERS });
 export const buildMaster = buildCloseup;

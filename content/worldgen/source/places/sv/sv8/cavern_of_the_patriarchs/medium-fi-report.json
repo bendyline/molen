@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
-  "sourceHash": "sha256:f366b1b2cd5a25d82957760f10e6c34970f1640ac22bc294f7b80843203e4f56",
-  "runtimeHash": "sha256:c8cfe7337e0ebf4404e25def9bd125957cae970e78154fa45740dc5043411614",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+    "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66"
+  },
+  "sourceHash": "sha256:7d0189eb038510611eaaa6e19a1506b8ea998ca4ac66b9a0310e6afa345946e7",
+  "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
-  "neighborTriangles": 10478,
+  "neighborTriangles": 12354,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:eb86d19a395f69b67e3b4aa13795f854229608c46987c11cf9f0c210f65998f3",
-      "bytes": 90044,
-      "gzipBytes": 14448,
-      "triangles": 854,
-      "cpuBytes": 88608,
-      "gpuBytes": 88608,
+      "hash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
+      "bytes": 101128,
+      "gzipBytes": 16161,
+      "triangles": 955,
+      "cpuBytes": 99692,
+      "gpuBytes": 99692,
       "errorMeters": 1.2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1c54a920be4b38dc5d2db2eec337bc258794ba4392ab1e61e0db72774f5cf064",
-      "bytes": 324320,
-      "gzipBytes": 82152,
-      "triangles": 3606,
-      "cpuBytes": 318136,
-      "gpuBytes": 318136,
+      "hash": "sha256:7f1421295744cb71d4f283dea6607de28368fdd7f223a093a056ccd52aa562c5",
+      "bytes": 345024,
+      "gzipBytes": 87571,
+      "triangles": 3799,
+      "cpuBytes": 338840,
+      "gpuBytes": 338840,
       "errorMeters": 0.5,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c8b45e90182b7c98de6f34b97a67c98335355e79942787fab3b49c1caf2581e9",
-      "bytes": 635200,
-      "gzipBytes": 160417,
-      "triangles": 7122,
-      "cpuBytes": 628996,
-      "gpuBytes": 628996,
+      "hash": "sha256:45f89917733fa5204dbb2b4d5e84dbe579ae53fab6ca7a5971d9e8e2b870e04f",
+      "bytes": 681980,
+      "gzipBytes": 175069,
+      "triangles": 7664,
+      "cpuBytes": 675772,
+      "gpuBytes": 675772,
       "errorMeters": 0.18,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:521e429a5c71a4126308378b664ba581b6fb635d454fa7867007e89236935762",
-      "bytes": 808308,
-      "gzipBytes": 214119,
-      "triangles": 9416,
-      "cpuBytes": 802096,
-      "gpuBytes": 802096,
+      "hash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
+      "bytes": 855420,
+      "gzipBytes": 228676,
+      "triangles": 9960,
+      "cpuBytes": 849208,
+      "gpuBytes": 849208,
       "errorMeters": 0.07,
       "drawCalls": 5
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:792b164f1beb5520421eb77980039c3220dc96417b03b9d613f194994067dbdb",
+      "hash": "sha256:1778539a740cce1829171b9b88928e5d1e7112061063c5547a5bff4cff97be7d",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -115,8 +132,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2af62ae5e0df19157471bb2f8547694537836af2525fec6e72249eedc65f274e",
+      "hash": "sha256:95387b0cbcf423f6f82ecc57880e50e85505944f2a558058abc17de072aac744",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -155,8 +183,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a987fcdb6d02a7a43abf9cf84f5308ce71f719dc7737594210a3bb40c7611503",
+      "hash": "sha256:ef10c3c3ce2dc3938c54ecaa28a90d2265e1602a912e747bdcae82e4b4ac12d5",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -195,8 +234,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:21820b317f71e62cd24ee5cc3d42a00c3ec42f16f8b6ba6e23b925cb0cefd25e",
+      "hash": "sha256:44d31c28aaa869287d7ed86554e7825afb0894e8518beac2bc226034548b20ff",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -235,8 +285,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:69867a316feaff421074ea86e9d1ac10fd044c8cac512d9de62905ecc8be687d",
+      "hash": "sha256:aa2768acb39af5d080fdbedd6164cd1d5497912a3337c7566c182e8f63bf322d",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7f1421295744cb71d4f283dea6607de28368fdd7f223a093a056ccd52aa562c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 34886,
+        "triangles": 36955,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -275,8 +336,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f9aa089cacb2d93de4bade7855217eceb2d69014cb1201ccf5cf576fd626a9a6",
+      "hash": "sha256:ae482b17f55ee2832fb56dd8c90f6f97b40d0e15ea5987e68f9990b2a17a735f",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7f1421295744cb71d4f283dea6607de28368fdd7f223a093a056ccd52aa562c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 34886,
+        "triangles": 36955,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -315,8 +387,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:67c2fcc0361c414e06f8a47c350b1651aab6707ed5b9099e6d91ac0a1c851226",
+      "hash": "sha256:dfbed614dd4533a4eb5934be8a1f2f9acee7ec05294088a6b3c4e220d7d05070",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7f1421295744cb71d4f283dea6607de28368fdd7f223a093a056ccd52aa562c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 34886,
+        "triangles": 36955,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -355,8 +438,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a1cd18428f251658d2cbbeea7a517f9558d14b42275673197010a1ba331db27b",
+      "hash": "sha256:555c34720f83686d52fc4a22c36d2fe52bc64fd2eb97b68e63a0004f20941a76",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7f1421295744cb71d4f283dea6607de28368fdd7f223a093a056ccd52aa562c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 34886,
+        "triangles": 36955,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -395,8 +489,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -404,20 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:280d03d03e879a34e994bf347d1d7eab23508631915539f94c9b436621f812d1",
+      "hash": "sha256:1d53485d71ec1a979c697a8301d032fc571884055b596f3323c8dadd74adc268",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32134,
+        "triangles": 34111,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -435,8 +540,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -444,20 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:41ca80499ebb5d21a5f11cab16e89cf0a6d6e5abf30f5c5956c3ffb547aaf4bb",
+      "hash": "sha256:6d052b26b5bd3103848550ce24eb21d5339581ee3168ae15c58fe23f7d244e68",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32134,
+        "triangles": 34111,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -475,8 +591,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -484,20 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:726d44ed0cf4527af085a331c5b6d8cf2f00ebc016d8effe633efe9cc4024607",
+      "hash": "sha256:b7e567b2ee73feb3662754139cdc88eda60d6bc364a01bffeee479071e7255c1",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32134,
+        "triangles": 34111,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -515,8 +642,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -524,20 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9123173568db995140cb89b2f27ffc79c7b7bec2e246ec38c26ea284cd3e730a",
+      "hash": "sha256:b82a4a84d3d871747fe77553a5c1f29bf430a8a478f76ab434cf743eced3d1dd",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32134,
+        "triangles": 34111,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -555,8 +693,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -564,20 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d40d1d50b2c8cd7b9e13fad44445b3f222b481475ec2f087d297cc05346359d8",
+      "hash": "sha256:0a0232fca14d3bf214a8971e8e21fb6062cd750e0d6dc997025225c725abb506",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21656,
+        "triangles": 21757,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -595,8 +744,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwest-pilasters-and-corner-minarets.png",
-      "hash": "sha256:95bf3cf44785dbf8cc3473a1f28023218b731b7f5580cb577154e9246e720e13",
+      "hash": "sha256:eb5fd4db7a27d9a3cd0f21ef81cc76a75b3a47172ce06fdda7a62d6703b3951a",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -635,8 +795,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rounded-stone-crenellations.png",
-      "hash": "sha256:08534f17c0833a6f390a7e69c60f05f95752635ee85a9f72a22abc1b5b7ce347",
+      "hash": "sha256:6edbeadf0306954587af3872dcba4beae283ac54007991eefede313e25730abb",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -675,8 +846,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northwest-open-minaret.png",
-      "hash": "sha256:1a32535ef09ac7b0ff45161fcd021d8e1c8a34eb8a6261eaf7fcb8eaf0bd5bde",
+      "hash": "sha256:e4d1e8cc28bf8484ebe59b8607546a0772cc1d6cb3cec263928f830862df3be4",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -715,8 +897,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northeast-annex-and-side-entry.png",
-      "hash": "sha256:4770ee8d9254b384c81f3ce3a8fbfe9a5512816b0c190441c5dd142110f54c2d",
+      "hash": "sha256:ee6852d500989f7108013fba2e3a2ca6d8c0942939bcfa311313b983f6acd4aa",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -755,8 +948,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-range-roofs.png",
-      "hash": "sha256:cca2e788f6c7506538f4e7502684d7f17103e822e1fe4820271c1e6c8dc16952",
+      "hash": "sha256:041d6137a1535d8fa131ee4d5da19098e682d8f3ccbe6c413e4c24bd327800cc",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -795,8 +999,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southeast-corner-shaft-lights.png",
-      "hash": "sha256:75f0de0dec0f75aa8bf600548b9430fb47b10fe5b589b855e3434ba65a87341b",
+      "hash": "sha256:e1d27f6013ad32dd4b022e802e24e819e95df343b5438cd7d63ddc30b06cb922",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -835,8 +1050,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -844,20 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-patriarchs-skyline.png",
-      "hash": "sha256:d9c031b244be362ec06e65b7b544b60fec0c9f43988e29a977bed1412ab94ad9",
+      "hash": "sha256:768aa299c9134867ed6cafa7b051548a2281d3963fb359360cddf335f70dc141",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32134,
+        "triangles": 34111,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -875,8 +1101,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-patriarchs-district.png",
-      "hash": "sha256:174ad62d8d8fd7f75a7e1a348b13f7626268d4b8a8f03c20de9b06be4ecb2902",
+      "hash": "sha256:500c391c7a80476a846ba56870d4356bbab883fef8e67271affd6eebc04849f0",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7f1421295744cb71d4f283dea6607de28368fdd7f223a093a056ccd52aa562c5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 34886,
+        "triangles": 36955,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -915,8 +1152,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-patriarchs-street.png",
-      "hash": "sha256:b71c4624cfc5101ea8933b900cfa9efe845b96369c5b5f5acfcb545495450e96",
+      "hash": "sha256:9c5c4d69c898862f6c8199be2dbfb0d93cf6f336537a8ac018bebceb79dc3d86",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:45f89917733fa5204dbb2b4d5e84dbe579ae53fab6ca7a5971d9e8e2b870e04f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 38402,
+        "triangles": 40820,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -955,8 +1203,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-patriarchs-closeup.png",
-      "hash": "sha256:8939b243227bdc536bcea1fb0529638e9aad0d65bdc3aa764a11daaa1a2562d5",
+      "hash": "sha256:a5956c4b8bc4620e8ad5a8fcb1b8d8f36b5d54e2ebbf17d56772f4025e2b3550",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -995,8 +1254,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1004,20 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f1028fbb3df4effee9495ac9a95c4d553f1f1d15eeba7eb4f041cf8ccd131d5b",
+      "hash": "sha256:4d79bcd60e1516c2739ee933415d822860b11c3dde2167272c8297545a4cd726",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:5db6c0d6b2ba7f09ae8176d1d874d12b6861a1cbff182153ecb0ae7847cb6577",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32134,
+        "triangles": 34111,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -1035,8 +1305,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f9aa089cacb2d93de4bade7855217eceb2d69014cb1201ccf5cf576fd626a9a6",
+      "hash": "sha256:ae482b17f55ee2832fb56dd8c90f6f97b40d0e15ea5987e68f9990b2a17a735f",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7f1421295744cb71d4f283dea6607de28368fdd7f223a093a056ccd52aa562c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 34886,
+        "triangles": 36955,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -1075,8 +1356,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1084,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:07a0b061d907fb5dd0ee5f8eefde13d6e88718fa22bfbcdbad471033390b3b28",
+      "hash": "sha256:2825bb0d1eb049fd213030e4196cc0ee0a330c178f6fa1e54e89e2e36ad1c20b",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:45f89917733fa5204dbb2b4d5e84dbe579ae53fab6ca7a5971d9e8e2b870e04f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 38402,
+        "triangles": 40820,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -1115,8 +1407,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1124,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6c0fb586fef98c700843a732cfb64854bbbf826730dc8e3b0bdf301bf423c263",
+      "hash": "sha256:78c2d65e172d68463abbd8a6ebdd951d5d78c8b70222daac67515bbeb51337e3",
       "state": {
+        "assetId": "molen.worldgen.structure.cavern_of_the_patriarchs",
+        "runtimeHash": "sha256:4694cdd3b170cba983f2e7ba0a6834e15d6b1ff244e1138a906d33d47c25ac66",
+        "lodHash": "sha256:7b1cb203a91677685a6b022a33613d772d04acce9fd8d1f97677b50f8ee7b8dc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40696,
+        "triangles": 43116,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv8/cavern_of_the_patriarchs/terrain-review.terrain.json",
@@ -1155,8 +1458,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1164,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.125,
+          12.2734,
+          0.3597
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

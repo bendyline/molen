@@ -12,4 +12,4 @@ Main sanctuary extents align with the named OpenStreetMap building. The side tow
 
 Rear doors, gold-painted ornament and dragon sculpture profiles are simplified. Parts beyond the central sanctuary, tower and principal access steps fall outside the modeled scope.
 
-Build: `node content/worldgen/source/places/w6/w6j/linh_son_temple/models/generate-linh-son-temple.mjs`. Add `--check` to verify exact regeneration. 5805 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w6/w6j/linh_son_temple/models/generate-linh-son-temple.mjs`. Add `--check` to verify exact regeneration. 5845 triangles; 6 materials; no embedded photographs.

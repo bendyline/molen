@@ -18,4 +18,4 @@ Nativeoldroof28m/14mrise expressly estimatedfromshadow; roof/gable/lantern heigh
 
 Independent256m129²16641samplefield/oneoriginalTerrariumtile frozen before geometry; source range14.6587..23.3836m/fixedapproachdatum17.0043m. Output2.87mspacing/2mreviewgrid mayoversamplecoarseurbanDEM, notsurveyclassificationorbuildingthresholdgrade. Originalgrid/heightfield/rawtile unchanged. Flatreviewfixtures; actualhostgroundcontactunverified, geographicpreview/replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bremen_city_hall`. Add `--check` to verify exact regeneration. 63080 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bremen_city_hall`. Add `--check` to verify exact regeneration. 63089 triangles; 5 materials; no embedded photographs.

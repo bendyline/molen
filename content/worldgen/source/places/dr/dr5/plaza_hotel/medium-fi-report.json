@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:1f24025bc1c259a6ff0724266b5cba7060b58b0ef485055a9790c931bf3b880a",
   "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
-      "bytes": 70400,
-      "gzipBytes": 16955,
-      "triangles": 956,
-      "cpuBytes": 68952,
-      "gpuBytes": 68952,
+      "hash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
+      "bytes": 73864,
+      "gzipBytes": 18192,
+      "triangles": 999,
+      "cpuBytes": 72416,
+      "gpuBytes": 72416,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cdd5cd24b44cb638d31762130b6e9491327b18092f25e8e927f345f78f519b76",
-      "bytes": 218352,
-      "gzipBytes": 41503,
-      "triangles": 2793,
-      "cpuBytes": 210944,
-      "gpuBytes": 210944,
+      "hash": "sha256:f2a15f9b4f0bc8497b73a945574fd2ce8b1b64c336880f3ff71390ad905071de",
+      "bytes": 257012,
+      "gzipBytes": 48546,
+      "triangles": 3295,
+      "cpuBytes": 249596,
+      "gpuBytes": 249596,
       "errorMeters": 1.5,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:11cb4fd21da40d38213641ca42f3191a53be99dee20159ea851ea58a300a7e43",
-      "bytes": 642944,
-      "gzipBytes": 109673,
-      "triangles": 8252,
-      "cpuBytes": 635484,
-      "gpuBytes": 635484,
+      "hash": "sha256:899e3827b98cfc076b2e04915a6f4ecbeb0e218f76a2b1ab0d6520f2069cd686",
+      "bytes": 709788,
+      "gzipBytes": 126108,
+      "triangles": 9096,
+      "cpuBytes": 702324,
+      "gpuBytes": 702324,
       "errorMeters": 0.7,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
-      "bytes": 2815824,
-      "gzipBytes": 544872,
-      "triangles": 36212,
-      "cpuBytes": 2808300,
-      "gpuBytes": 2808300,
+      "hash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
+      "bytes": 2881632,
+      "gzipBytes": 561990,
+      "triangles": 37052,
+      "cpuBytes": 2874108,
+      "gpuBytes": 2874108,
       "errorMeters": 0.25,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:55eb994c5133cb5c4cebae716a3aac64a7d08cfc7a70120a729a8989aa08283c",
+      "hash": "sha256:3ebdec56afed697afc9484d25f74e8d20348ada29f011beda14f63c8f2ad5928",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:169392013649d1488f9ae5fbca8ea81f08da5e079a30419583f6ed7f3e5f95be",
+      "hash": "sha256:1cf05dbe827e7b44117141f35aab6e17f5080bc96144e516e20ceccbb8fef0b1",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3bdc08b88f607fead0b9f2c7285a66d9937c1b9110af8f2724a29d8b0a09035c",
+      "hash": "sha256:61ce0d160134797502587327d5d117d856fa2610733ae7da3a58e03f199c596d",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:05993977aed0e8b0b1672390146838e23b1f1534f5fa59746460f34f95a1667b",
+      "hash": "sha256:94666ec3cf4546e1d9b5f724ee73311cd4ad8f11d6d516a1997673e0af803ec7",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a5e5d9e241f85116fa0bdabd1e57e73a73ddaea78041c2ecd0805b6dec75ce94",
+      "hash": "sha256:0d7a59f1aac781f34d0b6c898402c63c7e544dacc6748390fd91883ddff1f3f6",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:cdd5cd24b44cb638d31762130b6e9491327b18092f25e8e927f345f78f519b76",
+        "lodHash": "sha256:f2a15f9b4f0bc8497b73a945574fd2ce8b1b64c336880f3ff71390ad905071de",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41259,
+        "triangles": 41761,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:06fae6ceb8b475db82365e593d67276a739734ec5e017a6b13438c2fdfea015e",
+      "hash": "sha256:b0e8d1e6b635e03cfb5cae990cc0227380aab93b5ade816a5f50f6f451631bfa",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:cdd5cd24b44cb638d31762130b6e9491327b18092f25e8e927f345f78f519b76",
+        "lodHash": "sha256:f2a15f9b4f0bc8497b73a945574fd2ce8b1b64c336880f3ff71390ad905071de",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41259,
+        "triangles": 41761,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:920d730f18f90254aa0e1994def85bd83d9d8cd368666cbf9d626455d1dedd66",
+      "hash": "sha256:aca8f0375fa97cfaa7ac9a0e9ab9b3ee9e9d19841c3436faea7fb7c396a56220",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:cdd5cd24b44cb638d31762130b6e9491327b18092f25e8e927f345f78f519b76",
+        "lodHash": "sha256:f2a15f9b4f0bc8497b73a945574fd2ce8b1b64c336880f3ff71390ad905071de",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41259,
+        "triangles": 41761,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:51771dc86540bdf3f756e618147eb260d402e2f37fa3b6d1bfa9f8a9bdf85f0a",
+      "hash": "sha256:f14754094f0eeaaff32958c81efdfb77a12dc39d60a5784589a92ab61f82046c",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:cdd5cd24b44cb638d31762130b6e9491327b18092f25e8e927f345f78f519b76",
+        "lodHash": "sha256:f2a15f9b4f0bc8497b73a945574fd2ce8b1b64c336880f3ff71390ad905071de",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41259,
+        "triangles": 41761,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fb8db973486df9bbd36cb8c6153c9a3cecaba1f2ee590bfdfd2ec952196e69ce",
+      "hash": "sha256:fb5f1873ad167f571fceb0ed89239b10d85cc010ff7b15ea314400635f58c503",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
+        "lodHash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39422,
+        "triangles": 39465,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:896f657b2eab637483e1850bca5190a0f120e78b1ba8af9f215fe027361f3274",
+      "hash": "sha256:0b8c6ba05ff9a1e486b37f3f7efee370520a561118d22d87dea555bf32335ac3",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
+        "lodHash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39422,
+        "triangles": 39465,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8af7be073bf39ce2643c222d446bd07be511796c5089949888999e162a479597",
+      "hash": "sha256:fa46e4839769c158e04b642e9fb1562a2be1ea46f4a6a3ca21ea6bd71df097ae",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
+        "lodHash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39422,
+        "triangles": 39465,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5f7e1f62d705cb3d1f946fe104b8933f00e09196b0b2be8b48672d29c11a947a",
+      "hash": "sha256:3bc3d5348d830d7ac5e91d025cb2e936057aafc16e16a9221a885e9912df69d9",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
+        "lodHash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39422,
+        "triangles": 39465,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3a524d0df275ccef2c4a8f82c3f7cc306fb116b16394989a8045a3da90a6ef27",
+      "hash": "sha256:25cd84d9f5f2f28c7b09e9dd351bc96c07256a992289ab249ee6d63a26568fdc",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
+        "lodHash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33726,
+        "triangles": 33769,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-fifth-avenue-and-park-facades.png",
-      "hash": "sha256:d14f8516bebe0ff7d0a06c9690e05275cd9ad1d7063cbc3b239a39eb7de9b190",
+      "hash": "sha256:f3e85ea191b70f060655e4b483276a7a8d5ca88eba3390ede1027aae664a8bae",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposite-complete-hotel.png",
-      "hash": "sha256:b414e58dfdf75fdd9cad0f6144d2354ccd211470b3ce983068e12b26a8f83114",
+      "hash": "sha256:750f6f6413f4d717dc6ee05d7c846cddee16b1bc1dd3471a47dffce9b61f6bec",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mansard-gables-turrets-and-roofwell.png",
-      "hash": "sha256:54dff7a91bb943153659e7870013201bfedcae4112ecd818f244b6bd167972c0",
+      "hash": "sha256:691a8a653321e573d5533d534bf1c56913a8e492191c5de0df68778440f13c50",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fifth-avenue-entry-canopy.png",
-      "hash": "sha256:f4c71c1e672b49648af1fbc603199b62bf7ea512a79e97f19734a2f35344b837",
+      "hash": "sha256:7c3235814e2d3b55d33bb876a50f8434a22de0fa2edb27df0f23bfc8693dd8f5",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/native-entrance-and-recessed-doors.png",
-      "hash": "sha256:f09ba85a44cdb4ccd4ca9575a8b4be24f3b529708af47cd388e00a48531be44d",
+      "hash": "sha256:0afe97cb8bf90c9f531b1d37f61fef378a765a5c5ca30f2fc63906951239f492",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/corner-turret-and-gable-relief.png",
-      "hash": "sha256:fb8371fa5d23470ccde60bbd7c5ce186f235238e0b17d3996ebecaf92d7a77ee",
+      "hash": "sha256:26a36c9f0e5f0add3c01d5cda5e6a87c032204ed4a6c4042e57231dc72c31d49",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/park-facade-punched-window-details.png",
-      "hash": "sha256:1d71d74256f3f410176bd2420e47cee5ac3248a987ab13d8fda3404c0e378a4e",
+      "hash": "sha256:3c67dd69674aa906fb0540b29b8c9d8b609e07c8efb2fa25e8e2a6dbf28638f1",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-skyline.png",
-      "hash": "sha256:4e287c10ecc23b579483ab06f77b970fe176ba400123011f16895e707bf0c5f7",
+      "hash": "sha256:c7654e0ffa744992bdaabcccc114d2c8896abebd2b1539cf315856ccc9e1acd2",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
+        "lodHash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39422,
+        "triangles": 39465,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-district.png",
-      "hash": "sha256:7ba92d370ab3f483a73be30455d69935ab2f08be18bed4d8fe4993085782837a",
+      "hash": "sha256:12091f2b6700b537a76a0e274a10164080d60d67b3639160f9b5f4c50b69772a",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:cdd5cd24b44cb638d31762130b6e9491327b18092f25e8e927f345f78f519b76",
+        "lodHash": "sha256:f2a15f9b4f0bc8497b73a945574fd2ce8b1b64c336880f3ff71390ad905071de",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41259,
+        "triangles": 41761,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-street.png",
-      "hash": "sha256:0d1e628f35fe89fe9c330d78738a8a13665b0fd106d98539374dd40e05055002",
+      "hash": "sha256:63d0a034ff699c102aae6d687595050bad7d4a538e391101b699b692fa2db1ef",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:11cb4fd21da40d38213641ca42f3191a53be99dee20159ea851ea58a300a7e43",
+        "lodHash": "sha256:899e3827b98cfc076b2e04915a6f4ecbeb0e218f76a2b1ab0d6520f2069cd686",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46718,
+        "triangles": 47562,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-closeup.png",
-      "hash": "sha256:d14f8516bebe0ff7d0a06c9690e05275cd9ad1d7063cbc3b239a39eb7de9b190",
+      "hash": "sha256:f3e85ea191b70f060655e4b483276a7a8d5ca88eba3390ede1027aae664a8bae",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1147,23 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-entry-canopy.png",
-      "hash": "sha256:d1820375a668a176fc0ff7a700a4f1ddf37a460f669f3113672441ffedb6e8d3",
+      "hash": "sha256:221cb1acb25047b8d53f31907431e852318f620efc6390f88b6878f6191a9cc7",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:11cb4fd21da40d38213641ca42f3191a53be99dee20159ea851ea58a300a7e43",
+        "lodHash": "sha256:899e3827b98cfc076b2e04915a6f4ecbeb0e218f76a2b1ab0d6520f2069cd686",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46718,
+        "triangles": 47562,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1191,23 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/closeup-turret-and-gables.png",
-      "hash": "sha256:fb8371fa5d23470ccde60bbd7c5ce186f235238e0b17d3996ebecaf92d7a77ee",
+      "hash": "sha256:26a36c9f0e5f0add3c01d5cda5e6a87c032204ed4a6c4042e57231dc72c31d49",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1235,23 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:954afc3f2f6090b941c8d4db0048f40e01d37994ac3a5c1fbc28df5e4ace7fca",
+      "hash": "sha256:caffe3f7960165929ead7c6afe933f71e79d6b2d4436690bcce16572633a983f",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:849077673a2c7c04eb75ac1e14c4511edd8fd8115731f8047f2fa4efbfb75c4d",
+        "lodHash": "sha256:59d5f46965c70e563de0f02a33b26ba0fafdd266f1f811108b636e27749d8300",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39422,
+        "triangles": 39465,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1279,23 +1494,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:06fae6ceb8b475db82365e593d67276a739734ec5e017a6b13438c2fdfea015e",
+      "hash": "sha256:b0e8d1e6b635e03cfb5cae990cc0227380aab93b5ade816a5f50f6f451631bfa",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:cdd5cd24b44cb638d31762130b6e9491327b18092f25e8e927f345f78f519b76",
+        "lodHash": "sha256:f2a15f9b4f0bc8497b73a945574fd2ce8b1b64c336880f3ff71390ad905071de",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41259,
+        "triangles": 41761,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1323,23 +1546,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:81d9590250d28004910e998a1976c1e45c40b38d7b7c969571c4386d6fb46e9c",
+      "hash": "sha256:4734ef82ad6777b119c9857fb9255b302e7580195a0d6a4c0e89a5750e8aaf33",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:11cb4fd21da40d38213641ca42f3191a53be99dee20159ea851ea58a300a7e43",
+        "lodHash": "sha256:899e3827b98cfc076b2e04915a6f4ecbeb0e218f76a2b1ab0d6520f2069cd686",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46718,
+        "triangles": 47562,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1367,23 +1598,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:02aa766837f0ec421c9a17cd35ea9d385dad4bc806140d314ab2866de0bfb7f0",
+      "hash": "sha256:327bea323b9d83ee38e503ca867b02c30c7e494cc24b25ce4b33d73242a716e5",
       "state": {
         "assetId": "molen.worldgen.structure.plaza_hotel",
         "runtimeHash": "sha256:66e4afd6aca0f5aabe620107c65cba24259ed4555784eb2342ebda61e9d64ffd",
-        "lodHash": "sha256:d4a5c9d882ce9bbd826b89fcbd009452019672cffc3341e2357262ec45a71bc0",
+        "lodHash": "sha256:c219ae1fc0e57d6a66112f1f9b98a153d1360e2e02425b16c2fc2b751ed0dbd0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74678,
+        "triangles": 75518,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/plaza_hotel/terrain-review.terrain.json",
@@ -1411,8 +1650,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.5175,
+          37.299,
+          -0.9585
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

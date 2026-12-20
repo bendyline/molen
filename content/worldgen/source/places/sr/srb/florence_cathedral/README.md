@@ -15,7 +15,7 @@ Three existing shared256-square graphs supply marble, terracotta tile and contin
 
 ## Model and axes
 
-9,500 triangles; 28,500 vertices; 7 material groups; 1,143,988 bytes. Native bounds: -78.980, -12.893, -48.705 to 77.818, 109.500, 48.604. Source hash: `sha256:8705a40fd90ac73b4137222010410f2be5ac72eb505bf8cffbf04936f3df1f14`.
+9,570 triangles; 28,710 vertices; 7 material groups; 1,152,388 bytes. Native bounds: -78.980, -12.893, -48.705 to 77.841, 109.500, 48.604. Source hash: `sha256:d2fed635f7f02011200600371dbb800a408d553c8fe5499bf13bc17088b6de79`.
 
 {"x":"east along nave toward dome","y":"up","z":"south toward campanile"}
 

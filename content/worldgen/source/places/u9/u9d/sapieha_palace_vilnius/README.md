@@ -12,4 +12,4 @@ The current massing follows the restored late-seventeenth-century architecture a
 
 Exact final paint and roof tones, small sculpture, bay divisions, heights and cornices are approximate. The city park, church, detached gates, courtyard walls and later neighboring hospital wings are outside the model.
 
-Build: `node content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/models/generate-sapieha-palace-vilnius.mjs`. Add `--check` to verify exact regeneration. 18624 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/models/generate-sapieha-palace-vilnius.mjs`. Add `--check` to verify exact regeneration. 18646 triangles; 8 materials; no embedded photographs.

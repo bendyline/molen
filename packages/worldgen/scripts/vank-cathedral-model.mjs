@@ -1057,8 +1057,8 @@ function build(out, d) {
   ranges(stable, face, d);
 }
 export const buildVankSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
-  buildVankDistrict = outward((o) => build(o, 1), { grade: -3 }),
-  buildVankStreet = outward((o) => build(o, 2), { grade: -3 }),
+  buildVankDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
+  buildVankStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
   buildVankCloseup = outward((o) => build(o, 3), { grade: -3 });
 const cam = (name, p, look, fov = 48) => ({
   name,

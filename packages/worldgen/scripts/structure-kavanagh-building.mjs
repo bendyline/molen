@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const dir = new URL(
     '../../../content/worldgen/source/places/69/69y/kavanagh_building/',
@@ -330,10 +334,22 @@ function build(o, _frame, d = 3) {
     }
   }
 }
-export const kavanaghSkyline = outward((o, f) => build(o, f, 0)),
-  kavanaghDistrict = outward((o, f) => build(o, f, 1)),
-  kavanaghStreet = outward((o, f) => build(o, f, 2)),
-  kavanaghCloseup = outward((o, f) => build(o, f, 3));
+export const kavanaghSkyline = layered(
+    outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+    { over: LAYERS },
+  ),
+  kavanaghDistrict = layered(
+    outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+    { over: LAYERS },
+  ),
+  kavanaghStreet = layered(
+    outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
+    { over: LAYERS },
+  ),
+  kavanaghCloseup = layered(
+    outward((o, f) => build(o, f, 3)),
+    { over: LAYERS },
+  );
 export const kavanaghModel = {
   id: 'kavanagh_building',
   key: 'kavanagh_building',
@@ -342,7 +358,7 @@ export const kavanaghModel = {
   title: 'Kavanagh Building',
   category: 'building',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build: outward(build),
+  build: layered(outward(build), { over: LAYERS }),
   surfaces,
   brief: p.authoringDirection,
   camera: [170, 110, -165],

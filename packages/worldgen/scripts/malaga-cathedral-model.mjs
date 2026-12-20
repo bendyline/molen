@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 
 export const layout = JSON.parse(
@@ -899,16 +900,24 @@ export function buildMalagaLevel(out, level) {
   for (const p of layout.sides) chapelLine(f, p, tier);
   roof(f, tier);
 }
-export const buildMalagaSkyline = outward((out) => buildMalagaLevel(out, 'skyline'), {
-  grade: -2,
-  maxTriangles: 1000,
-});
-export const buildMalagaDistrict = outward((out) => buildMalagaLevel(out, 'district'), {
-  grade: -2,
-  maxTriangles: 4000,
-});
-export const buildMalagaStreet = outward((out) => buildMalagaLevel(out, 'street'), {
-  grade: -2,
-  maxTriangles: 16000,
-});
-export const buildMalagaCloseup = outward((out) => buildMalagaLevel(out, 'closeup'), { grade: -2 });
+export const buildMalagaSkyline = layered(
+  outward((out) => buildMalagaLevel(out, 'skyline'), {
+    grade: -2,
+    maxTriangles: 1000,
+  }),
+);
+export const buildMalagaDistrict = layered(
+  outward((out) => buildMalagaLevel(out, 'district'), {
+    grade: -2,
+    maxTriangles: 4000,
+  }),
+);
+export const buildMalagaStreet = layered(
+  outward((out) => buildMalagaLevel(out, 'street'), {
+    grade: -2,
+    maxTriangles: 16000,
+  }),
+);
+export const buildMalagaCloseup = layered(
+  outward((out) => buildMalagaLevel(out, 'closeup'), { grade: -2 }),
+);

@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.ponte_umberto_i",
-  "inputHash": "sha256:a4ad0378d067db6c820c46a7291b344fd178fc6fdcf36a5736b402a4ac7f2641",
+  "inputHash": "sha256:04cd45de48702b55f3cf260ddb7beccf9acc5b077cfed28e7cd3b7140f58dc6c",
   "sourceHash": "sha256:2edb875f912c67edf4e949c0efa97d4808de3e404da4742538f82aa188655fcc",
   "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:226c60fd4dad28afd758f6f72895bf130045d5602ea5706903ef49d3ae1ed754",
-  "footprintEvidenceHash": "sha256:3a8b3f794b406307c041c8ba99c7bedea4937ed97de46dc57a5bba9fb7337ee8",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:f61b7c07f6c1dc0b34617995fbb4c9a6b1dcb443205769417434e6253ae4f1dc",
   "reflectionMode": "sky-pmrem",
-  "clippingMode": "legacy",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:2ff7b2325671884c818b9de4ceacbac6e65dc9dc1d1c0ff469ed2c3580be4f4c",
@@ -37,7 +37,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:cdd619d4332b7d2ad4fe9e4623437ad858ebc68b6d59041f5ee45c32c31abc3d",
+      "hash": "sha256:148bb16de6e87a1d0c09f81dbb991d27a954b49ba4c5d039d817526be158cc82",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -49,7 +49,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -58,12 +58,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -80,20 +80,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -103,9 +103,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -115,7 +125,7 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:2f20f76316e5f6dd55dfb2229da9150d5d523380d5d59d4fe8b37a73a8617a82",
+      "hash": "sha256:6df110a0d364acd18e700164c820530c4ce69ae21ca932faa35caf22c8c73a8d",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -127,7 +137,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -136,12 +146,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -158,20 +168,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -181,9 +191,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -193,7 +213,7 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:9bb0f1720636cccc935ea7446c298ad720437ed5bf7b02e9c458a30e0255d15e",
+      "hash": "sha256:bae3f3551e4bfa425af171f3b02c39d163d02dc083d820b88beed0153dcd1a53",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -205,7 +225,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -214,12 +234,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -236,20 +256,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -259,9 +279,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -271,7 +301,7 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:489010d574bbc3e7bc681a5a548cf17e92c1401789d6ebe5e5f23efd7b4f0d33",
+      "hash": "sha256:cda64ef4fe2ca994c0f77fedcab48c4fe11bdd75a706a115108ff01c4ab4d3f1",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -283,7 +313,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -292,12 +322,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -314,20 +344,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -337,9 +367,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -349,7 +389,7 @@
     },
     {
       "path": "shots/shared/whole-upstream-elevation.png",
-      "hash": "sha256:2db917e080ab3e70dc1e0ef569648dd05525734daa501748c354f0a9cb9c90c1",
+      "hash": "sha256:362c72bcd8fc1622922348a21572cca09a2cfd3d47e2cdf5ffab12d3682dfb21",
       "camera": {
         "name": "whole-upstream-elevation",
         "position": [
@@ -371,7 +411,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -380,12 +420,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -402,20 +442,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -425,9 +465,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -437,7 +487,7 @@
     },
     {
       "path": "shots/shared/downstream-arches-and-piers.png",
-      "hash": "sha256:a7d413426e66beb89e369b52677ad8a004773e0a9bd63c8bf2ee69fc4897d0ac",
+      "hash": "sha256:3795b60bf13642cf395f2821ccf6d596c76af0ca29ab994751b6490cf0379b2b",
       "camera": {
         "name": "downstream-arches-and-piers",
         "position": [
@@ -459,7 +509,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -468,12 +518,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -490,20 +540,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -513,9 +563,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -525,7 +585,7 @@
     },
     {
       "path": "shots/shared/road-walk-and-median.png",
-      "hash": "sha256:2231ba22e629dccd68b5f1d192f4f69fb6008f49f725e0cc72eb2dd1e885922e",
+      "hash": "sha256:8aa2138ca87d3887b153fa403a6e3fee00427d71c373edebfe450201519102be",
       "camera": {
         "name": "road-walk-and-median",
         "position": [
@@ -547,7 +607,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -556,12 +616,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -578,20 +638,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -601,9 +661,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -613,7 +683,7 @@
     },
     {
       "path": "shots/shared/pier-shield-and-cornice.png",
-      "hash": "sha256:f8641d9d8cd4f3182dae1eea8828283c9957297d5027eb77d5fb7be52c08db2c",
+      "hash": "sha256:b8a80c1175c9cc958ab7639b2858f180dbbbe32e7f12615220d4177f5af34d15",
       "camera": {
         "name": "pier-shield-and-cornice",
         "position": [
@@ -635,7 +705,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -644,12 +714,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -666,20 +736,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -689,9 +759,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -701,7 +781,7 @@
     },
     {
       "path": "shots/shared/median-lantern.png",
-      "hash": "sha256:bace95d561d874867b1913092ab9a861373c8b6a5207aa483cbcf273acef995e",
+      "hash": "sha256:04bbea2dcfec74c322d2d5f9f5a878b39496282501fbeb2705f2513f7140676c",
       "camera": {
         "name": "median-lantern",
         "position": [
@@ -723,7 +803,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -732,12 +812,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -754,20 +834,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -777,9 +857,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -789,7 +879,7 @@
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:804a82b00c23f54a63513327ee9f9a72abe88ace05626d4d20709b06da9aed3b",
+      "hash": "sha256:3a593af30389819a88d5a53cd12e16c9914003a3e98a13c79114a63bcebc3c9c",
       "camera": {
         "name": "placement",
         "placement": true
@@ -801,7 +891,7 @@
         "position": [
           -128,
           0,
-          -128
+          -128.000231675338
         ],
         "heading": 0,
         "meshes": 6,
@@ -810,12 +900,12 @@
           "min": [
             -32.56117248535156,
             9.300000190734863,
-            -55.01050567626953
+            -55.010508469771594
           ],
           "max": [
             32.56117248535156,
             30.430021286010742,
-            55.010498046875
+            55.010510512162
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -832,20 +922,20 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "3293b516-348a-4ee1-9c7c-ad30896c3cb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6ada0ef2-620a-44b2-973a-31ee729c3cee",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "acacdc7e-2389-493d-9525-6ae54b846d1a",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "c14337a9-a884-4fb9-865d-a8b1a6e27024",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7a4211b9-3f8a-4320-a93b-c72899b7ed28"
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f2aedd92-0220-4b3a-886c-3442aebdc509",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "73b31522-cabd-487d-b39a-8b9dda817cf5",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b6cf9397-e9a6-4378-b3b0-b3f31debf4f5",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "2c8b5b6a-802e-4a5b-b3b6-d9876ee958eb",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "7eef664c-70c0-4e14-a438-bb09dade66ad"
         },
         "loads": [
           "molen.worldgen.structure.ponte_umberto_i"
         ],
         "selectionBounds": [
           12.469784410976283,
-          41.90150610008306,
+          41.90150610216427,
           12.472874223023718,
-          41.90380578721038
+          41.90380578929151
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -855,9 +945,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_travertine": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
@@ -876,54 +976,5 @@
     "unchanged": true
   },
   "errors": [],
-  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity.",
-  "metadataReconciliation": {
-    "method": "Metadata-only source review-note cleanup and compass wording correction. Numeric map frame, scene bytes, source/master/four runtime GLBs, materials, cameras and all captured frame bytes are unchanged. Existing images retain their original provenance; no new rendering is claimed.",
-    "previousMapFrameHash": "sha256:3a8b3f794b406307c041c8ba99c7bedea4937ed97de46dc57a5bba9fb7337ee8",
-    "mapFrameHash": "sha256:f61b7c07f6c1dc0b34617995fbb4c9a6b1dcb443205769417434e6253ae4f1dc",
-    "numericMapFrameUnchanged": true,
-    "renderedInputPins": {
-      "content/worldgen/source/places/sr/sr2/ponte_umberto_i/models/source.glb": "sha256:2edb875f912c67edf4e949c0efa97d4808de3e404da4742538f82aa188655fcc",
-      "content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.glb": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-      "content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.skyline.glb": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
-      "content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.district.glb": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
-      "content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.street.glb": "sha256:e30f3589e8b9b0649bbec533a266c301e8a103bc05ec62a82c9f08caf7269107",
-      "content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.closeup.glb": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
-      "content/worldgen/source/places/sr/sr2/ponte_umberto_i/scene.json": "sha256:afd635c4395cac58fe26c2822ca825f3d153dea261f0c7e51aa6c717f7713e61"
-    },
-    "previousInputHash": "sha256:6b7bee7fb26e32dda64b0d0ac14c06736298afe60dfe636dce68694ba39a2dbd",
-    "previousReportHash": "sha256:50c7485bf504e8edb8eb69df01276661b6bd7f61a1a7757cdcc013981f9cacfa"
-  },
-  "integrationStatusReconciliation": {
-    "kind": "integration-status-reconciliation-only",
-    "oldInputHash": "sha256:850308665d2a6ab91bf6afd2f7dba7d7c2d0cf194a25a3167f62e1d21cdda741",
-    "inputHash": "sha256:a4ad0378d067db6c820c46a7291b344fd178fc6fdcf36a5736b402a4ac7f2641",
-    "beforeReportHash": "sha256:6e828be08501d606f280f22bdfbfad2869b6f2ecf5ef9f1160151f8509cc676a",
-    "afterReportHash": "sha256:98914f77a58feb230d69d1122733bf499657e4f9edb2042e4559b54d1df69507",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesByteUnchanged": 61,
-    "sourceHash": "sha256:2edb875f912c67edf4e949c0efa97d4808de3e404da4742538f82aa188655fcc",
-    "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-    "lodHashes": [
-      {
-        "name": "skyline",
-        "hash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b"
-      },
-      {
-        "name": "district",
-        "hash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b"
-      },
-      {
-        "name": "street",
-        "hash": "sha256:e30f3589e8b9b0649bbec533a266c301e8a103bc05ec62a82c9f08caf7269107"
-      },
-      {
-        "name": "closeup",
-        "hash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a"
-      }
-    ],
-    "preservedFilesHash": "sha256:122926100d3f58952255af3fa7e80f3edf1c0cab57e0a67e881be307ad6e4eae",
-    "preservedFramesHash": "sha256:78f57d0cea7298f7b97efe959f32e6bf76ceb5a73fd4728335a372653fa116ec",
-    "method": "Corrected only the stale handoff status, current output statistics and pointers to already completed canonical reviews. All other source files, six GLBs and every bound inspected image were checked byte-for-byte unchanged. Existing reviews are retained with this explicit metadata-only provenance; no new visual review is claimed."
-  }
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

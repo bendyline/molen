@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.anping_tree_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.anping_tree_house",
-    "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a"
+    "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746"
   },
-  "sourceHash": "sha256:131300eacc084f3967ab95ef38f89396e8b4698d533c43e4c06fdd896355984e",
-  "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:31ced4cc9f6e384d70918729d9f65e813be2ab1029f75244baeb5c9703317f85",
+  "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
-      "bytes": 76732,
-      "gzipBytes": 21147,
-      "triangles": 928,
-      "cpuBytes": 69432,
-      "gpuBytes": 69432,
+      "hash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
+      "bytes": 81484,
+      "gzipBytes": 22142,
+      "triangles": 1000,
+      "cpuBytes": 74184,
+      "gpuBytes": 74184,
       "errorMeters": 1.14,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:481b56073bcb6415df34a56b2113173c49e9fd0f752717d778911e7949b93268",
-      "bytes": 286880,
-      "gzipBytes": 68441,
-      "triangles": 3916,
-      "cpuBytes": 279528,
-      "gpuBytes": 279528,
+      "hash": "sha256:d42519a20c9e4632756efee570376fb714c28511b2da04d8689b7f4243420134",
+      "bytes": 293576,
+      "gzipBytes": 70315,
+      "triangles": 4000,
+      "cpuBytes": 286224,
+      "gpuBytes": 286224,
       "errorMeters": 0.65,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:05d698d469e088fdb7b1d6f66f973a43c71d268a22df3f9ee1331f7049c4db8c",
-      "bytes": 1017700,
-      "gzipBytes": 262049,
-      "triangles": 13518,
-      "cpuBytes": 1009116,
-      "gpuBytes": 1009116,
+      "hash": "sha256:34f75ee896c2fcb9084d58f07e87291989a30568d87ba6d383bfed08b7c86e2f",
+      "bytes": 1188764,
+      "gzipBytes": 310138,
+      "triangles": 16000,
+      "cpuBytes": 1180176,
+      "gpuBytes": 1180176,
       "errorMeters": 0.22,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
-      "bytes": 1225464,
-      "gzipBytes": 336164,
-      "triangles": 16248,
-      "cpuBytes": 1216872,
-      "gpuBytes": 1216872,
+      "hash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
+      "bytes": 1499476,
+      "gzipBytes": 452899,
+      "triangles": 20052,
+      "cpuBytes": 1490868,
+      "gpuBytes": 1490868,
       "errorMeters": 0.077,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:707b2f533559c0592721a97c03ef20a93929baa793bc5887cbe7f15aae7f7232",
+      "hash": "sha256:fb221d765c5d116975d6ac838d5eabbbc79f242003f968bb61d7b2604c5d8159",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6005afb3d847c70379747b4d8ddbc684b43c666d85e3ebc4c87249a938a9beb2",
+      "hash": "sha256:c8f3b5a90d6121c17800a67926e52147a66a6da584a41d602216b02f705b5b2f",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:dd53f7a07cb3f477dc2696d4bc7e4b9cff15e7b15f60f73029bd9b5be5d16eeb",
+      "hash": "sha256:d13ab8bc0abff8fdc646661ce0b3a8cec90b276f26ff4d1c8c32b1a7cd73d627",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f0c63a3b3843d3fce184e69a1bb286814364d39bdfefdb060d04d9cbd30ba083",
+      "hash": "sha256:f03ab999e5150cebef547e7efb379ca08677434112c5538c2f5859ce36c37348",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1a03d4a8db79ae428aa18d5576b63d73880ba5274f0d965e0cae133f3c9774a8",
+      "hash": "sha256:ccd4b20e90a6ca8a222ac5f3976f8c9cf9e1ca61eeccd0c020a7607197da619f",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:481b56073bcb6415df34a56b2113173c49e9fd0f752717d778911e7949b93268",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:d42519a20c9e4632756efee570376fb714c28511b2da04d8689b7f4243420134",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42926,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5e209c331850daa8f18b4af12f194b11528072fdee27c6a028e6783febf7a352",
+      "hash": "sha256:dfd4b0fe6a8ea1e914f7099231aad4286a37c7276b17ab375c1cbe6dadd5cdb5",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:481b56073bcb6415df34a56b2113173c49e9fd0f752717d778911e7949b93268",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:d42519a20c9e4632756efee570376fb714c28511b2da04d8689b7f4243420134",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42926,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8de4788baada6256512e12bf4b6ec094aa1be4507b37670d42e5c7380637350a",
+      "hash": "sha256:b38d93dff62673c1abfeb10f5d801e22145d9a081aa7f466daea25df1fe888a9",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:481b56073bcb6415df34a56b2113173c49e9fd0f752717d778911e7949b93268",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:d42519a20c9e4632756efee570376fb714c28511b2da04d8689b7f4243420134",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42926,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2c4e9b6f0d3aec04ac5ebf8c31d76413c8987807da02f3bc55eb8a49e6e0451b",
+      "hash": "sha256:05072d2be1e39a73a8794ab6a96f8eddc5504bd590a293891edf8ac759228679",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:481b56073bcb6415df34a56b2113173c49e9fd0f752717d778911e7949b93268",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:d42519a20c9e4632756efee570376fb714c28511b2da04d8689b7f4243420134",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42926,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:19ad486ae7fcf68e07e3ff749358ea240129a0a4293c294c48416193d203fbe7",
+      "hash": "sha256:06c4b9c9674e22d5aac77193a6fc1d40982aed894cae8e5b55193d9bdb933e1b",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a13fc6964fc3285c90e5e42a9b0d2049dd0d910e8aa2979af587d87efb1a6cb1",
+      "hash": "sha256:26f21d1789edbede6ec15fb3114437aae22221160e27b6c6ee12056ad627ebfe",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ce4d88b2b9b764d9b61d7de84b2fd34f9c01c20055d1635cb9205976241713f8",
+      "hash": "sha256:3d4321fa7c57ceb9bc2bb20cae4979b891f092840d51176a3ac844ad0157c44c",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:28783d43f7708abb21f89a168529a866af14e285f87282bee1239bad54cdc708",
+      "hash": "sha256:e81eedd6e09f1bb4375bff256aa4648b14d0f20ae0f8ff6fe7d2398f5e231870",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b801b79f8c6398d73f423f5f13e7a7ae239f56604230f071199fb5e168aa8f9e",
+      "hash": "sha256:df76db216544fdcc2467b759c274ed5b656ce321546b7458f95b2378af9b8331",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33698,
+        "triangles": 33770,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/brick-front-and-banyan-crowns.png",
-      "hash": "sha256:75e5cd73916e5f2b7cff1743c413fd008f9138bf186001f7e99e06c3ec41e4ef",
+      "hash": "sha256:97e05df753065773dc16892561ac1de760dac014e4e6f38961fa90927ee1bac2",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-roof-walks-and-observation-towers.png",
-      "hash": "sha256:fe50fbf1030dda92087f877e7e8ec096d8d44e7fbb5364d73274fe06340c98ed",
+      "hash": "sha256:2cbd417dbdfdd23db6d9dc176dcaadfa24fa3d287860b357dd1e57a5e9babf06",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roots-over-brick-and-granite.png",
-      "hash": "sha256:079de460ecc3c50e4cc2de39abc3e979851d5d63bd0bc84a540e562ba80e0360",
+      "hash": "sha256:ead7fc73fac3c88ecdb1178843217a2ae8c7d1b908f9078b51fd7a7ead4cb7f2",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/anping-tree-house-skyline.png",
-      "hash": "sha256:e3def99111d1372a804b63b2d51b64cc993fe93a48dd0df0e484a037d4ded092",
+      "hash": "sha256:bed310a9bcc629bb6d51cbb8912aa469bb5dd3fc5ab0f08b939f79c5b9dc680f",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/anping-tree-house-district.png",
-      "hash": "sha256:849199687f37c4e3380ca29e8219c8b6271bd16c68e38f7f10b394e3d337ec1d",
+      "hash": "sha256:6ea1841d8e1cb445e666d19fa977d368cf2a0d2bdc1d08924a798788fbce1d48",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:481b56073bcb6415df34a56b2113173c49e9fd0f752717d778911e7949b93268",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:d42519a20c9e4632756efee570376fb714c28511b2da04d8689b7f4243420134",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42926,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/anping-tree-house-street.png",
-      "hash": "sha256:0ee6d295f078b1740b8a1980ef5353d9fc946e9b2a0e890edaebc2fcd23ac562",
+      "hash": "sha256:9e86ed673d9e4e1b695a8e9b20e3acb4ce90585c9f7a3a044a75a7e797530cfa",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:05d698d469e088fdb7b1d6f66f973a43c71d268a22df3f9ee1331f7049c4db8c",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:34f75ee896c2fcb9084d58f07e87291989a30568d87ba6d383bfed08b7c86e2f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 52528,
+        "triangles": 55010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/anping-tree-house-closeup.png",
-      "hash": "sha256:a7660ebf2658ed36b0200249d29db92da4db3ff9f3a719dfaea97a9c6a34f72c",
+      "hash": "sha256:b00e3f7e4f51c8aa7578ff70d48b3d47c11e37a1cdff7a3fe604b8fe0814564b",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0ff1379016123ad6841e021ce48e4bc1fe3bfed273ef97d8d0ae2ba031a9e0c6",
+      "hash": "sha256:6596f063abde59ca4e7a2046eb5318874423ddccb5e1ade66b76ddcdfab84609",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:5fd83d18ab8919b4bdf5c65d296cfbe2e51ae388245b459fe6a4f554ae7e25c9",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:3ffc3b4b611caf0bbd705c825bb7c9c86a1b830dbe76fa4d4e964b2e0fe10c52",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5e209c331850daa8f18b4af12f194b11528072fdee27c6a028e6783febf7a352",
+      "hash": "sha256:dfd4b0fe6a8ea1e914f7099231aad4286a37c7276b17ab375c1cbe6dadd5cdb5",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:481b56073bcb6415df34a56b2113173c49e9fd0f752717d778911e7949b93268",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:d42519a20c9e4632756efee570376fb714c28511b2da04d8689b7f4243420134",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42926,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b002c8e5d91edd817768c00c1ce1fe0a4f531efe4e0465719fbfb0bd00e9684e",
+      "hash": "sha256:a2bc47c4fa58c12351b70832d45ab1bb309f91554392945fa290113b63f63a74",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:05d698d469e088fdb7b1d6f66f973a43c71d268a22df3f9ee1331f7049c4db8c",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:34f75ee896c2fcb9084d58f07e87291989a30568d87ba6d383bfed08b7c86e2f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 52528,
+        "triangles": 55010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:11bbad66babc46a4405afd5a823e47966bca73a102bcc50ba7fa3fcb609cd385",
+      "hash": "sha256:0b15b058d8a12d1b3c14909ace1bf9030f98c30c40dbf673e4b7c40bce45ece7",
       "state": {
         "assetId": "molen.worldgen.structure.anping_tree_house",
-        "runtimeHash": "sha256:a29db7865574fe12ee2e611865c1605d42aa1fa3c984528965ad0779bda7db5a",
-        "lodHash": "sha256:e733fffa269d4ef0cf01f8e16d0b5c0f1c19dd893447ecbc21d7f43aaa8b6672",
+        "runtimeHash": "sha256:0e8386a9826139020da6989a9dbb2f0bd96cb568927c4246857c559765615746",
+        "lodHash": "sha256:1691224fc7d6b4ae0694d0dbc1dc3d9ddce8c951c4682f2f8df3b26512d5db59",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55258,
+        "triangles": 59062,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/anping_tree_house/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -31,7 +31,7 @@ Three existing 256-square shared stone graphs, plus flat ground and still-water 
 
 ## Model and axes
 
-64,074 triangles; 192,222 vertices; 5 material groups; 7,692,112 bytes. Native bounds: -188.873, -9.385, -339.405 to 305.300, 30.493, 882.065. Source hash: `sha256:9ab959bed4ff351bb7aec618eadc6cb2693cadec4600ed637037037d03e7428b`.
+64,207 triangles; 192,621 vertices; 5 material groups; 7,708,072 bytes. Native bounds: -188.873, -9.385, -339.405 to 305.330, 30.493, 882.065. Source hash: `sha256:728be34bf95ec1ba0db730e33cd489c68325e27ab60b33cc3d1fb2081639ea4c`.
 
 {"x":"east-southeast into main temple","y":"up","z":"south-southwest across courts"}
 

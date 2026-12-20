@@ -13,21 +13,23 @@ const white = [0.87, 0.89, 0.88],
   darkBlue = [0.02, 0.11, 0.2],
   glass = [0.13, 0.26, 0.31];
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-const rad = (a, r, y = 0) => [r * Math.sin(a), y, r * Math.cos(a)];
-const topY = (r) => 60 + Math.sqrt(306.4 ** 2 - r * r) - Math.sqrt(306.4 ** 2 - 73.3 ** 2);
+export const rad = (a, r, y = 0) => [r * Math.sin(a), y, r * Math.cos(a)];
+export const topY = (r) => 60 + Math.sqrt(306.4 ** 2 - r * r) - Math.sqrt(306.4 ** 2 - 73.3 ** 2);
 const poly = samaraPlan.outer.slice(0, -1);
-const corners = poly.map((p) => ((Math.atan2(p[0], p[1]) % TAU) + TAU) % TAU).sort((a, b) => a - b);
+export const corners = poly
+  .map((p) => ((Math.atan2(p[0], p[1]) % TAU) + TAU) % TAU)
+  .sort((a, b) => a - b);
 const roofAngles = corners.flatMap((a, i) => {
   const b = i + 1 === corners.length ? corners[0] + TAU : corners[i + 1];
   return Array.from({ length: 6 }, (_, j) => a + ((b - a) * j) / 6);
 });
 const spikes = poly.filter((p) => Math.hypot(...p) > 160);
-const phase =
+export const phase =
   Math.atan2(
     spikes.reduce((n, p) => n + Math.sin(32 * Math.atan2(p[0], p[1])), 0),
     spikes.reduce((n, p) => n + Math.cos(32 * Math.atan2(p[0], p[1])), 0),
   ) / 32;
-function radiusAt(a, points = poly) {
+export function radiusAt(a, points = poly) {
   const dx = Math.sin(a),
     dz = Math.cos(a);
   let best = Infinity;
@@ -44,7 +46,7 @@ function radiusAt(a, points = poly) {
   }
   return Number.isFinite(best) ? best : 170;
 }
-function roof(a, t, dy = 0) {
+export function roof(a, t, dy = 0) {
   const inner = radiusAt(a, samaraPlan.roofOpening.slice(0, -1)),
     r =
       t <= 0.875
@@ -52,7 +54,7 @@ function roof(a, t, dy = 0) {
         : 148 + (radiusAt(a) - 148) * ((t - 0.875) / 0.125);
   return rad(a, r, topY(r) + dy);
 }
-function round(a, hx, hz, r, y = 0) {
+export function round(a, hx, hz, r, y = 0) {
   const x = Math.sin(a),
     z = Math.cos(a),
     ax = Math.abs(x),
@@ -232,7 +234,7 @@ function roofStructure(out) {
     }
   }
 }
-function seat(a, t, row) {
+export function seat(a, t, row) {
   return round(
     a,
     t ? 66 + row * 0.78 : 39 + row * 0.79,

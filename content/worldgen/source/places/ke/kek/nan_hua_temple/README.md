@@ -12,4 +12,4 @@ The principal shrine is represented around the 2006 upload date. Exterior sectio
 
 The unchanged provider terrain is a composite ground surface. It drops below the raised podium at the rear and north side. The stair feet are approximated against that field. Detached buildings and precinct walls are excluded.
 
-Build: `node content/worldgen/source/places/ke/kek/nan_hua_temple/models/generate-nan-hua-shrine.mjs`. Add `--check` to verify exact regeneration. 10840 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ke/kek/nan_hua_temple/models/generate-nan-hua-shrine.mjs`. Add `--check` to verify exact regeneration. 10930 triangles; 5 materials; no embedded photographs.

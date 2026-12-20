@@ -353,6 +353,84 @@ describe('createTerrainWaterStages', () => {
     expect(await coarse()).toBe(near);
   });
 
+  /** The lake as feature 7, and water of feature 8 in tile 3/3 whose west edge `shared` draws. */
+  const besideLake = (strip: { west: number; north: number; south: number }) =>
+    ({
+      async load(address) {
+        const tile = createEmptyTerrainSemanticTile();
+        if (address.level !== LEVEL) return tile;
+        const polygon = piece(address.x, address.z);
+        if (!polygon) return tile;
+        tile.water = [{ id: 7, class: 'water', subclass: 'lake', polygons: [polygon] }];
+        if (address.x !== 3) return tile;
+        const [ox, oz] = terrainPyramidTileOrigin(pyramid, address);
+        const at = (x: number, z: number): [number, number] => [(x - ox) / SIZE, (z - oz) / SIZE];
+        // The lake's west shore, drawn through the strip's corners as the map draws a shared one.
+        const { west, north, south } = strip;
+        const [nw, ne, se, sw] = polygon.outer as [number, number][];
+        polygon.outer = [nw, ne, se, sw, at(LAKE.west, south), at(LAKE.west, north)] as never;
+        tile.water.push({
+          id: 8,
+          class: 'water',
+          polygons: [
+            {
+              outer: [at(west, north), at(LAKE.west, north), at(LAKE.west, south), at(west, south)],
+            },
+          ],
+        });
+        return tile;
+      },
+    }) satisfies TerrainPackageSemanticSource;
+  /** Land at 30 m, the lake held flat at 20 m, the ground west of it at 24 m. */
+  const strip24 = (x: number, z: number): number =>
+    inLake(x, z) ? 20 : x < LAKE.west && x > LAKE.west - 80 ? 24 : 30;
+  const levelsBeside = async (strip: { west: number; north: number; south: number }) => {
+    const stages = stagesFor(strip24, besideLake(strip));
+    const tile = await stages.source.load(
+      { level: LEVEL, x: 3, z: 3 },
+      new AbortController().signal,
+    );
+    return tile?.water.map(({ polygons }) => terrainWaterStageOf(polygons?.[0] as never)?.level);
+  };
+
+  it('stands a strip mostly bordering a larger lake at the level of the lake', async () => {
+    // A reservoir's seasonal strip: 100 m of its 240 m shore is the lake's water.
+    const levels = await levelsBeside({ west: LAKE.west - 20, north: 820.5, south: 920.5 });
+    expect(levels?.[0]).toBeCloseTo(20, 1);
+    expect(levels?.[1]).toBe(levels?.[0]);
+  });
+
+  it('stands a strip beside a lake the host stages at the height the host gives it', async () => {
+    const features = besideLake({ west: LAKE.west - 20, north: 820.5, south: 920.5 });
+    const strip = async (authored?: () => number) => {
+      const stages = createTerrainWaterStages({
+        native: features,
+        tiles: features,
+        pyramid,
+        sourceMinLevel: 0,
+        sourceMaxLevel: LEVEL,
+        heights: heightsFor(strip24),
+        exclude: (feature) => feature.id === 7,
+        ...(authored ? { authored } : {}),
+      });
+      const address = { level: LEVEL, x: 3, z: 3 };
+      const tile = await stages.source.load(address, new AbortController().signal);
+      const polygon = tile?.water[1]?.polygons?.[0] as TerrainSemanticPolygon;
+      const context = await contextFor(heightsFor(strip24), address);
+      return terrainWaterSurfaceHeight(polygon, context, 0.65, 0, undefined, 'water');
+    };
+    expect(await strip(() => 18.43)).toBe(18.43);
+    // A host that stages the lake without saying where leaves the strip its own level.
+    expect(await strip()).toBeCloseTo(24.65, 1);
+  });
+
+  it('keeps the level of water that only meets a lake at a dam', async () => {
+    // 20 m of its 180 m shore.
+    const levels = await levelsBeside({ west: LAKE.west - 70, north: 820.5, south: 840.5 });
+    expect(levels?.[0]).toBeCloseTo(20, 1);
+    expect(levels?.[1]).toBeCloseTo(24, 1);
+  });
+
   it('reads the ground in fields the stream places in a frame of its own', async () => {
     // A lake the data holds at 12 m in land at 15 m. Read at the pyramid's positions, fields
     // placed three tiles south gave every lattice point the land along their north edge: 15 m.

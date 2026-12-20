@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.akshardham",
-  "sourceHash": "sha256:2d16600483e96654d178dcd741bad1fb11d5b036e7931a5f8081b262808e94cf",
-  "runtimeHash": "sha256:8471ceda3fa3c599cac8e7605f6a70e4b189232651d900b0b27498a5756e61c0",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.akshardham",
+    "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7"
+  },
+  "sourceHash": "sha256:b4ca877f6b2f91184f3d60ca79eec77f16c21364c3ac4cf67e2e76147ccc4e49",
+  "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:21fb838cfea0db4853e8918e97cb4a006fb14091d8ff78fd500c725c1463300e",
-      "bytes": 100876,
-      "gzipBytes": 19192,
-      "triangles": 944,
-      "cpuBytes": 99444,
-      "gpuBytes": 99444,
+      "hash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
+      "bytes": 106072,
+      "gzipBytes": 20341,
+      "triangles": 1000,
+      "cpuBytes": 104640,
+      "gpuBytes": 104640,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7c766775d7dbb9717be06fdc20e9d4f6c372799e649cdef90b48e66a85cef736",
-      "bytes": 405832,
-      "gzipBytes": 118760,
-      "triangles": 3989,
-      "cpuBytes": 400676,
-      "gpuBytes": 400676,
+      "hash": "sha256:c8f703aa7cba453b53390ce6e41828fb8f5bf390ec98f2c8cf3634702882d0c9",
+      "bytes": 407596,
+      "gzipBytes": 119570,
+      "triangles": 4000,
+      "cpuBytes": 402436,
+      "gpuBytes": 402436,
       "errorMeters": 0.5,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:eb5b803c67e9dca3a163339978433d85451e90f6169a013adf9c3acb70a98728",
-      "bytes": 1554860,
-      "gzipBytes": 449699,
-      "triangles": 15757,
-      "cpuBytes": 1549664,
-      "gpuBytes": 1549664,
+      "hash": "sha256:2592c19848eac89f35430fa7b891990d474ce3bb73125f9986b1efccbe300055",
+      "bytes": 1570836,
+      "gzipBytes": 454087,
+      "triangles": 15936,
+      "cpuBytes": 1565640,
+      "gpuBytes": 1565640,
       "errorMeters": 0.2,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6bd61d9741578baf07975a01f4156b048aab903639b12692968ef9516bac8fae",
-      "bytes": 4576756,
-      "gzipBytes": 1220969,
-      "triangles": 48097,
-      "cpuBytes": 4571540,
-      "gpuBytes": 4571540,
+      "hash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
+      "bytes": 4586536,
+      "gzipBytes": 1225027,
+      "triangles": 48203,
+      "cpuBytes": 4581320,
+      "gpuBytes": 4581320,
       "errorMeters": 0.08,
       "drawCalls": 4
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:55593f98110a7e9689aab6e71ddc3aacdd604acf99271340d3070adc50c0ff0d",
+      "hash": "sha256:941581181569982cf7ab01aaccbc1fce3e7bbfcff8a8bb6cdc3d5a646020c854",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -122,20 +139,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a853a55d77f842edb32e7627b0843158e8b23be84e987410966a72be0bdba5cc",
+      "hash": "sha256:22cb446851bb233fa793aa688c3a811a9c76748825d3f7f82051389f4381f17b",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -160,20 +199,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9102075c1c74f5dae369cebec245f4f97eb4584e988f5f9cc91684827e236458",
+      "hash": "sha256:2e7702065c46548592b2489266263b4c6efd20292bbff18515b22371abb4f4c0",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -198,20 +259,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a90f1f19458307150755d7e2ab3e35e57078443f83923ce5fb82de5109c40d6a",
+      "hash": "sha256:94f1672024e0cb8451ca12cfb50b39da457f0cb111b17da2c39684e62efc6528",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -236,20 +319,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:36909bfa53465e240debc53975dbdc7337db3870b9cc4641d7b2b1447dc5fdec",
+      "hash": "sha256:60e9d9865c51554e1a8bd7e39c2dd2ac2f311b60092d0859104968c8e68962cf",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:c8f703aa7cba453b53390ce6e41828fb8f5bf390ec98f2c8cf3634702882d0c9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 62167,
+        "triangles": 58199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -274,20 +379,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:20f3ba67d9272885a1176bc5316a1d52464d4498482cb50a691777837d35a9db",
+      "hash": "sha256:04061b13ac7c65f35bf4050ac80011333ecece9aa8ef5a6cd699be7f0279e2fb",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:c8f703aa7cba453b53390ce6e41828fb8f5bf390ec98f2c8cf3634702882d0c9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62167,
+        "triangles": 58199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -312,20 +439,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:914ba5b90f630c2c9ada2d456e91e61b7563dd35f2ab152a80c77b8c0db5e194",
+      "hash": "sha256:f34c5533089a3451f1838c32f28f752489c59d40ed91502d4ba4879a74a966ad",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:c8f703aa7cba453b53390ce6e41828fb8f5bf390ec98f2c8cf3634702882d0c9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 62167,
+        "triangles": 58199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -350,20 +499,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:64ff6bd414ecdc53e69921950e89fbf2a9aa800adb5613e87687f5987a3310f0",
+      "hash": "sha256:ff33a780fb2b1069754c51eb94cdb82f9d7f645f6b65f6cbab226da8e12c4a00",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:c8f703aa7cba453b53390ce6e41828fb8f5bf390ec98f2c8cf3634702882d0c9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62167,
+        "triangles": 58199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -388,20 +559,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:83cfc07f294bf7b09775dea1417087377bdb7e95cbdcc4dec8cbbe45fc1e5a93",
+      "hash": "sha256:ab485facb63e081522755381692530ad111db26e31188ab26a53d714e512572a",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 59122,
+        "triangles": 55199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -426,20 +619,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ce30068e9e22deb2d6bb8f47579320b4bf950dbcb3c5c0955e0b6627d5be8579",
+      "hash": "sha256:443eddb8582bc5582b18afc8d4ff5cd4a8d8ec756f314a2b98c727813246eb4a",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 59122,
+        "triangles": 55199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -464,20 +679,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:137a38ad1c3c97b372d0f27a75e4d33c85a04708ca54691fc8fe0b8bc4b05a4a",
+      "hash": "sha256:1216eb2ab19c418edc3d8a020079d97af81de92ca2f73606f335a6abe460ca14",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 59122,
+        "triangles": 55199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -502,20 +739,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e05fb432d41862c17d68ee0a1567beb768fa0df22ba5be41f7d14669e5a7fdcb",
+      "hash": "sha256:ba7dc31deb35f4bf4d1e11b4edc8fbb4f33fd37b57f779c6ad9be87f2e304a0d",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 59122,
+        "triangles": 55199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -540,20 +799,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b10d92043c92c9ca0dcbd04c017ece1b4106c08663eb11ee7f4880dfddf99275",
+      "hash": "sha256:90f016b2933348204c2cae3f8e87b94af811f27bf49e868a38973841b9a9fc9c",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53426,
+        "triangles": 49503,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -578,20 +859,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/southwest-main-entrance.png",
-      "hash": "sha256:14e67e00b7f4abc283dd5771c96a4e6609dc041574b8278cf9e5d3bd72e9833a",
+      "hash": "sha256:ab4d73d9188b8a58ae60a250cf28768b5192d891af43c74a2a54639e8956d6e7",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -616,20 +919,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/nine-domes-and-spires.png",
-      "hash": "sha256:4ce5a9a7cfd4a35db031ecfde655d6f1310ef0992870b86ad17caf07c06eebb8",
+      "hash": "sha256:05fd60b78664a63a58e11dc337278671c43c087140e054740a420803d2d8e254",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -654,20 +979,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/elephant-plinth.png",
-      "hash": "sha256:e0a60ea57ee40fd9d61353f1b2af637a725655efe625ecfd86b65305acf80af9",
+      "hash": "sha256:76b9ae19a25e8c44413ad888be708eef9c6c0018739f40fbbe7e1ead52d8688f",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -692,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/forecourt-pavilion.png",
-      "hash": "sha256:b0c4e09a19651e0fcbb95d9edaf93c2814341dbfda26666376e0a9849d9e23f3",
+      "hash": "sha256:96ff2e76c67b13c9c661b2db4ea9e0db3d3fe5dd26af2326b7287204f3b0c183",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -730,20 +1099,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mapped-mandir-plan.png",
-      "hash": "sha256:3bd01cf81008ec08176a160cc173c0b8f7084287d8b0ffe947146796a5b0f8bb",
+      "hash": "sha256:03cfa4d41a44f042384f4a5976bfad69a4a8fb60d9e6fe1e53a67132528822ae",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -768,20 +1159,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-skyline.png",
-      "hash": "sha256:67d02c77bb39cb11e78e1ced2d78b30eb6904efe404b293468eac279d0fa5f3a",
+      "hash": "sha256:678d7e38389264b16e7a09a8c660f08b7e1bb4f40a263ec7d64213330ea85ff4",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 59122,
+        "triangles": 55199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -806,20 +1219,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-district.png",
-      "hash": "sha256:5d4f4a635ca123f4dd1005a5e08ee205a149c43ba6273590f1f6735f539e2bd9",
+      "hash": "sha256:5f7925fd714cd2e2eb7ca325f3695e8b315d4be34716b6597c45f29434f5db2f",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:c8f703aa7cba453b53390ce6e41828fb8f5bf390ec98f2c8cf3634702882d0c9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62167,
+        "triangles": 58199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -844,20 +1279,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-street.png",
-      "hash": "sha256:2017a5656b79beac5c2ff8b5856f39a036a0e142aa4af20be7b07efe6dbe8552",
+      "hash": "sha256:3d5d998840d68aa09a6f895791f1dfd2cacd8972b09dd6751c6826239fcc689c",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2592c19848eac89f35430fa7b891990d474ce3bb73125f9986b1efccbe300055",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 73935,
+        "triangles": 70135,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -882,20 +1339,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-temple-closeup.png",
-      "hash": "sha256:ca17643e7461d216bdc3bf1a26faf2e703683347a0012dee9173e0cf8aa4940e",
+      "hash": "sha256:3080f0221cab5ed89509b4de82c27d893ce9da8cf73c2817ad390b0d5a3d508e",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -920,20 +1399,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bbbf1a14364ccfe9174f4b0c494789daed1bacb7aed322b27c3e9d4270a0ec56",
+      "hash": "sha256:dab43b0843390d912de6189ae1046f3901ea059f60c34b7bd2a07c53e6c66ee6",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2ac7e6c83434874105cf444cbae36deaa27d2c091694ee7fda4cb4fac6820fce",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 59122,
+        "triangles": 55199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -958,20 +1459,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:20f3ba67d9272885a1176bc5316a1d52464d4498482cb50a691777837d35a9db",
+      "hash": "sha256:04061b13ac7c65f35bf4050ac80011333ecece9aa8ef5a6cd699be7f0279e2fb",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:c8f703aa7cba453b53390ce6e41828fb8f5bf390ec98f2c8cf3634702882d0c9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62167,
+        "triangles": 58199,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -996,20 +1519,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3c150d23e5d28d04c81d5f741290a46bfcccc016af6b966a8ebf444409a11314",
+      "hash": "sha256:adeb29a606e60ccf7754fbf3de63e9e18da2f247793476c779e85b6fabd2c1fc",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:2592c19848eac89f35430fa7b891990d474ce3bb73125f9986b1efccbe300055",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 73935,
+        "triangles": 70135,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -1034,20 +1579,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bb891e435ec9acaea22d79f108556c350ebb1e903f74685d0696848e6f6a6fc1",
+      "hash": "sha256:d23295c69d8f8a110f282fa2ad9999332c7e943cff28d652ceb6b01c45db4bc4",
       "state": {
+        "assetId": "molen.worldgen.structure.akshardham",
+        "runtimeHash": "sha256:b7744518d349364f0820ff3385600dd83c76b7f0858940d73dc21078cce3b1e7",
+        "lodHash": "sha256:f52ca0105ee89654c2a1c4358bc89c88c1b958edda453bd629d82acd77b1846f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 106275,
+        "triangles": 102402,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/akshardham/terrain-review.terrain.json",
@@ -1072,8 +1639,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          -24.5198,
+          21.284,
+          20.2151
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 54,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 26,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

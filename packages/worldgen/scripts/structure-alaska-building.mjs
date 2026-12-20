@@ -361,9 +361,9 @@ function build(o, _frame, d = 3) {
   }
   cap(o, 'roof', upper, 60.8);
 }
-export const alaskaSkyline = outward((o, f) => build(o, f, 0));
-export const alaskaDistrict = outward((o, f) => build(o, f, 1));
-export const alaskaStreet = outward((o, f) => build(o, f, 2));
+export const alaskaSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const alaskaDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const alaskaStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const alaskaBuildingModel = {
   id: 'alaska_building',
   key: 'alaska_building',

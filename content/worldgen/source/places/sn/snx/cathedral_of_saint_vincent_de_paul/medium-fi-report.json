@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-    "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249"
+    "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775"
   },
-  "sourceHash": "sha256:8cafc75aa3fb68196b2c3a4f05cdf00f4757fed2e927945979dff640c610f144",
-  "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:0d45da3552bc02e9fc7215aa2b7f74b561a49dadccf0df9fb9e4e5b263b99591",
+  "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
-      "bytes": 73504,
-      "gzipBytes": 17579,
-      "triangles": 876,
-      "cpuBytes": 64876,
-      "gpuBytes": 64876,
+      "hash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
+      "bytes": 80300,
+      "gzipBytes": 19251,
+      "triangles": 965,
+      "cpuBytes": 71672,
+      "gpuBytes": 71672,
       "errorMeters": 2.2,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5b8f2e2b313d99c795eb785ce84ef6432dd557c29a8fe499c66ba51a6e875809",
-      "bytes": 168436,
-      "gzipBytes": 42607,
-      "triangles": 2254,
-      "cpuBytes": 159764,
-      "gpuBytes": 159764,
+      "hash": "sha256:3dad0c728e9fbe4c027281e6b6c0674747dd2fe39db1287da6041f053cf3dbdd",
+      "bytes": 178860,
+      "gzipBytes": 45049,
+      "triangles": 2390,
+      "cpuBytes": 170188,
+      "gpuBytes": 170188,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a0368458388570d0aea384a17f0201afe64456c1c9f01de56c8272570b47d1a8",
-      "bytes": 487900,
-      "gzipBytes": 137056,
-      "triangles": 6652,
-      "cpuBytes": 479192,
-      "gpuBytes": 479192,
+      "hash": "sha256:72e5c3fe4c5c7594595ca3d9171ec13961495372c0b710ea5a8ebfb35b878f51",
+      "bytes": 589676,
+      "gzipBytes": 170642,
+      "triangles": 7959,
+      "cpuBytes": 580960,
+      "gpuBytes": 580960,
       "errorMeters": 0.36,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
-      "bytes": 624768,
-      "gzipBytes": 181862,
-      "triangles": 8690,
-      "cpuBytes": 616048,
-      "gpuBytes": 616048,
+      "hash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
+      "bytes": 754152,
+      "gzipBytes": 225179,
+      "triangles": 10351,
+      "cpuBytes": 745428,
+      "gpuBytes": 745428,
       "errorMeters": 0.12,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:600cbcaecdd2d86976647e55b7a8e318629525ee5505d993e20c0f23c987fa51",
+      "hash": "sha256:415e824209ef87e52cf8c50eee403927355531a4e787b455e4e526380539d2fd",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -153,22 +160,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:26b08523b5d594a79da0ac8f14c4a6fe902ee10388cf3f9d8d72676ace51d153",
+      "hash": "sha256:9486bfe7947c8dfa1d51231323273a3f0adceb46f161bfaf58d1507715d1bea1",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -207,22 +214,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:157231feb2b2285564544df0483319ad0aac646fb4d40b722caaae6a0c00290e",
+      "hash": "sha256:3223eefa4c24b83d431906132d2e22e393a1bef5f16cad27d9c9d59fa165a73f",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -261,22 +268,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:66edf1b036f4022080bf10f08079b98e1ccab7910d6fcdc545281fbf5baf8b48",
+      "hash": "sha256:98068d3529b04502b22e798fd79310421d4de18f9693b52a90732a779e80e8f5",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -315,22 +322,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ecaebc5d1b62cf7eca3263ce2a24f9e72cead2cccff9e91e82c9aebc1b6d7453",
+      "hash": "sha256:7c9bc0e89ac61f7c2d52782a41bfffc5d22b257dbea63e8e2fbaac22477e0131",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:5b8f2e2b313d99c795eb785ce84ef6432dd557c29a8fe499c66ba51a6e875809",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3dad0c728e9fbe4c027281e6b6c0674747dd2fe39db1287da6041f053cf3dbdd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 24696,
+        "triangles": 24832,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -369,22 +376,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:885353759aab6931b73623a6f236522a3de0000be9ef15486c7fc8e5af7234c5",
+      "hash": "sha256:e90713d6730f5dce55f8ab197cd9f1de30a6e3726e2921b53866ca069f3cf5fd",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:5b8f2e2b313d99c795eb785ce84ef6432dd557c29a8fe499c66ba51a6e875809",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3dad0c728e9fbe4c027281e6b6c0674747dd2fe39db1287da6041f053cf3dbdd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 24696,
+        "triangles": 24832,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -423,22 +430,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9dfe2a2efd00250aa9f2ebfb2b1094bb244b834eb0ce751b881aa58f93e5d787",
+      "hash": "sha256:9f5db39a4a874a5d5a752b254554906ea98ab44f4ee33a8dd04f8f0c38061c67",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:5b8f2e2b313d99c795eb785ce84ef6432dd557c29a8fe499c66ba51a6e875809",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3dad0c728e9fbe4c027281e6b6c0674747dd2fe39db1287da6041f053cf3dbdd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 24696,
+        "triangles": 24832,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -477,22 +484,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d198e13d71f9a3bfbbdd1eb7857e080c2efeeec3f39e34386ae10ff8096b6359",
+      "hash": "sha256:aa9b0924dc341ff20bc0ecb031346791bf9146afa346c0320dd70ad8622a2247",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:5b8f2e2b313d99c795eb785ce84ef6432dd557c29a8fe499c66ba51a6e875809",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3dad0c728e9fbe4c027281e6b6c0674747dd2fe39db1287da6041f053cf3dbdd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 24696,
+        "triangles": 24832,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:799f585c682bd6fbe9f8b4b8e1d150dab9272e3ba05c122db91b302ff116c8c3",
+      "hash": "sha256:4b9eb582c1695f63ea083f944fd0cac44a9e012839531dc59fb90c6325c8aec3",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 23318,
+        "triangles": 23407,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -585,22 +592,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f5cc6bf4cf6f3c7390516212f56fcef6c2c7d221f08c569fc3915b36d00702be",
+      "hash": "sha256:77ef744000fccdcc70c4d9134659ff745307497e2bf27dd33834c0dedf1b07fd",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23318,
+        "triangles": 23407,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -639,22 +646,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2947dce75f3a6352ad041319b779fed134479d9dfccd252ea55634e9a981a7c8",
+      "hash": "sha256:e473f29009dc5ad16e619727b2e173cbf21cb1a69758f1d2966be1a6508d6b5d",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 23318,
+        "triangles": 23407,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -693,22 +700,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c3513aae70f4b5255968e8f14fb76f4b34a14b255cfd8b4a591b78e229dfac9f",
+      "hash": "sha256:6c3612b213ce7cfd05943f06aff60f5808b304ae2923dd34f284202624f32f94",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23318,
+        "triangles": 23407,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -747,22 +754,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e4a45468e4d7d400e9eba8aefaefe880c34203e88212bd5b46f6bcab2506c7d6",
+      "hash": "sha256:caa2df058afa143ff9b07a755aa55b412d70fbd283c7fb8e9c16d40d5d650288",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 17078,
+        "triangles": 17167,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -801,22 +808,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/square-and-tiara-cupolas.png",
-      "hash": "sha256:71e0d633560134488cde9c65541fe048fb0023ad1de8379850afc7fe875a64c8",
+      "hash": "sha256:41da97bc37c2b24adb0674608d7342a6f7e4843c88d9fc8ee8dff1318237168b",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -855,22 +862,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/triple-porch-and-rose-window.png",
-      "hash": "sha256:c601b22469503742ec48a742a12b8d3508bcbaed6ed08060404ca7e32dd9d165",
+      "hash": "sha256:d7fee5cce41d333994555ed654bf9734775731d32265e6e0f594b1d8cb21dbe5",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -909,22 +916,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crossing-dome-and-apse.png",
-      "hash": "sha256:d90c7a8443d66391c73f7193dda34f64f148e372433a974a3cc1b9e153dc29fd",
+      "hash": "sha256:66e0c2ee557a1a97750ff5e2c5856538bc2da2ed17c1d8b6f7ecd8d8cffe594f",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -963,22 +970,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nave-and-north-transept.png",
-      "hash": "sha256:ff0ea1f9ba037209298d420134e0b85e3d2c76c6943b1d1b76d65ebf13e9fff6",
+      "hash": "sha256:9eb8ccd6be1b32cac5b44a63005c54ac9be3f83f1e65b77d401fb3947c52fb9e",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-of-saint-vincent-de-paul-skyline.png",
-      "hash": "sha256:7dcfbe40bc7b02ae0561ac95940ecc1973c3985975612e59916c8c1ebd81d74b",
+      "hash": "sha256:e33ff5e56b09fa9915ac7617963493181af0742adfad75a07dd0b86b348b2381",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23318,
+        "triangles": 23407,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1071,22 +1078,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-of-saint-vincent-de-paul-district.png",
-      "hash": "sha256:a12b53c2dcbed30817815cfc4e38b8d294522839a14a4850f0ff225cb46e35d5",
+      "hash": "sha256:37bc32966b94e80fed1f664857adec7b6494cc9c59ef083f13264676f15e5def",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:5b8f2e2b313d99c795eb785ce84ef6432dd557c29a8fe499c66ba51a6e875809",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3dad0c728e9fbe4c027281e6b6c0674747dd2fe39db1287da6041f053cf3dbdd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 24696,
+        "triangles": 24832,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1125,22 +1132,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-of-saint-vincent-de-paul-street.png",
-      "hash": "sha256:eee704caba5472277008be858050a780357d87b739b0e58a5de97aa60dffc585",
+      "hash": "sha256:89d25aa3bd95b592480459198422efea109439e14496643cc3d757a15c3311b1",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:a0368458388570d0aea384a17f0201afe64456c1c9f01de56c8272570b47d1a8",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:72e5c3fe4c5c7594595ca3d9171ec13961495372c0b710ea5a8ebfb35b878f51",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29094,
+        "triangles": 30401,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1179,22 +1186,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-of-saint-vincent-de-paul-closeup.png",
-      "hash": "sha256:1d670c41752e362f2d429f4e85e0e6e80014abdb6fb18c2286254e0c706d7f3c",
+      "hash": "sha256:0fbe17cadd733b90bfae07352ac4ff7d133d74895282ec07088666853f3f4403",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1233,22 +1240,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b8046004cde9024774c44f049f4b870a30520af3a03d3e804cac4f05ba45e0db",
+      "hash": "sha256:103a5393ef0c4f00de380b5fa1c9923882b98e4a90e361d160e8f106de10304a",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:17ee5b8ce13469fbf0a286da0547dd78006196eaae4e67f53e31ef9f6afc9368",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3484dbd073568da501319bb1d25bf20c508bc1b8b4f904f28d1aca9b070d598e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23318,
+        "triangles": 23407,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1287,22 +1294,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:885353759aab6931b73623a6f236522a3de0000be9ef15486c7fc8e5af7234c5",
+      "hash": "sha256:e90713d6730f5dce55f8ab197cd9f1de30a6e3726e2921b53866ca069f3cf5fd",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:5b8f2e2b313d99c795eb785ce84ef6432dd557c29a8fe499c66ba51a6e875809",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:3dad0c728e9fbe4c027281e6b6c0674747dd2fe39db1287da6041f053cf3dbdd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 24696,
+        "triangles": 24832,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1341,22 +1348,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9d4f01b4551bed4ce44ade9d48963dedd7baa4e561a99add3c9cd114b6d3729b",
+      "hash": "sha256:61bdad0e76755cde626e670a77fa80937ada8d5b0826d5879ced740225d82fa6",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:a0368458388570d0aea384a17f0201afe64456c1c9f01de56c8272570b47d1a8",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:72e5c3fe4c5c7594595ca3d9171ec13961495372c0b710ea5a8ebfb35b878f51",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29094,
+        "triangles": 30401,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1395,22 +1402,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b8d5ab3208d6a21a53d9dce2b1a9b2b669193a9f93b5c66206e9fa7d939168c1",
+      "hash": "sha256:af570744d5e13eb427816ae48790ee0d88603c0513746d8233dcf9d92bf9c99b",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_saint_vincent_de_paul",
-        "runtimeHash": "sha256:1cd2664345a37d0a2d287b9e7309ce57b6d8987530edc77d8e849c592bfa9249",
-        "lodHash": "sha256:ce4deba2afc5383bc741d4940be5aa0313cdb681091d4b9f0f88cd4164f7e468",
+        "runtimeHash": "sha256:c9b6dc865825cab0cc9ed4feab88b59daa3d3f97ab5e3795785e8994dd5ed775",
+        "lodHash": "sha256:09ca083ac506f436a0544052243511fa0b849f2a50faf426e39203db2c376e60",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31132,
+        "triangles": 32793,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/terrain-review.terrain.json",
@@ -1449,7 +1456,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.63,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

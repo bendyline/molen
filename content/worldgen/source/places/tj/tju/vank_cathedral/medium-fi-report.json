@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.vank_cathedral",
-  "sourceHash": "sha256:a4e61d237c228b33439c7dd2835dd249280107b87008a821fe7124a17903064a",
-  "runtimeHash": "sha256:ff8ff4bb4f63e708a039331617f86b7e25471526e3a96edfc1349b642ad508c4",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.vank_cathedral",
+    "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf"
+  },
+  "sourceHash": "sha256:5bf0c168d5ef64886c6e8ed1fa134e4340e231cd0aea0bab97ce96414f5e81b5",
+  "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 10700,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7b4f54ab347ba63540e2a7ba95c080caf2a936d03726d4e9bac684afa6ef757c",
-      "bytes": 101420,
-      "gzipBytes": 16434,
-      "triangles": 982,
-      "cpuBytes": 99996,
-      "gpuBytes": 99996,
+      "hash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
+      "bytes": 103184,
+      "gzipBytes": 17530,
+      "triangles": 1000,
+      "cpuBytes": 101760,
+      "gpuBytes": 101760,
       "errorMeters": 1.25,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a7c9a1d68a3b7e9ecaef4fd647b7a278416e05e8cc87a8ef75d859bdd15425dd",
-      "bytes": 295348,
-      "gzipBytes": 76363,
-      "triangles": 3307,
-      "cpuBytes": 285600,
-      "gpuBytes": 285600,
+      "hash": "sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe",
+      "bytes": 353004,
+      "gzipBytes": 89738,
+      "triangles": 3963,
+      "cpuBytes": 343248,
+      "gpuBytes": 343248,
       "errorMeters": 0.5,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:568b51cbdc9aabe5d39eb25f33724068cadfaec20684b6005eca5681d0b55c0d",
-      "bytes": 640540,
-      "gzipBytes": 168501,
-      "triangles": 7244,
-      "cpuBytes": 630776,
-      "gpuBytes": 630776,
+      "hash": "sha256:d91c6d2d140e15851e0632111af681fe19220d63f3f1a73114351580a7932134",
+      "bytes": 731412,
+      "gzipBytes": 191339,
+      "triangles": 8338,
+      "cpuBytes": 721648,
+      "gpuBytes": 721648,
       "errorMeters": 0.15,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5e3fb62940a67f2efb77915a4bf04ff70391c02c30b1f91d430bd700af989c2f",
-      "bytes": 800420,
-      "gzipBytes": 212326,
-      "triangles": 9002,
-      "cpuBytes": 790652,
-      "gpuBytes": 790652,
+      "hash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
+      "bytes": 901992,
+      "gzipBytes": 239058,
+      "triangles": 10222,
+      "cpuBytes": 892220,
+      "gpuBytes": 892220,
       "errorMeters": 0.06,
       "drawCalls": 8
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0609ee2a21066ff8e711d04f153d3542430b67e78b76b4181ef91ac3a9558a0f",
+      "hash": "sha256:d78ffd16144a61fdf0196db9483c5b570fea316b12117578cb7907a364035a0f",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -124,19 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5fc834cfe65200d1a26491ffa469f30b236ce97acc666154ce7f0e534493f315",
+      "hash": "sha256:ca935014a5848eb8e1db0f3973d67e165d5e69e477cd22e4e4a9d837e031ab5d",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -163,19 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9f617c6a36265ff127ca0d7bda09b7dc4e9be4811394ef4afb4a10b013ea5eaa",
+      "hash": "sha256:6cd289daf6fd9f7c386a21a9f31fee92aec5e6a08ea81e349b821084d88ce041",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -202,19 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:79165f4636d025f3ee5b33d62a78013b7dc661477cb079f8fdfe41849e7746ff",
+      "hash": "sha256:a6c73d92a2f5f435805dade9235397f0109f4d25b97b60224d384269dc2653ce",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -241,19 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f09398e82d4c98e9231bfc99acc10224183755fb125018734e697fcf867d6f27",
+      "hash": "sha256:18d800a2d9663ce90e3ec3c25304661eb7f96082f6c51f85aeb2a289c9738844",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34809,
+        "triangles": 35465,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -280,19 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:40d77ea5ba2215c74942c719bb0359254e4804b78699709cdd220254f02e8bf7",
+      "hash": "sha256:3056e0239c4a4b21836e7e970c5103cd67370003ddd7b2cda37130d9a028735c",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34809,
+        "triangles": 35465,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -319,19 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2a6176d48ffda15602470ed9b2fc4e507968b1490cc019f813d5922e3bf198df",
+      "hash": "sha256:752479fc90a11d3bf8edd1f8524a49a898fed073ca78a39c3b1f1182d6bf0cf1",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34809,
+        "triangles": 35465,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -358,19 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c1f8de361ef7531c4e0f09bb8cc0a0f71c4b3ab0c9202c54777826dc59f6bf4a",
+      "hash": "sha256:d57f5563c535c50ba8adf54fa84ebc4d158ca14d5a911ae2e8189e5b106c85b2",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34809,
+        "triangles": 35465,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -397,19 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c9b714c9f9f636d40b8d08f6f68b330415d1bde7543e0532e9026ba8f99e7608",
+      "hash": "sha256:0cc3b0c8f6551aba59521edecb44844a5744d5c97a44e375212c3a02127f0a62",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32484,
+        "triangles": 32502,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -436,19 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:159c4e78130b974cbee403b1755bda3c561368d1b5868894e44b8ccdca9a27c8",
+      "hash": "sha256:0f4ab403c4686cfec9416c4a6f374df65ac88a4630897eb780ef38b23a9c3a78",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32484,
+        "triangles": 32502,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -475,19 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8662f3684a060a9ed8314bd3281f194905c4f12362e12d97e3bfea07483dc084",
+      "hash": "sha256:712d20405695450a375b95dd17984af97c26b9b01a2e4cad9f554b6c4f716d62",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32484,
+        "triangles": 32502,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -514,19 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:23562c628b0e34fdcbad4fdd2e1702943d335a0a0dd3da753e3e220b9db4a7a7",
+      "hash": "sha256:74ac74162835750cb561a8217d84c07f1b05b3c878c20e0378236cf931c9b7ef",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32484,
+        "triangles": 32502,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -553,19 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:65a28e21ac5cead8b587de45f20625a56a1cf02c40e8fc4c20a20eba2ecadca5",
+      "hash": "sha256:3e30f15d2370b7e9a61419e3217db20ad5761b8bfb80ded5b550755cfa341f84",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21784,
+        "triangles": 21802,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -592,19 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pointed-dome-and-niched-church.png",
-      "hash": "sha256:168e8d0568cc341937634d8874eade66b9638cc7aaeedc0d8afa40ae5415dc76",
+      "hash": "sha256:de8723a8606b26ca3bdc83d7a87376ae9eae502ca8b802278531a7b20ba6c8ea",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -631,19 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-freestanding-double-belfry.png",
-      "hash": "sha256:ff7e63984151cbc8d508876e59d0d50467b47fff54da544995da66d3fc6a02d6",
+      "hash": "sha256:13c0376b7eb6374405cdb9c16b97c73ff3d52f5bf1d8fcab7ea79d46fe4d63f3",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -670,19 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-tiled-roof-belfry.png",
-      "hash": "sha256:ce616e37c3884260f52161059757021199dd0ab3533dc4e4c58b3681c92a117e",
+      "hash": "sha256:6421b02a7afabd33edcfc16376ca4bed4eb30290b6fcca1bd2ed12edda40a0e0",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -709,19 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-clock-gateway.png",
-      "hash": "sha256:fd9623eb6487cb142a094fe458138d83ca34511820ecdbeb5d0007de9cb74b21",
+      "hash": "sha256:cd42b35ec5a55ed1cae55e9b7525cc06312340bea109084976426f675db2f802",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -748,19 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northwest-pavilion.png",
-      "hash": "sha256:8cb847bcfe7d63439ddbfde21f0ccf31ce8e91807202fd0931700f282299d73b",
+      "hash": "sha256:c0e95277b01fbbb2f0962091d45cc471f29cf5c8f00999f3935d807123f99875",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -787,19 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-courtyard-and-museum.png",
-      "hash": "sha256:65a17a69f8f66948bc2ab5fe87fff0274c27fa8cfe4833104d06a8ac9c700fe4",
+      "hash": "sha256:9c9f8318a569ce2a1a830a022497d0311e744e5081b8d4025048f5a6db625e4d",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40289,
+        "triangles": 41464,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -826,19 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-vank-skyline.png",
-      "hash": "sha256:a63a2ca8d2037afbbf643d1b33b27629efc1c09f8c35bc5b5a2878b22ecb3a46",
+      "hash": "sha256:e6caa48cb00a9a79f5f19c085b5eddb4b200b20c21d781b51989169761318473",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32484,
+        "triangles": 32502,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -865,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-vank-district.png",
-      "hash": "sha256:db5d58d92b3d0344d746aa7a3df757dd6e0b28c0661ca29e61affeebae28064d",
+      "hash": "sha256:0c4691739fb80f1bbcc14770a0193f85db24c22e73212611aa121d69723d9ea9",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34809,
+        "triangles": 35465,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -904,19 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-vank-street.png",
-      "hash": "sha256:7245395c01f3a79167f28aa4afd0fe32d9fa3c26b6d3c44e479d2808fe67d906",
+      "hash": "sha256:e428b7531007da963fe47d6906056a4fc639883fbeb1f91ec24ac373073734b9",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:d91c6d2d140e15851e0632111af681fe19220d63f3f1a73114351580a7932134",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 38746,
+        "triangles": 39840,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -943,19 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-vank-closeup.png",
-      "hash": "sha256:f249d4d3d4f315634bab755b0184ad3e3b06ccc784ec4f6faee255b1f73107e8",
+      "hash": "sha256:b108746765295e6e0675fd4a77c7bb85d8fac1e005a35e75e025b2e63dfdd671",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -982,19 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3c81a06d188ea4bdb4818a1be82ce8ec7df2bb6456688f753976f03af63179a7",
+      "hash": "sha256:8420d385c6389193104d168fd1142eaff26f17f22bdf940a289c160b09cc3328",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32484,
+        "triangles": 32502,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -1021,19 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:40d77ea5ba2215c74942c719bb0359254e4804b78699709cdd220254f02e8bf7",
+      "hash": "sha256:3056e0239c4a4b21836e7e970c5103cd67370003ddd7b2cda37130d9a028735c",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34809,
+        "triangles": 35465,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -1060,19 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7a1de6b846fb933bd4dedf1d881d3d5268a14aac4e47d0a2e6597e239615880f",
+      "hash": "sha256:29d077dede4661f4f47ff5234fdab2b73c1d3cf3b709a627f04e23dc9e821de5",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:d91c6d2d140e15851e0632111af681fe19220d63f3f1a73114351580a7932134",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 38746,
+        "triangles": 39840,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -1099,19 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4d915342cfd15987070365490f1383ac5add48023133cdca0d9bdb4f425cea7c",
+      "hash": "sha256:f6c2f848429a897e1dc4b5729796fa227dd473b3db90488566f390eb25a40cae",
       "state": {
+        "assetId": "molen.worldgen.structure.vank_cathedral",
+        "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+        "lodHash": "sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40504,
+        "triangles": 41724,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/vank_cathedral/terrain-review.terrain.json",
@@ -1138,7 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.mexican_patio",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          8.2251,
+          12.4448,
+          -15.2566
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

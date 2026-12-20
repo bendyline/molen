@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.red_gate_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.red_gate_building",
-    "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051"
+    "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179"
   },
-  "sourceHash": "sha256:342efba891e9056aa98706608be7f5beab7227793666d63e29b0c91b60cea9e2",
-  "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:a58b21d11f03995b1f9e65a6c42cb28ef438b276e0b324541900103b72794299",
+  "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+      "hash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
       "bytes": 68096,
-      "gzipBytes": 17193,
+      "gzipBytes": 17202,
       "triangles": 754,
       "cpuBytes": 60864,
       "gpuBytes": 60864,
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:82fcfd9294bbb04597d6545693e729129f904084bf1395151767f0cf6106af50",
-      "bytes": 308292,
-      "gzipBytes": 67906,
-      "triangles": 3558,
-      "cpuBytes": 300924,
-      "gpuBytes": 300924,
+      "hash": "sha256:a74e9f1bce1f3e495f5d9dea687bca9390d5c8c048cdd99e882261fdaeaeb541",
+      "bytes": 308448,
+      "gzipBytes": 67903,
+      "triangles": 3560,
+      "cpuBytes": 301080,
+      "gpuBytes": 301080,
       "errorMeters": 0.38,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:064550e0dfd04c4e23fc65873685b9bf1bbe3e93262cd10fbd4822a38056b4c8",
-      "bytes": 1327624,
-      "gzipBytes": 283661,
-      "triangles": 15834,
-      "cpuBytes": 1320192,
-      "gpuBytes": 1320192,
+      "hash": "sha256:e26c888fa53568552d0239753b54371d91ba35803b57da46c06547e4afa6ac0e",
+      "bytes": 1332424,
+      "gzipBytes": 285506,
+      "triangles": 15914,
+      "cpuBytes": 1324992,
+      "gpuBytes": 1324992,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
-      "bytes": 3763964,
-      "gzipBytes": 814166,
-      "triangles": 46124,
-      "cpuBytes": 3756504,
-      "gpuBytes": 3756504,
+      "hash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
+      "bytes": 3777968,
+      "gzipBytes": 819052,
+      "triangles": 46394,
+      "cpuBytes": 3770508,
+      "gpuBytes": 3770508,
       "errorMeters": 0.045,
       "drawCalls": 6
     }
@@ -95,17 +102,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:df47bbece0468b35abdd4d190cc3e2da7670c082b4413eca06f0a607ee012f2f",
+      "hash": "sha256:351fe4adef512fe09b4343cd2e305f0f6c1cb84afb3d56025b288fde0ed0a8fd",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51986,
+        "triangles": 52256,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -139,22 +146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6aa53a6047c1f111940244d244821fff884d65bbfe8f1ab72eaa84a55453d4cc",
+      "hash": "sha256:2ff927beacca6e23577dc4fe6eeaa122efa36a46b202b64c15f6a12b1ff801c3",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51986,
+        "triangles": 52256,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -188,22 +195,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1cd0e2de835c7f4ad4fae400019e7060da245554113dfb528677460c89d3f08e",
+      "hash": "sha256:790956396a4e15a9e638f4405cd17e430e899c6b4012d4903a361c8e8b91a96c",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51986,
+        "triangles": 52256,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -237,22 +244,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e85d96b0cb3e7715f1531c9345fcddaa5d92cf8395c4ae8c370233bf4041b236",
+      "hash": "sha256:a7924fe777ef8935ddf2f8c089b082bfbc4add5ff3bae76a65678233027c9f07",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51986,
+        "triangles": 52256,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -286,22 +293,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cfc9e980f9f57471834323521469c8d0a1fd08c23534b0d012564e3aa26ebf26",
+      "hash": "sha256:8af46cc515ff839e037f6f6a6f5b82da5fc5de48d2834c6f748b9f498acf41a0",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:82fcfd9294bbb04597d6545693e729129f904084bf1395151767f0cf6106af50",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:a74e9f1bce1f3e495f5d9dea687bca9390d5c8c048cdd99e882261fdaeaeb541",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 9800,
+        "triangles": 9802,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -335,22 +342,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c55fe57b099a5b577ae0199f76436ec91930e4c4c5cee812e65fa5ab1c598c2c",
+      "hash": "sha256:a72f05fb80dded85d64638dd76421b2c43a25f9cde84ebc8ca447188bceb37b6",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:82fcfd9294bbb04597d6545693e729129f904084bf1395151767f0cf6106af50",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:a74e9f1bce1f3e495f5d9dea687bca9390d5c8c048cdd99e882261fdaeaeb541",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9800,
+        "triangles": 9802,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -384,22 +391,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8e3e303efff810d4572e03b0b15e73f344197b6b98d6d621193335d142245f7a",
+      "hash": "sha256:f13dd88413a9465d155cb2bc0fb018f8ecb34c0e1e49c72f153c5f952674206f",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:82fcfd9294bbb04597d6545693e729129f904084bf1395151767f0cf6106af50",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:a74e9f1bce1f3e495f5d9dea687bca9390d5c8c048cdd99e882261fdaeaeb541",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 9800,
+        "triangles": 9802,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -433,22 +440,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3b03aa9a2b0cc9b1237da6efea7c6966b6d96e345916d10ff74f02ee26a14eca",
+      "hash": "sha256:266d34827e287dce2d9603432accbfb1524c818789443aed598058caf6fe48d0",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:82fcfd9294bbb04597d6545693e729129f904084bf1395151767f0cf6106af50",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:a74e9f1bce1f3e495f5d9dea687bca9390d5c8c048cdd99e882261fdaeaeb541",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9800,
+        "triangles": 9802,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -482,16 +489,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0702058661c5cba75619a1bfb32436a6abb4ffbfddd0cd3ea296eeb20b913b87",
+      "hash": "sha256:e975071997121fc988930d97b5b7b74bc9a9ba908431d1a62df36d2483fe5748",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -531,16 +538,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d2d1bf533f5a85344666582727df2be102689fab6b043ad0daad3280c0314142",
+      "hash": "sha256:42622ab1ff3b5bca2e7725e1f6035b63bd2b8d96d976bd20e5c6c5cef130c51c",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -580,16 +587,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e37fba3087cca9838b22830f2e3d6444be8e41387873557c3a1e1e4f56dfda13",
+      "hash": "sha256:2cdddd1098d3001fc83b723b2113f0ab8627043269f620120f23a95992ed98c2",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -629,16 +636,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ff9071fe0c7c9fae6b75fe0535812596867aa247e3ba182a61d511d5fb79c567",
+      "hash": "sha256:325fd990cdd971e39387e66eb7c96dca726d9ebe8404b7d1a9afa19f713664d4",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -678,16 +685,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b2e432c07e18fcefbcd5060a2b0cf52f037e3fcc93f58e0ba11f1c435b752dd5",
+      "hash": "sha256:3daf178445cee8c1759c1cfc338fbdea93cadda5527c5e6ea39cf17712c11ca3",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -727,22 +734,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-courtyard.png",
-      "hash": "sha256:04ae0902e3dbebc2d100dd2089e2c77a92b447a2381fc64a3583be29d3015842",
+      "hash": "sha256:f65da8a167def952779ffdeed153a8e67907067e3f1eedda836de00097463eff",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52366,
+        "triangles": 52636,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -776,22 +783,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entrance-and-masonry.png",
-      "hash": "sha256:ccf293e625481541c3bcb3148e5ac039d84083e3497bfc257e03127645967662",
+      "hash": "sha256:dd70a695a79b9fad318aff5e8c3b54119c3a7ec1b685e1acfc42217697c793fc",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51986,
+        "triangles": 52256,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -825,22 +832,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/spire-and-limestone-crown.png",
-      "hash": "sha256:49fd5a7517bb4566af8f323a59e295481a7948ed6540d310a7830e952a3382b6",
+      "hash": "sha256:ebffeb163b226416050de8b604b9831eb30238233432959a3ef6a0a64972a32d",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52366,
+        "triangles": 52636,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -874,22 +881,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/metro-doors.png",
-      "hash": "sha256:0fe1f506ead93e72b33e3bea81014468db336eb7fff69e69c7a6e914eb48e0a0",
+      "hash": "sha256:1d33060bfad61e5568e6b16861fab4e0438f00e949989794e409fba3a589fa6f",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51986,
+        "triangles": 52256,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -923,16 +930,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/red-gate-building-skyline.png",
-      "hash": "sha256:be66e83a2abe3385209a704d1b766dfb490c9375f6dd498c7b92e22688698ab7",
+      "hash": "sha256:64cabdcfdaa0f4a9c38ab66d5ba95ec72f994e7c8c2a8d053a5f5736c4f03202",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -972,22 +979,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/red-gate-building-district.png",
-      "hash": "sha256:17e7a33015baef56a8a868675b60564e447e1720311c68b7774baa19273634a4",
+      "hash": "sha256:d2905df99408dea0886fa726557a6e8aff7c151f9112e403f605cfd4270c16df",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:82fcfd9294bbb04597d6545693e729129f904084bf1395151767f0cf6106af50",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:a74e9f1bce1f3e495f5d9dea687bca9390d5c8c048cdd99e882261fdaeaeb541",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9800,
+        "triangles": 9802,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1021,22 +1028,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/red-gate-building-street.png",
-      "hash": "sha256:e4449f4f1db20ab59313d8eb700dc44f35ed3c37377a33ce6516d72083b76fb4",
+      "hash": "sha256:5cf9baec090f39b7bce6cd08a9784f4010d1b5931b4336e63293eef2a8c376be",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:064550e0dfd04c4e23fc65873685b9bf1bbe3e93262cd10fbd4822a38056b4c8",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:e26c888fa53568552d0239753b54371d91ba35803b57da46c06547e4afa6ac0e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22076,
+        "triangles": 22156,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1070,22 +1077,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/red-gate-building-closeup.png",
-      "hash": "sha256:47fe39f19b0605ba18d42c5c0d5153d4225f50848fbeea5085bbadca160e944b",
+      "hash": "sha256:1b1160afe1d7c13c3c3a789a363060dfe4aef5afbbed4e2a2c0a7e63f178e7ef",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52366,
+        "triangles": 52636,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1119,16 +1126,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0a80ae92cb12f0814807752d38ac96dfe04ccf6ca9169f2e81541f639e37d53f",
+      "hash": "sha256:05d403e5e3d4893b62db2a5b9ea42199b5d55e5c969f285f0e8a1c6798e40465",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:e283637252163d93f4eef11986984733c0acca56e2caed5362a9671e505d7bf1",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:00dd30ca34a4019707a75265fa9f178afd395ba57f4b8f934e6381dc327ef9b6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1168,22 +1175,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c55fe57b099a5b577ae0199f76436ec91930e4c4c5cee812e65fa5ab1c598c2c",
+      "hash": "sha256:a72f05fb80dded85d64638dd76421b2c43a25f9cde84ebc8ca447188bceb37b6",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:82fcfd9294bbb04597d6545693e729129f904084bf1395151767f0cf6106af50",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:a74e9f1bce1f3e495f5d9dea687bca9390d5c8c048cdd99e882261fdaeaeb541",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9800,
+        "triangles": 9802,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1217,22 +1224,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e9957a911de2dcaa0fb4198f944c540531492d5eaf78bf201ca2447d4ca9ca52",
+      "hash": "sha256:f5154bd5b5c54cb87a4eaedb300b4bf29182261aca0e30ff68a8c8ee92bf626f",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:064550e0dfd04c4e23fc65873685b9bf1bbe3e93262cd10fbd4822a38056b4c8",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:e26c888fa53568552d0239753b54371d91ba35803b57da46c06547e4afa6ac0e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22076,
+        "triangles": 22156,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1266,22 +1273,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bd6e4cacae4216c9f4aad503a03f2ffe836ca41ab1eed48bd6012d67ebf61351",
+      "hash": "sha256:c89fe310b904fe6c1597e6c7318e033523db8c2aaabed93a9379d4826e7bdd05",
       "state": {
         "assetId": "molen.worldgen.structure.red_gate_building",
-        "runtimeHash": "sha256:f75c38a36f0aee581967bf9a8a5fa8c8541b2eed56fcbbccdbc5fd9716a8a051",
-        "lodHash": "sha256:54af878203025bf71077315794d9027d548bdfdb7e01aa1462d8b60dd2967093",
+        "runtimeHash": "sha256:817427ea0d70a468994baa3ae23a11960445ed92328945991cd66e0f46d67179",
+        "lodHash": "sha256:421ab7346a91e0426e80fef1f45bbc4ef3639c3b813e740cae043a537f015b72",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52366,
+        "triangles": 52636,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1315,7 +1322,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

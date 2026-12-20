@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.jagannath_temple_puri",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-    "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c"
+    "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386"
   },
-  "sourceHash": "sha256:fcc82fe68519fbb9263f683e7055b2c173f40f1b72a04290c386e637ccd2a36e",
-  "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:bcbfcd6e1ff4679185931f66678a6cac1c4d139ab5e0a01bba54ed275afce8f9",
+  "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
-      "bytes": 75824,
-      "gzipBytes": 21653,
-      "triangles": 936,
-      "cpuBytes": 69556,
-      "gpuBytes": 69556,
+      "hash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
+      "bytes": 80312,
+      "gzipBytes": 22714,
+      "triangles": 1000,
+      "cpuBytes": 74044,
+      "gpuBytes": 74044,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:94ccd4b6885c348f5bcb9751ae979b927765f3fdf7ecac833ee5550928368b94",
-      "bytes": 295720,
-      "gzipBytes": 69733,
-      "triangles": 3766,
-      "cpuBytes": 289428,
-      "gpuBytes": 289428,
+      "hash": "sha256:353b367806a7bd50912282f9fc0e8f85570f591c183eda62462981ea543adc2c",
+      "bytes": 312784,
+      "gzipBytes": 75766,
+      "triangles": 4000,
+      "cpuBytes": 306492,
+      "gpuBytes": 306492,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d08781994485f359774cc9492ae014d16c29481eab7e1edec5b05e6be652f65f",
-      "bytes": 1081828,
-      "gzipBytes": 235486,
-      "triangles": 13948,
-      "cpuBytes": 1075488,
-      "gpuBytes": 1075488,
+      "hash": "sha256:2187bdb8027a36b707f846d7df257de9b10e53753070b8223368ec39be862ce5",
+      "bytes": 1237136,
+      "gzipBytes": 281543,
+      "triangles": 15999,
+      "cpuBytes": 1230788,
+      "gpuBytes": 1230788,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
-      "bytes": 2730652,
-      "gzipBytes": 583949,
-      "triangles": 35248,
-      "cpuBytes": 2724288,
-      "gpuBytes": 2724288,
+      "hash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
+      "bytes": 3736656,
+      "gzipBytes": 795875,
+      "triangles": 45368,
+      "cpuBytes": 3730284,
+      "gpuBytes": 3730284,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:24d5cca82149d212e5da39b5ed468133c5086563d76793b789cd8ac6367c4cdf",
+      "hash": "sha256:fc7a6af73405aa8cb68361d0455631fd09c2e77d54fd2330a4faf427c6e32616",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bf6af6aa26a99925da4beb8a15b6518495e899e62e79ce46585677ffa858a99d",
+      "hash": "sha256:c085a82ea30595af365bfe072a6a984329e64a9c9bc539e8d382dd3e45f67074",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:63c0210de1d9ef0d34615baa08701e267c23c606b4166f25735eb346e2b46bfd",
+      "hash": "sha256:453005c8beb927de5b275b35266661f7e6f6103ffd96c3667ceb389b703fb456",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:54560dca66f50389db3fe8b3f37f2cff563e0ec2ba667a3636bba5dbc9fa99a0",
+      "hash": "sha256:769658fd94a5f60faa1a049fc225db426dca940e8ffc741674e7aa238146e3ba",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:70ab4d76c5fe0d1448a3a1ab637796352a9f8b0fab7ddd650077be3b41fd1d5f",
+      "hash": "sha256:a09ccc1186fda1a058d09194863a11379248bded71f529d8d333ab8d25d9dac6",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:94ccd4b6885c348f5bcb9751ae979b927765f3fdf7ecac833ee5550928368b94",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:353b367806a7bd50912282f9fc0e8f85570f591c183eda62462981ea543adc2c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 82208,
+        "triangles": 82442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:55222adf6d02419bb0df836e3543ec2448b2c2f5d808715d4d2b0277af60305a",
+      "hash": "sha256:4cd9d59845d60e18d37ea40e3fd6f1c5b622703c698a5c72a1ea1cdb9fc58b51",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:94ccd4b6885c348f5bcb9751ae979b927765f3fdf7ecac833ee5550928368b94",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:353b367806a7bd50912282f9fc0e8f85570f591c183eda62462981ea543adc2c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82208,
+        "triangles": 82442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d9461e5591eac5f77496a789ac39c34c5188f04810fb8c60f5219ed9561cbd72",
+      "hash": "sha256:684a909b262a994a0f7b2779ee1d21707b92414a924de4009858e602b4eed8f0",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:94ccd4b6885c348f5bcb9751ae979b927765f3fdf7ecac833ee5550928368b94",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:353b367806a7bd50912282f9fc0e8f85570f591c183eda62462981ea543adc2c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 82208,
+        "triangles": 82442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ca678921839ea22c9326c3447082f317d94b4b7cbc30740a2857866093db3ec6",
+      "hash": "sha256:adef5435be83bd6e381f17baa27200707d3b1f10902308af3f169ed86287881f",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:94ccd4b6885c348f5bcb9751ae979b927765f3fdf7ecac833ee5550928368b94",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:353b367806a7bd50912282f9fc0e8f85570f591c183eda62462981ea543adc2c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82208,
+        "triangles": 82442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5d91e33fac979efc73526addea037034e43a4b7b3df15f4d867db0f1f764a792",
+      "hash": "sha256:ed099207460353cba3e50382e55b53efc5ef4652af5e7349b30b15bb8c4273c2",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 79378,
+        "triangles": 79442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ccd2d1dd0c0fe0b1fe5dcd3de7f118712330e145f2f8b200ae9fdeaea548ee0c",
+      "hash": "sha256:900f7efc5ae211a382f8ead0a9a644e78e15379af28e728f467f4b786c0a5d41",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79378,
+        "triangles": 79442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:adbf808297a9f487431fed68f2e991e3ec4cf016ea830971fc998b1621c188e2",
+      "hash": "sha256:a01ba2bf439d948ae6dc290904cc3a3c3a15c0a37883aae855219dee2fc2bdda",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 79378,
+        "triangles": 79442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c3d13c596dd28211ec24b8b33615f4963e82119742b39f38edb7be7dd683e789",
+      "hash": "sha256:715bfd0b553fae925e1dbb077766d803356e0a6d83b9a4fdeed3ee278ab434cf",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79378,
+        "triangles": 79442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:614b2e689e9a010f502c2114e4ca9dacd7a693ccdb4195703ff8d1a563f6dedb",
+      "hash": "sha256:77cb856e6e0d9e9cc732b31029c82c0300127c637334de90f6fc374a10f673f3",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 73138,
+        "triangles": 73202,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/axial-halls-from-south.png",
-      "hash": "sha256:386507247e2cbeff46d6f92245e43090002dc75dcf98983370372a8c8e848e3f",
+      "hash": "sha256:0a89a582131bb06091e8a852d2c5a45a7ebb0a0a97607ea9cf7c761c29c57b5c",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lion-gate-and-aruna-stambha.png",
-      "hash": "sha256:37af80f183f2e33ed7aab547cd916b9b53e8b44109ac3ba080b68292047ec9bd",
+      "hash": "sha256:906c5bfa517026f69676a5fd7b956834b9116b7ae9bd7d3fbc83b2188492700c",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shrine-and-porch-roofs.png",
-      "hash": "sha256:8d5c3fc52c5a7fc917fb6b46f122f4de689b79cc8168ce8c285a1bf71538dde4",
+      "hash": "sha256:2173eaa5d9a370d31aff68c65b9116455469efd4c5297ac5f893feac6a4f4fdb",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jagannath-temple-puri-skyline.png",
-      "hash": "sha256:72e1b6525cfefd06c1e8e5cd10ebbadd4efdf4a9e72b6256654429b2359d79b5",
+      "hash": "sha256:a8a7a90fa8ee622a935b9c451634b4d77b6a8acf3d9a277faab1a6944913f044",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79378,
+        "triangles": 79442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jagannath-temple-puri-district.png",
-      "hash": "sha256:415e441d5b2329f6dcf7d8a0da7b4865a3afc1bb835a66573d3e90b9ebb9c0b8",
+      "hash": "sha256:dc43a08dc5b214b06725eb08db22afc096f5a9c4b9cc51fb6581af79103efc55",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:94ccd4b6885c348f5bcb9751ae979b927765f3fdf7ecac833ee5550928368b94",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:353b367806a7bd50912282f9fc0e8f85570f591c183eda62462981ea543adc2c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82208,
+        "triangles": 82442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jagannath-temple-puri-street.png",
-      "hash": "sha256:2ce96db9c8ff9844198454ccbf0f99c78758fbc2bd77f655d4eede893f138dc4",
+      "hash": "sha256:fe95041b40cd5eaaa0bd557e5e542ef7a54ff30f85013f2dc3424ee7c2b47dab",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:d08781994485f359774cc9492ae014d16c29481eab7e1edec5b05e6be652f65f",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:2187bdb8027a36b707f846d7df257de9b10e53753070b8223368ec39be862ce5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 92390,
+        "triangles": 94441,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jagannath-temple-puri-closeup.png",
-      "hash": "sha256:6c4611975bd35fd7504efa5a2ff8c59079d2909dccf0ea85b5e0be866597ce39",
+      "hash": "sha256:7ff73f3abe25ab596bf64450c1c596bf444948bddac4b08d845fff5d30fe0120",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4976d562c76c0bc8f88c41ff5c05acd70b901183c377f8a23eb07f73ffeb2db0",
+      "hash": "sha256:65a7c74990052abb006216bb2091125d24eb79fefddb40e6b899c36be899c1bc",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:c6c6e59c8d19b3b68aafb9e9b5dd80b93726a59fa18ecf9f78946c0db459d57b",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:5213d7db2d8fc485f00ad79d96d14fa6062365229250874f24dcdc68746f0c19",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79378,
+        "triangles": 79442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:55222adf6d02419bb0df836e3543ec2448b2c2f5d808715d4d2b0277af60305a",
+      "hash": "sha256:4cd9d59845d60e18d37ea40e3fd6f1c5b622703c698a5c72a1ea1cdb9fc58b51",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:94ccd4b6885c348f5bcb9751ae979b927765f3fdf7ecac833ee5550928368b94",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:353b367806a7bd50912282f9fc0e8f85570f591c183eda62462981ea543adc2c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82208,
+        "triangles": 82442,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c2b804b43fda739ef2df39d015e1382f80f89d4f67f0c9edc374bc39d94e4bc2",
+      "hash": "sha256:774ecc5ea9d6d8754586f715ab37c7fe307af7c95d2eb0a54b992cd427c1ccca",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:d08781994485f359774cc9492ae014d16c29481eab7e1edec5b05e6be652f65f",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:2187bdb8027a36b707f846d7df257de9b10e53753070b8223368ec39be862ce5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 92390,
+        "triangles": 94441,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:905e3068c83de3e88d26e01b74752ce67ee6cadfeaa522c62a28e2ac91b06c41",
+      "hash": "sha256:ea3ec6bdb6149373f0b60e147216e2f6daaa19e781a4fbd1eb23c8193a2b5327",
       "state": {
         "assetId": "molen.worldgen.structure.jagannath_temple_puri",
-        "runtimeHash": "sha256:be13a872d43ae8f7061ea244bd6a32b03929076fa053aa33c7cf468b04e1a23c",
-        "lodHash": "sha256:1a893535ca9b79ed2d15ee6965fbd03da3f66b8f4c422d0ef90d7955b57d8246",
+        "runtimeHash": "sha256:cd33eb75eb3e2bff04e05404377838fd7928134cf3d0dc08ef53ec12d61ad386",
+        "lodHash": "sha256:b7cf8fa184e9452d5cda4174e45645cfc28d3d7cb2caa2c2d3ba31287c98bc1e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 113690,
+        "triangles": 123810,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tgt/jagannath_temple_puri/terrain-review.terrain.json",
@@ -1323,7 +1330,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

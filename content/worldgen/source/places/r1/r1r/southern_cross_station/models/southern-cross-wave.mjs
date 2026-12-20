@@ -148,7 +148,7 @@ function build(out, options) {
   roof(out, options);
 }
 
-export const buildSkyline = outward((out) => build(out, levels.skyline));
+export const buildSkyline = outward((out) => build(out, levels.skyline), { maxTriangles: 1000 });
 export const buildDistrict = outward((out) => build(out, levels.district), { maxTriangles: 4000 });
 export const buildStreet = outward((out) => build(out, levels.street));
 export const buildCloseup = outward((out) => build(out, levels.closeup));

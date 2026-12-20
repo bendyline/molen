@@ -17,7 +17,7 @@ The Winter Palace exterior is an individual candidate and one of five independen
 
 ## Model and axes
 
-63,729 triangles; 191,187 vertices; 6 material groups; 7,651,372 bytes. Native bounds: -144.952, -3.452, -135.527 to 133.981, 32.020, 130.098. Source hash: `sha256:7e541926aa577330409389ca2b6db51dba990d1aacd1933e4b4d0efbe0321859`.
+63,737 triangles; 191,211 vertices; 6 material groups; 7,652,332 bytes. Native bounds: -144.952, -3.452, -135.527 to 133.981, 32.020, 130.098. Source hash: `sha256:21303999b0ea59ddafb02f8180ce967aa1ae81f609db727bc4a395aa6bff69ea`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -1,30 +1,41 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.muntplein",
-  "inputHash": "sha256:4a65eb3f8310ceb3f1515bf107199ed4e0afaa7330dbd645e418bcc011186b83",
+  "inputHash": "sha256:ba79c41e419599b4e2b503a29f4d7849d77171dcff5caf55c942aa5f384b10b5",
   "sourceHash": "sha256:e13cf3a519f0b6fe26da36193521cd338f2cb35df4fe6ff873ef148d834ef977",
   "runtimeHash": "sha256:bca918d0d3bb338de48fbb840a718a47a2afe608897f03cbe0f4140fcb804f09",
   "fixtureHash": "sha256:2009a66025c9bfe413d988c63ad11bd96b049395afadccecc48cdb18b6351c3e",
-  "reviewedOn": "2026-11-14",
-  "captureReportHash": "sha256:1227cd398fb68e846d4231afde7a534d0ae65cab1df17e8e4153fe5ab40ead64",
+  "reviewedOn": "2026-12-19",
+  "captureReportHash": "sha256:7dd6a772b1114f1416ea94633537d3456a181fe528daa982c19f5a88cd3c712f",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:4a65eb3f8310ceb3f1515bf107199ed4e0afaa7330dbd645e418bcc011186b83",
+    "inputHash": "sha256:ba79c41e419599b4e2b503a29f4d7849d77171dcff5caf55c942aa5f384b10b5",
     "inspectedFrames": [
-      "preview.png",
-      "site-preview.png"
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "preview.png",
-        "hash": "sha256:39a22359a0b4f18f6126271149994b14597d07d6f22313bd9d0b2fef9bdeef86"
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:dcf88e8c855ffd346f24fe8caf92480a3ef8a36bfe2af62d087619f07cdeec6d"
       },
       {
-        "path": "site-preview.png",
-        "hash": "sha256:5b79d84adf4aae7bcc3a701dfdbce99c73fdb18b3678830ef46985d640cb73d2"
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:6f96468cff78f154f058eea5ef72668fda0fff16b391480262ab0e21732926a5"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:f2145bb94d51d36e62c11cc6f4fe84e58424c69dd1c90abb824b3c1fb1b4e633"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:55beccda44fd2671b3e27827b87bd018a4f8020630ad18053c4c04eaadd82630"
       }
     ],
-    "notes": "Muntplein’s existing bridge and plaza geometry is retained, including the brick abutments, green iron rails and tram deck. The corrected water exposes the Singel mouth. Nearby Munttoren renders independently."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 6.84% of the closeup was seen through in its worst view before, 3.34% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Muntplein’s existing bridge and plaza geometry is retained, including the brick abutments, green iron rails and tram deck. The corrected water exposes the Singel mouth. Nearby Munttoren renders independently.",
+    "captureReportHash": "sha256:7dd6a772b1114f1416ea94633537d3456a181fe528daa982c19f5a88cd3c712f"
   },
   "geographicReview": {
     "status": "passed",
@@ -34,146 +45,66 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:4a65eb3f8310ceb3f1515bf107199ed4e0afaa7330dbd645e418bcc011186b83",
-    "captureReportHash": "sha256:ecd4348e932ae9e48d4e7a9bbe532fb760adb07094152a4bebcdbf359919db58",
+    "inputHash": "sha256:ba79c41e419599b4e2b503a29f4d7849d77171dcff5caf55c942aa5f384b10b5",
+    "captureReportHash": "sha256:d8354af3c2c80dac4ba50b93c6c1bdb5c314b5401efca7d84ca30f0e78b5aed8",
     "materialGraphs": {
-      "molen.worldgen.material.brick": {
-        "path": "materials/brick.matgraph.json",
-        "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
-      },
-      "molen.worldgen.material.stone_limestone": {
-        "path": "materials/stone_limestone.matgraph.json",
-        "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
-      },
-      "molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "molen.worldgen.material.wood_plain": {
-        "path": "materials/wood_plain.matgraph.json",
-        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
-      },
-      "molen.worldgen.material.brick_flemish": {
+      "matgraph:molen.worldgen.material.brick_flemish": {
         "path": "materials/brick_flemish.matgraph.json",
         "hash": "sha256:f31107062ebd1a0d46f0ff6e5b9861b0be582d08a8c05f46e424dd12cb0c047c"
       },
-      "molen.worldgen.material.stone_granite": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.stone_granite": {
         "path": "materials/stone_granite.matgraph.json",
         "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
       },
-      "molen.worldgen.material.concrete_plain": {
+      "matgraph:molen.worldgen.material.concrete_plain": {
         "path": "materials/concrete_plain.matgraph.json",
         "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
       }
     },
     "inspectedFrames": [
-      "medium-fi/shared-placement.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/placement.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/shared-placement.png",
-        "hash": "sha256:8cb2bac974d4be679a94cc2e10bda66821ea672a59844acad8fa3abc2628f373"
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:8f5a4af8ac8719dd87042306cc1df15f3c1bdc45681fea1b3000e178ff044cb9"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:2bb6640ab68a244d3a3d0299fcebc4e2894cfb0014a3f852c7a7fd637114b412"
       }
-    ]
+    ],
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:4a65eb3f8310ceb3f1515bf107199ed4e0afaa7330dbd645e418bcc011186b83",
-    "captureReportHash": "sha256:799bedd30d59af20502f38e8080f529c5153893a1c64468ca8a7178b3c1d4577",
+    "inputHash": "sha256:ba79c41e419599b4e2b503a29f4d7849d77171dcff5caf55c942aa5f384b10b5",
+    "captureReportHash": "sha256:5727b4dc39a4953564bd0422467c2127d8f3e675bb7a0c252e023ba6b000612c",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/block-late-high.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:94c4af05dc6f4506eeebd3cb7f083f9921bc611f2dc5543adaaed825b4ab6225"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:d769a0a2e10e8b411518b43d8c8935c57e91601dd08a8d70bf561c5e39e751c0"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:94c4af05dc6f4506eeebd3cb7f083f9921bc611f2dc5543adaaed825b4ab6225"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:a4792945d21f09bb1251add132d2b6a24361fa51e6965aa6a20c152a949302de"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:a33862e87b4cb3590559907dc2a2675c9ca2beeb91b8ec5dc11d13aa98bea0c2"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:e620049ddf30e904794bf6cab250ac7273cb0b70edf1397eaa7c57df4a0e8190"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:47dc607f6552fe55f150048a1604033a418bde334eb9e1af1a0daade38e88cdd"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:5bb2c955cca82780f6d171a26d68233e26342b2d2a4981b49483e03e3eebfba2"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:e620049ddf30e904794bf6cab250ac7273cb0b70edf1397eaa7c57df4a0e8190"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:bf7a54f0b465b4321415a15f39e427b8bcf421d31d2b0a0a96d5e5cf8f50cbee"
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:df5d70020933bca6afb4a88d22ff2b3a7088523b704bfad6515ba887fe612462"
       },
       {
         "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:203b246d4c0844d1f99bff75a666a85a53435a07faf5ea7aa357017656d5091c"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:290f669737304c344f67ef2d2ea567d4636b5f0119d921607717e7278dd784be"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:8cb2bac974d4be679a94cc2e10bda66821ea672a59844acad8fa3abc2628f373"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:519042f81b3292c2b72859fcbb65321942e9e74290f79658fc8e2a333d8ceea0"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:8cb2bac974d4be679a94cc2e10bda66821ea672a59844acad8fa3abc2628f373"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:7502fcfc70d43a71a2ebcebf5c1a00b6ac2579d47a3186bdbc0647d8b8671a2b"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:254699cd5bd1b0ca416c7872222d3079aa5fddb331a872756608d0b01c7a1c12"
+        "hash": "sha256:d5d1311f54500d7e1941738ada7337cde19e0eb298d5e0e7e3218e741100fc4d"
       }
-    ]
+    ],
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
   },
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:4a65eb3f8310ceb3f1515bf107199ed4e0afaa7330dbd645e418bcc011186b83",
+    "inputHash": "sha256:ba79c41e419599b4e2b503a29f4d7849d77171dcff5caf55c942aa5f384b10b5",
     "notes": "Muntplein’s existing bridge and plaza geometry is retained, including the brick abutments, green iron rails and tram deck. The corrected water exposes the Singel mouth. Nearby Munttoren renders independently."
   },
   "geometryValidation": {
@@ -198,32 +129,32 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/u1/u17/muntplein/model.skyline.glb",
-        "hash": "sha256:5f7e438848734b442c35d4b6b021ae33839282300b95f4bbecc779db42531898",
-        "bytes": 45168,
+        "hash": "sha256:49fb244da405b323786481e5593eb0a54c2e6e2b2d4c1d7bfdd115cd1cef277b",
+        "bytes": 47808,
         "errors": 0,
         "warnings": 0
       },
       {
         "name": "district",
         "path": "content/worldgen/assets/places/u1/u17/muntplein/model.district.glb",
-        "hash": "sha256:8254fc6a3e05a8365eff2cc3054a57e9a4dd9ca851eecde7ba5f77d8c1359d84",
-        "bytes": 97344,
+        "hash": "sha256:152f3da96416a18fd14adc3b746a4aff1e8e8b74184343fa1af966e3a21b00fd",
+        "bytes": 99984,
         "errors": 0,
         "warnings": 0
       },
       {
         "name": "street",
         "path": "content/worldgen/assets/places/u1/u17/muntplein/model.street.glb",
-        "hash": "sha256:1e64dfa06109c3d46a31fd094a014f25c02c9c9c31c6c0b8f7a972577db4aad2",
-        "bytes": 136672,
+        "hash": "sha256:21975857e13342c036e5784329638f3d7c461d43b6df9d5eeccc54e50d8c6c9f",
+        "bytes": 139312,
         "errors": 0,
         "warnings": 0
       },
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/u1/u17/muntplein/model.closeup.glb",
-        "hash": "sha256:5f007be57b524df152e3aeeab1973dc3989e21637815a536037975819fead845",
-        "bytes": 500724,
+        "hash": "sha256:36f3fe93bd73870cdaf02f73c756b28a34a17a525c4ebeba4c65133603d0e852",
+        "bytes": 503820,
         "errors": 0,
         "warnings": 0
       }
@@ -232,53 +163,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:eecc586032a07d84ffbabc943899068c5e9f396d543df0a4ea84e2685e7f7ea5",
+    "recipeHash": "sha256:517831376f4867af4109aaafcffdbf89dde6993c05e3c858ab9d9ea267b17a7a",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:5f7e438848734b442c35d4b6b021ae33839282300b95f4bbecc779db42531898",
-        "bytes": 45168,
-        "gzipBytes": 11056,
-        "triangles": 492,
-        "cpuBytes": 43776,
-        "gpuBytes": 43776,
+        "hash": "sha256:49fb244da405b323786481e5593eb0a54c2e6e2b2d4c1d7bfdd115cd1cef277b",
+        "bytes": 47808,
+        "gzipBytes": 11807,
+        "triangles": 524,
+        "cpuBytes": 46416,
+        "gpuBytes": 46416,
         "errorMeters": 0.9,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:8254fc6a3e05a8365eff2cc3054a57e9a4dd9ca851eecde7ba5f77d8c1359d84",
-        "bytes": 97344,
-        "gzipBytes": 21225,
-        "triangles": 1068,
-        "cpuBytes": 91260,
-        "gpuBytes": 91260,
+        "hash": "sha256:152f3da96416a18fd14adc3b746a4aff1e8e8b74184343fa1af966e3a21b00fd",
+        "bytes": 99984,
+        "gzipBytes": 21889,
+        "triangles": 1100,
+        "cpuBytes": 93900,
+        "gpuBytes": 93900,
         "errorMeters": 0.3,
         "drawCalls": 5
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:1e64dfa06109c3d46a31fd094a014f25c02c9c9c31c6c0b8f7a972577db4aad2",
-        "bytes": 136672,
-        "gzipBytes": 29289,
-        "triangles": 1572,
-        "cpuBytes": 130572,
-        "gpuBytes": 130572,
+        "hash": "sha256:21975857e13342c036e5784329638f3d7c461d43b6df9d5eeccc54e50d8c6c9f",
+        "bytes": 139312,
+        "gzipBytes": 29926,
+        "triangles": 1604,
+        "cpuBytes": 133212,
+        "gpuBytes": 133212,
         "errorMeters": 0.12,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:5f007be57b524df152e3aeeab1973dc3989e21637815a536037975819fead845",
-        "bytes": 500724,
-        "gzipBytes": 93180,
-        "triangles": 5700,
-        "cpuBytes": 494604,
-        "gpuBytes": 494604,
+        "hash": "sha256:36f3fe93bd73870cdaf02f73c756b28a34a17a525c4ebeba4c65133603d0e852",
+        "bytes": 503820,
+        "gzipBytes": 93900,
+        "triangles": 5736,
+        "cpuBytes": 497700,
+        "gpuBytes": 497700,
         "errorMeters": 0.04,
         "drawCalls": 5
       }

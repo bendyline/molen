@@ -1635,6 +1635,7 @@ export function terrainWaterSurfaceHeight(
     return seaLevel + SEA_MARGIN + offset;
   // A body staged whole (water-stages.ts): one level in every tile that draws it.
   const stage = terrainWaterStageOf(polygon);
+  if (stage?.surface !== undefined) return stage.surface;
   if (stage !== undefined)
     return stage.sea && seaLevel !== undefined
       ? seaLevel + SEA_MARGIN + offset

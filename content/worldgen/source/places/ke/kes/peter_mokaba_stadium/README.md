@@ -14,7 +14,7 @@ Specific Peter Mokaba Stadium: native oval bowl/open central floor, one complete
 
 ## Model and axes
 
-27,145 triangles; 81,435 vertices; 5 material groups; 3,260,840 bytes. Native bounds: -131.010, -3.758, -152.416 to 118.750, 52.775, 152.556. Source hash: `sha256:f33790fa88f0398885060ecd836ba537f1563e6692e5d8a4266206b160dddeda`.
+31,104 triangles; 93,312 vertices; 5 material groups; 3,735,924 bytes. Native bounds: -131.010, -3.758, -152.416 to 118.750, 52.775, 152.556. Source hash: `sha256:fdb26f795f84e104b8a073fe1aa2cc27c0703ac01d528c674f860f60dcb1169e`.
 
 {"x":"east","y":"up","z":"south"}
 

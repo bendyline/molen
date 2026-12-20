@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-8,215 triangles; 24,645 vertices; 5 material groups; 989,068 bytes. Native bounds: -21.625, -2.089, -23.050 to 21.620, 38.800, 21.285. Source hash: `sha256:b255bd14d90f61dc49b3604a931d8e03fdf353bdcbff55d9122f9db12ba25b7e`.
+8,221 triangles; 24,663 vertices; 5 material groups; 989,788 bytes. Native bounds: -21.625, -2.089, -23.050 to 21.620, 38.800, 21.285. Source hash: `sha256:1062865644bd7a7cd9efc2959e7003b36993727591534b92379a4a66157eb6ab`.
 
 {"up":"+Y","longitudinal":"+X east-southeast, 32.26 degrees south of east","front":"-Z northeast gate; Sturvolt at -X/-Z and Tall Hermann at +X/-Z","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

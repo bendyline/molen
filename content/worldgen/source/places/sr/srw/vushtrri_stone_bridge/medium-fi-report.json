@@ -1,863 +1,1063 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-  "inputHash": "sha256:1c3509fcc3a15c79575666b2dc120f4abeab88fbb54b54e2931e9c618561356a",
-  "sourceHash": "sha256:5cb1d970a003cfa9895faae86661ffb70cf2a0ec5d19e6c855af087c0d6d34cb",
-  "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
     "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787"
   },
+  "sourceHash": "sha256:5cb1d970a003cfa9895faae86661ffb70cf2a0ec5d19e6c855af087c0d6d34cb",
+  "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:db0405b36a035c034ad88eeab51ab6c5142464b5e99f6e7339e353fe52d52457",
-      "bytes": 45864,
-      "gzipBytes": 14093,
-      "triangles": 640,
-      "cpuBytes": 43152,
-      "gpuBytes": 43152,
+      "hash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+      "bytes": 75176,
+      "gzipBytes": 22455,
+      "triangles": 1000,
+      "cpuBytes": 72456,
+      "gpuBytes": 72456,
       "errorMeters": 1.3,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fa2d44c7336006cd68e7e65628d0125891d6bfc4a83ceda6bd2b3b321064d422",
-      "bytes": 101620,
-      "gzipBytes": 32248,
-      "triangles": 1528,
-      "cpuBytes": 97728,
-      "gpuBytes": 97728,
+      "hash": "sha256:fb0dd0cf8da03bca529bf62ca750a22c33651a49cb727cc659c841452e8c618f",
+      "bytes": 170604,
+      "gzipBytes": 48212,
+      "triangles": 2466,
+      "cpuBytes": 166684,
+      "gpuBytes": 166684,
       "errorMeters": 0.58,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:eab11e376276b355c877da078af3481fbf5512f3ba8b197ae92fa52af36af3c4",
-      "bytes": 858876,
-      "gzipBytes": 236141,
-      "triangles": 10084,
-      "cpuBytes": 854952,
-      "gpuBytes": 854952,
+      "hash": "sha256:75c10fbdd4bfc515e82afd0a270f6f0e9ccd3754c1e2e65dd760d01d4f0ae2e0",
+      "bytes": 991404,
+      "gzipBytes": 272034,
+      "triangles": 11686,
+      "cpuBytes": 987472,
+      "gpuBytes": 987472,
       "errorMeters": 0.25,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e713b15e41f23542d4b911fc1aa26a5dff441ad4b192ea7b36d9e31834276ee1",
-      "bytes": 2010964,
-      "gzipBytes": 571481,
-      "triangles": 22828,
-      "cpuBytes": 2007024,
-      "gpuBytes": 2007024,
+      "hash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+      "bytes": 2194268,
+      "gzipBytes": 621964,
+      "triangles": 25015,
+      "cpuBytes": 2190320,
+      "gpuBytes": 2190320,
       "errorMeters": 0.08,
       "drawCalls": 3
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:5666a3b2113884d997f64a3fa60e7780abbe5be761e394750e133eba55e0c105"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:d464d2341e6edd87180ac689f98898589561c4d922eb2ecd05e589da5637a8bc"
+    }
   },
-  "fixtureHash": "sha256:2dfb9c73d0d52d0a75a4ef2f6bc655bd1048d113e9006e68c499ea06068db638",
+  "focus": {
+    "center": [
+      0,
+      2,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:59f3145e3a2106f4058a42d10ad6c564f1bbc99e9c37bfb4bf33a12f3361fe70",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          27,
-          20,
-          112
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:db0405b36a035c034ad88eeab51ab6c5142464b5e99f6e7339e353fe52d52457",
-        "level": "skyline",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 14,
-        "triangles": 202543,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1ddb778f8d05e79588126eaa5f6b2fa4c4aa751ff1b06e0269ae65c49b71dfcb",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          74,
-          79,
-          175
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:db0405b36a035c034ad88eeab51ab6c5142464b5e99f6e7339e353fe52d52457",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203383,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6108408e2003b0885ca7051af7ebc8dcfc93c0210500950ffeb5b2a758320868",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          74,
-          79,
-          175
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:db0405b36a035c034ad88eeab51ab6c5142464b5e99f6e7339e353fe52d52457",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203383,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ead9b2354c751fa707a32150cd35df088d7b47ff5ee4fd6fa0e45189d4c47498",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          74,
-          79,
-          175
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.72,
-          0.5,
-          0.68
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:db0405b36a035c034ad88eeab51ab6c5142464b5e99f6e7339e353fe52d52457",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203383,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 2
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:90f0db7f9d59acfced6033239b0647eea48d8ca0b47ea069202b2f6a1dfe37af",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          74,
-          79,
-          175
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.72,
-          0.5,
-          0.68
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:db0405b36a035c034ad88eeab51ab6c5142464b5e99f6e7339e353fe52d52457",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 2
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203383,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 2
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e816b344b76a736e41b316046aa3d5c78a8fe4d06f8059acd7efa178fcc7672c",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          27,
-          20,
-          112
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:fa2d44c7336006cd68e7e65628d0125891d6bfc4a83ceda6bd2b3b321064d422",
-        "level": "district",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203431,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:27b94feffad4881357888272de2accf4283af4290291878fa2b5a9286e685f76",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          38,
-          25,
-          103
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:fa2d44c7336006cd68e7e65628d0125891d6bfc4a83ceda6bd2b3b321064d422",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203431,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5f2cbeb401c3ca4dcd5211a94b6dcfec7dd2218e8127c2e2a3f5949e3c81e2e6",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          38,
-          25,
-          103
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:fa2d44c7336006cd68e7e65628d0125891d6bfc4a83ceda6bd2b3b321064d422",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203431,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b76cd604c9686e57eb1063ff9ebee08c97d9af0697c6e20f034031655be41402",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          38,
-          25,
-          103
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.72,
-          0.5,
-          0.68
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:fa2d44c7336006cd68e7e65628d0125891d6bfc4a83ceda6bd2b3b321064d422",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203431,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6a6d4be6cd9864761b5e44b9a795e6b1e77f8273870989a7cac62028d62bc3fe",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          38,
-          25,
-          103
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.72,
-          0.5,
-          0.68
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:fa2d44c7336006cd68e7e65628d0125891d6bfc4a83ceda6bd2b3b321064d422",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 203431,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3aee34e2cc74e581b5c02d45ff568d114caf3072be91f85fbcd49a8effc7e903",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          27,
-          20,
-          112
-        ],
-        "lookAt": [
-          0,
-          2,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
-        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:eab11e376276b355c877da078af3481fbf5512f3ba8b197ae92fa52af36af3c4",
-        "level": "street",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 211987,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:870f5cc702daa9d21f376ee83b14cd7246369224f32e4c73e476e74a4d8f627a",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          13,
-          2.3,
-          29
-        ],
-        "lookAt": [
-          -17,
-          2.15,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:1403729c4ba9c677471beb38f01cc34e727a0d626bca516ab23fc33c0239120c",
       "state": {
         "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
         "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:eab11e376276b355c877da078af3481fbf5512f3ba8b197ae92fa52af36af3c4",
-        "level": "street",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 211987,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          28,
+          83
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:aa4591252d5a52f489fcda4dab6cfddf53a50fdd5d3a40b04964aac2b362fb40",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          13,
-          2.3,
-          29
-        ],
-        "lookAt": [
-          -17,
-          2.15,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:202d98112bd62ebfd9995699e5206e86f00fbe9953212465c97c9d3970efdf99",
       "state": {
         "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
         "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:eab11e376276b355c877da078af3481fbf5512f3ba8b197ae92fa52af36af3c4",
-        "level": "street",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 211987,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          28,
+          83
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:36e5b5a609baa0ddf5a20723d2af4692e5272c4bcd78a2f0960791b4ba8d5229",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          13,
-          2.3,
-          29
-        ],
-        "lookAt": [
-          -17,
-          2.15,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.72,
-          0.5,
-          0.68
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:8874cb82b287b65569b4b69467828b7860396e758198e39f32d3ab9b0391686d",
       "state": {
         "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
         "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:eab11e376276b355c877da078af3481fbf5512f3ba8b197ae92fa52af36af3c4",
-        "level": "street",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 211987,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          28,
+          83
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4abe29dd2e4cdbc458f144378c089967510feb5688450b125dc0550e9693b809",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          13,
-          2.3,
-          29
-        ],
-        "lookAt": [
-          -17,
-          2.15,
-          0
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.72,
-          0.5,
-          0.68
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:1d1e0cd2ab7cf86859b0cb75d78084f198cde014b10c28007853078858e17eb0",
       "state": {
         "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
         "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:eab11e376276b355c877da078af3481fbf5512f3ba8b197ae92fa52af36af3c4",
-        "level": "street",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 211987,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6b75376c8703b9a830f201702d5214436de5f458c8f238efddfb1a237727b33c",
-      "camera": {
-        "name": "main-transition-closeup",
         "position": [
-          27,
-          20,
-          112
+          48,
+          28,
+          83
         ],
         "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
           0,
           2,
           0
         ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
-        ]
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:a846c026f0619dd2d0ae9caad036beecf6ab11c58ac6ead9ea71f14b1f01c34f",
       "state": {
         "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
         "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:e713b15e41f23542d4b911fc1aa26a5dff441ad4b192ea7b36d9e31834276ee1",
-        "level": "closeup",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 224731,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
+        "lodHash": "sha256:fb0dd0cf8da03bca529bf62ca750a22c33651a49cb727cc659c841452e8c618f",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 139780,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:6a36c30dd2044ef55c8a98bec3dcc137061cfd56935a1e96ab2cd3db3297d655",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:fb0dd0cf8da03bca529bf62ca750a22c33651a49cb727cc659c841452e8c618f",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 139780,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:36996e46e5ac875745a6a48312b8d37895238a33153787b988d22a7b262147fa",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:fb0dd0cf8da03bca529bf62ca750a22c33651a49cb727cc659c841452e8c618f",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 139780,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:f98ba4b18bea97ee20630212a9660b285ded1be7edb0c6bac4f501832de44c69",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:fb0dd0cf8da03bca529bf62ca750a22c33651a49cb727cc659c841452e8c618f",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 139780,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:2e1dd23553d002d8a5985be44f8f9b5f5db1d32003f1d5a56762c20dec549eee",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 138314,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          336
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:2c7e3a9016284134297b1784585b1a7b10d24125198f6d35e1cb7005ed0f67ee",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 138314,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          336
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:a6b7bf010ee26b99bd1f6b98e2511037e14ebc82adbcba0daab4c028aa763833",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 138314,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          336
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:c59af8b77840e0e4400676cbcc708c4986705b72b0c4e4958bde9e327aa17e2e",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 138314,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          336
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c2fa9567b7a8ded506efcc13295dc0094cdc52de81c565b0b89f2d8947442047",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:5015d7baa8a97c9c667f4421d4135e3ff2b41f6de25351608841185fb5f0257b",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 132074,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          336
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/vaults-and-coping.png",
+      "hash": "sha256:ecfce5ecad461669876da83ba0e874135311c9a51d44357979774d3d2decff9f",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          20,
+          2.5,
+          19
+        ],
+        "lookAt": [
+          -24,
+          2.05,
+          -0.4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/voussoir-and-belt.png",
+      "hash": "sha256:0b29e0ca03ae728bbf62ba7ab7d2f2f08bc80c23e587d3a08971994a3769fb1c",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          0,
+          2.3,
+          9
+        ],
+        "lookAt": [
+          -4.7,
+          2.7,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-approach.png",
+      "hash": "sha256:c34d26d0456612d885a11e2cff0a198553ebe5133967a6df25f8161bea72e4c2",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -70,
+          4.2,
+          1
+        ],
+        "lookAt": [
+          -27,
+          2.9,
+          -0.4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/east-approach.png",
+      "hash": "sha256:69ca6f8920a0568a5f2692e3af69ba01959433e13e89c6b21590ab31653857d2",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          71,
+          4.1,
+          -1
+        ],
+        "lookAt": [
+          27,
+          3.2,
+          -0.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/opposite-arches.png",
+      "hash": "sha256:7de696db6c20726b12a3c8e7271d79e1cf50df3745c856913e27a9cce09cf746",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -22,
+          9,
+          -80
+        ],
+        "lookAt": [
+          2,
+          2,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/plan-from-above.png",
+      "hash": "sha256:9e639e054bf28c5256ace354852dd93c08e83b384beed794550298855ec7f0b0",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          21,
+          91,
+          50
+        ],
+        "lookAt": [
+          0,
+          1,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/vushtrri_stone_bridge-skyline.png",
+      "hash": "sha256:8ab4f8158d428ef1b22f144633c93d22022d0b6185f9c667c691fdd91aec7231",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 138314,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
         "position": [
           27,
           20,
@@ -868,37 +1068,370 @@
           2,
           0
         ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.59
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
         ],
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/vushtrri_stone_bridge-district.png",
+      "hash": "sha256:73976173016da29f781670f374e74c2070cb88b1264010334ccc82443ee686a6",
       "state": {
         "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
         "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
-        "lodHash": "sha256:e713b15e41f23542d4b911fc1aa26a5dff441ad4b192ea7b36d9e31834276ee1",
-        "level": "closeup",
-        "placementId": "vushtrri.stone.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 224731,
-        "visibleMemberDraws": {
-          "vushtrri.stone.bridge": 3
+        "lodHash": "sha256:fb0dd0cf8da03bca529bf62ca750a22c33651a49cb727cc659c841452e8c618f",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 139780,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          27,
+          20,
+          112
+        ],
+        "lookAt": [
+          0,
+          2,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/vushtrri_stone_bridge-street.png",
+      "hash": "sha256:3291e03f643eda0e049089e3c49deba263beeb24766660b9f41acc227b96756d",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:75c10fbdd4bfc515e82afd0a270f6f0e9ccd3754c1e2e65dd760d01d4f0ae2e0",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 149000,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          27,
+          20,
+          112
+        ],
+        "lookAt": [
+          0,
+          2,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/vushtrri_stone_bridge-closeup.png",
+      "hash": "sha256:8302cb4b7c7f1f10721ecbf323a9952c7a1344e5ebf3943fd18714b474fa4d2b",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          27,
+          20,
+          112
+        ],
+        "lookAt": [
+          0,
+          2,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:61e4421d044e1518e06edeed74ffb907dbcdb85132dc9bbcc7265f08ba93ccb3",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:417e7a1d6c2be40c48893df2d89c7c9b73216e1ece46e294e157bd8547d30ba9",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 138314,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:6a36c30dd2044ef55c8a98bec3dcc137061cfd56935a1e96ab2cd3db3297d655",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:fb0dd0cf8da03bca529bf62ca750a22c33651a49cb727cc659c841452e8c618f",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 139780,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:b4448588a3530fcbaf5deb0e4cf7e5d99f22edb5e67b1ab04c82dfd22c8c8051",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:75c10fbdd4bfc515e82afd0a270f6f0e9ccd3754c1e2e65dd760d01d4f0ae2e0",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 149000,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:97f04d19849fab2f2e17024b81139bb5185e062a7d5e416882bdbc9a96b75798",
+      "state": {
+        "assetId": "molen.worldgen.structure.vushtrri_stone_bridge",
+        "runtimeHash": "sha256:9a31f2fc14600355f61eee3ec766691e2c724c12bdc291c153a80feeae1e8787",
+        "lodHash": "sha256:7c326d26ccb71ecaa48e00f25a4e13d262736516f44d8062bc71fd760e84fd25",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 162329,
+        "groundY": 506,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/srw/vushtrri_stone_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          168
+        ],
+        "lookAt": [
+          0,
+          13,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Four tiers retain nine open pointed arches, the deck hump and upright parapets. Street and close-up add the voussoirs, graded masonry and capstone variation."
+  "errors": []
 }

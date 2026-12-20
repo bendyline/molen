@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box as boundsBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url))),
@@ -1023,7 +1024,7 @@ export function buildPhiladelphiaLevel(o, level = 'master') {
   tower(o, c);
   portalColumns(o, c);
 }
-export const buildPhiladelphiaSkyline = (o) => buildPhiladelphiaLevel(o, 'skyline');
-export const buildPhiladelphiaDistrict = (o) => buildPhiladelphiaLevel(o, 'district');
-export const buildPhiladelphiaStreet = (o) => buildPhiladelphiaLevel(o, 'street');
-export const buildPhiladelphiaCloseup = (o) => buildPhiladelphiaLevel(o, 'closeup');
+export const buildPhiladelphiaSkyline = layered((o) => buildPhiladelphiaLevel(o, 'skyline'));
+export const buildPhiladelphiaDistrict = layered((o) => buildPhiladelphiaLevel(o, 'district'));
+export const buildPhiladelphiaStreet = layered((o) => buildPhiladelphiaLevel(o, 'street'));
+export const buildPhiladelphiaCloseup = layered((o) => buildPhiladelphiaLevel(o, 'closeup'));

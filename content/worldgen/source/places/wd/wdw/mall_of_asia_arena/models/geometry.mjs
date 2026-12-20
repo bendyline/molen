@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.81 },
@@ -258,7 +259,7 @@ function buildArena(out, detail) {
   }
 }
 
-export const buildSkyline = (out) => buildArena(out, 0);
-export const buildDistrict = (out) => buildArena(out, 1);
-export const buildStreet = (out) => buildArena(out, 2);
-export const buildCloseup = (out) => buildArena(out, 3);
+export const buildSkyline = layered((out) => buildArena(out, 0));
+export const buildDistrict = layered((out) => buildArena(out, 1));
+export const buildStreet = layered((out) => buildArena(out, 2));
+export const buildCloseup = layered((out) => buildArena(out, 3));

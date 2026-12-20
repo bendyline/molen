@@ -1,72 +1,31 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.millennium_stadium",
-  "reviewedOn": "2026-10-20",
-  "inputHash": "sha256:5af97c8670a3f9ed3ebeaa224416689498062f024ec19b058866fe74b4e404c2",
-  "sourceHash": "sha256:fdf3e2d6b538f1df6f4241966e25019bedb1d11f1cb6ba3757af12184da81ed8",
-  "runtimeHash": "sha256:6384c6372ad9ad0aaa6215b2e2ac98e121ffacc22b61f40ec227605611cc71aa",
-  "captureReportHash": "sha256:286cb02cb61c345103ec361efee2f2b0dd64a010416979b52588ba2d7e99aa9c",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:e1e9569aeddb4c08da72369fa8bcf47b4ecc0fef91b14299a30d2fc541a7b2a8",
+  "sourceHash": "sha256:fa6ecae5e39831e5bcc3ee17e9caedc055a3bfd4379d1de38339bd0350e7d389",
+  "runtimeHash": "sha256:5bb83331482715164713e123fb4525f54dc7beee8ae45e36dd26001ddf023fab",
+  "captureReportHash": "sha256:321fcb7dfbf3cff8cf670a049e2f526c48a809d0a2a84fccb80411f442454428",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/open-roof-rugby-bowl-and-lower-north-stand.png",
-      "shots/curved-river-frontage-glazing-and-exposed-frame.png",
-      "shots/tapered-river-corner-mast-stays-and-roof-girders.png"
+      "preview.png"
     ],
-    "notes": "Inspected48 current portable/shared/medium-fi/native-site frames in one ordinary-picture/map/build/inspect/fix pass. Specific rounded stadium with rectangular open roof aperture, closed dark fixed side roofs/renderable undersides and pale parked retractable end panels, two deep longitudinal triangular girders/end lattice, four tapered open mast frames/paired pointed heads/bracing/continuous stays, muted red three-tier bowl with lower two-tier north stand/corner gaps, neutral rugby floor/linework/H-goals, supported end displays, blue/red curved glazed facade/exposed upper frame, stair-service cores and recessed closed entry groups. Continuous risers/tier fronts, capped north-gap ends, attached upper columns/rafters and end-display brackets corrected during construction. Source-only portable views intentionally expose the full support volume without terrain. Shared/medium-fi fixtures use the bounded opening; native fixture proves original map/grade/river fit. No visible duplicate native stadium shell in successful levels."
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (from lower to higher: seat, wall, metal, panel, glass; otherwise the smaller on the larger). In the worst of the views tried 0.11% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 4.47% of the closeup was seen through in its worst view before, 0.05% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected48 current portable/shared/medium-fi/native-site frames in one ordinary-picture/map/build/inspect/fix pass. Specific rounded stadium with rectangular open roof aperture, closed dark fixed side roofs/renderable undersides and pale parked retractable end panels, two deep longitudinal triangular girders/end lattice, four tapered open mast frames/paired pointed heads/bracing/continuous stays, muted red three-tier bowl with lower two-tier north stand/corner gaps, neutral rugby floor/linework/H-goals, supported end displays, blue/red curved glazed facade/exposed upper frame, stair-service cores and recessed closed entry groups. Continuous risers/tier fronts, capped north-gap ends, attached upper columns/rafters and end-display brackets corrected during construction. Source-only portable views intentionally expose the full support volume without terrain. Shared/medium-fi fixtures use the bounded opening; native fixture proves original map/grade/river fit. No visible duplicate native stadium shell in successful levels.",
+    "captureReportHash": "sha256:321fcb7dfbf3cff8cf670a049e2f526c48a809d0a2a84fccb80411f442454428"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/open-roof-rugby-bowl-and-lower-north-stand.png",
-      "shots/shared/curved-river-frontage-glazing-and-exposed-frame.png",
-      "shots/shared/tapered-river-corner-mast-stays-and-roof-girders.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Five existing shared256-square graphs: concrete_plain, metal_painted, metal_standing_seam, window_grid and fabric_canvas. Concrete supplies frame/tiers/support floor/cores/steps; tinted paint supplies structure/seats/markings/goals/neutral displays; standing-seam finish approximates fixed and parked roof panels; window-grid supplies closed glazing; canvas grain explicitly approximates turf. Six near-level material draws, each nearby graph read once, eviction releases geometry. Six actual GLBs have zero embedded images/copied pixels, canonical shared refs, separate runtime POSITION/NORMAL streams and equal counted CPU/GPU geometry bytes. No unique bitmap texture/building photo atlas. The shared window_grid graph changed after the original review. All eight new shared-material views were inspected on the existing placement. The revised glazing stays readable beneath the open upper frame and along the curved river-facing wall.",
-    "captureReportHash": "sha256:b4d051e2edd78cc3469b05d3c4c7d7a60994807fc6e5e9c277f77fbb5dddc619",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Five existing shared256-square graphs: concrete_plain, metal_painted, metal_standing_seam, window_grid and fabric_canvas. Concrete supplies frame/tiers/support floor/cores/steps; tinted paint supplies structure/seats/markings/goals/neutral displays; standing-seam finish approximates fixed and parked roof panels; window-grid supplies closed glazing; canvas grain explicitly approximates turf. Six near-level material draws, each nearby graph read once, eviction releases geometry. Six actual GLBs have zero embedded images/copied pixels, canonical shared refs, separate runtime POSITION/NORMAL streams and equal counted CPU/GPU geometry bytes. No unique bitmap texture/building photo atlas. The shared window_grid graph changed after the original review. All eight new shared-material views were inspected on the existing placement. The revised glazing stays readable beneath the open upper frame and along the curved river-facing wall.",
+    "captureReportHash": "sha256:b1b8663b39b30d206293fe03d882d4721aff07061a8537ad245e815af5d5903e",
     "reviewedOn": "2026-11-09",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:20677c40e9edc262fbaa543149482c89a74808d27b30f401f73270b1a11140ca"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:f4dc54197f56baff592fbd46b3850bd42dd84956353b9146d8786340194df418"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:576adebfee4929521309816eb6f7e6884141808f889bc7bba867b461151cd2e8"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:086b8a09d97cd7dc5c3132027b825a634aecef0b32b0c69abad2739ee18c8415"
-      },
-      {
-        "path": "shots/shared/open-roof-rugby-bowl-and-lower-north-stand.png",
-        "hash": "sha256:b2e50914247cbde9f112c729c58f74bd37c5c6aba2e1818f844263fc88ddc5d2"
-      },
-      {
-        "path": "shots/shared/curved-river-frontage-glazing-and-exposed-frame.png",
-        "hash": "sha256:0b38ec882449b19eb0165426272def3ab990a4fb29ae79d743ccfbf39ba76313"
-      },
-      {
-        "path": "shots/shared/tapered-river-corner-mast-stays-and-roof-girders.png",
-        "hash": "sha256:6db018aabeaab72a30eba019b210a55a5558aab6738c694adb93b16d440cd9bb"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:273930236cdfb643362e44fbf8dea85509665c3605a482d0bd0104b55f305771"
+        "hash": "sha256:1153a5c41feb5a62161fe12e5ced61c769553a5a73414a8bedfa08b89459b570"
       }
     ],
     "materialGraphs": {
@@ -95,33 +54,10 @@
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/open-roof-rugby-bowl-and-lower-north-stand.png",
-      "medium-fi/curved-river-frontage-glazing-and-exposed-frame.png",
-      "medium-fi/tapered-river-corner-mast-stays-and-roof-girders.png",
-      "medium-fi/millennium-skyline.png",
-      "medium-fi/millennium-district.png",
-      "medium-fi/millennium-street.png",
-      "medium-fi/millennium-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected24 final medium-fi views at street/block/skyline distances, noon/late afternoon, Economy/High, neutral silhouette, matched levels and transitions. Skyline retains the rounded body/open-roof silhouette, pale parked panels, bowl/floor closure, four mast frames/stays and main roof girders; district adds facade bands/glazing/tier arrangement/field lines/goals; street/closeup add restrained rows/aisles, lattice/roof structure, entry and service-core detail. Initial skyline plus district479216bytes. Synthetic neighbors establish appearance only; physical ordinary-laptop/phone and dense-city timings remain pending. Levels904/3942/15362/36638 triangles; at most six draws.",
-    "captureReportHash": "sha256:f9770967ac8adc62354216d77639f8f4fa954e84c413840144b2ddb3cb06d9de"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected24 final medium-fi views at street/block/skyline distances, noon/late afternoon, Economy/High, neutral silhouette, matched levels and transitions. Skyline retains the rounded body/open-roof silhouette, pale parked panels, bowl/floor closure, four mast frames/stays and main roof girders; district adds facade bands/glazing/tier arrangement/field lines/goals; street/closeup add restrained rows/aisles, lattice/roof structure, entry and service-core detail. Initial skyline plus district479216bytes. Synthetic neighbors establish appearance only; physical ordinary-laptop/phone and dense-city timings remain pending. Levels904/3942/15362/36638 triangles; at most six draws.",
+    "captureReportHash": "sha256:8f719ed6cd623b1284083b82b7b4f64199e3a668be9345a58620c5695a23d5fc"
   },
   "geographicReview": {
     "status": "passed",
@@ -141,32 +77,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/gc/gcj/millennium_stadium/models/source.glb\",\"hash\":\"sha256:fdf3e2d6b538f1df6f4241966e25019bedb1d11f1cb6ba3757af12184da81ed8\",\"bytes\":4400000,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/gc/gcj/millennium_stadium/models/source.glb\",\"hash\":\"sha256:fa6ecae5e39831e5bcc3ee17e9caedc055a3bfd4379d1de38339bd0350e7d389\",\"bytes\":4517240,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.glb\",\"hash\":\"sha256:6384c6372ad9ad0aaa6215b2e2ac98e121ffacc22b61f40ec227605611cc71aa\",\"bytes\":4399496,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.glb\",\"hash\":\"sha256:5bb83331482715164713e123fb4525f54dc7beee8ae45e36dd26001ddf023fab\",\"bytes\":4516736,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.skyline.glb\",\"hash\":\"sha256:cb1aec02ac91e8aae8a1666361d2a333d09264f177b174449295fe46f3832c39\",\"bytes\":91204,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.skyline.glb\",\"hash\":\"sha256:2fbe6b84353e9e2cb86ad3f8c5354614c7c4a8fe917f4fa898fb851b1194246e\",\"bytes\":101428,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.district.glb\",\"hash\":\"sha256:84b35d4638c00110d7a7db510187df3a5e41686074b48a5a3f9e310fd99d1cba\",\"bytes\":388012,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.district.glb\",\"hash\":\"sha256:725770419ba29017839f63d965d57dc495d2053838a0f4bc6a2ffbb8b8cc9ab5\",\"bytes\":398668,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.street.glb\",\"hash\":\"sha256:a4949e0d8d2977b75eb5507b7caf691dbba2aaa17fda005f991e581220425633\",\"bytes\":1433468,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.street.glb\",\"hash\":\"sha256:f21535f1f2cb9f785eeaa4ebb6b0dff855b3f845b41c3a570bea9f642d81c23f\",\"bytes\":1483508,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.closeup.glb\",\"hash\":\"sha256:9ce3f8337c7d5472e6619b2547bf52dd24e349a925ceb0a6380cca68f91dba33\",\"bytes\":3329900,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/gc/gcj/millennium_stadium/model.closeup.glb\",\"hash\":\"sha256:2b980795c02a299164fae8eab489d8f5d4374b3666250753dfed2eb6196d6482\",\"bytes\":3412484,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "open-roof-closed-skins-three-tiers-north-stand-masts-stays-and-native-grade",

@@ -2,6 +2,7 @@ import {abox,extrude,facade,fbox,lathe,outwardRing,quad4,ribbon,rgb,tower,wallFa
 import {loft} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {withFootprintCaps} from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {shaftPlan,podiumPlan} from './site-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces={
  base:{slot:'foundation',graph:'stone_granite',roughness:.88},
@@ -160,7 +161,7 @@ function build(sink,detail){
  shaftFacade(out,detail);
  crown(out,detail);
 }
-export function buildSkyline(sink){
+export const buildSkyline = layered(function buildSkyline(sink){
  const out=withFootprintCaps(sink);
  extrude(out,'base',podium,-5.55,9.35,concrete);
  const silhouette=tower(out,'wall',[0,0],16.79,22,9.22,74.12,stone);
@@ -169,6 +170,6 @@ export function buildSkyline(sink){
   ribbon(out,'glass',silhouette,y+.63,y+5.75,glaze[level%glaze.length],{inset:.01,minLength:.4});
  }
  crown(out,0);
-}
-export const buildDistrict=out=>build(out,1);
-export const buildMaster=out=>build(out,2);
+});
+export const buildDistrict=layered(out=>build(out,1));
+export const buildMaster=layered(out=>build(out,2));

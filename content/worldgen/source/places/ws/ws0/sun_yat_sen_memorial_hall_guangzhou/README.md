@@ -14,4 +14,4 @@ Roof tier sections, mouldings, inscriptions, and individual glazing bays are app
 
 The original terrain samples are preserved. The renderer clips the source surface inside the estimated granite apron to clear the hall and entrance steps. Retaining edges and local thresholds are approximate.
 
-Build: `node content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/models/generate-memorial.mjs`. Add `--check` to verify exact regeneration. 17242 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/ws0/sun_yat_sen_memorial_hall_guangzhou/models/generate-memorial.mjs`. Add `--check` to verify exact regeneration. 17262 triangles; 5 materials; no embedded photographs.

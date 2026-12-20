@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -809,10 +810,10 @@ function build(target, d) {
   galleries(out, face, d);
   tower(out, face, d);
 }
-export const buildBaitulSkyline = (o) => build(o, 0),
-  buildBaitulDistrict = (o) => build(o, 1),
-  buildBaitulStreet = (o) => build(o, 2),
-  buildBaitulCloseup = (o) => build(o, 3);
+export const buildBaitulSkyline = layered((o) => build(o, 0)),
+  buildBaitulDistrict = layered((o) => build(o, 1)),
+  buildBaitulStreet = layered((o) => build(o, 2)),
+  buildBaitulCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const baitulStudy = {
   id: 'baitul_mukarram_national_mosque',
@@ -823,7 +824,7 @@ export const baitulStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

@@ -12,4 +12,4 @@ The modeled north tower stops at the Roman wall beneath Saint George. The unrela
 
 The dates of the surveys differ from the current setting. The historic gate sections, exact interior floor elevations, exposed masonry breaks and archaeological court levels are approximated.
 
-Build: `node content/worldgen/source/places/st/stq/babylon_fortress/models/generate-babylon-fortress.mjs`. Add `--check` to verify exact regeneration. 30360 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/st/stq/babylon_fortress/models/generate-babylon-fortress.mjs`. Add `--check` to verify exact regeneration. 30374 triangles; 5 materials; no embedded photographs.

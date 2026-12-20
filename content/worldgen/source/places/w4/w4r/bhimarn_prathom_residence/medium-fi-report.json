@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-    "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b"
+    "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4"
   },
-  "sourceHash": "sha256:00370828ede2f2ec17df24f7086993922b7bae334aea566e155b93a7f6738bb8",
-  "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:67fa18ec9bbfce15f53bc94d305483533b39b37880f75c3c8b3f395190dab7da",
+  "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
-      "bytes": 80712,
-      "gzipBytes": 18378,
-      "triangles": 962,
-      "cpuBytes": 72304,
-      "gpuBytes": 72304,
+      "hash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
+      "bytes": 83960,
+      "gzipBytes": 20158,
+      "triangles": 1000,
+      "cpuBytes": 75556,
+      "gpuBytes": 75556,
       "errorMeters": 0.92,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:73921a7c9b9db60d98450461d874a5abe51e3a210ffc09fa1e0f124ef4e13782",
-      "bytes": 189308,
-      "gzipBytes": 40830,
-      "triangles": 2374,
-      "cpuBytes": 180856,
-      "gpuBytes": 180856,
+      "hash": "sha256:69b68fdcd183878dfaf939e7c9bbb0fffb4e00946f877230cb1b7d94d8af24c6",
+      "bytes": 215524,
+      "gzipBytes": 46442,
+      "triangles": 2741,
+      "cpuBytes": 207068,
+      "gpuBytes": 207068,
       "errorMeters": 0.39,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:015542aa0965bb3267534a6f7c76aa46d388522f272c7d3ab47a7c4c816061b0",
-      "bytes": 581312,
-      "gzipBytes": 116453,
-      "triangles": 7416,
-      "cpuBytes": 572836,
-      "gpuBytes": 572836,
+      "hash": "sha256:8871808c98356e54b97a5790eb56b91e553c8d921209d4f5eca227e26023df3e",
+      "bytes": 606660,
+      "gzipBytes": 120714,
+      "triangles": 7776,
+      "cpuBytes": 598180,
+      "gpuBytes": 598180,
       "errorMeters": 0.17,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
-      "bytes": 650580,
-      "gzipBytes": 127369,
-      "triangles": 8304,
-      "cpuBytes": 642100,
-      "gpuBytes": 642100,
+      "hash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
+      "bytes": 675768,
+      "gzipBytes": 131851,
+      "triangles": 8662,
+      "cpuBytes": 667288,
+      "gpuBytes": 667288,
       "errorMeters": 0.065,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:979e770b269da858dc26cd5b1033804cd29e3cd380bd334f28c73a31dc76ccc4",
+      "hash": "sha256:73b0c229dbb73c6ed9c08a787a9af1663fc6569a990866deb4e3d54f808e8b32",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:94ed4ba8612df3cc90b33580e4ec6800380a0a8ed5aa87578a6065f08635db03",
+      "hash": "sha256:a71bf3b85712c5cfef51610d2b94516860d9a608b531f649878ffe4ba456b6ff",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:08e3a4b21248358ccf3eac363b63b3d086dbf1f3594bbe3af52ff0043556ff09",
+      "hash": "sha256:66b45e7b0ecb26457f35fd7731b82620d0fa9b445e69c1191907e17db73e3d89",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d6385425fcfbf3e2bc9be47211647d9e29777101ddbd4d68f6c88d045b54ed48",
+      "hash": "sha256:7746b8b265a77e3551e2972bdc36b2e724c67f9e3082a0874daf875febdf0f47",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8e027513cee65a7c756dc53e1d705098cb2827ea099c0cd7e91ca5e8aaab984c",
+      "hash": "sha256:4165729e0d71a24ed35eb99722c81d13e6a32538dd31258664b748f9e20a18d8",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:73921a7c9b9db60d98450461d874a5abe51e3a210ffc09fa1e0f124ef4e13782",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:69b68fdcd183878dfaf939e7c9bbb0fffb4e00946f877230cb1b7d94d8af24c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41384,
+        "triangles": 41751,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:10416f7a6fb137195142ceb074a8ef4dcb06e789df76f2432cc7be229e8f1c75",
+      "hash": "sha256:e1df41b88446f034eac179052bc6d0f02def22aa20a901f867657a7602280d29",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:73921a7c9b9db60d98450461d874a5abe51e3a210ffc09fa1e0f124ef4e13782",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:69b68fdcd183878dfaf939e7c9bbb0fffb4e00946f877230cb1b7d94d8af24c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41384,
+        "triangles": 41751,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8593cd99b7c017cbe8cc4da6ac062f4833a31406c1c270800c2f92e6dd2308fe",
+      "hash": "sha256:7731a3c71aea4d2bb735a8020e7d643c72a143f2091f2062645bfa7c88660535",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:73921a7c9b9db60d98450461d874a5abe51e3a210ffc09fa1e0f124ef4e13782",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:69b68fdcd183878dfaf939e7c9bbb0fffb4e00946f877230cb1b7d94d8af24c6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41384,
+        "triangles": 41751,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:36e95657064cf6464d2addf3d59ffd6a19d1cc52f9c5cb86e218c8e3e9d37a33",
+      "hash": "sha256:da60d6cd5b03a7bcf31041557d924cb95335a58bbd6378fa47ff3b37db42f32a",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:73921a7c9b9db60d98450461d874a5abe51e3a210ffc09fa1e0f124ef4e13782",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:69b68fdcd183878dfaf939e7c9bbb0fffb4e00946f877230cb1b7d94d8af24c6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41384,
+        "triangles": 41751,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:43792b9ccef70c8f6a80fb689ca6f2a2cf9e2123e412adcb0e9a6de97635631a",
+      "hash": "sha256:131f6bd366e1427683ba8cbd323cdb591bd07463e83408f018391814f5171708",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39972,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ec1e1e52d17198a449e08f76809402e533ebf867bb1e7377785af3370b285728",
+      "hash": "sha256:1ff7b81ba9f8d8e81945555e8fa76a64c72fd721f42ddb82ce29d509b22c7e33",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39972,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0443f54fcc576bccbfc6b602bab2f9888e74ac8950c719807659190f465cc91b",
+      "hash": "sha256:35e0ee823a006a0bf19601fd8d47ca279675404fc6ebddf326924a46e3c51590",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39972,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bee6ef57c9f755a3eac8abbe28196b47ccb2a35e8272c0c330ff41054224ce8d",
+      "hash": "sha256:05933ff6bd4c455ce248028f5ac5dbccb3f0d0ad1f53d64d476a86587007e78b",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39972,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2d59857ecc26df0293f2788915352062acb6aac2419c01e5c3488c5915dc89e3",
+      "hash": "sha256:c0d97a32141b924c5de2f378ae20857cea7d2c0a405e5a0aff96e7fe4550bb3d",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33732,
+        "triangles": 33770,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bhimarn-prathom-east-gallery.png",
-      "hash": "sha256:1b16a11eb04855a7f13bf038301a80456fbfceb20fa16dcf9ffb4943b366cb0d",
+      "hash": "sha256:ab8856df4e19d06a63b19841192a021d85cafd751a26690d4c7cb6a1e999d996",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/vajariromaya-gilded-south-gallery.png",
-      "hash": "sha256:5c21b14aaea28e287b8f72eb6c1232e02d0072e7dbe00e726b3ccf9826261154",
+      "hash": "sha256:0f9568708102e9fdbea2be17ffac2af9f8418a10248ade799547301fc7151e45",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/samakkhi-mukhamat-audience-hall.png",
-      "hash": "sha256:86af1518ec987a83f0c17fcd516c0b715f5c1fa57a849d39537bf4047b85f051",
+      "hash": "sha256:ecf75f547eda1d2847d20f9ff0952cdda2ab9778f9fa9f28ee087dbc21805bf3",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/light-court-and-connected-roofs.png",
-      "hash": "sha256:eef78cb14d6cece06213cdf005e3cea2d50ff59042f12cf8079dd888d7e3375a",
+      "hash": "sha256:1b2938b0ba6eca92676add114a3ec5fd1d9f40cce5bb924b1984d19e6173b137",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bhimarn-prathom-skyline.png",
-      "hash": "sha256:7a63ac11cb77676f3ed4654ef793b8aa8753cf3d22c70abd0a0728d7f99c25c8",
+      "hash": "sha256:508758394410de3ffdc8a2ffa103f697f85ee4adf4a42b175cf439d768ee239a",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39972,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bhimarn-prathom-district.png",
-      "hash": "sha256:c839a7cd0b522beb27b58709763676ca32b7567882a32bcc84a53eee0ea6218d",
+      "hash": "sha256:65e0396a6066cd63c8501de87d230e93556feef4172f69341b06ab62a7020652",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:73921a7c9b9db60d98450461d874a5abe51e3a210ffc09fa1e0f124ef4e13782",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:69b68fdcd183878dfaf939e7c9bbb0fffb4e00946f877230cb1b7d94d8af24c6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41384,
+        "triangles": 41751,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bhimarn-prathom-street.png",
-      "hash": "sha256:6f75799b80be723ac636b6d6c109f036b4de8eae330d8427effdb9d5a484cf22",
+      "hash": "sha256:7f39c51326db25c50b4b1d0e16d7eeae28bafd7b58920433c068d9f0dd8e4950",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:015542aa0965bb3267534a6f7c76aa46d388522f272c7d3ab47a7c4c816061b0",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:8871808c98356e54b97a5790eb56b91e553c8d921209d4f5eca227e26023df3e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 46426,
+        "triangles": 46786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bhimarn-prathom-closeup.png",
-      "hash": "sha256:31208c81ac67cbaeeed4cfb106a9cbaede294b7367dbb764549537d7d8fee518",
+      "hash": "sha256:8a4a49a1a1de0ce4d0cb7bc103a598bc9dd37c9985fa7736e1eb34955b7d45c0",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:270dc4777542bd94cc98738e94176a4fbccdda50bc36973e36c5b60896724dc4",
+      "hash": "sha256:ab1b40dadf650b40ed5c43267a8435cc98432f1dddca2f035499d12fac0aadca",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:6c5cda2968ca664263a4d4beb82f0f06c0b83e759e987a935f070e61ce06f564",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:28c2d599089ca2bbab71e03b6da0f1fdbf2c3b28ca07f5a14b9bc9f977f9b3a9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39972,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:10416f7a6fb137195142ceb074a8ef4dcb06e789df76f2432cc7be229e8f1c75",
+      "hash": "sha256:e1df41b88446f034eac179052bc6d0f02def22aa20a901f867657a7602280d29",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:73921a7c9b9db60d98450461d874a5abe51e3a210ffc09fa1e0f124ef4e13782",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:69b68fdcd183878dfaf939e7c9bbb0fffb4e00946f877230cb1b7d94d8af24c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41384,
+        "triangles": 41751,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:118185fe3de32d0d9531749e28bf8e4c1cb2f63bcf4e3c33b40cb2ef29a45109",
+      "hash": "sha256:0e7adc99b0fac9a43946acb7d41195ac15239dfc508c9928892c0fae77cc0753",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:015542aa0965bb3267534a6f7c76aa46d388522f272c7d3ab47a7c4c816061b0",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:8871808c98356e54b97a5790eb56b91e553c8d921209d4f5eca227e26023df3e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 46426,
+        "triangles": 46786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4aff509c36b583b4d080243309f7b0c1b020ee74a831510effb9771fc29a08b0",
+      "hash": "sha256:af7e431acc3bb6047b4021fb3b09963091a7715265727001a7162e484efea72f",
       "state": {
         "assetId": "molen.worldgen.structure.bhimarn_prathom_residence",
-        "runtimeHash": "sha256:8708743636b3c1e94df972e9d2076958c373359f68f78c7795b508bb82096b9b",
-        "lodHash": "sha256:95ea6810be0fc08df9ac736c37053a3e1281c8363d155d6585ffb53ee3d0dcb7",
+        "runtimeHash": "sha256:081a6aec4a3e5fabda807611560d89b87e260f5caa7a309ab950736f91589be4",
+        "lodHash": "sha256:d13ff841e43268d8cd506f9df5535d999ca21879b6af870fd2f8faf3f2f03497",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47314,
+        "triangles": 47672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/terrain-review.terrain.json",
@@ -1399,7 +1406,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.4,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

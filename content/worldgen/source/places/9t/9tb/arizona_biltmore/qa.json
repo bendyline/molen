@@ -1,43 +1,27 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.arizona_biltmore",
-  "reviewedOn": "2026-10-18",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:9ccc91ff967887b7cfe8373b3d4dce5f2af03bd901be764ffbf57d62a9cb2977",
-  "sourceHash": "sha256:bfc4538ee4e32f086f83264498854e0a63fc3ddb285038ea806fb6680ca367ad",
-  "runtimeHash": "sha256:3e2909c6ae2308813880ec815af398e368db117f8e3aeb76b58e5951e83fa383",
-  "captureReportHash": "sha256:840666a04e32d6b0c2187566a487ac7c04c56cb5db068c10586ca79b8babf1eb",
+  "reviewedOn": "2026-12-20",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:46db042cd43fc40761f11d96edeeb9204bb945ffb462a22739618abe4b824ef9",
+  "sourceHash": "sha256:08e1e82ffe8c18dea039046f4cd99ff8e907ec607024a0ddec523ad0bd6a6160",
+  "runtimeHash": "sha256:05104fd73d0a7a7af48af41e1b249498fcfc7eb0b370371b3a33026e26869b60",
+  "captureReportHash": "sha256:afcaa83833e066c7b0b2ff9245198f94b6a772d3235e5319b0c81666675996a0",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:840666a04e32d6b0c2187566a487ac7c04c56cb5db068c10586ca79b8babf1eb",
+    "captureReportHash": "sha256:afcaa83833e066c7b0b2ff9245198f94b6a772d3235e5319b0c81666675996a0",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/front.png",
-      "shots/back.png",
-      "shots/textile-relief.png",
-      "shots/textile-profile.png"
+      "shots/turntable/angle_0.png"
     ],
-    "notes": "All nine current portable frames inspected, including native textile-relief and textile-profile closeups. Stepped ribs have real thickness and cast directional shadows; open troughs remain. Intruding black rafter ends removed from tower faces. Original canopy air, low wings, tower and source ground retained."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 0.1% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 0.1% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. All nine current portable frames inspected, including native textile-relief and textile-profile closeups. Stepped ribs have real thickness and cast directional shadows; open troughs remain. Intruding black rafter ends removed from tower faces. Original canopy air, low wings, tower and source ground retained."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:99a85fbe3b8c06f34ed28dc4d72711b589a010f2f77a31313d656e31769a9e51",
+    "captureReportHash": "sha256:7f7c662550525f98cdedf61c7f0345d7cafcca4c35106b8775d86d21763e49ed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/front.png",
-      "shots/shared/back.png",
-      "shots/shared/textile-relief.png",
-      "shots/shared/textile-profile.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "All nine current shared-material views inspected, including masonry closeups and mapped overlay. New physical ribs bind to shared concrete; membrane and copper remain distinct. No isolated copper cubes protrude through tower faces. Original placement transform/hash and unload pass. Flat shared fixture establishes material and transform behavior; portable/native-ground views carry source context. Recaptured 2026-12-18 after a placement change; all 9 frames inspected again, no difference in the model.",
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. All nine current shared-material views inspected, including masonry closeups and mapped overlay. New physical ribs bind to shared concrete; membrane and copper remain distinct. No isolated copper cubes protrude through tower faces. Original placement transform/hash and unload pass. Flat shared fixture establishes material and transform behavior; portable/native-ground views carry source context. Recaptured 2026-12-18 after a placement change; all 9 frames inspected again, no difference in the model.",
     "materialGraphs": {
       "matgraph:molen.worldgen.material.concrete_plain": {
         "path": "materials/concrete_plain.matgraph.json",
@@ -45,7 +29,7 @@
       },
       "matgraph:molen.worldgen.material.membrane": {
         "path": "materials/membrane.matgraph.json",
-        "hash": "sha256:1f5c0060cfb4a9e495e92459d29d48a3952a8555b5ec924a358e33cb25334ac5"
+        "hash": "sha256:e2f0fb4aa24f75d296c063c00cc5e533bc545dae394e630915c2c4092d1cc3e4"
       },
       "matgraph:molen.worldgen.material.metal_copper": {
         "path": "materials/metal_copper.matgraph.json",
@@ -59,31 +43,11 @@
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d138b66d4f9245c6709a47541a3532dab71d1ddfa7f0025fdd43013aa4cf6e36",
+    "captureReportHash": "sha256:e488c251f18e60834f66a12208e30fba23f04912616f4c1fccef38c2165e10db",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/front.png",
-      "medium-fi/back.png",
-      "medium-fi/textile-relief.png",
-      "medium-fi/textile-profile.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/front.png"
     ],
-    "notes": "All21current version-2 frames inspected: noon/late light, economy/high quality, source ground, front/back, both new detail views and four forced levels. Tower, canopy and mapped compound remain legible. Close range resolves physical stepped ribs; lower levels retain their intended simplification. Street and close rafters terminate within tower walls. Synthetic neighbors provide style context."
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. All21current version-2 frames inspected: noon/late light, economy/high quality, source ground, front/back, both new detail views and four forced levels. Tower, canopy and mapped compound remain legible. Close range resolves physical stepped ribs; lower levels retain their intended simplification. Street and close rafters terminate within tower walls. Synthetic neighbors provide style context."
   },
   "geographicReview": {
     "status": "passed",
@@ -112,53 +76,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:15fb7201fe74702c738916c411cd7fd426a3d89ccc05833188f7f84a6e2ee908",
+    "recipeHash": "sha256:6d614a3886da93e769223286bad228e02039209d00c0dcfb72698012ac60df62",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:d67c997b8945a1206255734fe3d88af4aee5779b857272ac26a0106e94a065aa",
-        "bytes": 68568,
-        "gzipBytes": 12385,
-        "triangles": 928,
-        "cpuBytes": 67164,
-        "gpuBytes": 67164,
+        "hash": "sha256:de097e05de87bcd42473a956e64e974a9f41bbdf25872b89760a6608debe8233",
+        "bytes": 72492,
+        "gzipBytes": 17164,
+        "triangles": 932,
+        "cpuBytes": 67476,
+        "gpuBytes": 67476,
         "errorMeters": 1,
-        "drawCalls": 1
+        "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:658a056de16704768b3a1de33bf7ca500594521f330767bc4859e1294e15fda0",
-        "bytes": 245032,
-        "gzipBytes": 44424,
-        "triangles": 3152,
-        "cpuBytes": 238908,
-        "gpuBytes": 238908,
+        "hash": "sha256:438b7cb65dca86965f0a9114b13f6fa54b23f5d9a2429b67526c7f28c0432a04",
+        "bytes": 268920,
+        "gzipBytes": 48460,
+        "triangles": 3458,
+        "cpuBytes": 262776,
+        "gpuBytes": 262776,
         "errorMeters": 0.4,
         "drawCalls": 5
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:3605971b4cf38e67a48d454eaaa35c30e2e517cb27292b00dccb5fb4096b17fb",
-        "bytes": 1000692,
-        "gzipBytes": 177894,
-        "triangles": 12974,
-        "cpuBytes": 994512,
-        "gpuBytes": 994512,
+        "hash": "sha256:65dcaa12370ddd8fd072a9cf3a40088b528802cfb5d91cec200e87d6d9e09566",
+        "bytes": 1025044,
+        "gzipBytes": 181653,
+        "triangles": 13286,
+        "cpuBytes": 1018848,
+        "gpuBytes": 1018848,
         "errorMeters": 0.15,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:76a61c2ab29573a16615d62466878f0b576393b7806144bc6622433329b685c8",
-        "bytes": 7673392,
-        "gzipBytes": 1549798,
-        "triangles": 63920,
-        "cpuBytes": 7670400,
-        "gpuBytes": 7670400,
+        "hash": "sha256:7110705598c8a6425edcb3e0fd110a23f1c76be9ae20cfb682be7a6bcdbe4888",
+        "bytes": 7683008,
+        "gzipBytes": 1552304,
+        "triangles": 64000,
+        "cpuBytes": 7680000,
+        "gpuBytes": 7680000,
         "errorMeters": 0,
         "drawCalls": 5
       }
@@ -2104,16 +2068,5 @@
       "writtenArticles": 1,
       "repeatChanges": 0
     }
-  },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:9ccc91ff967887b7cfe8373b3d4dce5f2af03bd901be764ffbf57d62a9cb2977",
-      "inputHash": "sha256:00950529b2e5fbdac55047693366f26c89243cb4751f46a592f06f0fdc46dbfa",
-      "sourceHash": "sha256:bfc4538ee4e32f086f83264498854e0a63fc3ddb285038ea806fb6680ca367ad",
-      "runtimeHash": "sha256:3e2909c6ae2308813880ec815af398e368db117f8e3aeb76b58e5951e83fa383",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
-  ]
+  }
 }

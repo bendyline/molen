@@ -11,6 +11,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const { default: earcut } = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -406,13 +407,13 @@ export function buildTowerLevel(out, level) {
   }
 }
 
-export const buildMaster = outward(function buildMaster(out) {
+export const buildMaster = layered(outward(function buildMaster(out) {
   buildTowerLevel(out, 'master');
-}, { grade: -8 });
-export const buildSkyline = outward((out) => buildTowerLevel(out, 'skyline'), { grade: -8, maxTriangles: 1000 });
-export const buildDistrict = outward((out) => buildTowerLevel(out, 'district'), { grade: -8, maxTriangles: 4000 });
-export const buildStreet = outward((out) => buildTowerLevel(out, 'street'), { grade: -8 });
-export const buildCloseup = outward((out) => buildTowerLevel(out, 'closeup'), { grade: -8 });
+}, { grade: -8 }));
+export const buildSkyline = layered(outward((out) => buildTowerLevel(out, 'skyline'), { grade: -8, maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => buildTowerLevel(out, 'district'), { grade: -8, maxTriangles: 4000 }));
+export const buildStreet = layered(outward((out) => buildTowerLevel(out, 'street'), { grade: -8 }));
+export const buildCloseup = layered(outward((out) => buildTowerLevel(out, 'closeup'), { grade: -8 }));
 
 function gateModel(out, gate, d) {
   const { name, center, front, width, depth, height, heights } = gate;

@@ -1,4 +1,5 @@
 /** Arecibo's fixed primary reflector and cable-supported telescope in its 2006 configuration. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -497,10 +498,10 @@ function build(out, lod) {
   gregorian(out, lod);
 }
 
-export const areciboSkyline = (out) => build(out, 0);
-export const areciboDistrict = (out) => build(out, 1);
-export const areciboStreet = (out) => build(out, 2);
-export const areciboCloseup = (out) => build(out, 3);
+export const areciboSkyline = outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 });
+export const areciboDistrict = outward((out) => build(out, 1), { grade: -7, maxTriangles: 4000 });
+export const areciboStreet = outward((out) => build(out, 2), { grade: -7, maxTriangles: 16000 });
+export const areciboCloseup = outward((out) => build(out, 3), { grade: -7, maxTriangles: 64000 });
 const recipe = 'arecibo-telescope-model.mjs';
 const camera = [373, 311, 437],
   lookAt = [0, 95, -8];

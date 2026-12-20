@@ -12,4 +12,4 @@ The date range covers the intact 1997 upgrade through the period before Hurrican
 
 Exact tower cap elevations, slab and truss sections, reflector support spacing and cable sag remain approximate. Ground footings follow original Terrarium elevations. A bounded render opening hides overlapping coarse terrain within the historical reflector rim while preserving its underlying elevation samples.
 
-Build: `node content/worldgen/source/places/de/de2/arecibo_telescope/models/generate-arecibo-telescope.mjs`. Add `--check` to verify exact regeneration. 51210 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/de/de2/arecibo_telescope/models/generate-arecibo-telescope.mjs`. Add `--check` to verify exact regeneration. 64000 triangles; 5 materials; no embedded photographs.

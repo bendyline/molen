@@ -14,4 +14,4 @@ The tier proportions, doorway height, roof ornament, finial details and modern s
 
 The immediate court is included. Streets, overhead crossings, neighboring buildings, freestanding interior shrines and signs are outside the model scope.
 
-Build: `node content/worldgen/source/places/w4/w4u/sule_pagoda/models/generate-sule-pagoda.mjs`. Add `--check` to verify exact regeneration. 10840 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w4/w4u/sule_pagoda/models/generate-sule-pagoda.mjs`. Add `--check` to verify exact regeneration. 10926 triangles; 6 materials; no embedded photographs.

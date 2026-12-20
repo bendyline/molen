@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-    "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d"
+    "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a"
   },
-  "sourceHash": "sha256:45b4628cd8d223b50f67c41371de7a8ffd9a2847c52012d2be929fc543bac041",
-  "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:77b0b5904588439b7c573262e5de09b99b64e8b47abcfbfc853ba62e5fb8efb8",
+  "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dd87f4230cf86d041bf63460bc815577748b38c6a63c12864932c34524019e03",
-      "bytes": 71944,
-      "gzipBytes": 22357,
-      "triangles": 880,
-      "cpuBytes": 66880,
-      "gpuBytes": 66880,
+      "hash": "sha256:152529b922a01f59e371a8b495ff2e8ae8cbd55fb58c2dbd887ab0e82d24e09c",
+      "bytes": 81124,
+      "gzipBytes": 24509,
+      "triangles": 1000,
+      "cpuBytes": 76060,
+      "gpuBytes": 76060,
       "errorMeters": 3.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:97baccb97821ff3424f44bca1b2de1e10f2c1305e6d5f722830ea7ed925cb70c",
-      "bytes": 273460,
-      "gzipBytes": 73707,
-      "triangles": 3448,
-      "cpuBytes": 267184,
-      "gpuBytes": 267184,
+      "hash": "sha256:74aa83f06289bfad055667f1190506bbb0d644a1b836b3369d5b9aaed874e965",
+      "bytes": 293516,
+      "gzipBytes": 78327,
+      "triangles": 3706,
+      "cpuBytes": 287236,
+      "gpuBytes": 287236,
       "errorMeters": 0.93,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0d27cc577399fd8e3c2159e80199a00aa4cd27d3e4767301e364fad8c2f554b1",
-      "bytes": 678932,
-      "gzipBytes": 167619,
-      "triangles": 8646,
-      "cpuBytes": 672628,
-      "gpuBytes": 672628,
+      "hash": "sha256:1bfb8e2b831dc5ff44d6e31c715654f7c1925617dc75dd71b7d90113822a9fbd",
+      "bytes": 712876,
+      "gzipBytes": 175792,
+      "triangles": 9094,
+      "cpuBytes": 706564,
+      "gpuBytes": 706564,
       "errorMeters": 0.27,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
-      "bytes": 877364,
-      "gzipBytes": 213899,
-      "triangles": 11190,
-      "cpuBytes": 871060,
-      "gpuBytes": 871060,
+      "hash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
+      "bytes": 927376,
+      "gzipBytes": 226598,
+      "triangles": 11844,
+      "cpuBytes": 921064,
+      "gpuBytes": 921064,
       "errorMeters": 0.079,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:566f3ac333f15c55e68df5d8703f17c8a08938a825d6fcce7a1c2dc7b244bf4a",
+      "hash": "sha256:1ca22eaa1d9ea780412279ff5495ab8ed2811b5ff12c1453358b3ea8d09a3596",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -163,7 +170,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -182,17 +189,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4a9f242839b83576c7d2987b6f8b4c599eafd157ea62772ff8e0f99dda855d21",
+      "hash": "sha256:363c5da7b4e6428b1adc866e59f6a16aa30a9ae8740c62d3d661ec32cf3ecb77",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -237,7 +244,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -256,17 +263,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b7eef5086e96c96d992fe5f51b6689ede817f51882f4f49722c106db95c2317c",
+      "hash": "sha256:3f96c1762bdc5c034f022b46146cbc577a1e0fad905c3840c0608e4cf4858e1a",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -311,7 +318,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -330,17 +337,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d1def593544f110822af5afba9c8d76b5762e4606acd6e742a7b319cc907f951",
+      "hash": "sha256:13c3cac2ec0ead9d1e8a5b1f80bed8714fd31f690349f80db166bb57673d6a13",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -385,7 +392,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -404,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:efd89d999c6dab4476ed188729c1bbefa1e99dd315107bf6742573e6a26a3483",
+      "hash": "sha256:d14f9cae32b0441680efd7ebbe9acaa4b1276959b2f89a9c5ff19562e4e9dfc2",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:97baccb97821ff3424f44bca1b2de1e10f2c1305e6d5f722830ea7ed925cb70c",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74aa83f06289bfad055667f1190506bbb0d644a1b836b3369d5b9aaed874e965",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 17958,
+        "triangles": 18154,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -459,7 +466,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -478,17 +485,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:359310eae8f7002f03ba8615b15e0ec8dd31f9ba8b3b1345e332af000b43ae5c",
+      "hash": "sha256:a3c653e3e18282b9f8cc009ac66951d44901c4741ce53e1b6485e6bae623dc77",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:97baccb97821ff3424f44bca1b2de1e10f2c1305e6d5f722830ea7ed925cb70c",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74aa83f06289bfad055667f1190506bbb0d644a1b836b3369d5b9aaed874e965",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17958,
+        "triangles": 18154,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -533,7 +540,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -552,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:623fd181f176c1173ea7245d7947aad8633851ff36629ba9043b6778a2094cda",
+      "hash": "sha256:5a6218640b16fd0468733a46c057853e747993d414be149da30a2d571d733ce6",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:97baccb97821ff3424f44bca1b2de1e10f2c1305e6d5f722830ea7ed925cb70c",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74aa83f06289bfad055667f1190506bbb0d644a1b836b3369d5b9aaed874e965",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 17958,
+        "triangles": 18154,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -607,7 +614,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -626,17 +633,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:31b2e683b64d181c97ffd363b096e7516f999096f7860ee26be16debe1f35175",
+      "hash": "sha256:8202b9da12274f12acd3436ec3e71ddd3db55f9f7db3e2e830051098b26b3329",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:97baccb97821ff3424f44bca1b2de1e10f2c1305e6d5f722830ea7ed925cb70c",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74aa83f06289bfad055667f1190506bbb0d644a1b836b3369d5b9aaed874e965",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17958,
+        "triangles": 18154,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -681,7 +688,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -700,17 +707,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:42015181a03b83c80c9765fb04b07a05874f2aae3985c5fec3434ce4ff8b1b6d",
+      "hash": "sha256:a46d1b34ad1168d1778d76b9e6a768950c3983b7b5199a1040af8bb802c37504",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:dd87f4230cf86d041bf63460bc815577748b38c6a63c12864932c34524019e03",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:152529b922a01f59e371a8b495ff2e8ae8cbd55fb58c2dbd887ab0e82d24e09c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 15390,
+        "triangles": 15448,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -755,7 +762,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -774,17 +781,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:82c9ae7e1edc833ba5e01135fbc5c4be588a96e7d495c37fef0a7ee5c9d137f4",
+      "hash": "sha256:f82b09445c10e14f586da5f2c420b98af179af5f4fcec4664ce20ff635c98590",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:dd87f4230cf86d041bf63460bc815577748b38c6a63c12864932c34524019e03",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:152529b922a01f59e371a8b495ff2e8ae8cbd55fb58c2dbd887ab0e82d24e09c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 15390,
+        "triangles": 15448,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -829,7 +836,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -848,17 +855,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8a95576fa436fdde37a02e26562969898863ed459fdfba0c132aceec00c690eb",
+      "hash": "sha256:e364d8666078956fca489854d3892e2d16494c52f6d1732e7467714a8c350546",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:dd87f4230cf86d041bf63460bc815577748b38c6a63c12864932c34524019e03",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:152529b922a01f59e371a8b495ff2e8ae8cbd55fb58c2dbd887ab0e82d24e09c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 15390,
+        "triangles": 15448,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -903,7 +910,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -922,17 +929,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5c7029a15fc30e71b5f2d8b092facdef2b2eef7772afda0763215a0b572a00e9",
+      "hash": "sha256:682edd9c5983d7e1925e6962296f98a8db4efb733c2970289eddfa9586694852",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:dd87f4230cf86d041bf63460bc815577748b38c6a63c12864932c34524019e03",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:152529b922a01f59e371a8b495ff2e8ae8cbd55fb58c2dbd887ab0e82d24e09c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 15390,
+        "triangles": 15448,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -977,7 +984,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -996,17 +1003,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7a3e52d553f305d0e88f03efdbcd27b0a9598eee935fde4a5a94d6df36bef1c0",
+      "hash": "sha256:1fcbc66f600e425738f85a01c9f3fc581279f68d0cce6c23914a791c292de845",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:dd87f4230cf86d041bf63460bc815577748b38c6a63c12864932c34524019e03",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:152529b922a01f59e371a8b495ff2e8ae8cbd55fb58c2dbd887ab0e82d24e09c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 9150,
+        "triangles": 9208,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1051,7 +1058,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1070,17 +1077,17 @@
     },
     {
       "path": "medium-fi/outer-and-inner-basins.png",
-      "hash": "sha256:8942c3a0d119a59e1efc5f6e54e51d26ffe003186826807dc4fad73ef7fd568f",
+      "hash": "sha256:8b869496db71bb8732534667ba2a1d208ba84f769928a4ef97f68dd4fd698230",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1125,7 +1132,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1144,17 +1151,17 @@
     },
     {
       "path": "medium-fi/dry-basin-stone-steps-and-caisson.png",
-      "hash": "sha256:da07a3e1600e7ff97ac1259657bfd8c2e5df3191fe78219e3cc6520e28b68bf7",
+      "hash": "sha256:91730e7bc9e5f28f0e3c5167e814708a620170f5b740f6d38f053b4d1d1749f1",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1199,7 +1206,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1218,17 +1225,17 @@
     },
     {
       "path": "medium-fi/outer-basin-quay-and-cranes.png",
-      "hash": "sha256:c9fdabab97b72d99e3115e083785d95fae14199adc5928996d3361dc157cdc91",
+      "hash": "sha256:935d1151d40f6691c524ebce67807b0d4092943e5169ee59559255dfa97b8b62",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1273,7 +1280,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1292,17 +1299,17 @@
     },
     {
       "path": "medium-fi/wet-and-dry-lock-boundary.png",
-      "hash": "sha256:15c3f89455485d84bf2f1ac877e8526ed9509e3bd80c6583c4d626a7db3e2d8f",
+      "hash": "sha256:d618cbbdeff1bf7e8ce7a63dec85bf124d8d68f6a28c5eac7c9d9ad06c7d173c",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1366,17 +1373,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:25ebbc74fac400c168499903411ac465e6607bab8ee03881c2ef6a57a8f92581",
+      "hash": "sha256:fe45a494474596d7136d2177daf94eae92469573409da8cb9338c6c834909dad",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:dd87f4230cf86d041bf63460bc815577748b38c6a63c12864932c34524019e03",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:152529b922a01f59e371a8b495ff2e8ae8cbd55fb58c2dbd887ab0e82d24e09c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 15390,
+        "triangles": 15448,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1421,7 +1428,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1440,17 +1447,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:359310eae8f7002f03ba8615b15e0ec8dd31f9ba8b3b1345e332af000b43ae5c",
+      "hash": "sha256:a3c653e3e18282b9f8cc009ac66951d44901c4741ce53e1b6485e6bae623dc77",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:97baccb97821ff3424f44bca1b2de1e10f2c1305e6d5f722830ea7ed925cb70c",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74aa83f06289bfad055667f1190506bbb0d644a1b836b3369d5b9aaed874e965",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 17958,
+        "triangles": 18154,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1495,7 +1502,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1514,17 +1521,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4b0598509345acf6d0af79c19c4ea8e4601b362378ffe0787fb9a7b11fc06f53",
+      "hash": "sha256:e237708982f2bc2028aed1b486969e3a1fa3adc8ba9e2970e7b5e8c60ac25b0f",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0d27cc577399fd8e3c2159e80199a00aa4cd27d3e4767301e364fad8c2f554b1",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:1bfb8e2b831dc5ff44d6e31c715654f7c1925617dc75dd71b7d90113822a9fbd",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23156,
+        "triangles": 23542,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1569,7 +1576,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1588,17 +1595,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c6ec3d0775aad4a1b08164c6dabf74973870e0f2c77c28fe0ea356b09952b3fe",
+      "hash": "sha256:1a532d49ca73640889189cff7fe8ca37d5d00e9a4a77be502df87f821bc8b88d",
       "state": {
         "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
-        "runtimeHash": "sha256:78ddbf9336f62d1208caf10b5b213a1212958aa5ebb8650af35c252105d6e86d",
-        "lodHash": "sha256:0615cfec460e61f1f380bf7320707a8d6c032cab21c3671dd9b798cc1e7960db",
+        "runtimeHash": "sha256:57c37a6210454daac124ef06df5eeb280b15039a733a1b76eb55962528f93f4a",
+        "lodHash": "sha256:74a81cfd607cfa5d3c5a4005daddd02f292257da2e094df8839444e282392469",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25700,
+        "triangles": 26292,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/suomenlinna_dry_dock/terrain-review.terrain.json",
@@ -1643,7 +1650,7 @@
           "holes": 0,
           "triangles": 21,
           "shorelineCutouts": true,
-          "bankTriangles": 194
+          "bankTriangles": 330
         },
         "cameraYaw": 0,
         "reflections": "none",

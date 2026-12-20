@@ -18,6 +18,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['brick', 'plaster', 'stone'];
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -684,10 +688,10 @@ function build(out, lod) {
   bellTower(out, lod);
 }
 
-export const skyline = outward((out) => build(out, 0), { ground: ['paving'], grade: -7, maxTriangles: 1000 });
-export const district = outward((out) => build(out, 1), { ground: ['paving'], grade: -7, maxTriangles: 4000 });
-export const street = outward((out) => build(out, 2), { ground: ['paving'], grade: -7, maxTriangles: 16000 });
-export const closeup = outward((out) => build(out, 3), { ground: ['paving'], grade: -7 });
+export const skyline = layered(outward((out) => build(out, 0), { ground: ['paving'], grade: -7, maxTriangles: 1000 }), { over: LAYERS });
+export const district = layered(outward((out) => build(out, 1), { ground: ['paving'], grade: -7, maxTriangles: 4000 }), { over: LAYERS });
+export const street = layered(outward((out) => build(out, 2), { ground: ['paving'], grade: -7, maxTriangles: 16000 }), { over: LAYERS });
+export const closeup = layered(outward((out) => build(out, 3), { ground: ['paving'], grade: -7 }), { over: LAYERS });
 
 const recipe = 'ducal-castle-szczecin-model.mjs';
 const camera = [-112, 81, 146];

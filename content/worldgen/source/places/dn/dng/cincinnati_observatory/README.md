@@ -18,4 +18,4 @@ Shared procedural brick/limestone/painted-metal and muted local glazing; no phot
 
 No separate radio tower/survey markers/driveways/grounds/landscape/campusslab/neighbor houses, interiors/telescopes/lettering/people/cars or temporaryrenovation. Independent original160mterrain/rawtiles/grid/heightPNG frozen unchanged; no flattening/fitting. Exact front stairs/downslopebase/hostcontact unverified; replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cincinnati_observatory`. Add `--check` to verify exact regeneration. 26988 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cincinnati_observatory`. Add `--check` to verify exact regeneration. 27151 triangles; 7 materials; no embedded photographs.

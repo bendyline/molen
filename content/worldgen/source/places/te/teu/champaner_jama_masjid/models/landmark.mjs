@@ -9,6 +9,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../mosque-plan.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['ashlar', 'roof', 'trim'];
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -998,8 +1002,8 @@ function build(out, detail) {
   gate(out, detail);
 }
 
-export const buildSkyline = outward((out) => build(out, 0));
-export const buildDistrict = outward((out) => build(out, 1));
-export const buildStreet = outward((out) => build(out, 2), { maxTriangles: 16000 });
-export const buildCloseup = outward((out) => build(out, 3));
+export const buildSkyline = layered(outward((out) => build(out, 0)), { over: LAYERS });
+export const buildDistrict = layered(outward((out) => build(out, 1)), { over: LAYERS });
+export const buildStreet = layered(outward((out) => build(out, 2), { maxTriangles: 16000 }), { over: LAYERS });
+export const buildCloseup = layered(outward((out) => build(out, 3)), { over: LAYERS });
 export const buildMaster = buildCloseup;

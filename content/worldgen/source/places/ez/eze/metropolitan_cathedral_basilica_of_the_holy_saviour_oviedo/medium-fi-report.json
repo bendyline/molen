@@ -1,863 +1,1320 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-  "inputHash": "sha256:3b170389cd66350ecf463c347c4b1945c78b3b49c8f28001f78c9f0ebe66e35b",
-  "sourceHash": "sha256:5f6e83f9124581dbed7cd8755966fc30b611497928ccb6d760732901c6272f5e",
-  "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-    "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e"
+    "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe"
   },
+  "sourceHash": "sha256:78ebd43d53c49e485e8fc70d45ad947dae93d88c4faf5ee4e2519eb19ca31bad",
+  "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1b508f15436ec59cd0849fa5943d886c9020f40e43ab4edec9d170a1e8f99d4f",
-      "bytes": 94228,
-      "gzipBytes": 30019,
-      "triangles": 996,
-      "cpuBytes": 85576,
-      "gpuBytes": 85576,
+      "hash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+      "bytes": 96344,
+      "gzipBytes": 30509,
+      "triangles": 1000,
+      "cpuBytes": 87688,
+      "gpuBytes": 87688,
       "errorMeters": 1.6,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ac301b08c8d6b8eac58579174ae6872ccd142808ecd6575b0cca3090b46cd62b",
-      "bytes": 352040,
-      "gzipBytes": 108653,
-      "triangles": 3763,
-      "cpuBytes": 343304,
-      "gpuBytes": 343304,
+      "hash": "sha256:5f4214fa5e3c12e3b6b719224b4413a8af9eb4fb2c70de0db2d1298cee1c48d1",
+      "bytes": 376152,
+      "gzipBytes": 114060,
+      "triangles": 4000,
+      "cpuBytes": 367412,
+      "gpuBytes": 367412,
       "errorMeters": 0.72,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:edacd66d567b91522d0c99ef82235561eab984a901f5ba93b38627984581a057",
-      "bytes": 1249288,
-      "gzipBytes": 388950,
-      "triangles": 13530,
-      "cpuBytes": 1240528,
-      "gpuBytes": 1240528,
+      "hash": "sha256:eb73ea60cad0acf0e29f213e1bfe3efa3bd73bba18f79ecfb25b9f2108b90081",
+      "bytes": 1469872,
+      "gzipBytes": 451464,
+      "triangles": 15864,
+      "cpuBytes": 1461104,
+      "gpuBytes": 1461104,
       "errorMeters": 0.28,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d4bd17dec4a0b2c90826fa3c312489d66e11c07601a0fea918eca6a005b5c40e",
-      "bytes": 2103644,
-      "gzipBytes": 638662,
-      "triangles": 23699,
-      "cpuBytes": 2094872,
-      "gpuBytes": 2094872,
+      "hash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+      "bytes": 2381696,
+      "gzipBytes": 720799,
+      "triangles": 26618,
+      "cpuBytes": 2372924,
+      "gpuBytes": 2372924,
       "errorMeters": 0.1,
       "drawCalls": 7
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:dd8c4efa54f0350cbdab161d6d6833153a888d27ac4bac112f022e37b1ea0595"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:a4d36839a97f4a61322948a5b237995d7ebde3f4e3d4e212778c54c916574ae3"
+    }
   },
-  "fixtureHash": "sha256:d986aaf35eabd82bc9b6764249d98185ed04d7189f04d059a0e7ad123cd629c9",
+  "focus": {
+    "center": [
+      -8,
+      19,
+      6
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4a2060047d03403ab72961597c60f7cd131979d11dfa5c958c489aa12d236521",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -88.98391,
-          91,
-          110.8822
-        ],
-        "lookAt": [
-          -4.82158,
-          18,
-          1.65903
-        ],
-        "fov": 63,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:1b508f15436ec59cd0849fa5943d886c9020f40e43ab4edec9d170a1e8f99d4f",
-        "level": "skyline",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 265679,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1e678ded88f4353ac5f10e40bfcaec21d74c04a1c6561246af26cbd7c93a8784",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -128,
-          120,
-          112
-        ],
-        "lookAt": [
-          -4,
-          22,
-          5
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:1b508f15436ec59cd0849fa5943d886c9020f40e43ab4edec9d170a1e8f99d4f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 265679,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:68e22559d05af3aaa5d9a0f69c1263a1c6c58e1a116aedb56e44092e2a9f7207",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -128,
-          120,
-          112
-        ],
-        "lookAt": [
-          -4,
-          22,
-          5
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:1b508f15436ec59cd0849fa5943d886c9020f40e43ab4edec9d170a1e8f99d4f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 265679,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8d8a19f82750a764cdc38350c3e545ccd3bc0e386b8d2f61bb7008d0953eec87",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -128,
-          120,
-          112
-        ],
-        "lookAt": [
-          -4,
-          22,
-          5
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:1b508f15436ec59cd0849fa5943d886c9020f40e43ab4edec9d170a1e8f99d4f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 265679,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:52cdafb88d7827a70192909eab0e80d0d5d6f0374e41eb6cd6c09d1cf7dc72d5",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -128,
-          120,
-          112
-        ],
-        "lookAt": [
-          -4,
-          22,
-          5
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:1b508f15436ec59cd0849fa5943d886c9020f40e43ab4edec9d170a1e8f99d4f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 265679,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:85aaf50bab7f9c8655f1940c1de5298479dadceef854d7878d8630d95642ddf8",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -88.98391,
-          91,
-          110.8822
-        ],
-        "lookAt": [
-          -4.82158,
-          18,
-          1.65903
-        ],
-        "fov": 63,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:ac301b08c8d6b8eac58579174ae6872ccd142808ecd6575b0cca3090b46cd62b",
-        "level": "district",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 268446,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f0bbcc37abcd7775e7d247c17d2362c640a1bf2ed889e781fde66fa016198cb7",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -97,
-          53,
-          72
-        ],
-        "lookAt": [
-          -2,
-          24,
-          6
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:ac301b08c8d6b8eac58579174ae6872ccd142808ecd6575b0cca3090b46cd62b",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 268424,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:94773cc05b92b4b8b11d2df4ce03a574559e7ff9f6d469bb3a0537b7c94bae52",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -97,
-          53,
-          72
-        ],
-        "lookAt": [
-          -2,
-          24,
-          6
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:ac301b08c8d6b8eac58579174ae6872ccd142808ecd6575b0cca3090b46cd62b",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 268424,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:98af304799cc0c8c1bf272ada56ceaf36d5d2d2330fd731914d455d3e6a0f7fd",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -97,
-          53,
-          72
-        ],
-        "lookAt": [
-          -2,
-          24,
-          6
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:ac301b08c8d6b8eac58579174ae6872ccd142808ecd6575b0cca3090b46cd62b",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 268424,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d2f83add85ab71e0f85b9f1b0504d645b79036867717ecb0c37df16a22d64689",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -97,
-          53,
-          72
-        ],
-        "lookAt": [
-          -2,
-          24,
-          6
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:ac301b08c8d6b8eac58579174ae6872ccd142808ecd6575b0cca3090b46cd62b",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 268424,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f1f2c786815b9822f26d4b9fd88076d866c1e1eb7a7a81cb825317205c635600",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -88.98391,
-          91,
-          110.8822
-        ],
-        "lookAt": [
-          -4.82158,
-          18,
-          1.65903
-        ],
-        "fov": 63,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:edacd66d567b91522d0c99ef82235561eab984a901f5ba93b38627984581a057",
-        "level": "street",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 278213,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e517bc2c92bf97e47625acbff185511dfb137f6b8cbed001f4c8225c3693ffe1",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -74,
-          6.6,
-          6
-        ],
-        "lookAt": [
-          -34,
-          22,
-          4
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:d798a6cff5165e208d278b4069889bd8454ca9f803c511532a626ff3104b53d2",
       "state": {
         "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:edacd66d567b91522d0c99ef82235561eab984a901f5ba93b38627984581a057",
-        "level": "street",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 278191,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          40,
+          45,
+          89
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0530e669ff3af3202783defd99813e38e8495dd0dab7f6f7f1a62b00b217e1c8",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -74,
-          6.6,
-          6
-        ],
-        "lookAt": [
-          -34,
-          22,
-          4
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:3455c117629d8f8e7f8ef4807aaf47608f3ed5aae341a8bdf744ef38b7519eaf",
       "state": {
         "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:edacd66d567b91522d0c99ef82235561eab984a901f5ba93b38627984581a057",
-        "level": "street",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 278191,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          40,
+          45,
+          89
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1c80d6de39a21b7e007618444e95e230852c196754212304ff532e765ae43245",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -74,
-          6.6,
-          6
-        ],
-        "lookAt": [
-          -34,
-          22,
-          4
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:23de1ee082421e43ed4c736a6fb2088df894a246c760a58526b02e6dcd0e141b",
       "state": {
         "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:edacd66d567b91522d0c99ef82235561eab984a901f5ba93b38627984581a057",
-        "level": "street",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 278191,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          40,
+          45,
+          89
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4ab00c747da0ae285d1ee597c055d65d0a2f9c8f6da93dfd83989507dc33a4c2",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -74,
-          6.6,
-          6
-        ],
-        "lookAt": [
-          -34,
-          22,
-          4
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:8de8d8be53bf76ab5d7468a0f455c8d1aadb41b8f9b69a84e27bdb37bafb6bbb",
       "state": {
         "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:edacd66d567b91522d0c99ef82235561eab984a901f5ba93b38627984581a057",
-        "level": "street",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 278191,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          40,
+          45,
+          89
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fe7dc7d98ecdec9e7bbb5057fabdc3aee24685c5f4f5f51e0e821ec23f84b251",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -88.98391,
-          91,
-          110.8822
-        ],
-        "lookAt": [
-          -4.82158,
-          18,
-          1.65903
-        ],
-        "fov": 63,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:d24d76946b591fda419d9380ac8c7745dfe0480b835cb100fd2c79edb5abe066",
       "state": {
         "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:d4bd17dec4a0b2c90826fa3c312489d66e11c07601a0fea918eca6a005b5c40e",
-        "level": "closeup",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 288382,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5f4214fa5e3c12e3b6b719224b4413a8af9eb4fb2c70de0db2d1298cee1c48d1",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 61442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:164546859a69259cb648937b03936b5e7f167011903b271431051f0a218b93ed",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5f4214fa5e3c12e3b6b719224b4413a8af9eb4fb2c70de0db2d1298cee1c48d1",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 61442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:479c5ba9b4fc4cdec02f2a94e2bfb53288aa9459b740f9812a08b0ac3c880a88",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5f4214fa5e3c12e3b6b719224b4413a8af9eb4fb2c70de0db2d1298cee1c48d1",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 61442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:a7205c52369b4a97d9cbb48524819ca7e3a8b4dcd426f4d59a2ec9e70a68d317",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5f4214fa5e3c12e3b6b719224b4413a8af9eb4fb2c70de0db2d1298cee1c48d1",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 61442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:c3f7197e8639d8856feeb764b42923daf810dfd65586f2b56e4a9da5bef3f947",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 58442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          186,
+          119,
+          342
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:cb0b5c65bf97ea18d963ade8822585928b8ba11c775f1470b128498e9874407a",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 58442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          186,
+          119,
+          342
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:210cb992dae2c63a1b4273178c64434d8b5549bd4cf6f3e3f947200b76581f61",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 58442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          186,
+          119,
+          342
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:cb908bde7c949ab7b83b6d36b3bf1c8745b3939f99359e3a472df2f038589b92",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 58442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          186,
+          119,
+          342
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5f0d2cfbbd11c2667fa7d2b717bff79c1099c6df1fde3f589ee46424dec22be3",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:9d9cac130a058e802850f7bd652592169923f82e3964366f7fc5a0a5200430b7",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 52202,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          186,
+          119,
+          342
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/plaza-and-three-portals.png",
+      "hash": "sha256:10e705d61f5c2c089100c74e16d9f7a3c247398758c9ddd43787219ff046202e",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          -87.74551,
+          8,
+          7.7926
+        ],
+        "lookAt": [
+          -33.8288,
+          34,
+          3.55134
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/openwork-gothic-spire.png",
+      "hash": "sha256:836f59a8a2cbfbc40e173647f756538d2f4aa4117c29fd11aa17311808f5ccd0",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 83999,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          -62.36947,
+          64,
+          53.81495
+        ],
+        "lookAt": [
+          -32.35921,
+          63,
+          14.45273
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/rose-window-and-recessed-porch.png",
+      "hash": "sha256:98dfc26d268ac59a1287908be24d67ec93989fed91ed897e0b7d4205961b3ab4",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          -53.74303,
+          6.5,
+          5.5296
+        ],
+        "lookAt": [
+          -37.02903,
+          12,
+          2.26738
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/nave-and-north-chapels.png",
+      "hash": "sha256:daf2d1c8657f00f216a6bb0e69019b877cb8834ac288ab6235bf00c81f59ad11",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          -2.83742,
+          50,
+          -88.41351
+        ],
+        "lookAt": [
+          -1.28015,
+          13,
+          -16.9812
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/camara-santa-and-cloister.png",
+      "hash": "sha256:292a7f4838040482ae457b5af0e7be7180a40e0802b000676c598a275311bfed",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          84.88201,
+          50,
+          68.27185
+        ],
+        "lookAt": [
+          30.7101,
+          8,
+          33.19473
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/open-museum-cloister.png",
+      "hash": "sha256:7e82441b5960aa5183ca23a662ac3029cec63bb424be786622eeb0bfe98af516",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          40.96661,
+          4.4,
+          38.16906
+        ],
+        "lookAt": [
+          35.43815,
+          6.1,
+          30.84197
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/camara-santa-exterior-arcade.png",
+      "hash": "sha256:e5831ab3cd2a59b700fe3cf4e57c995b83052e8cb7e2cc7a2a60df2bc5bd8147",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 83999,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          45.048431645368325,
+          3.25,
+          4.824811529228653
+        ],
+        "lookAt": [
+          37.69342526437624,
+          3.25,
+          13.888689349210873
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/camara-santa-stacked-apse-windows.png",
+      "hash": "sha256:43af2dee75f0c8a72e11a03a1d22d677e3c3ef297842015c5f278741a76a8143",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          46.79978317832333,
+          4.5,
+          14.073744862755074
+        ],
+        "lookAt": [
+          41.37022420077686,
+          3.65,
+          15.71383306445173
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/camara-santa-stepped-roofs.png",
+      "hash": "sha256:500a7fbe1f70047cb33e4bc4bf9111b81f5869aff51b0ddfdcd6150253af13fd",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          50.72504522533,
+          15.2,
+          9.508406117127429
+        ],
+        "lookAt": [
+          35.535379157075376,
+          4.8,
+          15.84453622429174
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo-skyline.png",
+      "hash": "sha256:53c4d13d113c4773b135472c54b70b7eb16cd5a7f8a7ffa63a1f01620b7e24cc",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 58442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
         "position": [
           -88.98391,
           91,
@@ -868,37 +1325,410 @@
           18,
           1.65903
         ],
-        "fov": 63,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
         ],
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo-district.png",
+      "hash": "sha256:540dc5a19d2b8aef352328ee7edd802c9f20f8e7f127f1486bfb7ba2fcd047f4",
       "state": {
         "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
-        "runtimeHash": "sha256:62ce9500c37c2f4f0d535528111c00018f505c96eb48cb56b4b37c67b491f36e",
-        "lodHash": "sha256:d4bd17dec4a0b2c90826fa3c312489d66e11c07601a0fea918eca6a005b5c40e",
-        "level": "closeup",
-        "placementId": "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 288382,
-        "visibleMemberDraws": {
-          "metropolitan.cathedral.basilica.of.the.holy.saviour.oviedo": 7
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5f4214fa5e3c12e3b6b719224b4413a8af9eb4fb2c70de0db2d1298cee1c48d1",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 61442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          -88.98391,
+          91,
+          110.8822
+        ],
+        "lookAt": [
+          -4.82158,
+          18,
+          1.65903
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo-street.png",
+      "hash": "sha256:75111a3fe8bf50189bae268b76eb32ef24a65c5e86b105d4bb6b135f8e45df50",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:eb73ea60cad0acf0e29f213e1bfe3efa3bd73bba18f79ecfb25b9f2108b90081",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 73306,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          -88.98391,
+          91,
+          110.8822
+        ],
+        "lookAt": [
+          -4.82158,
+          18,
+          1.65903
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo-closeup.png",
+      "hash": "sha256:3be541792e3b83895a065c3d8a5f774b03da66832c9f784c6e36d823170b24af",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          -88.98391,
+          91,
+          110.8822
+        ],
+        "lookAt": [
+          -4.82158,
+          18,
+          1.65903
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:c0b6da64b38d61d821f628d97d35491d91c69c4da31eb5ddac1c2605ce32d4c9",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5c30e6a4f9cc3fd4cdfba556838eb83151d8deb9cd7e2e17e4de4e97f9ed896c",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 58442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:164546859a69259cb648937b03936b5e7f167011903b271431051f0a218b93ed",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:5f4214fa5e3c12e3b6b719224b4413a8af9eb4fb2c70de0db2d1298cee1c48d1",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 61442,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:62ce2fb714ffba23a64ae5bf9dc8321a540500f39a7c77f95329f35c1125d052",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:eb73ea60cad0acf0e29f213e1bfe3efa3bd73bba18f79ecfb25b9f2108b90081",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 73306,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:baabd1edd855704aab7b1eb77910c31c6595177912c13567c20b21dbd5ecef31",
+      "state": {
+        "assetId": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo",
+        "runtimeHash": "sha256:1bb3949be0ab92665cb9e4b1efc1b1d72db21f5d7583a400d8564a0cfcd282fe",
+        "lodHash": "sha256:95ed277253119c952d813799a40a04145a7cbb336665a945b0b9e877f2aebfa5",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 84060,
+        "groundY": -25,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          81,
+          174
+        ],
+        "lookAt": [
+          -8,
+          30,
+          6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -8,
+          19,
+          6
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The single Gothic spire, three portals, tiled nave, chapels and cloister read across the four detail levels. Three close views show the newly fitted Cámara Santa roof ranges, blind arcade and vertically aligned carved windows."
+  "errors": []
 }

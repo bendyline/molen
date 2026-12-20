@@ -12,4 +12,4 @@ Stadium, field and press box use the measured map and LiDAR. Row exactness, smal
 
 Team logos, temporary event signage and adjacent athletic-center interiors are outside the model.
 
-Build: `node content/worldgen/source/places/9q/9q9/california_memorial_stadium/models/generate-california-memorial-stadium.mjs`. Add `--check` to verify exact regeneration. 35034 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q9/california_memorial_stadium/models/generate-california-memorial-stadium.mjs`. Add `--check` to verify exact regeneration. 35076 triangles; 6 materials; no embedded photographs.

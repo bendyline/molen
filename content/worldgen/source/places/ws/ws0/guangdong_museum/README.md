@@ -12,4 +12,4 @@ The roof and the south and west elevations draw directly from the cleared aerial
 
 The source grade is reproduced at provider resolution. The entry deck and planted verge are simplified architectural geometry. Interior exhibits and adjacent buildings are outside the model scope.
 
-Build: `node content/worldgen/source/places/ws/ws0/guangdong_museum/models/generate-guangdong-museum.mjs`. Add `--check` to verify exact regeneration. 50570 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/ws0/guangdong_museum/models/generate-guangdong-museum.mjs`. Add `--check` to verify exact regeneration. 50940 triangles; 5 materials; no embedded photographs.

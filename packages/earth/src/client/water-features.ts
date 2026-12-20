@@ -179,10 +179,26 @@ function usesProtomaps(terrain: TerrainPackageDescriptor): boolean {
   );
 }
 
+/** The tile a polygon's place is read in. */
+type WaterTile = Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize' | 'pyramid'>;
+
+/**
+ * Water staging's `authored`: the height each authored feature's polygons are drawn at, for the
+ * water mapped beside them as a piece of the same body (a reservoir's seasonal strip).
+ */
+export function authoredWaterHeights(waterFeatures: EarthWaterFeatures) {
+  return (
+    feature: TerrainWaterFeature,
+    polygon: TerrainSemanticPolygon,
+    tile: WaterTile,
+  ): number | undefined => waterStage(waterFeatures.get(String(feature.id)), polygon, tile);
+}
+
+/** The authored height of a polygon of water, by which side of a split or outline it lies on. */
 function waterStage(
   style: EarthWaterFeature | undefined,
   polygon: TerrainSemanticPolygon,
-  context: TerrainPyramidTileLayerContext,
+  context: WaterTile,
 ): number | undefined {
   if (style?.stageOutline) {
     const inRegion = insideStageOutline.get(polygon);
@@ -213,7 +229,7 @@ function waterStage(
 
 function projectWaterOutline(
   ring: TerrainSemanticRing,
-  context: TerrainPyramidTileLayerContext,
+  context: WaterTile,
 ): TerrainSemanticPolygon {
   const [x, z] = context.origin;
   const size = context.tileSize;

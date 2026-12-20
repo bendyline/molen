@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-    "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2"
+    "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3"
   },
-  "sourceHash": "sha256:ea717dd7bfdb68df0c5871acf03a4b71af87e9c9f63824f4d26ebf8e30253616",
-  "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:2bf019d791d9b82cb3fcafcdc4803beadb9ffa56869ed24deb0149f742de8368",
+  "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
-      "bytes": 41556,
-      "gzipBytes": 8172,
-      "triangles": 462,
-      "cpuBytes": 36612,
-      "gpuBytes": 36612,
+      "hash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
+      "bytes": 44832,
+      "gzipBytes": 8948,
+      "triangles": 504,
+      "cpuBytes": 39888,
+      "gpuBytes": 39888,
       "errorMeters": 0.29,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4e9f545e1add7a96d82f8865acfb7c826332eb573cc5c6c0e4bbaf49dbb2fcad",
-      "bytes": 121444,
-      "gzipBytes": 22453,
-      "triangles": 1486,
-      "cpuBytes": 116484,
-      "gpuBytes": 116484,
+      "hash": "sha256:287d5171eed04d120d112855f559c586145f32a0598785b85fc8b0ae0dcf6670",
+      "bytes": 125816,
+      "gzipBytes": 23515,
+      "triangles": 1542,
+      "cpuBytes": 120852,
+      "gpuBytes": 120852,
       "errorMeters": 0.18,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c95aea1df1c11d588702026b04fd902a76373b7abe233b6921d181f43b6d662a",
-      "bytes": 343968,
-      "gzipBytes": 71066,
-      "triangles": 4336,
-      "cpuBytes": 339000,
-      "gpuBytes": 339000,
+      "hash": "sha256:b85a00261ca94272c5f013d3df13765bc7f091bd16a173264ba4ce851e599d90",
+      "bytes": 348336,
+      "gzipBytes": 72168,
+      "triangles": 4392,
+      "cpuBytes": 343368,
+      "gpuBytes": 343368,
       "errorMeters": 0.064,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
-      "bytes": 353268,
-      "gzipBytes": 73551,
-      "triangles": 4452,
-      "cpuBytes": 348300,
-      "gpuBytes": 348300,
+      "hash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
+      "bytes": 357640,
+      "gzipBytes": 74674,
+      "triangles": 4508,
+      "cpuBytes": 352668,
+      "gpuBytes": 352668,
       "errorMeters": 0.024,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3ef62f305057fecde1b87ea5cd012611b7bac4160024468aa6212a63a6f4cc1b",
+      "hash": "sha256:b1573ad14488e9a77210298b945e083cd32074ee139c53923479775227a6dcf4",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:865bfc8c974472168e01b2032336649884e68120bba8ba2d36c70cf735a10085",
+      "hash": "sha256:f01980486875c7e1af0fb26c35dfb87b55990382d7ff3577917c37f2b7076157",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5783ce76ba14f49d3f9536b92ddee1286a938db1b5ffc6d493c4d97aae9c0ca9",
+      "hash": "sha256:3a0da669baef5e60ec92d3cdf495dceaa51fafcbfe1bb149678c5fc7d64840e8",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a1e97534c012c625e0086116ff7907b45c123038342c01c6db409876ab8d60ae",
+      "hash": "sha256:a05c3aaeda240b9212970b025de64cb99610f1cad0eddda4d11c9eb40fb8a1e9",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1ee0fe3300caf4e81d63a052912282dc6278c7686a976ef5c7f62a7ef1493118",
+      "hash": "sha256:e803f5bd2679dc471178192fc2d514dd9ed2356822e2fdc4102792d0a36dc427",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:4e9f545e1add7a96d82f8865acfb7c826332eb573cc5c6c0e4bbaf49dbb2fcad",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:287d5171eed04d120d112855f559c586145f32a0598785b85fc8b0ae0dcf6670",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40496,
+        "triangles": 40552,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5d6261e79cbbc58ca0571df1979480a8d23d3dbb1c421f432318fc9d248af214",
+      "hash": "sha256:09b7bcb5ae5e14ac62e28c6472a75f143ac95bca33fc90df800bd2d942cb152e",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:4e9f545e1add7a96d82f8865acfb7c826332eb573cc5c6c0e4bbaf49dbb2fcad",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:287d5171eed04d120d112855f559c586145f32a0598785b85fc8b0ae0dcf6670",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40496,
+        "triangles": 40552,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cba64cc48657b216d6cadd8f8bbda14ccd422ec7038ad69c2d9416e5eda97f89",
+      "hash": "sha256:759e4c597f806d14f248dec9ed4d9fec470607d3c170fe7d4068a225ffc50dd9",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:4e9f545e1add7a96d82f8865acfb7c826332eb573cc5c6c0e4bbaf49dbb2fcad",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:287d5171eed04d120d112855f559c586145f32a0598785b85fc8b0ae0dcf6670",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40496,
+        "triangles": 40552,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:51084025a8298e5011b7879a3769e0711344ecb799c77defccd97e8859adf239",
+      "hash": "sha256:25d4e6edfd7608ee82b9b39fbe3f0ee92cd078c63bdf623ab41574a4599add3d",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:4e9f545e1add7a96d82f8865acfb7c826332eb573cc5c6c0e4bbaf49dbb2fcad",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:287d5171eed04d120d112855f559c586145f32a0598785b85fc8b0ae0dcf6670",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40496,
+        "triangles": 40552,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:503082558ddfda5195dbbaa6497dee68593bb8f522a4dc3a3724d9240bc851a5",
+      "hash": "sha256:6b2f27119a462f39f36d7fbfdbe70ce70e4199c652deda4098a988522d03e1ea",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39472,
+        "triangles": 39514,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:938664b4e801e3f08a14b8109be651fe1decfc7959989b459316b83dcdf2ce9c",
+      "hash": "sha256:4d7d626e7bf519dd9764a41a6537e3756f29317a0c4bd12c960e72f63b1cd703",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39472,
+        "triangles": 39514,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:29922af9534d47b0efe6d9c58df88c158cfb63759debd77dd2f0fe5bf5433535",
+      "hash": "sha256:e2df58be4a90b3b4fa37ada3c238d5174f37990b4d5402fbf0d744eb83c6e06b",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39472,
+        "triangles": 39514,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:31407fd7aa081e89391402b301d281cf94908d602e6f5df00819736f801f2d1d",
+      "hash": "sha256:302c929bac388c7ff37d14e1cf99b5f53b9a691c545fa1cbd7a40311e26357cb",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39472,
+        "triangles": 39514,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:39b1767c63588a8090fed37205e7b79901c785b31a3fe8a83c4806e0d77df911",
+      "hash": "sha256:af3af703f1f3ccd3d2ba123e5425b9ad12c8b5d91a24d7d57d2e8d07bf3cb1f2",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33232,
+        "triangles": 33274,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kilinskiego-street-and-balconies.png",
-      "hash": "sha256:a26eafc89fc5f538e4e10a110a4e23381634b2c1052e9776a6398dfbab77c88f",
+      "hash": "sha256:8f18dfcbfacf9d9c99b13e94d58c76e325e83065905c0808843ce4a4fe02f01e",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/square-medallion-and-rear.png",
-      "hash": "sha256:089cfd4a7b1b08a03bdf8a4eba0671ace9fe7cafa96d0f402e41c7ee96672c51",
+      "hash": "sha256:88868ac854f38270c4166380232581bcd80fe423b885d6a0eb4219e3e34108c9",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/single-pitch-roof-and-mapped-plan.png",
-      "hash": "sha256:f40937702af976338e239e3811509d3ddd60d84a1f6e234a9c92beec6a0cf3ea",
+      "hash": "sha256:5a7dc40822b80cb9c0fb96a1a7f78d314024baa4b7189e4059d8aeb532e5f66f",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bialystok-museum-skyline.png",
-      "hash": "sha256:f16bb308f8d9e1748014d3e1089348e414be4c20964a3741f96ee6df35a3f3c3",
+      "hash": "sha256:86621a7215149779d486ea321f58790e1d64a3f1e0454ae842ab656b33dfc678",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39472,
+        "triangles": 39514,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bialystok-museum-district.png",
-      "hash": "sha256:3bc17fd1c00e6eadca32675e23851c2392a7afa168a4dc4daf78806b5e1c8b50",
+      "hash": "sha256:00838af127a78468cd261c039a84cc4b7293f2f647d9d0bd7132f16248077162",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:4e9f545e1add7a96d82f8865acfb7c826332eb573cc5c6c0e4bbaf49dbb2fcad",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:287d5171eed04d120d112855f559c586145f32a0598785b85fc8b0ae0dcf6670",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40496,
+        "triangles": 40552,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bialystok-museum-street.png",
-      "hash": "sha256:c3e43e79bc6a6883d91cadd832cc165ce1a379e981f433dbbe0a069ea0adaf70",
+      "hash": "sha256:b9381b5e0f6475cc8418e66e7a89dccdb2d5c347f1d42b8b2e389900685c8933",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:c95aea1df1c11d588702026b04fd902a76373b7abe233b6921d181f43b6d662a",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:b85a00261ca94272c5f013d3df13765bc7f091bd16a173264ba4ce851e599d90",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43346,
+        "triangles": 43402,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bialystok-museum-closeup.png",
-      "hash": "sha256:748254221e825de358dd48f4e804e7d1a967c6c3588625dfbf39d943c2c6a3e8",
+      "hash": "sha256:437fb996aef07ef7594664afce9d2f170b801f1437cdf8ca24ce5657a01d55e8",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b6111b5ebb620307bd6bd5a03d350b6747b9322ed286e3650fbfaa950bd3da64",
+      "hash": "sha256:dfa12acef6312cca6947cc0c24ece35f3eec7d0b6e54ce6f39be0c997a3c0826",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:901249126bf881957bd4dcd0a6b3ab674d1bb516e723f1eb2ed1e03b1dfdfec9",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:11f9e21a630e84ddf5be6253e502470dcca339ccde59b6076e18ee9d313c9e1a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39472,
+        "triangles": 39514,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5d6261e79cbbc58ca0571df1979480a8d23d3dbb1c421f432318fc9d248af214",
+      "hash": "sha256:09b7bcb5ae5e14ac62e28c6472a75f143ac95bca33fc90df800bd2d942cb152e",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:4e9f545e1add7a96d82f8865acfb7c826332eb573cc5c6c0e4bbaf49dbb2fcad",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:287d5171eed04d120d112855f559c586145f32a0598785b85fc8b0ae0dcf6670",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40496,
+        "triangles": 40552,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f2d0b95ca005d2811209de2c9db5759de93b48eebba12a79ae7640b4a342778b",
+      "hash": "sha256:92413d452bf168c2f067588abbaa0538ba6ec027078f19ce7af4ee4610e0846b",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:c95aea1df1c11d588702026b04fd902a76373b7abe233b6921d181f43b6d662a",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:b85a00261ca94272c5f013d3df13765bc7f091bd16a173264ba4ce851e599d90",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43346,
+        "triangles": 43402,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bb86353121ef1f63b5b1ae8217a772e712f1590405e3534c27095cf66cc7c293",
+      "hash": "sha256:b46de3ceaec2a7f4039eaa8ac064eb7a714f2f320728ede8ac15884c2110a7a8",
       "state": {
         "assetId": "molen.worldgen.structure.army_museum_in_bia_ystok",
-        "runtimeHash": "sha256:7f2b78ba9f8bee49d0a196090ea511048680d1304cebee6164c8896fcb53bea2",
-        "lodHash": "sha256:244b55d9a527b79bf92b34dfb5b651cebe6cb0474425370399f256b4fdb04d7b",
+        "runtimeHash": "sha256:f59cbfe28e5ed264928dfce2abadcf8bf9ebe8edf02922e851a1e8fff8722ff3",
+        "lodHash": "sha256:96ded81617c8f3ccc08d113a25bff1e9fdf620b4ee64c3e74317fcd204260264",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43462,
+        "triangles": 43518,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/terrain-review.terrain.json",
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          -0.4098,
+          5.2709,
+          -0.26
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

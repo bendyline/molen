@@ -120,7 +120,8 @@ function cavea(out, mesh, level) {
   }
   // The mapped outer wall closes the rear of the cavea. At the skyline level retain the arc only.
   const back = level === 0 ? rim.filter((_, i) => i % 5 === 0) : rim;
-  extrude(mesh, 'ashlar', back, h(-4.43), h(23.82), worn, { topSlot: 'carving', topColor: trim });
+  // It stands on the base, whose edge runs in the same plane: carried down, the two flickered.
+  extrude(mesh, 'ashlar', back, h(0.04), h(23.82), worn, { topSlot: 'carving', topColor: trim });
   if (level >= 2) {
     const edge = outwardRing(back);
     for (let i = 0; i < edge.length; i++) {
@@ -389,8 +390,8 @@ function theatre(out, level) {
   cavea(out, mesh, level);
 }
 
-export const buildSkyline = outward((out) => theatre(out, 0), { grade: -4 });
+export const buildSkyline = outward((out) => theatre(out, 0), { grade: -4, maxTriangles: 1000 });
 export const buildDistrict = outward((out) => theatre(out, 1), { grade: -4, maxTriangles: 4000 });
-export const buildStreet = outward((out) => theatre(out, 2), { grade: -4 });
+export const buildStreet = outward((out) => theatre(out, 2), { grade: -4, maxTriangles: 16000 });
 export const buildCloseup = outward((out) => theatre(out, 3), { grade: -4 });
 export const buildMaster = buildCloseup;

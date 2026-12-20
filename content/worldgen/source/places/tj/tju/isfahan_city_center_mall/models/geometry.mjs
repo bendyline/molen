@@ -2,6 +2,7 @@ import earcut from '../../../../../../../../packages/worldgen/node_modules/earcu
 import { beam, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: .93 },
@@ -176,10 +177,10 @@ function build(out,tier) {
   entranceAprons(out,tier);
   roofWings(out,tier);
 }
-export const buildSkyline = out => build(out,0);
-export const buildDistrict = out => build(out,1);
-export const buildStreet = out => build(out,2);
-export const buildCloseup = out => build(out,3);
+export const buildSkyline = layered(out => build(out,0));
+export const buildDistrict = layered(out => build(out,1));
+export const buildStreet = layered(out => build(out,2));
+export const buildCloseup = layered(out => build(out,3));
 
 /* surveyed viewer approach controls */
 const approaches = [

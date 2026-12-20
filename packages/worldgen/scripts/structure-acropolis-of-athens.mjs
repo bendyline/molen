@@ -112,6 +112,74 @@ function shell(o, s, a, b, y0, y1, col = C[s]) {
     );
   }
 }
+/**
+ * The hill as the World draws it, meters from the model's datum, every `step` meters. It is rounder
+ * than the rock itself: the platforms, walls and seats, set at their own levels, stood up to 20 m
+ * over it. What holds them up in reality, their foundations, goes down to it here.
+ */
+const hill = {
+  x: -250,
+  z: -110,
+  step: 30,
+  heights: [
+    [-12.5, -10.1, -7, -3.8, 1.2, 5.8, 10.7, 14.3, 15.9, 16.5, 14.3, 10.4, 5.3, -1.2, -9.2],
+    [-10.9, -7.5, -3.4, 1.1, 6.8, 12.2, 17.1, 20.6, 23.4, 23.9, 22.6, 19.4, 14.1, 6.8, -1.6],
+    [-10.4, -6.4, -2, 2.8, 8.7, 14.8, 19.9, 24, 26.5, 27.6, 27.4, 25.3, 20.5, 13.8, 4.8],
+    [-11, -7.8, -4, 1.1, 6.9, 13.1, 19.1, 24.5, 26.6, 28.1, 29.2, 27.8, 23.4, 17.4, 8.4],
+    [-12.8, -10.3, -7.3, -3.3, 1.7, 8.3, 14.6, 25.1, 25.6, 25.8, 26.9, 25.9, 22.4, 16.5, 8.5],
+    [-15.1, -13.1, -11.6, -8.8, -4.6, 0.9, 6.5, 12, 16.1, 19.1, 20.4, 19.3, 16.8, 11.6, 4.8],
+    [-16.8, -15.7, -15, -13.4, -10.8, -7, -2.6, 2.7, 6.3, 9, 9.9, 9.1, 7, 3.5, -1.8],
+    [-18.4, -18, -17.9, -17.4, -16.2, -13.7, -10.2, -7, -4.3, -2.4, -1.2, -1.8, -3.7, -6.4, -10.2],
+    [
+      -20.1, -19.8, -19.9, -20.4, -20.4, -19.2, -17.1, -14.9, -12.9, -12, -11.5, -12.1, -13.7,
+      -15.4, -17.2,
+    ],
+    [
+      -21.6, -20.8, -20.6, -21.4, -22.1, -22.3, -21.5, -19.8, -18.6, -18.6, -19, -19.7, -20.6, -22,
+      -23.3,
+    ],
+    [
+      -22.6, -21.9, -21.9, -22.2, -22.9, -22.9, -23.1, -22.7, -22.3, -22.8, -23.4, -24, -25.2,
+      -26.4, -27.6,
+    ],
+  ],
+};
+/** The level foundations reach at a point: 2 m into the hill. */
+function footAt(x, z) {
+  const u = (x - hill.x) / hill.step,
+    v = (z - hill.z) / hill.step,
+    i = Math.max(0, Math.min(hill.heights[0].length - 2, Math.floor(u))),
+    j = Math.max(0, Math.min(hill.heights.length - 2, Math.floor(v))),
+    row = (h) => h[i] + (h[i + 1] - h[i]) * (u - i),
+    near = row(hill.heights[j]);
+  return near + (row(hill.heights[j + 1]) - near) * (v - j) - 2;
+}
+/** Masonry from a level down into the hill round an outline; `floor` also lays a floor on it. */
+function footing(o, s, p, top, floor = false) {
+  const sign = area(p) > 0 ? 1 : -1;
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i],
+      b = p[(i + 1) % p.length],
+      n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 25);
+    for (let k = 0; k < n; k++) {
+      const [c, d] = [k / n, (k + 1) / n].map((t) => a.map((v, j) => v + (b[j] - v) * t));
+      const [low, next] = [c, d].map((q) => Math.min(top, footAt(...q)));
+      if (low === top && next === top) continue;
+      Q(
+        o,
+        s,
+        [
+          [c[0], low, c[1]],
+          [d[0], next, d[1]],
+          [d[0], top, d[1]],
+          [c[0], top, c[1]],
+        ],
+        [sign * (b[1] - a[1]), 0, sign * (a[0] - b[0])],
+      );
+    }
+  }
+  if (floor) cap(o, floor, [p], top);
+}
 function prism(o, s, p, y0, y1, col = C[s], bottom = true) {
   shell(o, s, p, p, y0, y1, col);
   cap(o, s, [p], y1, col);
@@ -217,7 +285,7 @@ function shaft(o, x, z, r, y, h, d, ionic = false) {
       }
     }
   }
-  if (ionic) prism(o, 'fresh', rect(x, z, r * 2.7, r * 2.1), y + h, y + h + 0.32);
+  if (ionic) prism(o, 'fresh', rect(x, z, r * 2.7, r * 2.1), y + h - 0.02, y + h + 0.32);
 }
 function simplify(p, tol) {
   if (!tol) return p;
@@ -389,6 +457,8 @@ function parthenon(o, d) {
     if (d === 0 && desc.startsWith('Κριπίδωμα') && +t.height < 1.8) continue;
     prism(o, 'marble', poly, lo, hi);
   }
+  // Its podium of poros stone, under the lowest step.
+  footing(o, 'stone', rect(0, 0, 72.2, 33.4), f + 0.02);
   if (d === 3) {
     for (const p of stems) {
       const c = center(p.outline),
@@ -478,6 +548,7 @@ function erechtheum(o, d) {
     z0 = -74,
     z1 = -59.5;
   prism(o, 'marble', p, base - 1, base);
+  footing(o, 'stone', p, base - 1);
   const y = base + 0.45,
     h = 6.7;
   // Main roofless cella, east open hexastyle, west wall with genuine openings.
@@ -526,6 +597,15 @@ function propylaea(o, d) {
     wall = r.members.find((f) => f.id === 'way/910010390'),
     holes = r.members.filter((f) => f.role === 'inner').map((f) => f.outline);
   holed(o, 'marble', wall.outline, holes, y, y + 8.6);
+  // The walls' foundations, and the floors of the east porch, the west porch and its two wings.
+  footing(o, 'stone', wall.outline, y);
+  for (const [x0, x1, z0, z1, top] of [
+    [-119, -106.8, -62.2, -42.3, y - 0.05],
+    [-131.5, -119, -61.4, -42.8, y - 1.3],
+    [-137.7, -125.9, -65.5, -62.7, y - 1.3],
+    [-137.7, -125.9, -41.5, -38.4, y - 1.3],
+  ])
+    footing(o, 'stone', rect((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0), top, 'marble');
   for (const f of r.members.filter((f) => f.role === 'outer' && f !== wall)) {
     const c = center(f.outline),
       b = bounds(f.outline),
@@ -546,10 +626,14 @@ function propylaea(o, d) {
     prism(o, 'fresh', p, y + 8.6, y + 8.9);
   }
   // Intrinsic western marble ascent, no citadel-wide artificial platform.
-  const n = [1, 5, 12, 24][d];
+  // It climbs to the west porch's floor, each step on masonry of its own.
+  const n = [1, 5, 12, 24][d],
+    climb = y - 1.3;
   for (let i = 0; i < n; i++) {
-    const x = -166 + (i * 33) / n;
-    prism(o, 'marble', rect(x + 16.5 / n, -52, 33 / n, 16), (i * 15) / n, ((i + 1) * 15) / n);
+    const x = -166 + (i * 33) / n,
+      p = rect(x + 16.5 / n, -52, 33 / n, 16);
+    prism(o, 'marble', p, (i * climb) / n, ((i + 1) * climb) / n);
+    footing(o, 'stone', p, (i * climb) / n);
   }
 }
 function nike(o, d) {
@@ -593,37 +677,83 @@ function nike(o, d) {
       );
   }
 }
+/**
+ * The walls' top: the citadel's own level, coming down to the Propylaea's toward the west end, where
+ * the curtain stood as a 30 m band in front of the Nike temple.
+ */
+function wallTop(x) {
+  const t = Math.min(1, Math.max(0, (x + 125) / 40));
+  return levels.propylaea + (levels.wallTop - levels.propylaea) * t;
+}
+/** A wall's line at a far level, with its last corner kept. */
+function wallLine(p, tol) {
+  const q = simplify(p, tol);
+  return q.at(-1) === p.at(-1) ? q : [...q, p.at(-1)];
+}
+/** A length of curtain wall at least `height` meters high, and down into the hill where that is lower. */
+function wallPiece(o, a, b, width, height, reach = [0, 0]) {
+  const dx = b[0] - a[0],
+    dz = b[1] - a[1],
+    length = Math.hypot(dx, dz);
+  if (length < 0.01) return;
+  const n = Math.ceil(length / 25),
+    out = [(dz / length) * (width / 2), (-dx / length) * (width / 2)],
+    point = (k) => {
+      const t = k === 0 ? -reach[0] / length : k === n ? 1 + reach[1] / length : k / n;
+      return [a[0] + dx * t, a[1] + dz * t];
+    },
+    at = (k, side, foot) => {
+      const [x, z] = point(k),
+        top = wallTop(x);
+      return [
+        x + out[0] * side,
+        foot ? Math.min(top - height, footAt(x + out[0] * side, z + out[1] * side)) : top,
+        z + out[1] * side,
+      ];
+    };
+  for (let k = 0; k < n; k++) {
+    for (const side of [-1, 1])
+      Q(
+        o,
+        'stone',
+        [at(k, side, true), at(k + 1, side, true), at(k + 1, side), at(k, side)],
+        [out[0] * side, 0, out[1] * side],
+      );
+    Q(o, 'stone', [at(k, -1), at(k + 1, -1), at(k + 1, 1), at(k, 1)], [0, 1, 0]);
+  }
+  for (const [k, sign] of [
+    [0, -1],
+    [n, 1],
+  ])
+    Q(
+      o,
+      'stone',
+      [at(k, -1, true), at(k, 1, true), at(k, 1), at(k, -1)],
+      [dx * sign, 0, dz * sign],
+    );
+}
 function fortifications(o, d) {
   for (const f of plan.wall.members) {
     if (f.properties.natural === 'cliff') continue;
-    const p = simplify(f.outline, d === 0 ? 12 : d === 1 ? 3 : 0),
-      b = bounds(p);
+    const p = f.outline,
+      width = 1.8;
     if (p.length < 2) continue;
-    const western = (b[0] + b[2]) / 2 < -120,
-      top = western ? levels.propylaea : levels.wallTop;
+    // How far a piece goes on past a corner, so that the next one closes it.
+    const miter = (i) => {
+      if (i === 0 || i === p.length - 1) return 0;
+      const [u, v] = [p[i], p[i + 1]].map((q, k) => {
+        const from = p[i - 1 + k],
+          l = Math.hypot(q[0] - from[0], q[1] - from[1]) || 1;
+        return [(q[0] - from[0]) / l, (q[1] - from[1]) / l];
+      });
+      const cosine = u[0] * v[0] + u[1] * v[1];
+      return (
+        (width / 2) * Math.min(1, Math.sqrt(Math.max(0, 1 - cosine) / Math.max(0.01, 1 + cosine)))
+      );
+    };
     // Relation members are adjoining boundary polylines, not closed wall-plan polygons.
     for (let i = 1; i < p.length; i++)
-      B(o, 'stone', [p[i - 1][0], top - 7, p[i - 1][1]], [p[i][0], top - 7, p[i][1]], 1.8, 14);
-    if (d === 3) {
-      for (let i = 1; i < p.length; i++) {
-        const a = p[i - 1],
-          b = p[i],
-          len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        if (len > 2)
-          for (let j = 0; j < 9; j++)
-            Q(
-              o,
-              'dark',
-              [
-                [a[0], top - 13 + j * 1.4, a[1]],
-                [b[0], top - 13 + j * 1.4, b[1]],
-                [b[0], top - 12.97 + j * 1.4, b[1]],
-                [a[0], top - 12.97 + j * 1.4, a[1]],
-              ],
-              [b[1] - a[1], 0, a[0] - b[0]],
-            );
-      }
-    }
+      wallPiece(o, p[i - 1], p[i], width, 14, [miter(i - 1), miter(i)]);
   }
   const g = plan.gate.outline;
   const clip = (p, z, less) => {
@@ -652,6 +782,7 @@ function fortifications(o, d) {
       p = a.map((v) => v.map((x, i) => c[i] + (x - c[i]) * (1 - k * 0.05)));
     prism(o, 'stone', p, levels.agrippa + k * 2.8, levels.agrippa + (k + 1) * 2.8);
   }
+  footing(o, 'stone', a, levels.agrippa);
   const r = plan.roma.outline,
     c = center(r);
   if (d === 0) cap(o, 'marble', [r], levels.parthenon);
@@ -666,6 +797,7 @@ function fortifications(o, d) {
       ],
       d === 3 ? 24 : 12,
     );
+    footing(o, 'stone', circle(...c, 4.05, d === 3 ? 24 : 12), levels.parthenon - 0.19);
     for (let i = 0; i < 9; i++) {
       const a = (i * tau) / 9;
       round(
@@ -682,6 +814,8 @@ function fortifications(o, d) {
     }
   }
 }
+/** The thickness of the wall behind a theatre's last row. */
+const BACK_WALL = 0.8;
 // Half-round stone seating has genuine open orchestra and permanent stage wall openings.
 function theatre(o, d, kind) {
   const odeon = kind === 'odeon',
@@ -712,12 +846,55 @@ function theatre(o, d, kind) {
       const a0 = (Math.PI - theta) / 2 + (i * theta) / segs,
         a1 = (Math.PI - theta) / 2 + ((i + 1) * theta) / segs;
       Q(o, 'marble', [P(r0, a0, y0), P(r1, a0, y0), P(r1, a1, y0), P(r0, a1, y0)], [0, 1, 0]);
-      if (d) Q(o, 'stone', [P(r1, a0, y0), P(r1, a0, y1), P(r1, a1, y1), P(r1, a1, y0)], [0, 0, 1]);
+      const [x, , z] = P(r1, (a0 + a1) / 2, 0);
+      if (d)
+        Q(
+          o,
+          'stone',
+          [P(r1, a0, y0), P(r1, a0, y1), P(r1, a1, y1), P(r1, a1, y0)],
+          [c[0] - x, 0, c[1] - z],
+        );
+    }
+  }
+  // What carries the rows: the curved back wall and, at both ends, the retaining wall under them.
+  const start = (Math.PI - theta) / 2,
+    rim = floor + rise,
+    foot = (r, a) => {
+      const [x, , z] = P(r, a, 0);
+      return P(r, a, footAt(x, z));
+    };
+  for (let i = 0; i < segs; i++) {
+    const a = start + (i * theta) / segs,
+      b = a + theta / segs,
+      [x, , z] = P(1, (a + b) / 2, 0),
+      back = R + BACK_WALL;
+    Q(
+      o,
+      'stone',
+      [foot(back, a), foot(back, b), P(back, b, rim), P(back, a, rim)],
+      [x - c[0], 0, z - c[1]],
+    );
+    Q(o, 'stone', [P(R, a, rim), P(R, b, rim), P(back, b, rim), P(back, a, rim)], [0, 1, 0]);
+  }
+  for (const [a, way] of [
+    [start, -0.1],
+    [start + theta, 0.1],
+  ]) {
+    const here = P(1, a, 0),
+      away = P(1, a + way, 0).map((v, i) => v - here[i]);
+    for (let j = 0; j <= rows; j++) {
+      const r0 = r + ((R - r) * j) / rows,
+        r1 = j === rows ? R + BACK_WALL : r + ((R - r) * (j + 1)) / rows,
+        y = floor + (rise * j) / rows,
+        [low, next] = [r0, r1].map((q) => foot(q, a)).map(([x, v, z]) => [x, Math.min(v, y), z]);
+      Q(o, 'stone', [low, next, P(r1, a, y), P(r0, a, y)], away);
     }
   }
   const n = odeon ? 24 : 28,
-    ps = circle(...c, r, n);
+    // Under the stage the round floor ends short of the stage's own front.
+    ps = circle(...c, r, n).map(([x, z]) => [x, odeon ? z : Math.min(z, 157)]);
   cap(o, 'stone', [ps], floor - 0.05);
+  footing(o, 'stone', ps, floor - 0.05);
   if (odeon) {
     const xx = [-238, -158],
       z = 65; // Surviving three-level stage screen, multiple real arched voids.
@@ -742,6 +919,7 @@ function theatre(o, d, kind) {
   } else {
     const z = 156;
     B(o, 'stone', [35, floor + 0.8, z], [104, floor + 0.8, z], 5, 1.6);
+    footing(o, 'stone', rect(69.5, z, 69, 5), floor);
     if (d >= 2)
       for (let i = 0; i < 18; i++)
         prism(o, 'marble', rect(41 + i * 3.2, z, 1.4, 2.3), floor + 1.5, floor + 2.6);
@@ -833,7 +1011,7 @@ function build(o, _f, d = 3) {
   theatre(o, d, 'dionysus');
   stoa(o, d);
 }
-function skyline(o) {
+function skyline(o, seats = true) {
   const f = levels.parthenon,
     parts = plan.parthenon.members;
   for (const p of parts) {
@@ -855,7 +1033,7 @@ function skyline(o) {
   // Thin capped cornice strips preserve the missing central southern entablature.
   for (const p of parts.filter((p) => p.properties.description === 'Γείσο_01_02'))
     prism(o, 'marble', simplify(p.outline, 0.4), f + 12.3, f + 15.34);
-  prism(o, 'marble', rect(0, 0, 70, 32), f, f + 1.8);
+  prism(o, 'marble', rect(0, 0, 70, 32), f - 7, f + 1.8, C.marble, false);
   for (const x of [-20, 22]) B(o, 'marble', [x, f + 5, -10], [x, f + 5, 10], 1.2, 7);
   for (const x of [-34, 34]) {
     const h = x < 0 ? 4.5 : 1.5;
@@ -872,9 +1050,9 @@ function skyline(o) {
       );
   }
   for (const [x, z, y, h, w, l] of [
-    [-1, -66.5, 27, 7, 23, 15],
-    [-131, -72, 15, 8.5, 12, 15],
-    [-113, -51, 15, 9, 4, 16],
+    [-1, -66.5, 21, 13, 23, 15],
+    [-131, -72, 3, 20.5, 12, 15],
+    [-113, -51, 8, 16, 4, 16],
     [-147, -37, 12, 4.8, 6, 5],
   ]) {
     const p = rect(x, z, w, l);
@@ -903,21 +1081,27 @@ function skyline(o) {
   for (let i = 0; i < 6; i++) shaft(o, -6 + i * 1.1, -57.2, 0.22, 28.5, 2.3, 0);
   prism(o, 'fresh', rect(-3.5, -58.6, 7, 4.6), 31, 31.65);
   prism(o, 'fresh', rect(-5.3, -78.5, 12, 6), 33.2, 33.8);
-  prism(o, 'stone', rect(-147, -37, 13, 11), 3, 11);
+  prism(o, 'stone', rect(-147, -37, 13, 11), 3, 11, C.stone, false);
+  prism(o, 'stone', rect(-124, -52, 14, 21), 4, 13.9, C.stone, false);
   for (const f of plan.wall.members) {
     if (f.properties.natural === 'cliff') continue;
-    const p = simplify(f.outline, 12);
+    // From afar the short buttresses along the south wall are left to the nearer levels.
+    const [x0, z0, x1, z1] = bounds(f.outline);
+    if (seats && Math.max(x1 - x0, z1 - z0) < 20) continue;
+    const p = wallLine(f.outline, seats ? 15 : 12);
     for (let i = 1; i < p.length; i++) {
       const a = p[i - 1],
         b = p[i],
-        top = (a[0] + b[0]) / 2 < -120 ? 15 : 30;
+        [top, beyond] = [a, b].map((q) => wallTop(q[0])),
+        low = Math.min(top - 14, footAt(...a)),
+        next = Math.min(beyond - 14, footAt(...b));
       Q(
         o,
         'stone',
         [
-          [a[0], top - 14, a[1]],
-          [b[0], top - 14, b[1]],
-          [b[0], top, b[1]],
+          [a[0], low, a[1]],
+          [b[0], next, b[1]],
+          [b[0], beyond, b[1]],
           [a[0], top, a[1]],
         ],
         [b[1] - a[1], 0, a[0] - b[0]],
@@ -926,34 +1110,40 @@ function skyline(o) {
         o,
         'stone',
         [
-          [a[0], top - 14, a[1]],
-          [b[0], top - 14, b[1]],
-          [b[0], top, b[1]],
+          [a[0], low, a[1]],
+          [b[0], next, b[1]],
+          [b[0], beyond, b[1]],
           [a[0], top, a[1]],
         ],
         [a[1] - b[1], 0, b[0] - a[0]],
       );
     }
   }
-  for (const [cx, cz, r, y] of [
-    [-198, 51, 40, -21],
-    [69, 143, 51, -14],
-  ])
+  for (const [cx, cz, r, y] of seats
+    ? [
+        [-198, 51, 40, -21],
+        [69, 143, 51, -14],
+      ]
+    : []) {
+    const at = (q, a, v) => [cx + q * Math.cos(a), v, cz - q * Math.sin(a)],
+      foot = (q, a, top) => {
+        const [x, , z] = at(q, a, 0);
+        return [x, Math.min(top, footAt(x, z)), z];
+      };
     for (let i = 0; i < 8; i++) {
       const a = (i * Math.PI) / 8,
         b = ((i + 1) * Math.PI) / 8;
+      Q(o, 'marble', [at(12, a, y), at(r, a, y + 18), at(r, b, y + 18), at(12, b, y)], [0, 1, 0]);
       Q(
         o,
-        'marble',
-        [
-          [cx + 12 * Math.cos(a), y, cz - 12 * Math.sin(a)],
-          [cx + r * Math.cos(a), y + 18, cz - r * Math.sin(a)],
-          [cx + r * Math.cos(b), y + 18, cz - r * Math.sin(b)],
-          [cx + 12 * Math.cos(b), y, cz - 12 * Math.sin(b)],
-        ],
-        [0, 1, 0],
+        'stone',
+        [foot(r, a, y + 18), foot(r, b, y + 18), at(r, b, y + 18), at(r, a, y + 18)],
+        [Math.cos((a + b) / 2), 0, -Math.sin((a + b) / 2)],
       );
     }
+    for (const a of [0, Math.PI])
+      Q(o, 'stone', [foot(12, a, y), foot(r, a, y), at(r, a, y + 18), at(12, a, y)], [0, 0, 1]);
+  }
   for (const [x, w, h] of [
     [-231, 14, 23],
     [-211, 25, 14],
@@ -966,12 +1156,12 @@ function skyline(o) {
   }
   B(o, 'stone', [-152, -8.5, 61], [-2, -8.5, 115], 1.5, 2);
   for (let i = 0; i < 5; i++) shaft(o, -145 + i * 34, 64 + i * 12, 0.6, -15, 6, 0);
-  prism(o, 'stone', plan.agrippa.outline, 8, 16);
-  prism(o, 'stone', plan.gate.outline, 0, 6);
-  cap(o, 'marble', [plan.roma.outline], 30);
+  prism(o, 'stone', plan.agrippa.outline, 2.5, 16, C.stone, false);
+  prism(o, 'stone', plan.gate.outline, 0, 6, C.stone, false);
+  cap(o, 'marble', [plan.roma.outline], 28.6);
 }
 function district(o) {
-  skyline(o);
+  skyline(o, false);
   theatre(o, 1, 'odeon');
   theatre(o, 1, 'dionysus');
 }

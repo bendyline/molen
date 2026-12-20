@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.pazaislis_monastery",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.pazaislis_monastery",
-    "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac"
+    "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419"
   },
-  "sourceHash": "sha256:3a656796c954f4f580fc4d5aaa1c84adc2101ccf185cfd16a885b28a84f02269",
-  "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:819b469434b2bd17870273cbeac86bec96bd3ae4d589b39e898a8b2439fbdfe1",
+  "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
-      "bytes": 72276,
-      "gzipBytes": 17960,
-      "triangles": 827,
-      "cpuBytes": 62672,
-      "gpuBytes": 62672,
+      "hash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
+      "bytes": 86596,
+      "gzipBytes": 21327,
+      "triangles": 998,
+      "cpuBytes": 76984,
+      "gpuBytes": 76984,
       "errorMeters": 0.84,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b4e45fceb8b29ed52ec8da8f0e9bc9399b2b4af5746e8d35025a97629f6de70c",
-      "bytes": 276736,
-      "gzipBytes": 65672,
-      "triangles": 3820,
-      "cpuBytes": 267076,
-      "gpuBytes": 267076,
+      "hash": "sha256:07c52391f87eb581197a6e739633c3f2005eaf80a5f218ef3686ed741f692323",
+      "bytes": 293948,
+      "gzipBytes": 70323,
+      "triangles": 4000,
+      "cpuBytes": 284288,
+      "gpuBytes": 284288,
       "errorMeters": 0.39,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a17aea666d278951f11096e18e96c3edec6c86dd66547de9e3e6c33bc35f0f7e",
-      "bytes": 1098976,
-      "gzipBytes": 276862,
-      "triangles": 14681,
-      "cpuBytes": 1089288,
-      "gpuBytes": 1089288,
+      "hash": "sha256:ce9623fb64a88ac91de11cd0f625d0cbd8a7d6eb009fb2cecd77423fbc566e6a",
+      "bytes": 1202296,
+      "gzipBytes": 311169,
+      "triangles": 15999,
+      "cpuBytes": 1192596,
+      "gpuBytes": 1192596,
       "errorMeters": 0.17,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
-      "bytes": 1506292,
-      "gzipBytes": 387321,
-      "triangles": 20355,
-      "cpuBytes": 1496580,
-      "gpuBytes": 1496580,
+      "hash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
+      "bytes": 1727876,
+      "gzipBytes": 444073,
+      "triangles": 23193,
+      "cpuBytes": 1718160,
+      "gpuBytes": 1718160,
       "errorMeters": 0.065,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6f680e462601de7dbbcdb836e9a9a640a23a7216d861bc5df923ae3c0da42bc0",
+      "hash": "sha256:2ad3bf55cd57652f4381295ee7bac00301dbc9094b5eb577a6b32304ff022ce3",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:16425bc16b12cbe34fec1bd370c88f9ab35a5997efa43f07f6ef0067f045247e",
+      "hash": "sha256:1b6fed6e73b30c52e16b3d978b6e9f631af8204dd7c660375e6de2c016c1bd8f",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5702fc48b6e646cb7e675199c9bf211f092dc9e80da3fc96a5a616eddd56c85e",
+      "hash": "sha256:da10784187ad103f1632575019ef208fdde7f9de7fc14a58e6ae7fd52b72093a",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:54ab5499fbf97a435afe3302a2d1e5e472cd7ab032e13ae8bf2e01566992cef7",
+      "hash": "sha256:810df607a09c1ed95567543b89e92bbef8150b77a79406a01bf82c6155cefb9d",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b284e902c23198d12d6eaebf8b610c26b127c6cc90abebb64a8989a75550005d",
+      "hash": "sha256:0b3194b3eb9945a71c387c695bab2a24e0bec26387175991aac11c6104fe6323",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:b4e45fceb8b29ed52ec8da8f0e9bc9399b2b4af5746e8d35025a97629f6de70c",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:07c52391f87eb581197a6e739633c3f2005eaf80a5f218ef3686ed741f692323",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42830,
+        "triangles": 43010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:be783380be6a136a6309dd52ec0918654932a103a8d013330f0ae4cc75f87570",
+      "hash": "sha256:723aa84495d7b9dc674a633867fd696833e312353377fe48a400ceff2ae707e0",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:b4e45fceb8b29ed52ec8da8f0e9bc9399b2b4af5746e8d35025a97629f6de70c",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:07c52391f87eb581197a6e739633c3f2005eaf80a5f218ef3686ed741f692323",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42830,
+        "triangles": 43010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a518303e4ebc950b1f510d10cfe57762d530beb14e0dd1469191ab9d00f123c7",
+      "hash": "sha256:e8a04895d0143a9296d46cbfd94b9010e1b7ed4a6da96c0118e1ef487c082c17",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:b4e45fceb8b29ed52ec8da8f0e9bc9399b2b4af5746e8d35025a97629f6de70c",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:07c52391f87eb581197a6e739633c3f2005eaf80a5f218ef3686ed741f692323",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42830,
+        "triangles": 43010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6e26b2d492ad5956a936579e8857facedd5485edd5061ccd16ac06aec6d62cd9",
+      "hash": "sha256:381d8957ccece4c0f1fea6a63808a57e2feff72195cf37830fb2ef85e7d8ebfe",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:b4e45fceb8b29ed52ec8da8f0e9bc9399b2b4af5746e8d35025a97629f6de70c",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:07c52391f87eb581197a6e739633c3f2005eaf80a5f218ef3686ed741f692323",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42830,
+        "triangles": 43010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ef06978ee495392aa891745e3d3307052b50937616b171f0e9bab62052751404",
+      "hash": "sha256:2657ad2eddfbb46090a8a3b012862744486066ad5825ae37556b5c18e30e2b8b",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39837,
+        "triangles": 40008,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:31371478c37fa1ba137abd25025db613afe2907e9812ae9548ac677dbdd19c45",
+      "hash": "sha256:1b8dc790921a99f3e837f3eeb3b0a7cb49759b64db78e1d60892e6a8fef8d73d",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39837,
+        "triangles": 40008,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7288069b5f9f31818dd15e57beca37d6ef25bceb8ce3b5d7256d9caa63cf5d47",
+      "hash": "sha256:12786c4135f663b0ddb9b7557a885813d16c8a56f6d866f541078d755192bb78",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39837,
+        "triangles": 40008,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:660ea4d8114943e8b86dca1adcc0559aa14bed463c9e5ec8b16c50ab8ee7dbfd",
+      "hash": "sha256:963ac203133daec7e06caf8c8db39b5e1787fa2721db7bd2a514857be2439741",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39837,
+        "triangles": 40008,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f8da327b9c1423901c849d339cb5915f2b2c7b65dd5da73ae658aeda6270c5cb",
+      "hash": "sha256:00905bd9f35ce2299d1afa9d21d1f5598c54715cb7197c6370d3c365fc47e875",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 33597,
+        "triangles": 33768,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-clock-towers-and-dome.png",
-      "hash": "sha256:8db9678136023b1b9d1f5398240188e5975e607ef68e7f608d1b13592ca429f2",
+      "hash": "sha256:60057867f9ddb5e6bfa22956cf930e10d237011b7c85a8bf565c1584dc7c5929",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/concave-sandstone-portal.png",
-      "hash": "sha256:4ae6d8a061058e46efe14edd2499c41a524ca4778ab73923b5b351d5c820b607",
+      "hash": "sha256:6ad555fdeebca624cccb414a92a872cdcbe82e096dd6136ce77c85020ad1f30b",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-gallery-and-connectors.png",
-      "hash": "sha256:0980729486c9916515f28b5f5a3fd0c14d0c8aeba5d5e7c850490745efbedd40",
+      "hash": "sha256:f712abd2a4b219a227870ec911007f393b1a4443ea173a022afb4cfec48302d2",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pazaislis-monastery-skyline.png",
-      "hash": "sha256:369487db471be3412fa39c85a311f951e885c7b405d1bca6a92e55847f75e3e0",
+      "hash": "sha256:cf683e49fe085c601533921517738b1b0ca7317ee386b9bd4f7ca752071ac6ea",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39837,
+        "triangles": 40008,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pazaislis-monastery-district.png",
-      "hash": "sha256:e6089342a38c10f1f205393da9fa345dc18bde541ccc403ab2bb4e0a7daec99d",
+      "hash": "sha256:6951eeeb118cf6b72f2deecdf28be9f129b80a462491b1a75c1610ca496be40a",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:b4e45fceb8b29ed52ec8da8f0e9bc9399b2b4af5746e8d35025a97629f6de70c",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:07c52391f87eb581197a6e739633c3f2005eaf80a5f218ef3686ed741f692323",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42830,
+        "triangles": 43010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pazaislis-monastery-street.png",
-      "hash": "sha256:7f1ba79e1dc9bed56699f21a1dbba64de2042c6bb9813a4fc909cb851c2a2056",
+      "hash": "sha256:44b552100410101953a809495f492a66f4f0fd506803fbe7dfd6425ab63cf147",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:a17aea666d278951f11096e18e96c3edec6c86dd66547de9e3e6c33bc35f0f7e",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:ce9623fb64a88ac91de11cd0f625d0cbd8a7d6eb009fb2cecd77423fbc566e6a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 53691,
+        "triangles": 55009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pazaislis-monastery-closeup.png",
-      "hash": "sha256:8db9678136023b1b9d1f5398240188e5975e607ef68e7f608d1b13592ca429f2",
+      "hash": "sha256:60057867f9ddb5e6bfa22956cf930e10d237011b7c85a8bf565c1584dc7c5929",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0e3ea4fac66cc51f20da28b134f08a65a8467281a1d52fdf7140f2988b8cadf1",
+      "hash": "sha256:2c473db0ffdf4a74efeff63e7f6c36464b6a87d85183b6c19494fc541c21414d",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:c2e5845cd71fda370861e6e8f710d5c410edab9b0300082ff52c3115b7a9d914",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:774be2a779428c3d30d74b601767fffd8a4901a440966ccf304738447b2df116",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39837,
+        "triangles": 40008,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:be783380be6a136a6309dd52ec0918654932a103a8d013330f0ae4cc75f87570",
+      "hash": "sha256:723aa84495d7b9dc674a633867fd696833e312353377fe48a400ceff2ae707e0",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:b4e45fceb8b29ed52ec8da8f0e9bc9399b2b4af5746e8d35025a97629f6de70c",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:07c52391f87eb581197a6e739633c3f2005eaf80a5f218ef3686ed741f692323",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42830,
+        "triangles": 43010,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:56995fd173d2e09991e079b35fe723b036b8ac2d81e488e555992c9e1a8e7e21",
+      "hash": "sha256:cabbde7259bf8d774ebf068dddee18526aa6a74b0ae057d3f9dd289a10e94c3f",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:a17aea666d278951f11096e18e96c3edec6c86dd66547de9e3e6c33bc35f0f7e",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:ce9623fb64a88ac91de11cd0f625d0cbd8a7d6eb009fb2cecd77423fbc566e6a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 53691,
+        "triangles": 55009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:928aff22bc6bbe535e900d8fae80f053777fe0f2dfae9046bf7bc9f38918f897",
+      "hash": "sha256:9578621ce9b18288f9df8d6d2cd812fa070e3eebc71d5a56706ed316e2c1e1f7",
       "state": {
         "assetId": "molen.worldgen.structure.pazaislis_monastery",
-        "runtimeHash": "sha256:2fe61904aa9d37323cba97f3b94dbc80e628ffeb24285b5a4c12dc58ff0e3bac",
-        "lodHash": "sha256:5585d99d48144a173ca0275a4a038e9e77c6f4a93e4ca3e63e470475d58e7491",
+        "runtimeHash": "sha256:7efd9ac51f3dd4b779a14dea059a2c7b7c387ab2a1a9f2d96b26ded1c9dfc419",
+        "lodHash": "sha256:233f412dbdf65d3962b2dcb1b4b6a6b3aa7d44bcc2f5b4b2d1e4b33bd8e8d880",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59365,
+        "triangles": 62203,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9c/pazaislis_monastery/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -76,10 +76,9 @@
   "limitations": [
     "The exterior includes original shallow sculptural figures with robes, halos and crowns; individual deity identities, hand attributes, damaged inscriptions and carving faces are not represented as exact replicas. No fabricated legible inscription text is used.",
     "The documented height, maximum base and nine levels govern scale. The lower shaft width and upper setbacks follow primary historical dimensions and photographs; intermediate floor elevations, dome profile and mouldings remain proportional reconstruction.",
-    "The source is current restored exterior appearance as in official tourism photographs. Interior stairs and chambers, separate fort buildings and gardens are outside the asset. Mapped upper-roof evidence fixes the center and axis; the ground terrace retains the independently documented larger dimensions.",
-    "Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending."
+    "The source is current restored exterior appearance as in official tourism photographs. Interior stairs and chambers, separate fort buildings and gardens are outside the asset. Mapped upper-roof evidence fixes the center and axis; the ground terrace retains the independently documented larger dimensions."
   ],
-  "reviewStatus": "source-geometry; visual verification required",
+  "reviewStatus": "medium-fi; current hash-bound visual acceptance recorded in qa.json",
   "importOptions": {
     "optimize": false
   },
@@ -188,5 +187,63 @@
         0
       ]
     }
-  ]
+  ],
+  "fidelityTarget": "medium-fi",
+  "mesh": {
+    "triangles": 851816,
+    "vertices": 1922904,
+    "groups": 2,
+    "bytes": 79448256,
+    "sha256": "sha256:38aec4c2e9773dc99065637ca5742a1b2a343d53c8ccec04299a1a565eba3ebf",
+    "min": [
+      -7.159999847412109,
+      0,
+      -7.159999847412109
+    ],
+    "max": [
+      7.159999847412109,
+      37.189998626708984,
+      10.460000038146973
+    ]
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsm/vijaya_stambha/models/runtime-lods.mjs",
+    "export": "buildSkyline",
+    "surfaces": {
+      "yser_stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "shadow": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "yser_stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.5
+      }
+    }
+  }
 }

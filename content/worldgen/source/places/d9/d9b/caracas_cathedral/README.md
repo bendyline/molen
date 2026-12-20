@@ -12,4 +12,4 @@ Section and tower heights, nave roof arrangements, window design, current orname
 
 The model covers the cathedral’s envelope, attached sacristy and chapels. The separately mapped Museo Sacro, surrounding plazas, freestanding statues and the interior are separate scopes.
 
-Build: `node content/worldgen/source/places/d9/d9b/caracas_cathedral/models/generate-caracas-cathedral.mjs`. Add `--check` to verify exact regeneration. 3748 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d9/d9b/caracas_cathedral/models/generate-caracas-cathedral.mjs`. Add `--check` to verify exact regeneration. 3752 triangles; 5 materials; no embedded photographs.

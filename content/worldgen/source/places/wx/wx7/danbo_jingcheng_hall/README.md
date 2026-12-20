@@ -14,4 +14,4 @@ The mapped 30.7 by 9.1 metre core anchors the model. The surrounding gallery ext
 
 Actual courtyard paving and minor terrain grading are simplified over unchanged source terrain. The owner waypoint identifies the nearby visitor approach and is distinct from the building center.
 
-Build: `node content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/models/generate-danbo-jingcheng-hall.mjs`. Add `--check` to verify exact regeneration. 10025 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/models/generate-danbo-jingcheng-hall.mjs`. Add `--check` to verify exact regeneration. 14390 triangles; 5 materials; no embedded photographs.

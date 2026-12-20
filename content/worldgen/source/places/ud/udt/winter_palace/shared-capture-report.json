@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.winter_palace",
-  "inputHash": "sha256:054bc03845ef1b34f350ab9e8a6de0b87fadb0d7730d42bad0f28d86f3e8a6fa",
-  "sourceHash": "sha256:7e541926aa577330409389ca2b6db51dba990d1aacd1933e4b4d0efbe0321859",
-  "runtimeHash": "sha256:d1a179ee927933041a9f4ca9ecf36925baea215d6099f6c63df5b4ddd142d841",
+  "inputHash": "sha256:60472325c7804f3e9328e2f44c64d34bff5d9861d2dcf54c45b3d8d2971a0101",
+  "sourceHash": "sha256:21303999b0ea59ddafb02f8180ce967aa1ae81f609db727bc4a395aa6bff69ea",
+  "runtimeHash": "sha256:20c894a8c50f0b8fe489820668734e111369b98ddf6ad02f4974022b4a1bb08f",
   "reviewGroundY": -2.9797029112900084,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:a1c4bfc549c19686fb3190bb397af8b850fdc75126f0c0dda34e99821a5f5c04",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:f27418f46cef2c0b30dd8519e6f97ce55eb9a0ac3a2dfcc5722955e7ec60a49e",
@@ -41,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:b09f75a90ea1ac7084e906d7071dc57515607481e469ebbb3d8c3b6c1d9293cc",
+      "hash": "sha256:0e04945f49c837f277bd66a0d82232aaa8a8811dc3819ff4164193c625c1f9dc",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,7 +57,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -84,18 +84,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -105,38 +101,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -153,21 +117,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:00eada805a46e9d3cda825c90e247fb5c0d5851b962834279ec5a5e714cfaf94",
+      "hash": "sha256:b86fd385bb938fbf2fbdc5d9308a8f03adc8d80d171d7d78e1e081b50f5373ba",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -183,7 +154,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -210,18 +181,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -231,38 +198,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -279,21 +214,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:0fbcfa2bd3d1dcdaba6e248f3089616273b93b3273976a65123c741aaa0ff5ef",
+      "hash": "sha256:341ffaa16ccc6822db27ee9b4ac2803e3e5fa1dd3091ca8e628e684881a36538",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -309,7 +251,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -336,18 +278,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -357,38 +295,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -405,21 +311,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:0bd2d01d7fffe6b6c43f7acbfcaf9a6b2abc74be09a87f13ecd22c3a6864f744",
+      "hash": "sha256:58674a2a09a10fb2b78d3712bcb3410dac87a4812a18dc75361a995b2984c417",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -435,7 +348,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -462,18 +375,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -483,38 +392,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -531,21 +408,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     },
     {
       "path": "shots/shared/palace-square-three-open-portals-and-baroque-bays.png",
-      "hash": "sha256:0f5c18eb0d8c21acbf9eac55f9ca24c0a15d425fff7c26d5a10496808f3eb25d",
+      "hash": "sha256:f53f33f24d282b0fa23ee8429302b855a2635856b73a150b9ff8c564c49e4dd4",
       "camera": {
         "name": "palace-square-three-open-portals-and-baroque-bays",
         "position": [
@@ -571,7 +455,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -598,18 +482,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -619,38 +499,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -667,21 +515,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     },
     {
       "path": "shots/shared/river-front-rhythm-and-cupolas.png",
-      "hash": "sha256:9b6a0f9ea0aeda609864506934359ea93fc139891c736397842e5c948933102f",
+      "hash": "sha256:41369b57a30a1363f6db8546ec4126c997a46d4b1683f4102441ad825f3caaf7",
       "camera": {
         "name": "river-front-rhythm-and-cupolas",
         "position": [
@@ -707,7 +562,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -734,18 +589,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -755,38 +606,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -803,21 +622,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     },
     {
       "path": "shots/shared/six-courtyard-openings-and-green-roofscape.png",
-      "hash": "sha256:cd98507857c1e3deeb00bf941e75e1b8649826e60f8b1c2c9c8a41502adf998c",
+      "hash": "sha256:0c81f3f448ce667849651406b0a6b536c72488815bee7f796a77f85a2dcf54e1",
       "camera": {
         "name": "six-courtyard-openings-and-green-roofscape",
         "position": [
@@ -843,7 +669,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -870,18 +696,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -891,38 +713,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -939,21 +729,28 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:161c75d76417e749e41fb4267ce4a3426161a45183026ade12c8f2c4d6ad7f03",
+      "hash": "sha256:18706e58d9e519d2fb36be1f96ba06df0fbd3c2ad3db852da341422e9a21b144",
       "camera": {
         "name": "placement",
         "placement": true
@@ -969,7 +766,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 63729,
+        "triangles": 63737,
         "bounds": {
           "min": [
             -144.95155334472656,
@@ -996,18 +793,14 @@
         },
         "reviewGroundY": -2.9797029112900084,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "f6298605-bec2-4d2d-a829-952b3240549d",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "5da937cf-9b2e-4a30-a6c4-c6121bec4a30",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f5f1cbf2-b579-46f7-b267-79f927e7d514",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "775c0df9-18a7-40b2-a762-25fd7918f8b6",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "587b6cd1-91b2-4850-a659-1772ab06f66c",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "c4f49281-5f8c-4a25-881d-4b00de2aa9aa"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "7cc74766-3e5f-462b-8d1f-128d19ec3781",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d0fdb3df-afd4-464c-b53b-3c53fb66e058",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "20017d7f-1263-4e08-bc3d-3d18eebb5f77",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "ab048cca-842c-400c-8a93-149bc148c5d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "8cb98729-3fcd-4771-9068-1f06793d1df4",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "3f4c19da-f6ca-4a34-9d52-88ba246a59ff"
         },
         "loads": [
-          "molen.worldgen.structure.hermitage_theatre",
-          "molen.worldgen.structure.new_hermitage",
-          "molen.worldgen.structure.old_hermitage",
-          "molen.worldgen.structure.small_hermitage",
           "molen.worldgen.structure.winter_palace"
         ],
         "selectionBounds": [
@@ -1017,38 +810,6 @@
           59.942848921821565
         ],
         "terrainSamples": [
-          {
-            "placementId": "hermitage.theatre",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.89322760622532
-          },
-          {
-            "placementId": "new.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -22.05109339911213
-          },
-          {
-            "placementId": "old.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -23.457581735412308
-          },
-          {
-            "placementId": "small.hermitage",
-            "coordinate": [
-              30.315047028387312,
-              59.93964319761939
-            ],
-            "height": -20.20704379702497
-          },
           {
             "placementId": "winter.palace",
             "coordinate": [
@@ -1065,16 +826,23 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 18,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 64993
+        "renderedTriangles": 64646
       }
     }
   ],

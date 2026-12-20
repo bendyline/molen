@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.aga_khan_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.aga_khan_palace",
-    "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30"
+    "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e"
   },
-  "sourceHash": "sha256:87f120c7cb9adeee0911935e2e5db5f275b1103b9df656258f25c6d7799bb65b",
-  "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:a4cb0519f4a3efc3d3a42f484a5d2847f0a6ce64897d55c07c333ed53e588472",
+  "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
-      "bytes": 72880,
-      "gzipBytes": 18737,
-      "triangles": 856,
-      "cpuBytes": 65544,
-      "gpuBytes": 65544,
+      "hash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
+      "bytes": 84232,
+      "gzipBytes": 21482,
+      "triangles": 1000,
+      "cpuBytes": 76888,
+      "gpuBytes": 76888,
       "errorMeters": 0.85,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:949d7e53d68d7262e6046bff65eebb3cd29529044f152c8ff25441074ff1081f",
-      "bytes": 199884,
-      "gzipBytes": 50759,
-      "triangles": 2803,
-      "cpuBytes": 192500,
-      "gpuBytes": 192500,
+      "hash": "sha256:f2d08dfcde2a8826742a01acb134817e86dc70d595d1b5321b5dfcc828159290",
+      "bytes": 273980,
+      "gzipBytes": 67104,
+      "triangles": 3818,
+      "cpuBytes": 266596,
+      "gpuBytes": 266596,
       "errorMeters": 0.39,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:72a395e8b3de706c393ad51dc7a58ad60525bb4b434b285b7a5fa4a623de88f6",
-      "bytes": 1100380,
-      "gzipBytes": 238778,
-      "triangles": 14591,
-      "cpuBytes": 1092956,
-      "gpuBytes": 1092956,
+      "hash": "sha256:78be24522610755762c34357cbfe2d937f7d0500ca82d04faa1bb87dd970c9f4",
+      "bytes": 1204020,
+      "gzipBytes": 275709,
+      "triangles": 15999,
+      "cpuBytes": 1196588,
+      "gpuBytes": 1196588,
       "errorMeters": 0.17,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
-      "bytes": 1358796,
-      "gzipBytes": 292168,
-      "triangles": 18083,
-      "cpuBytes": 1351364,
-      "gpuBytes": 1351364,
+      "hash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
+      "bytes": 1496296,
+      "gzipBytes": 341568,
+      "triangles": 19939,
+      "cpuBytes": 1488860,
+      "gpuBytes": 1488860,
       "errorMeters": 0.07,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:20f41548eaa83111a3eeb396a06fc2e6374430671f9d836edb229090cf25fd72",
+      "hash": "sha256:bfaaf30d61b4b83cdedb17034f9280569cb6919d953cfc92040f91d58665dfa7",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:827d54d55c855d8dfef78d0aedaa018cc6783b438944171eea2570a3ed10d2fb",
+      "hash": "sha256:22a9032d2914d2cc0c8a1e0ebe03cfbf878ad535047badb64e57c4ab9dce1762",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9e6c6ec508b32ff4f1936981e94de3b16d30f169129ac1394160878c4f3638a4",
+      "hash": "sha256:a7ae873690fe8965ac0cf65b784c73b13b04077094c32db61f035761e9bda17b",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4d8a8d894b280a22f9c614909d58ea070a32faba80cc8e83104b3956469aa10c",
+      "hash": "sha256:0037904ab9e8716bd065d17d6396a72fbaae4defdeb598af3bf0a0f63f0d60f7",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:73f1e5a24532de2c76bbfd752980e776de45ccee93a8da06ea5e0324195913e9",
+      "hash": "sha256:c3099e891f1bdf2c4fe0fc965eac977a3c022b44d2c6e67d831c37e7b12b94d7",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:949d7e53d68d7262e6046bff65eebb3cd29529044f152c8ff25441074ff1081f",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:f2d08dfcde2a8826742a01acb134817e86dc70d595d1b5321b5dfcc828159290",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41813,
+        "triangles": 42828,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2e716bf564559d9be6a7b15cb7892faf3542d23f6c5d8504a4993a8d7e499fb6",
+      "hash": "sha256:43b2877027e0c3f4264a0925ac5d895d32bdc965bb0050e8a03258fd2d45adcc",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:949d7e53d68d7262e6046bff65eebb3cd29529044f152c8ff25441074ff1081f",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:f2d08dfcde2a8826742a01acb134817e86dc70d595d1b5321b5dfcc828159290",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41813,
+        "triangles": 42828,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:33f620f2a7971de0a711774f4c6dabcf7cc6afa50fb8754283fddfdf9395d60f",
+      "hash": "sha256:00b0fa9add662ec4ae9662e61bb073e8af197fe8acdf13464ad3ecb4e213b7c1",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:949d7e53d68d7262e6046bff65eebb3cd29529044f152c8ff25441074ff1081f",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:f2d08dfcde2a8826742a01acb134817e86dc70d595d1b5321b5dfcc828159290",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41813,
+        "triangles": 42828,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:31a87fcf465e9a846ecf86951d9a11061e78eab06ce99b2e1f0c9358bfcf4fef",
+      "hash": "sha256:76e59f45dd1de43f692bf919d16835a21e9546b7d3852bd65cffd3d5a1c643f4",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:949d7e53d68d7262e6046bff65eebb3cd29529044f152c8ff25441074ff1081f",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:f2d08dfcde2a8826742a01acb134817e86dc70d595d1b5321b5dfcc828159290",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41813,
+        "triangles": 42828,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d1d9a9b35612c9260acd10e8f0cb2c34fb2302a0676bb09fcdf6d4d28e1681f8",
+      "hash": "sha256:65e3ecaa95f99c0286b62b032e390938ba5ced46ad8f3021df8843c26cb93523",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2b96deeae6c621d404a947c219a13085023c198aa403c729e64c23a7ce8c7bb5",
+      "hash": "sha256:29ca7cac74fee802463bfdeb8add97f774408cf6712f940e006ba6c173177ed7",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:111d65a267d1830092a7343903ec46457f99d96e43a35c81fb5bbd09718fff1d",
+      "hash": "sha256:11b7e354c4a6f9f6ae28ef51737f2d41bc42371f14f4635a1aeb0a6a60036db1",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ba268de2ac16319fbf2ba66af58d7e4e2ac832de50be2c709741ab13ac454c64",
+      "hash": "sha256:add8860b56966a8f9f1916d3bc16c76b61afd74ccece0bb2cc1637bd43d14b2f",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:763534d1ed2eeed4a3e42257b09cdb9a0f17405a5d614a4bbf6fa7acd3ddbb92",
+      "hash": "sha256:37e7b6fc5b247bf064ff1a30006ace1fae31be9f16ce527e27101bff334c283d",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33626,
+        "triangles": 33770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-front-terracotta-pavilions.png",
-      "hash": "sha256:ff687301d48b8b789d0b6b11f64b431f66e84b2bfd3f3396cb0e9d781c94d5a9",
+      "hash": "sha256:611c63a2b4ffd0e750a88b4eb87fbe01064ae8fa6ae5e33b8fb0538cfe6c1cea",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-entrance-arches-and-jali.png",
-      "hash": "sha256:951d134a5c1a07e4ec0c62529317d34311ef66adc0d3578852835ee85a34e197",
+      "hash": "sha256:94602f89b39ac5bb2eaa2db2a954ec02c83ef180b2e9980b9b2032cad159ec58",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-storeys-of-open-verandas.png",
-      "hash": "sha256:5bad90a947d098df40bb87ce355eb6f60b3e6e2804bac7749231d08137cd41bf",
+      "hash": "sha256:8b8f02986917835f2d08ef9929d3630ee5778e3f11dd8e81081dc568fefd6288",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-range-and-elevation.png",
-      "hash": "sha256:ebb0c7afc3aaeb57a6e7e956b415b770623f39e338f0e5ace282c2d18dcf1656",
+      "hash": "sha256:9431acfb954e017118f9cded543a6b1f2b357317dddd91e7b7b7fd8c58bbf2b7",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-forecourt-fountain-and-stair.png",
-      "hash": "sha256:7480eaf479ae36dbad394cf4a9022461a67e4ae6a37ed9bbc77d569c631dc123",
+      "hash": "sha256:aa50f037bc496ad13ecf45c386d741e73dcf936f03f9430298d0eec43203a595",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aga-khan-skyline.png",
-      "hash": "sha256:dd6c814c70bf540bc7f4a83ef465a9d9529abc4d47d02c7ee2f10ec6bfb0a0fb",
+      "hash": "sha256:c29409d79582e1faf138f9d2259740cd9e346c6d338865c9413097cdf03986e2",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aga-khan-district.png",
-      "hash": "sha256:be3032760c3d9d411032e86243bf3543892732966a0eae1dd0c24b69ec139b85",
+      "hash": "sha256:51661c3a6e9fc0759f31f186c1e44bb89c23841ebbce286ead3bacb828d78db3",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:949d7e53d68d7262e6046bff65eebb3cd29529044f152c8ff25441074ff1081f",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:f2d08dfcde2a8826742a01acb134817e86dc70d595d1b5321b5dfcc828159290",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41813,
+        "triangles": 42828,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aga-khan-street.png",
-      "hash": "sha256:d79cd97d7ca5bf67e29636205ce3856efba34c2e0233b708019c0551c1e1fe98",
+      "hash": "sha256:03ce6f56566886e97a1709f9e6df176b13a90a5bf598f641b3cdb3cea514d3b0",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:72a395e8b3de706c393ad51dc7a58ad60525bb4b434b285b7a5fa4a623de88f6",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:78be24522610755762c34357cbfe2d937f7d0500ca82d04faa1bb87dd970c9f4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53601,
+        "triangles": 55009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aga-khan-closeup.png",
-      "hash": "sha256:b21c2ce968eaee5a4f63beb521d766f6d5e2fa540313dfb18f6bca8405da7a12",
+      "hash": "sha256:40babed393cab62ecbb0d8a6f7dfd5d751d4856eb3c2c26f645f1def2a878a1d",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cda249714261804610097bfec83e5bc9ddfd7fc464a7d473fd4c09628910d8cf",
+      "hash": "sha256:ff90d56218415c24328dbe2949d2597922349cd261464eee8247a7e9a401ccf6",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:fe41c86824433b85fb5c0617dd9502549d5617e9982c6a57a5d917e14fdcdb3c",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7b6cb58b2db15acf0964b33d704d02a22b28b0a47e455b44ea12ce75bbd8b9f5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2e716bf564559d9be6a7b15cb7892faf3542d23f6c5d8504a4993a8d7e499fb6",
+      "hash": "sha256:43b2877027e0c3f4264a0925ac5d895d32bdc965bb0050e8a03258fd2d45adcc",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:949d7e53d68d7262e6046bff65eebb3cd29529044f152c8ff25441074ff1081f",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:f2d08dfcde2a8826742a01acb134817e86dc70d595d1b5321b5dfcc828159290",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41813,
+        "triangles": 42828,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e2700c68f82897d19d949705940d4ead59b5e77e0f28aecae3d6ba86b6e2bd15",
+      "hash": "sha256:75e6b1618bcd18c89426a93655316799648f48c5af2100ee18d80939653809aa",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:72a395e8b3de706c393ad51dc7a58ad60525bb4b434b285b7a5fa4a623de88f6",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:78be24522610755762c34357cbfe2d937f7d0500ca82d04faa1bb87dd970c9f4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53601,
+        "triangles": 55009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1399,22 +1406,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3552eff07ec6320e49e6fe6d901cc0733d2d2742961e3f182e2d5a07ac87f68d",
+      "hash": "sha256:7770ab49b0925ffaaa27aa94df72fac1ec6fd16e5fc1685dc89e56e62290c24b",
       "state": {
         "assetId": "molen.worldgen.structure.aga_khan_palace",
-        "runtimeHash": "sha256:a09d636fa0f573d6045acadf54e3373f2c1b9b15285b42435783bc968f6fac30",
-        "lodHash": "sha256:48fc0b23a4ffd4601512763989bf769d72525d40715f0f071350a56a91b2ad35",
+        "runtimeHash": "sha256:0453a94611c3eaa77ccbb30a523810b521c35a7e387f5066616943a86969bd8e",
+        "lodHash": "sha256:7a6d8226cb6ba83371af61e0c36397a3867b21098aa0a4d392ca31d0d1aefcb2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57093,
+        "triangles": 58949,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tek/aga_khan_palace/terrain-review.terrain.json",
@@ -1451,7 +1458,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

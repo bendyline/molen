@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
@@ -763,9 +764,9 @@ function build(o, _f, d = 3) {
   tower(o, d);
   crown(o, d);
 }
-export const blackpoolSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
-  blackpoolDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
-  blackpoolStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
+export const blackpoolSkyline = layered(outward((o, f) => build(o, f, 0), { maxTriangles: 1000 })),
+  blackpoolDistrict = layered(outward((o, f) => build(o, f, 1), { maxTriangles: 4000 })),
+  blackpoolStreet = layered(outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }));
 export const blackpoolTowerModel = {
   id: 'blackpool_tower',
   key: 'blackpool_tower',
@@ -774,7 +775,7 @@ export const blackpoolTowerModel = {
   title: 'Blackpool Tower',
   category: 'observation-tower',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build: outward(build),
+  build: layered(outward(build)),
   surfaces,
   brief:
     'Complete intrinsic Tower Buildings native brick polygon and roofs, four tapering open lattice stanchions with constituent pillars/diagonal bracing, central twin lift framing, pale-framed polygonal glass main gallery, three open upper galleries/corner cupolas, ogee open crown and158mmast. Original mapped component positions/heights, Qualla-first public-domain night view plus inspected exact creator own-work CC0native exterior control recognizable geometry. Adjacent Art Deco clock/store building and modern shops, beach/pier/promenade, seasonal illumination art, interiors/people/branding excluded. Hidden sections and small facade/roof census approximate.',

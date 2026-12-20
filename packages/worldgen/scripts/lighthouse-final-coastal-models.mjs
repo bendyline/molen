@@ -431,7 +431,7 @@ export function buildNosyAlanana(out) {
   for (const y of [59.44, 59.68])
     beam(out, 'metal', [-0.2, y, 0], [0.2, y, 0], 0.024, 0.024, black);
 }
-const strokes = {
+export const strokes = {
   A: [
     [
       [0, 0],

@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-4,850 triangles; 14,550 vertices; 8 material groups; 586,520 bytes. Native bounds: -92.700, -22.754, -304.695 to 133.649, 46.000, 99.627. Source hash: `sha256:b748f424226d11b40a15deceac52b7c6a22a468f5d7ea12ac3038080a418030b`.
+4,901 triangles; 14,703 vertices; 8 material groups; 592,640 bytes. Native bounds: -92.700, -22.754, -304.695 to 133.649, 46.000, 99.627. Source hash: `sha256:5c526f8d12398729e8c7afb01883df36e70c748b5a6ba353e07b7c6a1f1217a7`.
 
 {"up":"+Y","longitudinal":"+Z south toward Munk Tower and Prince Carl bastion","lateral":"+X east toward Kongens gate","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

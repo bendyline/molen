@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-    "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc"
+    "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78"
   },
-  "sourceHash": "sha256:e41fb08bc15f1e61e205fe751df34d708ec586d200ec595565e26e32b98c8c38",
-  "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:8e9c3e533e32bb0b8adaf4ab9b1b6cedf1269827535705181ccf365099c8cb51",
+  "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
-      "bytes": 76240,
-      "gzipBytes": 28128,
-      "triangles": 932,
-      "cpuBytes": 72336,
-      "gpuBytes": 72336,
+      "hash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
+      "bytes": 82336,
+      "gzipBytes": 29541,
+      "triangles": 1000,
+      "cpuBytes": 78432,
+      "gpuBytes": 78432,
       "errorMeters": 8.5,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ae8d0810c1f7a20e5919a87cae89b73c943b8ef5b4b2a0450bdbcdaf339d9532",
-      "bytes": 286052,
-      "gzipBytes": 100458,
-      "triangles": 3625,
-      "cpuBytes": 280916,
-      "gpuBytes": 280916,
+      "hash": "sha256:9226e79954bf7ba1e54d3d0940dc8fed6f5317b0a9ead8c8c64bf6a24aa6d5e3",
+      "bytes": 318364,
+      "gzipBytes": 110048,
+      "triangles": 4000,
+      "cpuBytes": 313224,
+      "gpuBytes": 313224,
       "errorMeters": 3.1,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b059d3fce9467800dadd16b665b98102efd3b14cde8f1d15f71e82f703ab6cd2",
-      "bytes": 1180124,
-      "gzipBytes": 406701,
-      "triangles": 15099,
-      "cpuBytes": 1172648,
-      "gpuBytes": 1172648,
+      "hash": "sha256:ceeac714135df96bd4a07108a5e751b78c68a7e05c0be756fe79227ec7b9ac9a",
+      "bytes": 1254324,
+      "gzipBytes": 460625,
+      "triangles": 16000,
+      "cpuBytes": 1246848,
+      "gpuBytes": 1246848,
       "errorMeters": 1.05,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
-      "bytes": 3934932,
-      "gzipBytes": 1218868,
-      "triangles": 49667,
-      "cpuBytes": 3927416,
-      "gpuBytes": 3927416,
+      "hash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
+      "bytes": 4659792,
+      "gzipBytes": 1453528,
+      "triangles": 59061,
+      "cpuBytes": 4652264,
+      "gpuBytes": 4652264,
       "errorMeters": 0.19,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f4c320661d0e290b56c5eb8d1ae8c7a93c51f5bfb79cab7086fd6b199cf95c3f",
+      "hash": "sha256:086feec33035c8b54433e8ad3a9622a351eb443e57cf01bee33a12712dd04d37",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1b62687b54aa1e7625524936268937b9f8c58f568c9bc7d16bad6c1fd7bb5241",
+      "hash": "sha256:7d5bdbaf3a8e4f027a23873da96d7f8d0c5b0bd77edbf0f21b2f87841827b387",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4775b2dfe1f9fbf912821151c2e60971fba32c479fab8f84e65300c8fb032e33",
+      "hash": "sha256:8a8b659516e896bc74e8d5be03b0c595be98ad0ae350b6d0d70f08857993e10a",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4836851d39ebfcd93efb290a06c4de33528d23d8984364f1424b3cba201b0e8c",
+      "hash": "sha256:7b91c989c0ab1a410b84dbc0fa630bb11f3de9193a4075e4752354cfcb292941",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:dca54d391da188bbe95d5cb47693457e612d4395a9d1ccc54b9c529198ca363e",
+      "hash": "sha256:1580daeb454cd484bf8533f0188d906dd8adff4b9ff7360feee0231e54d9cf88",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:ae8d0810c1f7a20e5919a87cae89b73c943b8ef5b4b2a0450bdbcdaf339d9532",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:9226e79954bf7ba1e54d3d0940dc8fed6f5317b0a9ead8c8c64bf6a24aa6d5e3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42635,
+        "triangles": 43010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7dd942570387c9029ee681cffd35524c20d2d32a701450c0753d8760561c73da",
+      "hash": "sha256:108ba869258f3ccbb2e3a1e9996d6b6c805a929e3845d364368427a4969ad78a",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:ae8d0810c1f7a20e5919a87cae89b73c943b8ef5b4b2a0450bdbcdaf339d9532",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:9226e79954bf7ba1e54d3d0940dc8fed6f5317b0a9ead8c8c64bf6a24aa6d5e3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42635,
+        "triangles": 43010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:037b80d2724b3a6aa8e9a3f26a50f22ba707f29da76a770bda72917b6260948e",
+      "hash": "sha256:c86e67ebfd5069c5bd4055789cf03e67c032b24418946f6d7d5d5faa3d9f9e9a",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:ae8d0810c1f7a20e5919a87cae89b73c943b8ef5b4b2a0450bdbcdaf339d9532",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:9226e79954bf7ba1e54d3d0940dc8fed6f5317b0a9ead8c8c64bf6a24aa6d5e3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42635,
+        "triangles": 43010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7a8bf7ffe879b6bf0ac693b714b09c4c3db1bf157fce0f9da6a0a8b4511ec984",
+      "hash": "sha256:10890526ad408a3786a1cdef7fb40a0a303ce0a2128550c1778d5fa23f2d1dd0",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:ae8d0810c1f7a20e5919a87cae89b73c943b8ef5b4b2a0450bdbcdaf339d9532",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:9226e79954bf7ba1e54d3d0940dc8fed6f5317b0a9ead8c8c64bf6a24aa6d5e3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42635,
+        "triangles": 43010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0bd68ae4ccaa67af4970ba857368f0b8c308babc07a73944dd4f1f348c78d69d",
+      "hash": "sha256:f993b3016703ff77cc4367f08b5de8427ba81d4442c5a3a6a367ab11493f13ee",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39942,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6f83ba87ec900eaf040c617dc7972c2c2d3672935295ff478b9cf6e128e9c7f2",
+      "hash": "sha256:cc57f52d4e9324214326bbeaf0668de8e57221a9475bc3c5acce75dee2d7a10e",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39942,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e94fe9b81f4ceef99656c3dddad11bc742ee3824a3c82cd57f6feb86c9d37a25",
+      "hash": "sha256:72194f8332d716e45784b0efb1509bc6c7ce9c413f48b8e721064269f3808d38",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39942,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e2b3c4773fe832b3cab32d1c2ed4824732ab8448acef118efced786dd4a9222a",
+      "hash": "sha256:d2e90daadc6e787ba5fbce960556e97cadbe4bb8a35fc52ed4ce80f35ed08fe4",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39942,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:46e24435a192fcc8876fba7fb434c73ca5fe2d0b94e7c53ebcbcb0fe0c27703d",
+      "hash": "sha256:3008bafe720a268e6bf513cebf466165108add57913778d7c26797a6f94aa623",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33702,
+        "triangles": 33770,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/connected-bazaar-roofscape.png",
-      "hash": "sha256:77993df462d21566cba6058c1b076370ff1cb4f1c012eba1433e4fed5914e8e3",
+      "hash": "sha256:076424a5b67d370972bedb96bd15fdc3a8a7d8ca4fd43f4388a138d9fb8336e7",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/amir-domes-and-open-caravanserai.png",
-      "hash": "sha256:6c6d00bee27c3ba6b8c3b6251ec76a02eafef9cd00674b96591c668ef19ac1fc",
+      "hash": "sha256:5f6b3685baf563b2ff299dbface6de3558041b9a6e303454ea87f5764d3cd1c5",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-brick-roofs-and-carpet-hall.png",
-      "hash": "sha256:27cb6d72b09cd66008e47c251ef2da3cbac60af56122707fafedae70212dbd5b",
+      "hash": "sha256:70dd0a41cd2b36536baa450605fc14eaa26a273666871be88970768bacd4473f",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/covered-amir-market-lane.png",
-      "hash": "sha256:56990547841701477a04f36953878523e9bc6f11f92af48619e47b424b7e1aeb",
+      "hash": "sha256:c4eae7af31e9bf03444ba6aa16adce9ccdfb5ededc0a03e19c32718169aa49a0",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-covered-rows-and-courts.png",
-      "hash": "sha256:926587786b1065032ca9691f91cdabb419f9a330fec848a5f0e2524bb39ecd1e",
+      "hash": "sha256:200470992b012fb77df3d1b20c2265778357b9eea215152dcfeaffab7b4378c1",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/market-skyline.png",
-      "hash": "sha256:203a5adc9b9c345747a965677156114d79a5c79bab08a0faf5ae022ed5562551",
+      "hash": "sha256:8e116a23bad011ef04af2fe355a7549739a954ed9aa5c9f02e2bd2ba8fd9e136",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39942,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/market-district.png",
-      "hash": "sha256:426a8b84055323ca8af78e8c7dcc9fb32f1d3382c2ca7e4cc3271fe6e3b9015b",
+      "hash": "sha256:5ed2d27c8c5ec4e431071b531dd6aa7d3f4dd68e43831c751208c71599ed4833",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:ae8d0810c1f7a20e5919a87cae89b73c943b8ef5b4b2a0450bdbcdaf339d9532",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:9226e79954bf7ba1e54d3d0940dc8fed6f5317b0a9ead8c8c64bf6a24aa6d5e3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42635,
+        "triangles": 43010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/market-street.png",
-      "hash": "sha256:bbd5ce35037cfd5497f803daa4b00397c14a993cf91c36e9bbb22893a7cb8c11",
+      "hash": "sha256:fe02e0d2f7296712219d0b57d2a2fb2bf0cf848e03aa2d99cf1bb8e4ed6a03e9",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:b059d3fce9467800dadd16b665b98102efd3b14cde8f1d15f71e82f703ab6cd2",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:ceeac714135df96bd4a07108a5e751b78c68a7e05c0be756fe79227ec7b9ac9a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54109,
+        "triangles": 55010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/market-closeup.png",
-      "hash": "sha256:77993df462d21566cba6058c1b076370ff1cb4f1c012eba1433e4fed5914e8e3",
+      "hash": "sha256:076424a5b67d370972bedb96bd15fdc3a8a7d8ca4fd43f4388a138d9fb8336e7",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7fd6c869f99723eb10eb9e31ab1a61dc22beb270e5fc2b8fc36199e2c85d1ccd",
+      "hash": "sha256:1ac381f7f45e06cb437e79379b6a022b091a9dc5099bcbc0041fdd9616953cbf",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:09120b691c69461dba26db6c076b92e13f1709200ba5b534cce102deade11913",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:46f77367354aa5953bb5855f06a9d3a8c76a13af4528903a3ad8128b1e250e6e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39942,
+        "triangles": 40010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7dd942570387c9029ee681cffd35524c20d2d32a701450c0753d8760561c73da",
+      "hash": "sha256:108ba869258f3ccbb2e3a1e9996d6b6c805a929e3845d364368427a4969ad78a",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:ae8d0810c1f7a20e5919a87cae89b73c943b8ef5b4b2a0450bdbcdaf339d9532",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:9226e79954bf7ba1e54d3d0940dc8fed6f5317b0a9ead8c8c64bf6a24aa6d5e3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42635,
+        "triangles": 43010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:22255a27a5b3283f9b2d48d1afe9325bff19de3004975a84b4aeb0c6e58255a8",
+      "hash": "sha256:6512986321c9aafe7a23aacf541363338126c8740beb153d4af138d97e3aacea",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:b059d3fce9467800dadd16b665b98102efd3b14cde8f1d15f71e82f703ab6cd2",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:ceeac714135df96bd4a07108a5e751b78c68a7e05c0be756fe79227ec7b9ac9a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54109,
+        "triangles": 55010,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1374,22 +1381,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c1d5efb3f79182ad8b9364dc96514a919748d1d29643f9916e88e8dad3c30860",
+      "hash": "sha256:907ee79c6d50e65872b25c98106f7a4ab7b94c2075222b14d694cd20961ec8a8",
       "state": {
         "assetId": "molen.worldgen.structure.bazaar_of_tabriz",
-        "runtimeHash": "sha256:6dc0adf4d683437cc239fe1a16ae38464791254293e498123a9a7fb49ab891bc",
-        "lodHash": "sha256:fcf52a76886efed793beecbc20149fa1decc9d2f6f6fe0819888fd49e75bc26c",
+        "runtimeHash": "sha256:5860863d6118faa70103695956607740ae06db430141dc7d2a279d5c46219f78",
+        "lodHash": "sha256:b2826f599d0f69f551f0fe72507d3c7bf4b0be3a739142dd3bc9e77aecb174a6",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 88677,
+        "triangles": 98071,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/terrain-review.terrain.json",
@@ -1425,7 +1432,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.11,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

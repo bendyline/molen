@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-    "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448"
+    "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955"
   },
-  "sourceHash": "sha256:e8286e19f0d68d25843e2c783842865cab809f6fc40a9845584fdf40de864d1b",
-  "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:489be06e62638dc0eb73d117dd404921fdbc2e2091013ac706fb7eb13eec47a8",
+  "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
-      "bytes": 43660,
-      "gzipBytes": 11552,
-      "triangles": 518,
-      "cpuBytes": 36232,
-      "gpuBytes": 36232,
+      "hash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
+      "bytes": 52756,
+      "gzipBytes": 13336,
+      "triangles": 636,
+      "cpuBytes": 45328,
+      "gpuBytes": 45328,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d7e1608e9ef09fd4032d58f7a8738f22197cf1d759f6c3c473fe58bf0a31700f",
-      "bytes": 89004,
-      "gzipBytes": 22677,
-      "triangles": 1163,
-      "cpuBytes": 80384,
-      "gpuBytes": 80384,
+      "hash": "sha256:bbd401ccf70860ef7bc4a12789265f77919848e61841b2889e051da18d376c3b",
+      "bytes": 115476,
+      "gzipBytes": 27415,
+      "triangles": 1506,
+      "cpuBytes": 106852,
+      "gpuBytes": 106852,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2bb1354dd217dcefc8d8e8c6169fd7168a0f7c27bc85fb70b2ec5ced511214e5",
-      "bytes": 387424,
-      "gzipBytes": 89160,
-      "triangles": 5244,
-      "cpuBytes": 377572,
-      "gpuBytes": 377572,
+      "hash": "sha256:ea6b3d2a7fae91cfd4bf214315a7ea67f123f8a1802abe98f79b587969d764e6",
+      "bytes": 417804,
+      "gzipBytes": 96549,
+      "triangles": 5639,
+      "cpuBytes": 407948,
+      "gpuBytes": 407948,
       "errorMeters": 0.36,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
-      "bytes": 552452,
-      "gzipBytes": 128261,
-      "triangles": 7584,
-      "cpuBytes": 542596,
-      "gpuBytes": 542596,
+      "hash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
+      "bytes": 583152,
+      "gzipBytes": 134464,
+      "triangles": 7983,
+      "cpuBytes": 573284,
+      "gpuBytes": 573284,
       "errorMeters": 0.12,
       "drawCalls": 8
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9e6c626d7eb9df183319e717c16a901ec4eac1d6250f8bd581ed928a000cfcb4",
+      "hash": "sha256:86277bc93bfd54048d127bace0db9a826b9ebb0aa9311874f6e8addd78e81c2b",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -153,22 +160,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c2791b7a0d1d04168b33d1410f6753885825572ad825efeec22b239b3fc6162a",
+      "hash": "sha256:41ae872857e62d16adbbcf7ceb59cd7b6437a37a9c3f7b593736d108d3dbaa15",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -207,22 +214,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e2a2e0eed8783d54c55502605a0149a63e610e10d046fd54231db0d2d18e2948",
+      "hash": "sha256:f8af59b246ccedb4a6fcd1a9ff7214517d5b8ab68fb02c23080b122713b3ad0d",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -261,22 +268,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a299eac3b219864f4791940c5f7d0207470640cb3636deb193838bd3f78084b3",
+      "hash": "sha256:c1e668a3b9db73f2eeaac878ab554b51220e7b641f3b735589be64a7087f0bf6",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -315,22 +322,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:da27e79817a21dc2664f0349f8d0f53ae6ca178de9c13bd107c02628b26933c3",
+      "hash": "sha256:d2e71a5814afd4cf796d4d2dbded39ed186b10a4706bf562120777106db65519",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:d7e1608e9ef09fd4032d58f7a8738f22197cf1d759f6c3c473fe58bf0a31700f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:bbd401ccf70860ef7bc4a12789265f77919848e61841b2889e051da18d376c3b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41205,
+        "triangles": 41548,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -369,22 +376,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9938b4170d68a0d9c03a65cc17b917621e3c76fdc05e100fecb9c15169d7c080",
+      "hash": "sha256:61aedb60b2885def3737e84faed1f8eeb34fe0b3ad3b3f712417c380217432cf",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:d7e1608e9ef09fd4032d58f7a8738f22197cf1d759f6c3c473fe58bf0a31700f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:bbd401ccf70860ef7bc4a12789265f77919848e61841b2889e051da18d376c3b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41205,
+        "triangles": 41548,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -423,22 +430,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:30d1243be9832fddd42734fa15f692b3e6dd5193bb4e0767d0d81f8b5208a097",
+      "hash": "sha256:5f85ec84db5e61f6e46cb72cb6ca1de605430df359fef008aedc8831c855fc59",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:d7e1608e9ef09fd4032d58f7a8738f22197cf1d759f6c3c473fe58bf0a31700f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:bbd401ccf70860ef7bc4a12789265f77919848e61841b2889e051da18d376c3b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41205,
+        "triangles": 41548,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -477,22 +484,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:03a3a54ae582f73ef216991a896dc1d0a68a435eefbebb9509930b9f4420c45e",
+      "hash": "sha256:24edc8f000338f80013395649edd873fe9479647c282f09f81ea99ccc6140cf7",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:d7e1608e9ef09fd4032d58f7a8738f22197cf1d759f6c3c473fe58bf0a31700f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:bbd401ccf70860ef7bc4a12789265f77919848e61841b2889e051da18d376c3b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41205,
+        "triangles": 41548,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:68dde913d0be7663ffd033d244c1ddb35dd196f5cb4820722b1322e30d2f4a8e",
+      "hash": "sha256:53fd0280a16082d66a69c95819873ebf2168bf3c565db22acaee3e01c0119852",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40560,
+        "triangles": 40678,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -585,22 +592,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:100f215741e35c6aeefbc719c98db35b97619962b31b448223e717287763b26f",
+      "hash": "sha256:dde2b198f04651e8e9c362ae240c6946896ef6121def0eaa18231431d22e3dac",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40560,
+        "triangles": 40678,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -639,22 +646,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bfc93e0267eaa75c9db439a9872f83f007f5003613e8fadd0e6fa6267ef33cb9",
+      "hash": "sha256:aa9382357a10d1a3fff68dbd94df1ef71f23738e7ba40d787b8f6d3c555b1629",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40560,
+        "triangles": 40678,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -693,22 +700,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7a1689bc828befdd1fc3c823b94da4b15cbca9a52846da44a4329ea2ebb2b4c7",
+      "hash": "sha256:71b16d19fa33dcc905a64ff62f683f9330c48f41b19b9ea25e10b889ac85cb52",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40560,
+        "triangles": 40678,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -747,22 +754,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0acf13d3b3876e381cac524e1233e3e378fc5d35eb7d70ef0887911610450aa0",
+      "hash": "sha256:0beaaca2ddc7fffb79068e658d7f8cd75835ab9cb6595af0928638e65ebc3906",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 34320,
+        "triangles": 34438,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -801,22 +808,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/six-arched-bays-and-pierced-parapet.png",
-      "hash": "sha256:55efc23fe84c6406752c0d6930f05bb6cedc139e4ed641c941d890779a2985e8",
+      "hash": "sha256:b28a52d6bf8fdadf49026b920a6ba2eac75ac14c04cf5d00da64a00feeda2050",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -855,22 +862,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-masonry-dome-and-south-vaults.png",
-      "hash": "sha256:35839209e9f08959452ca06854382cfa9f703fdb2d902a71aed95ae60a1049e2",
+      "hash": "sha256:4d335554586e3efe5bfaf2aa6bdf8f738a5609d7bcea7196302ddd1de74bc7ba",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -909,22 +916,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-courtyard-and-stepped-enclosure.png",
-      "hash": "sha256:dc6ed653e02db9c2e0f4726f122cdad85ddd18e37f5484d9e73617e67e44475f",
+      "hash": "sha256:cd2623198df13ca2a0305c4caf8626e8b62676547bcb354f0cc6d9d077ce092b",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -963,22 +970,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/retaining-masonry-over-original-slope.png",
-      "hash": "sha256:25a6ab052b7f3fe3bb784099ad8f2231f0e5a5d54326fe71e2a01f8b286754da",
+      "hash": "sha256:cdde1766a8befb38bcf92bd0d167b5b6a8c28210fe430f37042df7ee95b2a308",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bibi-shahrbanu-shrine-skyline.png",
-      "hash": "sha256:7313c3fbf07ab6021f41fc554784e9430df2f81a716d82af94490e4d436a871a",
+      "hash": "sha256:add06648bf6e865eb8f08733210836fd52a2c6c32f6c17fed40461836352f830",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40560,
+        "triangles": 40678,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1071,22 +1078,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bibi-shahrbanu-shrine-district.png",
-      "hash": "sha256:b97cc4910392df3637f265c38e59e2ca05b670ee208d82fcc0bb9c18a13563a6",
+      "hash": "sha256:651c2f1b3443fcbdb51be62220a344dcb9980501bc5bece10dd666720c1996de",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:d7e1608e9ef09fd4032d58f7a8738f22197cf1d759f6c3c473fe58bf0a31700f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:bbd401ccf70860ef7bc4a12789265f77919848e61841b2889e051da18d376c3b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41205,
+        "triangles": 41548,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1125,22 +1132,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bibi-shahrbanu-shrine-street.png",
-      "hash": "sha256:4577c3073e472044f62e64414a247903008c49c6ed633c02457088e84bc093db",
+      "hash": "sha256:82ddb5c4ab71787d770be331b65c062515e122afb3ad3186d80c494f4afdfe65",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:2bb1354dd217dcefc8d8e8c6169fd7168a0f7c27bc85fb70b2ec5ced511214e5",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:ea6b3d2a7fae91cfd4bf214315a7ea67f123f8a1802abe98f79b587969d764e6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 45286,
+        "triangles": 45681,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1179,22 +1186,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bibi-shahrbanu-shrine-closeup.png",
-      "hash": "sha256:2aafc2a8d815ddf5f80282fd137c85f4bc5162f6b7ecb388bf26351cbbc627cd",
+      "hash": "sha256:cbfac85a54f9677593b0aa1b43f70a36c0b39ba8632f03d0225588b2f2c53132",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1233,22 +1240,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:544f6d5147960a999417d7e3e6c2c9da18027e433d9237c3b534f88b9dee8520",
+      "hash": "sha256:fa19314a20a92ea27838404832148f485b17194621968b4bcbdfee481e2f7b7f",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:984e7a81419de5434edbd5d2f218d69a9b4dad5fa8eb1e719fb1d69832f3042f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:b501602dfa25685f96880e7bcd94f61536dc3e771639f8edb5da607945b6acbb",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40560,
+        "triangles": 40678,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1287,22 +1294,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9938b4170d68a0d9c03a65cc17b917621e3c76fdc05e100fecb9c15169d7c080",
+      "hash": "sha256:61aedb60b2885def3737e84faed1f8eeb34fe0b3ad3b3f712417c380217432cf",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:d7e1608e9ef09fd4032d58f7a8738f22197cf1d759f6c3c473fe58bf0a31700f",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:bbd401ccf70860ef7bc4a12789265f77919848e61841b2889e051da18d376c3b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41205,
+        "triangles": 41548,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1341,22 +1348,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e03c9be7be3991851639956e3f785292ea92a9f37f47df9bce67cd1305aea849",
+      "hash": "sha256:c329c42d8d49a2b152caf13bec870ec240a1c83f4d0cf7d2c73aca9e30c20219",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:2bb1354dd217dcefc8d8e8c6169fd7168a0f7c27bc85fb70b2ec5ced511214e5",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:ea6b3d2a7fae91cfd4bf214315a7ea67f123f8a1802abe98f79b587969d764e6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 45286,
+        "triangles": 45681,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1395,22 +1402,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6626a3d2d74e7522e330add3b6a591c32037dd06bb702556d2f6c45cf1b26756",
+      "hash": "sha256:79437d2e71bb8ff25e5b79084027f0d11b3d50f6b67c130435e09ae5920ff1d8",
       "state": {
         "assetId": "molen.worldgen.structure.bibi_shahrbanu_shrine",
-        "runtimeHash": "sha256:f55b43edce99d9ee3d74f9799f25126d1cdcaf28384f6104d10727d9c4c64448",
-        "lodHash": "sha256:66509f84233ba95c3d126a080961baf9d083a834d62a80b2c6caa6ecaec9d9dd",
+        "runtimeHash": "sha256:0e0ac04a927209178a6a45c61f8290734e05b3ad7b71e068fa597922a4107955",
+        "lodHash": "sha256:803550012d85f5e4821399c50fc17d047aa5d8d547d45963e4c259466bd75b90",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47626,
+        "triangles": 48025,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/terrain-review.terrain.json",
@@ -1449,7 +1456,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.51,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

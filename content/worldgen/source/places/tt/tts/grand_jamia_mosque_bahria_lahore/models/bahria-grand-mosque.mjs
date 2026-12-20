@@ -538,4 +538,4 @@ function mosque(out, tier) {
 }
 export const buildMaster = outward((out) => mosque(out, 2), { grade: -2 });
 export const buildDistrict = outward((out) => mosque(out, 1), { grade: -2, maxTriangles: 4000 });
-export const buildSkyline = outward((out) => mosque(out, 0), { grade: -2 });
+export const buildSkyline = outward((out) => mosque(out, 0), { grade: -2, maxTriangles: 1000 });

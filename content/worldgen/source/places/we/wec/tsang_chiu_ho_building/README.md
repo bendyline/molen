@@ -14,4 +14,4 @@ Ground-floor thresholds and exact upper floor and parapet heights are approximat
 
 The café interior and adjoining buildings are outside the model scope. The Hong Kong DTM is an independent 5 m grid and supplies approximate sidewalk grades.
 
-Build: `node content/worldgen/source/places/we/wec/tsang_chiu_ho_building/models/generate-tsang-chiu-ho-building.mjs`. Add `--check` to verify exact regeneration. 5287 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tsang_chiu_ho_building/models/generate-tsang-chiu-ho-building.mjs`. Add `--check` to verify exact regeneration. 5405 triangles; 7 materials; no embedded photographs.

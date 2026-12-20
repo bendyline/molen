@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kilbeggan_distillery",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-    "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b"
+    "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4"
   },
-  "sourceHash": "sha256:c35f3ebc8e1e9475f09a49a69da4758efbe416cac798ef34f345cfade16f27d7",
-  "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:368c0bfc6c7e79d9a5a39479d6ad909c9c338bb1881985db6ace2ba4550ee6ef",
+  "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
-      "bytes": 77212,
-      "gzipBytes": 17925,
-      "triangles": 893,
-      "cpuBytes": 69800,
-      "gpuBytes": 69800,
+      "hash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
+      "bytes": 78832,
+      "gzipBytes": 18368,
+      "triangles": 911,
+      "cpuBytes": 71420,
+      "gpuBytes": 71420,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:412d41533f35baa94f344730fc8516981ca1a49250a09c8dc0f30b33eb8a322b",
-      "bytes": 153748,
-      "gzipBytes": 35422,
-      "triangles": 1867,
-      "cpuBytes": 145124,
-      "gpuBytes": 145124,
+      "hash": "sha256:06106363b17cb9a284876046554f4777d0186d0feb07a92c01019ab4866c220b",
+      "bytes": 155256,
+      "gzipBytes": 36090,
+      "triangles": 1884,
+      "cpuBytes": 146632,
+      "gpuBytes": 146632,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0c41cbcc8ce3f43857588d4f1e5c0164444f8a8d1f2a43ea1b9496de21b2b39b",
-      "bytes": 489744,
-      "gzipBytes": 118279,
-      "triangles": 6201,
-      "cpuBytes": 481088,
-      "gpuBytes": 481088,
+      "hash": "sha256:88099ddff0e3ec77309fce23cae7c5e7505c735dfb36dd8d409a486018487ca5",
+      "bytes": 492540,
+      "gzipBytes": 118933,
+      "triangles": 6235,
+      "cpuBytes": 483884,
+      "gpuBytes": 483884,
       "errorMeters": 0.36,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
-      "bytes": 624984,
-      "gzipBytes": 150895,
-      "triangles": 7957,
-      "cpuBytes": 616328,
-      "gpuBytes": 616328,
+      "hash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
+      "bytes": 627780,
+      "gzipBytes": 151663,
+      "triangles": 7991,
+      "cpuBytes": 619124,
+      "gpuBytes": 619124,
       "errorMeters": 0.12,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b95740e54da4ebb638ccf5bc5aded70bc9dc316f9d03be60210c49b8ca634202",
+      "hash": "sha256:8455f4f9886046517dc25d94a508ac8890b9754962c00770a58fb89c11220250",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -153,22 +160,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e838a70fda5582b366401973921f317bff0a9310929c46ad3a3f68243df579d7",
+      "hash": "sha256:5beb353441a62bb8a95657acebbd16cb094d28bbdc87ee7124a87e5cab550dfc",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -207,22 +214,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:053a48500cf9ebe11491d958e770b1f866c90d59bf3bd6171103e87d72693648",
+      "hash": "sha256:a4bfd237026d6e623107cf00dbf5b813f136eabd61606544ba9289c6d55c8275",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -261,22 +268,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ad5cc27511b19e219ada7ce090c1a0606b20fd0412e138b672fc5c7a2f6e396b",
+      "hash": "sha256:f0936314e974f2ada8cc2786f6be914e9c8c9c042c6b8d76be3be15149235807",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -315,22 +322,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c9881ecf429bcabd59cd4c29b6df5d59f3e013f9b06cf3d85e1ae3dc59fd3dcb",
+      "hash": "sha256:3927e8add6e6fd321efb86f760d95a4d3c06325627e802faf944c548eafdf6d6",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:412d41533f35baa94f344730fc8516981ca1a49250a09c8dc0f30b33eb8a322b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:06106363b17cb9a284876046554f4777d0186d0feb07a92c01019ab4866c220b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 31437,
+        "triangles": 31454,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -369,22 +376,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7dbb2b72efc58d429cf2fd7cf52841dd317878731ead9ee6bb4f71a71931aba8",
+      "hash": "sha256:7c634c9163b390d41c056537fa2bb2848edfc2880f03136835c5a707473a14b6",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:412d41533f35baa94f344730fc8516981ca1a49250a09c8dc0f30b33eb8a322b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:06106363b17cb9a284876046554f4777d0186d0feb07a92c01019ab4866c220b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31437,
+        "triangles": 31454,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -423,22 +430,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:588fc4e3dc398fbf762060ab954de6e5737b4f8335a5ef2479194cc432c0d41f",
+      "hash": "sha256:86d7a181744f4a59fdfc006097911f6744c3ee782414c052f0767d60a70b8da1",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:412d41533f35baa94f344730fc8516981ca1a49250a09c8dc0f30b33eb8a322b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:06106363b17cb9a284876046554f4777d0186d0feb07a92c01019ab4866c220b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 31437,
+        "triangles": 31454,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -477,22 +484,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:28750fee728caa643b15d055cbec38d4517e6fdc8c6bd9d6846a05c09183dd04",
+      "hash": "sha256:88c89ed95909032673197ecda6f607375e9742966a28afb977f52a9910b24a02",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:412d41533f35baa94f344730fc8516981ca1a49250a09c8dc0f30b33eb8a322b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:06106363b17cb9a284876046554f4777d0186d0feb07a92c01019ab4866c220b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31437,
+        "triangles": 31454,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d6561d0bf91e07775837b3d1d9b65a7612a6e56bca0a2c3a4119b94f5238f29b",
+      "hash": "sha256:9e4d615db2ad5d962b0451c54a724564cdbcdf36ef38b4fb4ed1019f25922ca3",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 30463,
+        "triangles": 30481,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -585,22 +592,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cdb767933cab52c3de748ecf2b52dae379c3d5f642bbf8fdb25fa55a11ce5338",
+      "hash": "sha256:841688e5b1a943732a958efeaee7e4f4f8895a3a9ef532375ec18db9d4dad068",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30463,
+        "triangles": 30481,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -639,22 +646,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:48547fc110a9ae0c4edeaa20733ec21603a6956ef8da215d7d65e9c41beb2ba6",
+      "hash": "sha256:d0162d6aaf09a690fc242fe39408d100f519244769057813443c1a31f5c7d0e7",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 30463,
+        "triangles": 30481,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -693,22 +700,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:80d0f63ee37d787c607257e5a98ba2f1ad1c98ad788b1e28fdc8789b4174060a",
+      "hash": "sha256:1fe97d5f3fb8b640b4de2b27078f5d7343ede9f43913506e69f776a261ade6ec",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30463,
+        "triangles": 30481,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -747,22 +754,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cdadf8152f25588b1b0a8f4119272bbc4aae9ac0e9e66f061ef9c24dd21df1b4",
+      "hash": "sha256:21699cc2f5dff1040d4d34a63d2321a67f3b72ee1e73aa94997ac0b888da8ec0",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 24223,
+        "triangles": 24241,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -801,22 +808,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/distillery-and-riverside-stack.png",
-      "hash": "sha256:0deb4a28e29c01e51feb5492eab79fb4f9267e0ce548fef8c7dcbd3bbdbae7e5",
+      "hash": "sha256:d562eadd50fa2b572e2fab1c012ac1033634e174d9fed249bd047ec33fe4d136",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -855,22 +862,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bridge-street-and-carriage-arch.png",
-      "hash": "sha256:000bde5c3c360c1fb3ab0c524c9ae6dd5cb5ec97c2ac8aa31924a50d4a921edb",
+      "hash": "sha256:67c54e9956b2def936c0720df87d3eb858010cd81f9d288917e4a3d2e5291b7a",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -909,22 +916,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/undershot-wheel-and-tailrace.png",
-      "hash": "sha256:e7513ed061049299e98f3f0a1f595fb1f7db8559648dfbac5373dcada36faf17",
+      "hash": "sha256:8ac18a82292163ff241cb070044218820c7a2676e9f13c946d5c15a7fd223ea4",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -963,22 +970,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-court-and-slate-ranges.png",
-      "hash": "sha256:28a52d1a2b6fd2f47d98d847ad7b877558e3b2bb94ce8660cda0328ead2cb76b",
+      "hash": "sha256:b69d4c20c70849f43e237a2f038db31957db742c6bf605c51bf7403d401b2d4d",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kilbeggan-distillery-skyline.png",
-      "hash": "sha256:18f532643b2312dc01b75d768b450bc1b9f6efbd8a75d9f006358cda5f73d882",
+      "hash": "sha256:ecadf0bf5284d4a186268eb44fad7b531d48b4ea1103c438044c47c64c2d26cd",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30463,
+        "triangles": 30481,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1071,22 +1078,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kilbeggan-distillery-district.png",
-      "hash": "sha256:16639cd45e02a6acb012056819d5d2e66c69c0917af9c1d5f6ca719537928de7",
+      "hash": "sha256:4aa7d864bafc14ebc42730e0aa2cc9dd16f47a9202fc32919b48bc13dc154154",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:412d41533f35baa94f344730fc8516981ca1a49250a09c8dc0f30b33eb8a322b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:06106363b17cb9a284876046554f4777d0186d0feb07a92c01019ab4866c220b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31437,
+        "triangles": 31454,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1125,22 +1132,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kilbeggan-distillery-street.png",
-      "hash": "sha256:b94ea54ffd92be8827aa76511ce387fbedd14f0805d38049bcae18b43a58ec97",
+      "hash": "sha256:3531680a0e669f76804d9f65217f91ee65bb23d55188fa9033b685849b584d51",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:0c41cbcc8ce3f43857588d4f1e5c0164444f8a8d1f2a43ea1b9496de21b2b39b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:88099ddff0e3ec77309fce23cae7c5e7505c735dfb36dd8d409a486018487ca5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35771,
+        "triangles": 35805,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1179,22 +1186,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kilbeggan-distillery-closeup.png",
-      "hash": "sha256:04e9a49ddbc26e7dc067865f18db5b6bab90bd61bc2a97e155f58d401f76f155",
+      "hash": "sha256:7a2cc46525d125e3330963b44528224689b5681b2b6ebe542a52574fb602e19f",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1233,22 +1240,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:cbe41c69f879459e08d227fb74c79003d9bfac0871653a14caa05b3909f7adca",
+      "hash": "sha256:71be8cd74840ca49efee2deda2abc883d55f47397d3d9855f5249d5ad2f23105",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:6fad1c1573c8c95bde31406b000d2bac1cd9396a38796e16644079963f475471",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:9aebbc6e37df8643362ff02e2f437bf1c7ec2dd7bf26f511d19dfd1504a8581c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30463,
+        "triangles": 30481,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1287,22 +1294,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7dbb2b72efc58d429cf2fd7cf52841dd317878731ead9ee6bb4f71a71931aba8",
+      "hash": "sha256:7c634c9163b390d41c056537fa2bb2848edfc2880f03136835c5a707473a14b6",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:412d41533f35baa94f344730fc8516981ca1a49250a09c8dc0f30b33eb8a322b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:06106363b17cb9a284876046554f4777d0186d0feb07a92c01019ab4866c220b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31437,
+        "triangles": 31454,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1341,22 +1348,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0a91b26cedd516d23892a02a21d5b0aecc991d566e66f9a7775cd64e2c4824f8",
+      "hash": "sha256:d47be2a221bebd4c1ba801e5e769c80844b238c6c02407d7a6fc777d47c35088",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:0c41cbcc8ce3f43857588d4f1e5c0164444f8a8d1f2a43ea1b9496de21b2b39b",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:88099ddff0e3ec77309fce23cae7c5e7505c735dfb36dd8d409a486018487ca5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35771,
+        "triangles": 35805,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1395,22 +1402,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5f38e577290533215713cb2ba770205ff80c51ce053bdd211f5dedaf12d608d2",
+      "hash": "sha256:d1477a70c95f599e0a50f142604af89aa21759aebf221bbe9d43f8d65c825fe4",
       "state": {
         "assetId": "molen.worldgen.structure.kilbeggan_distillery",
-        "runtimeHash": "sha256:a5c33591ba10e1e26da86a757528f7a5d02049d434a49123d3c1b6e18a10cf3b",
-        "lodHash": "sha256:293617bce453164a8f322569406ad71071b271ac476ae951c4a412e42042a9e3",
+        "runtimeHash": "sha256:6229c44c28fb7aa9964b896ee57ffe7968d3bff122bacff0826652c0705a29f4",
+        "lodHash": "sha256:e2417f509c07aa50323de4ce66421d1eaa1fadff63b90568c45555bd200bf8a2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37527,
+        "triangles": 37561,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gc6/kilbeggan_distillery/terrain-review.terrain.json",
@@ -1449,7 +1456,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

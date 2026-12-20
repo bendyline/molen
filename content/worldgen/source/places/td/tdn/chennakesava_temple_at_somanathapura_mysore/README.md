@@ -16,7 +16,7 @@ Deterministic specific Somanathapura temple from its mapped lobed shell and thre
 
 ## Model and axes
 
-63,168 triangles; 189,504 vertices; 4 material groups; 7,583,152 bytes. Native bounds: -39.704, -3.996, -34.014 to 42.192, 12.437, 26.600. Source hash: `sha256:257f588f7fb596f8a6514c512d34b635086a93027447edbec284e4ed017aba5a`.
+63,510 triangles; 190,530 vertices; 4 material groups; 7,624,192 bytes. Native bounds: -39.704, -3.996, -34.018 to 42.192, 12.437, 26.600. Source hash: `sha256:2ff1750f41161553edd83edb13041f5037cd6b84b6d150e81ed9405b4604d23a`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -12,4 +12,4 @@ The eight-point outer block is mapped. Courtyard widths and rear lightwells are 
 
 The model covers the current palace and open court envelopes. Museum interiors, temporary fittings, sculptures, Plaza Botero and the separate Palace of Culture are outside scope.
 
-Build: `node content/worldgen/source/places/d3/d34/museum_of_antioquia/models/generate-museum-of-antioquia.mjs`. Add `--check` to verify exact regeneration. 16184 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d3/d34/museum_of_antioquia/models/generate-museum-of-antioquia.mjs`. Add `--check` to verify exact regeneration. 16448 triangles; 5 materials; no embedded photographs.

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.caracas_cathedral",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.caracas_cathedral",
-    "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0"
+    "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47"
   },
-  "sourceHash": "sha256:fd5f72b208d3657da3649791ecd5ccdae90c14ea8586f115c203b28b5eb13f3e",
-  "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:28a58af18a6a7e50c2074da2d2833c45771bc779c46683fc8f35d58072744baa",
+  "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
-      "bytes": 54224,
-      "gzipBytes": 12318,
-      "triangles": 680,
-      "cpuBytes": 48288,
-      "gpuBytes": 48288,
+      "hash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
+      "bytes": 56312,
+      "gzipBytes": 12811,
+      "triangles": 716,
+      "cpuBytes": 50376,
+      "gpuBytes": 50376,
       "errorMeters": 1.9,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0aa21a3de6a0631c45d750ce7be7e7b690b1f702d317660c0f889d21c14f72ec",
-      "bytes": 120424,
-      "gzipBytes": 29535,
-      "triangles": 1780,
-      "cpuBytes": 114472,
-      "gpuBytes": 114472,
+      "hash": "sha256:f7cb15496db3c3cb49f77b6227c3737b144fa04f2d5bb8a907cc38d4f837da29",
+      "bytes": 123620,
+      "gzipBytes": 30234,
+      "triangles": 1832,
+      "cpuBytes": 117664,
+      "gpuBytes": 117664,
       "errorMeters": 0.82,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:31eaaa2b2610706dcffb8e6003fe9c8f5db4144ee1d4c260f3afda864d0ac9be",
-      "bytes": 182344,
-      "gzipBytes": 43713,
-      "triangles": 2748,
-      "cpuBytes": 176368,
-      "gpuBytes": 176368,
+      "hash": "sha256:2278a76059f2ac2ceb8496f0424d9413c3800bc5d359505f53b5cdbf910d44da",
+      "bytes": 196708,
+      "gzipBytes": 46156,
+      "triangles": 2946,
+      "cpuBytes": 190732,
+      "gpuBytes": 190732,
       "errorMeters": 0.29,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
-      "bytes": 220400,
-      "gzipBytes": 55768,
-      "triangles": 3438,
-      "cpuBytes": 214416,
-      "gpuBytes": 214416,
+      "hash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
+      "bytes": 244176,
+      "gzipBytes": 59851,
+      "triangles": 3752,
+      "cpuBytes": 238188,
+      "gpuBytes": 238188,
       "errorMeters": 0.09,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fd57bdf0b38f8eb74d06eeb909f6b61bc29eb8ef6c1ba7e548a3c40aeac0329e",
+      "hash": "sha256:a7aaef83ab5d04850eb747b7daf446544dc8b28d3ed8c1b1c1f855a11f0303db",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2512fa60bec77d077ec14b77fd84177c140c86a921662fb0e3252af8e7a1ed3d",
+      "hash": "sha256:53557e24239781cd0737d5e04b3bdc0651071face198466b5d21c606881af6e6",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5cfde0599ae7fa1198e61e75b84ac85db1a657c2b59dbb25304da7ca21bf8846",
+      "hash": "sha256:362bdbf1ff72d2ff82e9a7e01f6c5e1b736ea21f73af2c732f02c44670dc1c0b",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:32d0d0adb62ad152b4984e216a6c2b200e92f484ba5f70be5525641081088d47",
+      "hash": "sha256:6d03ea7fb25a85e14177b9e70dd8e34c169f4dc1666bd7cbbe800d4d2a685188",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:472d9bee1f9762431dba750bd3f40de2c486452928be688bcaa162d7b71982b0",
+      "hash": "sha256:430050bc5dd0c9e6b1aa9735477a08fe6df87a5f7b0758370dbc1473fa74081b",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:0aa21a3de6a0631c45d750ce7be7e7b690b1f702d317660c0f889d21c14f72ec",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:f7cb15496db3c3cb49f77b6227c3737b144fa04f2d5bb8a907cc38d4f837da29",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 139094,
+        "triangles": 139146,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:80bec95c7dac83f562c8d775d1432b059e687141f832c82e1974aa5249b40bcd",
+      "hash": "sha256:93a4321a6c7adfcd567d3506a972f25dd2199d844f19f16f0361c7fc8bde81b9",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:0aa21a3de6a0631c45d750ce7be7e7b690b1f702d317660c0f889d21c14f72ec",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:f7cb15496db3c3cb49f77b6227c3737b144fa04f2d5bb8a907cc38d4f837da29",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139094,
+        "triangles": 139146,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:35267710e04f10d991df3c006c974fc8fdd51c8231238ec6ed5d8e863a96bc97",
+      "hash": "sha256:37a37b751f2b12f5e2c302d6f802b06283af96e4de85bbc9869412e2b6ef3a6e",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:0aa21a3de6a0631c45d750ce7be7e7b690b1f702d317660c0f889d21c14f72ec",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:f7cb15496db3c3cb49f77b6227c3737b144fa04f2d5bb8a907cc38d4f837da29",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 139094,
+        "triangles": 139146,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e3de0324cadf01b5b43c8aef6bc559cb662983f7e613926fc895965d1585a2b9",
+      "hash": "sha256:48ced4ee67d5832d389ff8517d4c541cef2a7de3b0705145434e12145129b3b8",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:0aa21a3de6a0631c45d750ce7be7e7b690b1f702d317660c0f889d21c14f72ec",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:f7cb15496db3c3cb49f77b6227c3737b144fa04f2d5bb8a907cc38d4f837da29",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139094,
+        "triangles": 139146,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:88a8ec32136c012ba9bbd43121d8ba0bb4d38455929c7f95310250ae44f9e776",
+      "hash": "sha256:078386f075062c05ca172c9e3bbd8f39d61bc186d0f56370cecf9f81661aba05",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 137994,
+        "triangles": 138030,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e8407c5f3316c72c58eb4cb8b0a2676d9ad44ce858de90be354a71d91789fa3e",
+      "hash": "sha256:5d383df24822f5c2c947ed94fde9ef2fac3eebe881e541362e8345103b7c1633",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 137994,
+        "triangles": 138030,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d9dd6becd26f6ca5c8b206a4629ee7826d48378ec9bb6f667734adac83c6192a",
+      "hash": "sha256:131436326fbcab12d362553552c2da1ffc30c4b9957066d710bc1f90b6765188",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 137994,
+        "triangles": 138030,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:11759634ce43a4b1305b3233a31a74b17e98ef0475a9c45519f5df50f0f86e47",
+      "hash": "sha256:6a6d88c30920c2f81f6ba8b358fd485dd0229a7185395dd6ea7ac0a8634343f2",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 137994,
+        "triangles": 138030,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:af13548a3a21ac55ffd2ce7a09006042905819cffd791c4397a5830ad061458d",
+      "hash": "sha256:b895da34b534d52cfc32685954cc69d24d0b9814a1a02c02e1565a8c9a1e5047",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 131754,
+        "triangles": 131790,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bolivar-square-and-cathedral.png",
-      "hash": "sha256:449a1c5c1ce464cd2ca0eedfe44085ae6ed8bd8bd36c79aae07c817c821f1b39",
+      "hash": "sha256:bfcc388c2e224cf72257bb493310bfb860b3a74f1b1484e1d3603bfb51425c2f",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baroque-front-and-clock.png",
-      "hash": "sha256:fed4ca55f8f3e3124ababdaac8bc97d4c1b47b3ca64d984bf3e2e7b2493fc722",
+      "hash": "sha256:b53d3dbe6b33ad3ae29431b7e4bac9b962148dffc8f1caeeaeec0f911956d561",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-wall-and-tiled-naves.png",
-      "hash": "sha256:66868cca1291b23cd95a903fdfcd813908fab7165f3f21c8430585306b595fe9",
+      "hash": "sha256:62dfc263f6973d6fb809e886adf660c14a9d37ca524a823fce9a264ce1139b9b",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/caracas-cathedral-skyline.png",
-      "hash": "sha256:2dc314316fd3c71673c247852fb5226b1ff8373c335de44bc7910353810d60cc",
+      "hash": "sha256:fbff3445b33dbc32b331bdd2710992326b64b421c72f5428e20c5e5a31f51432",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 137994,
+        "triangles": 138030,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/caracas-cathedral-district.png",
-      "hash": "sha256:0a1716e18561f9694da9e9004c2d23ab1dcbb0fbe9e8382428673e143cfa3df3",
+      "hash": "sha256:5598169c69fb52d05a7669de7a4fbabb5b2ba31c5201b187c538f530f8a49e49",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:0aa21a3de6a0631c45d750ce7be7e7b690b1f702d317660c0f889d21c14f72ec",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:f7cb15496db3c3cb49f77b6227c3737b144fa04f2d5bb8a907cc38d4f837da29",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139094,
+        "triangles": 139146,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/caracas-cathedral-street.png",
-      "hash": "sha256:8290d576ea94f1e529b325596e5c51ca8626e5fe0807190c5d6a7b716cc01f9d",
+      "hash": "sha256:0f5bd1ef187476a3a1d19a9eb8f00f6a120b5795c617d5557fab52f70cba6a7c",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:31eaaa2b2610706dcffb8e6003fe9c8f5db4144ee1d4c260f3afda864d0ac9be",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:2278a76059f2ac2ceb8496f0424d9413c3800bc5d359505f53b5cdbf910d44da",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140062,
+        "triangles": 140260,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/caracas-cathedral-closeup.png",
-      "hash": "sha256:7a2c466fb3eb7f1caa5f2f4a59191165555ace0d99cbcb59f929c51983c024e5",
+      "hash": "sha256:269f39414879c8cc017224930a64f5db2de2979970f347a45956fbad2e23fe70",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2493e8d1a7822fb1d88a359f12aba8b4ca19d572f45991a7d598dbfb7a9c4ba7",
+      "hash": "sha256:6c2334571db92b98826f8cfb95556df19ca869f1ef696292856899ff9caab411",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:d7a1400471f9ec19a841a3238ae12a1ab4be58bfa81cc606dc650a5f3be1886d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:196939edb35c9dc657a6d89be7ff2dc5eede9f01981b5fd0d534c09e80a9907d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 137994,
+        "triangles": 138030,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:80bec95c7dac83f562c8d775d1432b059e687141f832c82e1974aa5249b40bcd",
+      "hash": "sha256:93a4321a6c7adfcd567d3506a972f25dd2199d844f19f16f0361c7fc8bde81b9",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:0aa21a3de6a0631c45d750ce7be7e7b690b1f702d317660c0f889d21c14f72ec",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:f7cb15496db3c3cb49f77b6227c3737b144fa04f2d5bb8a907cc38d4f837da29",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139094,
+        "triangles": 139146,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:71a613372a99b5612d3e1f0eeb31109c488a6d14ba364889ae4102a807acd8d2",
+      "hash": "sha256:58045b916e2a81ee07bc93395d7ac445be0a0f4a9b7351d7437e3af01c30aea5",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:31eaaa2b2610706dcffb8e6003fe9c8f5db4144ee1d4c260f3afda864d0ac9be",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:2278a76059f2ac2ceb8496f0424d9413c3800bc5d359505f53b5cdbf910d44da",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140062,
+        "triangles": 140260,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:366b8cfd7e33475efcda0a14a034980ed5e2512af57996643a5469128289de4b",
+      "hash": "sha256:ffc105319b73682cfeb2cd055d2729bf8c98760933ff2fad23df99bdfa10f588",
       "state": {
         "assetId": "molen.worldgen.structure.caracas_cathedral",
-        "runtimeHash": "sha256:cae964046b8240cd374b5271dd44dfb37ab287cf917ed3d7098d0b9f68a443b0",
-        "lodHash": "sha256:332b92587c0c06d77002eb8d34e71b3b1890ae833d285f31a77eb2a53a47b97d",
+        "runtimeHash": "sha256:d6ed128c3307e5d29314ca653ece96130cf2019cb5e8e7fe47955416a8bbdb47",
+        "lodHash": "sha256:32621b1b63324e30113394e2c64715ee715f1de10bd779b8e626ce81d48ba6e9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140752,
+        "triangles": 141066,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/caracas_cathedral/terrain-review.terrain.json",
@@ -1275,7 +1282,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.83,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

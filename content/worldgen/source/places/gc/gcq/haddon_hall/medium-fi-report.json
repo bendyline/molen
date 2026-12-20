@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.haddon_hall",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.haddon_hall",
-    "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706"
+    "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe"
   },
-  "sourceHash": "sha256:fe5aa7f78b561d483bbb0b5b00af1419c58d0b9a8fac1f96eaa37d62f418b5f9",
-  "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a5ccc41bebb0bec08127f5a5f7f9c7e93f083fc937024e02ad06eea7e2880212",
+  "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
-      "bytes": 82740,
-      "gzipBytes": 23701,
-      "triangles": 950,
-      "cpuBytes": 76548,
-      "gpuBytes": 76548,
+      "hash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
+      "bytes": 86928,
+      "gzipBytes": 25414,
+      "triangles": 1000,
+      "cpuBytes": 80736,
+      "gpuBytes": 80736,
       "errorMeters": 1.02,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:dc8a95c3928c2e4363a3a188994d59a0a1aa969da94276c091d83cbc7de04cc1",
-      "bytes": 254992,
-      "gzipBytes": 63991,
-      "triangles": 3158,
-      "cpuBytes": 248772,
-      "gpuBytes": 248772,
+      "hash": "sha256:c61c27176566b0b43682cc255e10fd5e6b5f5d2ec2c76a4a60b3ddab1be22b33",
+      "bytes": 320460,
+      "gzipBytes": 80533,
+      "triangles": 4000,
+      "cpuBytes": 314236,
+      "gpuBytes": 314236,
       "errorMeters": 0.45,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a2927adfad72c09289a7b3fb69136dd9d7e2a98580c6427fe492b4e7a4bcca83",
-      "bytes": 874732,
-      "gzipBytes": 200462,
-      "triangles": 11176,
-      "cpuBytes": 868488,
-      "gpuBytes": 868488,
+      "hash": "sha256:50a6d50beadb72dbfbb20091921e8a02800b6c9816d688c8671c294f482cbed2",
+      "bytes": 1176104,
+      "gzipBytes": 283674,
+      "triangles": 15041,
+      "cpuBytes": 1169852,
+      "gpuBytes": 1169852,
       "errorMeters": 0.16,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
-      "bytes": 1074612,
-      "gzipBytes": 242963,
-      "triangles": 14056,
-      "cpuBytes": 1068360,
-      "gpuBytes": 1068360,
+      "hash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
+      "bytes": 1375984,
+      "gzipBytes": 326313,
+      "triangles": 17921,
+      "cpuBytes": 1369724,
+      "gpuBytes": 1369724,
       "errorMeters": 0.055,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4764a6352b65a0e18e6d4bdcd515417b0d86b6388d633f57edfa9a99fb019a6f",
+      "hash": "sha256:1c3e36c06537cec7296193da7ca11f456d99773b423d1f471b683ceba8283c17",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:629e647c25d503d66f7a4a1d2405e5baf9be5bc74162edc1da2bf487d1110d9e",
+      "hash": "sha256:f3c65eac76c13ec9448d42090fb08c0b54d411cc907c723cfced8feb0ff33b6b",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d1f33ad4de276b0ac0291e0862a5a11cd6b8d656b6c6039d26294c08acca368c",
+      "hash": "sha256:90e098b01f1defbc53d3fc259b07972bec1f1bef8796a971dc6d00e18d377794",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3ee06c8cc86cae22c6e9cbfa1d2b7bf4b099d5868d5cd0d556c3b8c221ba1ac6",
+      "hash": "sha256:8c713f5a6cc303c38d680004d551edec84214acad430dce86818e4aec171ffe7",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d2161287a462dc8449a1449e20a20a5612c7311e8c7026389a5d5af7c476cd4a",
+      "hash": "sha256:a312539a1a0c74b4f82e3dc9e441206c932abc6998a17e4090e03493e67cd2d0",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:dc8a95c3928c2e4363a3a188994d59a0a1aa969da94276c091d83cbc7de04cc1",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:c61c27176566b0b43682cc255e10fd5e6b5f5d2ec2c76a4a60b3ddab1be22b33",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42168,
+        "triangles": 43010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2d5da64da9e569ce58b7875ddb50e1118462314bcb9254629f5c81292f7f93ba",
+      "hash": "sha256:b7aebffea11349d51a2b57a1f1ffcdcf3c6e002b08559b386456af4143b109a5",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:dc8a95c3928c2e4363a3a188994d59a0a1aa969da94276c091d83cbc7de04cc1",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:c61c27176566b0b43682cc255e10fd5e6b5f5d2ec2c76a4a60b3ddab1be22b33",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42168,
+        "triangles": 43010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:075e738a8b469a1f5ac06d5bceb0f5f6a83b7e05827347b25a2314000c53e37e",
+      "hash": "sha256:65ad7fc7f5e250badce9e2749afd96570db61e1a13db0073f8e1a6fb21ceea59",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:dc8a95c3928c2e4363a3a188994d59a0a1aa969da94276c091d83cbc7de04cc1",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:c61c27176566b0b43682cc255e10fd5e6b5f5d2ec2c76a4a60b3ddab1be22b33",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42168,
+        "triangles": 43010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9aa31b599008448d08bb1a8b265ca2faf72ff226bb37cdda5abe192caaa92242",
+      "hash": "sha256:7b884b6be0a8aa62db59d658ecacd4fa1ca617863f0c5140bbf5e47d21c7e1a4",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:dc8a95c3928c2e4363a3a188994d59a0a1aa969da94276c091d83cbc7de04cc1",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:c61c27176566b0b43682cc255e10fd5e6b5f5d2ec2c76a4a60b3ddab1be22b33",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42168,
+        "triangles": 43010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c8d33fa4fbaf8e1f10e5680236ba5682139fd81ed91222a40559265542cf3188",
+      "hash": "sha256:1dd6ef67cef472e60f785edc2f6b307fc4d5418389c4e0417bdc58a32e333f40",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39960,
+        "triangles": 40010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d9269db0eaa475dfa6e60719da7e6d82b59e0bf47448168533683d0f9a88fced",
+      "hash": "sha256:fc832b8ed93903a686286cfca94220f0755d39bf24f3c6b64ddadc2b7c455640",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39960,
+        "triangles": 40010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3805b6a43fd20c9621248b7f81d9fcc1517730f403350968796c5be7905a8ab0",
+      "hash": "sha256:ade6fee5d9d24cb05e4ab3034137b736525fa1600a898909b8e698ec9e4717a0",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39960,
+        "triangles": 40010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:13643d533adc326fc574d3896d086b5a37234ffeca513391749cfb45c7fa283e",
+      "hash": "sha256:eadd4268b396d90946825efe1613812f1273df8ebc1f7d5def157ee8debdbc73",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39960,
+        "triangles": 40010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5b5601ec8cd153baba58e127a339a368bbfe410372caeca9f616a9de4da82b65",
+      "hash": "sha256:0c34d187ffa981244adf34addba601716be9f43bf21bfc2be24439375de7d99b",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33720,
+        "triangles": 33770,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-garden-front-and-long-gallery.png",
-      "hash": "sha256:841ca9c9b756da04f138756c2bfc324efcae544233b4bc625f04d92feeaa9fd2",
+      "hash": "sha256:26b0e46f1ead76d4da8d5f5e33b27069751a4fd20b54d80e827b3a2b076ec351",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/long-gallery-bays-and-parapets.png",
-      "hash": "sha256:a9ceeb9ca8f683a56f23f8fe6780bcd3f1b9ef0126a4d42e9ab529fac0d5af9d",
+      "hash": "sha256:9a2968eda42a45d700b406a91f4388cd5dfb4990ed61802ae1109347fea304dc",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gate-tower-and-two-courtyards.png",
-      "hash": "sha256:c08edd0b72ac4660cd7baf8e8f6eb2f706414030040173f94e0a4e44129ce68a",
+      "hash": "sha256:7463904ee6a47d27175a93531061130cb8f739d57cde925fa6eb19ae82764dff",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/haddon-hall-skyline.png",
-      "hash": "sha256:9e58c9cbc2a6d2f6dab14aacc71cae48501a3817c6035382146391264a3baddf",
+      "hash": "sha256:20d0a0fa351436a46e6d0af09213b4381748048cee4cfed517091d6d4e15aaa4",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39960,
+        "triangles": 40010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/haddon-hall-district.png",
-      "hash": "sha256:c443ab446bca998300676a2c2e9245b1032f441c7910bf837e3fc479de46dfcc",
+      "hash": "sha256:d463b60c4e96c52cbac3f897951f7eceb9ddae13f51afa2891167e325cf8f5ce",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:dc8a95c3928c2e4363a3a188994d59a0a1aa969da94276c091d83cbc7de04cc1",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:c61c27176566b0b43682cc255e10fd5e6b5f5d2ec2c76a4a60b3ddab1be22b33",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42168,
+        "triangles": 43010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/haddon-hall-street.png",
-      "hash": "sha256:ddb8a9cac392220c98e9a118f978b96605fb92fffdfac28697ef45d634eaa08f",
+      "hash": "sha256:6319d843977f23effe60fef521e7bcc33203955c33625827c9dcaec13e05ec2d",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:a2927adfad72c09289a7b3fb69136dd9d7e2a98580c6427fe492b4e7a4bcca83",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:50a6d50beadb72dbfbb20091921e8a02800b6c9816d688c8671c294f482cbed2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50186,
+        "triangles": 54051,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/haddon-hall-closeup.png",
-      "hash": "sha256:841ca9c9b756da04f138756c2bfc324efcae544233b4bc625f04d92feeaa9fd2",
+      "hash": "sha256:26b0e46f1ead76d4da8d5f5e33b27069751a4fd20b54d80e827b3a2b076ec351",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5f955f00895594b2f74797a15030d6f073d6a437c4f54dd465a127781d274134",
+      "hash": "sha256:a2e82707759998b1e50c3acb6054bedb0fe69be90f03dc1577aea53c53a6fe96",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:e024764d9456a20057cdbc80801177e65c8754c3433d37af8f929be88f6987bf",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:258cf2f8eb91cf438a57ec9115e79afad1ec4cd53eb439809f81fff927e064d0",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39960,
+        "triangles": 40010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2d5da64da9e569ce58b7875ddb50e1118462314bcb9254629f5c81292f7f93ba",
+      "hash": "sha256:b7aebffea11349d51a2b57a1f1ffcdcf3c6e002b08559b386456af4143b109a5",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:dc8a95c3928c2e4363a3a188994d59a0a1aa969da94276c091d83cbc7de04cc1",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:c61c27176566b0b43682cc255e10fd5e6b5f5d2ec2c76a4a60b3ddab1be22b33",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42168,
+        "triangles": 43010,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1ed8a4f35093290577e76da8955578f61c37b83ac9e29102cd8cb320d85dca1e",
+      "hash": "sha256:2792127fcce60784c52930369fb6418a5dd0cf9879c686992de4912becf036e6",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:a2927adfad72c09289a7b3fb69136dd9d7e2a98580c6427fe492b4e7a4bcca83",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:50a6d50beadb72dbfbb20091921e8a02800b6c9816d688c8671c294f482cbed2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50186,
+        "triangles": 54051,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:399047a199ebb90fff1bdf3d9f697a045f8917e327df6cfda35e97a361a55021",
+      "hash": "sha256:b9a6bcc30855586520e15af99aa49196d754ff9fef1269fc6e651b9a6cf7f204",
       "state": {
         "assetId": "molen.worldgen.structure.haddon_hall",
-        "runtimeHash": "sha256:f926a95362c798d29e6c2143c7d2f561a3a1d5b442b612e631e268573de97706",
-        "lodHash": "sha256:3786d7e9b6f8fdbee9e9924264e72938e0c6212c8139fc2fa8731aa8d41fefe8",
+        "runtimeHash": "sha256:db87d5b081341ed19382c1ba005376e50f8dc97419f65005c837b3caa1be17fe",
+        "lodHash": "sha256:8231dfb35791b0075d93b934fbb704477de94d8b255efa901e4a782950fe5243",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53066,
+        "triangles": 56931,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcq/haddon_hall/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

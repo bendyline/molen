@@ -20,4 +20,4 @@ No interiors, surrounding streets, temporary visitor attractions or reference-ph
 
 The barbican has real floor,jambs,chamfered lintel,recess and barred gate. It terminates at an opaque inner boundary;cell interiors and a navigable prison passage are excluded. Existing footprint/levels are retained;recess depth,bar spacing,vent/hatch proportions and unseen details are estimates. Monochrome originals do not establish material color.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=eastern_state_penitentiary`. Add `--check` to verify exact regeneration. 25395 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=eastern_state_penitentiary`. Add `--check` to verify exact regeneration. 25434 triangles; 6 materials; no embedded photographs.

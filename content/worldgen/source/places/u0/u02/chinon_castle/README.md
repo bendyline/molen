@@ -15,7 +15,7 @@ Five existing256-square graphs provide limestone, rubble, slate, wood and painte
 
 ## Model and axes
 
-10,852 triangles; 32,556 vertices; 7 material groups; 1,306,332 bytes. Native bounds: -129.631, -19.972, -51.199 to 162.716, 36.100, 51.199. Source hash: `sha256:6469d053e12e507d4a118b16bbd54dcb114ecf9bd26dabbb487aa8d395df2242`.
+10,852 triangles; 32,556 vertices; 7 material groups; 1,306,332 bytes. Native bounds: -129.631, -19.972, -51.199 to 162.716, 36.100, 51.199. Source hash: `sha256:24f672fceb95bbf97ba3f59a32cbcb2d87521680dd777d6be1ed5387d91d4721`.
 
 {"x":"eastward along fortress ridge","y":"up","z":"southward toward town"}
 

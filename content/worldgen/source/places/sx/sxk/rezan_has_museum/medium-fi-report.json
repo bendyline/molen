@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.rezan_has_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.rezan_has_museum",
-    "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b"
+    "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3"
   },
-  "sourceHash": "sha256:928885df3b0d870ae238d30ddfcc39ad0d89f2a8a541956eed8d37db7bc4ce09",
-  "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:b26d7ea949752abd61efc3983f7d4808d0dabf6848d305b2f8717c08561f1453",
+  "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
-      "bytes": 40816,
-      "gzipBytes": 9640,
-      "triangles": 450,
-      "cpuBytes": 33480,
-      "gpuBytes": 33480,
+      "hash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
+      "bytes": 57480,
+      "gzipBytes": 12902,
+      "triangles": 669,
+      "cpuBytes": 50132,
+      "gpuBytes": 50132,
       "errorMeters": 0.79,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:00c6f2870eff70c81356171fd269c794860a3a64c142dd6a7f9dee1bcf982bad",
-      "bytes": 129588,
-      "gzipBytes": 28319,
-      "triangles": 1624,
-      "cpuBytes": 122244,
-      "gpuBytes": 122244,
+      "hash": "sha256:7c4022f34752726c073c7b4e29f2d96d2e4c890294705bdcdd503455cf3f7858",
+      "bytes": 135188,
+      "gzipBytes": 29389,
+      "triangles": 1697,
+      "cpuBytes": 127832,
+      "gpuBytes": 127832,
       "errorMeters": 0.35,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d50285dc799063b00dd6714dac77362b9199f8b61f815279a66810c4115c5730",
-      "bytes": 885468,
-      "gzipBytes": 224054,
-      "triangles": 11986,
-      "cpuBytes": 878028,
-      "gpuBytes": 878028,
+      "hash": "sha256:d75bf8adde8775040cc50b6827f2b4e466f68ca8785a1468d1f35521807d3a1e",
+      "bytes": 1081048,
+      "gzipBytes": 283503,
+      "triangles": 14832,
+      "cpuBytes": 1073596,
+      "gpuBytes": 1073596,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
-      "bytes": 1185480,
-      "gzipBytes": 303483,
-      "triangles": 16074,
-      "cpuBytes": 1178028,
-      "gpuBytes": 1178028,
+      "hash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
+      "bytes": 1430980,
+      "gzipBytes": 391085,
+      "triangles": 19655,
+      "cpuBytes": 1423508,
+      "gpuBytes": 1423508,
       "errorMeters": 0.075,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:603270bec22b9d69a462c9370554adc2dea03bffcbeb2a1645a1fb9b663d669e",
+      "hash": "sha256:2d578ddf96c9665141adee39aca71eba1e451d00bef8d99c8da74d8529f0a64c",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f975be4c94df8851cb72283a977b43393386d148aba57525e5345cd477dbd37a",
+      "hash": "sha256:6d204fd01ee59a9d2739e3f1c40176de25850442edcf46e4415a951862c245a7",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8fbebff0c17b8b594aba3f6562d2799528ce14bfe75b88179316b2904feac2fe",
+      "hash": "sha256:595a2b4f2752b80d269cb1f4d83042ba54bc76d2d4c0d2af3b4059cce4b076bf",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c1c66a8739691552992fdfbfa5d45c9d39b885eadf6dfc9b45b2442b3b5dd10f",
+      "hash": "sha256:1bf939dc30b098a0780137fc975b19b894ba5fe8d4fc4d5dd3e498a6455a6247",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ed3976d531432c4184447887c7759ace08f2465f9810ee7c8a26e848e8de5f09",
+      "hash": "sha256:a731a8ed29e34734bf0148a19a35d5dce11664f14b22c1503ffed7ae5e44c0cc",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:00c6f2870eff70c81356171fd269c794860a3a64c142dd6a7f9dee1bcf982bad",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:7c4022f34752726c073c7b4e29f2d96d2e4c890294705bdcdd503455cf3f7858",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40634,
+        "triangles": 40707,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:550411ed51cb753231caee3d37a07e4644755a30eaf50e66d70cfceab772d1f1",
+      "hash": "sha256:4fec4cc01762d1df3fc9e333bb65d239c16ac6bee018cbfb9200ac06a389e812",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:00c6f2870eff70c81356171fd269c794860a3a64c142dd6a7f9dee1bcf982bad",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:7c4022f34752726c073c7b4e29f2d96d2e4c890294705bdcdd503455cf3f7858",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40634,
+        "triangles": 40707,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9eda4032e49bfcb00f39f87a74a7e6a82aaeb24b2fda0992e4a811a415ac1dd3",
+      "hash": "sha256:24ff0024e782cf4c8549c086d6346288af0c3c495905d7ece625a27eff82aaa3",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:00c6f2870eff70c81356171fd269c794860a3a64c142dd6a7f9dee1bcf982bad",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:7c4022f34752726c073c7b4e29f2d96d2e4c890294705bdcdd503455cf3f7858",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40634,
+        "triangles": 40707,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e33b56c3c763c5498ddfd51ffc3bf82e8596791ce6b2d90dc635cef0acf775bf",
+      "hash": "sha256:00921d3dea9965ce2af8bf866901d63543afdfaa8d43bbf620a9a55bb58b36ef",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:00c6f2870eff70c81356171fd269c794860a3a64c142dd6a7f9dee1bcf982bad",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:7c4022f34752726c073c7b4e29f2d96d2e4c890294705bdcdd503455cf3f7858",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40634,
+        "triangles": 40707,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fa85f371b9d524c5228e6c4b220c0cf8ce3c92d68b6f65cc61a3b2e7f699b12b",
+      "hash": "sha256:42116a3cc8c546f20517d53d632cce8fd9fda747aec0c7b2d800fa0afdd043cd",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39460,
+        "triangles": 39679,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c7cff477281ba7d4671619318472dca0cee6260ba2b2a7c258c16dddfb6de347",
+      "hash": "sha256:16addf6d5f7722b542ac7b783bf69eaabc44496594ba15638bc06982a9af7f38",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39460,
+        "triangles": 39679,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e9e242454a9911d40a2f0b738947cfaea643a71ca45b614703f31e952682c6b0",
+      "hash": "sha256:9e3f524826fbe7519997c4682cd942a3a217cbe47560d173f92e945997835cde",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39460,
+        "triangles": 39679,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4349ef66144a12f00b0b608c613c89d1b1e115c326889db5e273bfd237d2182d",
+      "hash": "sha256:b1f4cc7bda4ca55f0ba81a34adfa16a2e5b38bb8c2b1ad505690e6121f91a242",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39460,
+        "triangles": 39679,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:69101c668266a806307a26eb7243ad3271cf9e17683baf38f37d47b934517441",
+      "hash": "sha256:339b5d42d259ba5476a7eb92b23677cff886d15bdd18a3cb44b4ff1b303ae8d5",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33220,
+        "triangles": 33439,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cibali-street-front-and-museum-door.png",
-      "hash": "sha256:78da38c801459d526e8eb6e523e8ce0baf3d5cc34e2135f3c655e73c2a702a71",
+      "hash": "sha256:4e2f9b4fa264594bbdb4651167bcca434bf355e3202f9d960425c9be993358af",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/historic-brick-windows-and-stair.png",
-      "hash": "sha256:c3e208443f752a58abccae20aa7c6e5f2e8a6a121ee9bd9e8e23b7ac93f68b8a",
+      "hash": "sha256:e88d3dd0a15f6f97c9b7fba42240fc72fd7e3ca4056e96bf15e941a1e313d774",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/factory-roof-and-southwest-massing.png",
-      "hash": "sha256:1d707caea04da8da6aa091c3062e213d798535f6c781780917bdb1df9ff3b360",
+      "hash": "sha256:06028ce97d61ff44e2408b85e0f868059cd8a1635046a6de1b2987842f057e0c",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cibali-wing-and-street-grade.png",
-      "hash": "sha256:bc1b53e3f16e307fc36b14ad5a5a2a060fec00231348529fdfe2533e560bf8bf",
+      "hash": "sha256:f5cb614154c86af821d9cd78b23b5717c5362ea068f0d7cfb038635667b01494",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cibali-skyline.png",
-      "hash": "sha256:c7f29cca9b7ae8855e5d6a58b083107e5f5ab39deb6401a80b497277b53a0eda",
+      "hash": "sha256:78e3c4a05139569bf642e3c315c188126f2a5c6e464a5425dfca42e5604a1e0f",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39460,
+        "triangles": 39679,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cibali-district.png",
-      "hash": "sha256:e3cac6838c6a4d70e868a4246f926d9b8a4d097514444907214d67290b9bcd07",
+      "hash": "sha256:0ddda8de0e5094f3460815c4fd0a2d707a0241f9289707d72c1ac0b8dabb9e93",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:00c6f2870eff70c81356171fd269c794860a3a64c142dd6a7f9dee1bcf982bad",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:7c4022f34752726c073c7b4e29f2d96d2e4c890294705bdcdd503455cf3f7858",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40634,
+        "triangles": 40707,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cibali-street.png",
-      "hash": "sha256:5fd268701f2f085f0f84d9b76610e1fadff01c86b7f9ee004e14fb5d0a4e113b",
+      "hash": "sha256:dd6758a12f1a0dd1fae122abc1895327b869311f7ec01eb6efd24a2580f01db6",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:d50285dc799063b00dd6714dac77362b9199f8b61f815279a66810c4115c5730",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:d75bf8adde8775040cc50b6827f2b4e466f68ca8785a1468d1f35521807d3a1e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50996,
+        "triangles": 53842,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cibali-closeup.png",
-      "hash": "sha256:447276481cc87c7ee284ca44bf03cec924a5cf1f5a35deb4c0c83da4daded9a1",
+      "hash": "sha256:0ffdf393887a838186bcb45025f371281dcfbf5f9fd2273553809806fca40198",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:97fedd7508f853323f1fa18f94291908b419cd3f3dae1c78b5cbe5f92555a512",
+      "hash": "sha256:9905fa6f4e801a411b3f24b8a719a48c1dcee8a94adc458890352da9e567a168",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:03824b4d7957d3d479930bd896b10f92d0c11b3bcd5ac8722de90b8af5f28089",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:15913b791dd456fc57f5dad8383ea90f5429cf56962e56bdaa2350a8fffe54ff",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39460,
+        "triangles": 39679,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:550411ed51cb753231caee3d37a07e4644755a30eaf50e66d70cfceab772d1f1",
+      "hash": "sha256:4fec4cc01762d1df3fc9e333bb65d239c16ac6bee018cbfb9200ac06a389e812",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:00c6f2870eff70c81356171fd269c794860a3a64c142dd6a7f9dee1bcf982bad",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:7c4022f34752726c073c7b4e29f2d96d2e4c890294705bdcdd503455cf3f7858",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40634,
+        "triangles": 40707,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1738b4ef2ef1910ccdaa732b3e8ec0ff5fcbb0ed221065641cbe9276399f4947",
+      "hash": "sha256:174690df33fecc4076cbb0f6aa3f84a50120bed6a6036387f66cc31ed6a893c0",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:d50285dc799063b00dd6714dac77362b9199f8b61f815279a66810c4115c5730",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:d75bf8adde8775040cc50b6827f2b4e466f68ca8785a1468d1f35521807d3a1e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50996,
+        "triangles": 53842,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9f4d61f39080c3d4f7d1b1ebe4bd3a5dacb63d942954d23217909bf2f5a11e85",
+      "hash": "sha256:c9bbf9131053de0d516a21e658f4570fd67c3cc0bbadeb6943176b80bb21fcc7",
       "state": {
         "assetId": "molen.worldgen.structure.rezan_has_museum",
-        "runtimeHash": "sha256:029193e552a3eadedc4c5806ac628138143c268b5c8a85dc7478ff1965e4625b",
-        "lodHash": "sha256:04caad45098770b9f97a9080f48bcbbcfb86c215dc62f6866d90f4b88de92eb3",
+        "runtimeHash": "sha256:f7cc8a09e210185ec1b00e3346c69634758b49ec029c2fc6f4b24e91c1eabee3",
+        "lodHash": "sha256:38ef384cb06991c81ef9caafeeeb5f7327a53c5e036173224401d47a62a89502",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55084,
+        "triangles": 58665,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/rezan_has_museum/terrain-review.terrain.json",
@@ -1399,7 +1406,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.52,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

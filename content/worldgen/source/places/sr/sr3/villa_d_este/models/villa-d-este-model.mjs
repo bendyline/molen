@@ -1074,7 +1074,7 @@ function build(out, lod) {
 
 export const villaSkyline = outward((out) => build(out, 0), { grade: -50, maxTriangles: 1000 });
 export const villaDistrict = outward((out) => build(out, 1), { grade: -50, maxTriangles: 4000 });
-export const villaStreet = outward((out) => build(out, 2), { grade: -50 });
+export const villaStreet = outward((out) => build(out, 2), { grade: -50, maxTriangles: 16000 });
 export const villaCloseup = outward((out) => build(out, 3), { grade: -50 });
 
 const recipe = 'villa-d-este-model.mjs';

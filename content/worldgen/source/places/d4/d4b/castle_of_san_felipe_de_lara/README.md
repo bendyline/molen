@@ -14,4 +14,4 @@ The static drawbridge leaf, fittings and courtyard transitions represent visible
 
 The original public DEM is preserved. The waterfront review uses a separate mapped water plane and a coastally adjusted derivative of the original terrain to approximate shoreline grade. Runtime retains the mapped terrain and water. Vertical registration remains approximate.
 
-Build: `node content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/models/generate-san-felipe-de-lara.mjs`. Add `--check` to verify exact regeneration. 6952 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/models/generate-san-felipe-de-lara.mjs`. Add `--check` to verify exact regeneration. 6988 triangles; 6 materials; no embedded photographs.

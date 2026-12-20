@@ -419,9 +419,10 @@ function mainHotel(o, d) {
     o,
     'roof',
     [
+      // Its inner edge lies on the end wall and stops with it; the outer one runs on with the parapet.
       [-32.3, Y(8.3), -19.7],
-      [-28.7, Y(8.52), -19.7],
-      [-28.7, Y(8.52), -3.2],
+      [x0, Y(8.52), z0],
+      [x0, Y(8.52), -3.2],
       [-32.3, Y(8.3), -3.2],
     ],
     [0, 1, 0],

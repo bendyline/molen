@@ -10,4 +10,4 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The model covers the history and folk culture venue and its section of the Civic Center canopy. Exact steel joints, panel modules and unobserved openings are approximated.
 
-Build: `node content/worldgen/source/places/ws/ws1/shenzhen_museum/models/generate-shenzhen-museum.mjs`. Add `--check` to verify exact regeneration. 4033 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/ws1/shenzhen_museum/models/generate-shenzhen-museum.mjs`. Add `--check` to verify exact regeneration. 4041 triangles; 6 materials; no embedded photographs.

@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_panel', roughness: 0.87, metallic: 0 },
@@ -330,7 +331,7 @@ function build(out, tier) {
   publicDeck(out, options, fine);
 }
 
-export const buildSkyline = outward((out) => build(out, 'skyline'), { open: ['rail'], maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, 'district'), { open: ['rail'] });
-export const buildStreet = outward((out) => build(out, 'street'), { open: ['rail'] });
-export const buildCloseup = outward((out) => build(out, 'closeup'), { open: ['rail'] });
+export const buildSkyline = layered(outward((out) => build(out, 'skyline'), { open: ['rail'], maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => build(out, 'district'), { open: ['rail'] }));
+export const buildStreet = layered(outward((out) => build(out, 'street'), { open: ['rail'] }));
+export const buildCloseup = layered(outward((out) => build(out, 'closeup'), { open: ['rail'] }));

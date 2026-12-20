@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sugar_museum_berlin",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-    "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1"
+    "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f"
   },
-  "sourceHash": "sha256:407cd67fc2347b94c0a7527f2f5ba45e5da088859f2208c194a63409fee6669f",
-  "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:989a8553c571093fd1bcbe3e0537b0e8a7bc88f6cdfeacb78a3ae41dcecf42d5",
+  "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
-      "bytes": 75688,
-      "gzipBytes": 20038,
-      "triangles": 896,
-      "cpuBytes": 68268,
-      "gpuBytes": 68268,
+      "hash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
+      "bytes": 82940,
+      "gzipBytes": 22234,
+      "triangles": 1000,
+      "cpuBytes": 75516,
+      "gpuBytes": 75516,
       "errorMeters": 0.62,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ceac6ee047b1732bf72a77ea1058c770aae445c3b7598af00f5af5feec97a50e",
-      "bytes": 293244,
-      "gzipBytes": 63092,
-      "triangles": 3770,
-      "cpuBytes": 284700,
-      "gpuBytes": 284700,
+      "hash": "sha256:ee676a36777bc1781849adae4a47ef8c21a40577c29975b75e3e152188b2e3f9",
+      "bytes": 310900,
+      "gzipBytes": 67912,
+      "triangles": 4000,
+      "cpuBytes": 302352,
+      "gpuBytes": 302352,
       "errorMeters": 0.24,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f9440bd5aab9db9f7d59f0e3a2499aba26b1356343104fca84eb0e74dc5f9211",
-      "bytes": 778620,
-      "gzipBytes": 160331,
-      "triangles": 10116,
-      "cpuBytes": 770040,
-      "gpuBytes": 770040,
+      "hash": "sha256:6b3023bbe3c020f69905f99b709b2b9c282ea96cf6debd2017097339a8903551",
+      "bytes": 1008548,
+      "gzipBytes": 209054,
+      "triangles": 13132,
+      "cpuBytes": 999960,
+      "gpuBytes": 999960,
       "errorMeters": 0.102,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
-      "bytes": 786420,
-      "gzipBytes": 161136,
-      "triangles": 10216,
-      "cpuBytes": 777840,
-      "gpuBytes": 777840,
+      "hash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
+      "bytes": 1019472,
+      "gzipBytes": 210664,
+      "triangles": 13272,
+      "cpuBytes": 1010880,
+      "gpuBytes": 1010880,
       "errorMeters": 0.039,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5bec5d5fa441a74f808013b8a0800a675bb5a5758a0bae1751bc0e777cdb1c23",
+      "hash": "sha256:ea238a531edd2e489c8c05e60eeff2a8b5440c48a9c8aaa1b1b015be25d89b0b",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -116,12 +123,12 @@
         "position": [
           49.785000000000004,
           40.775,
-          83.47619999999999
+          83.42049999999999
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -139,28 +146,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b9b98f8a4fe94df1bb5a6d4c19ddb55bb58bf68c1efdca014a87ba40b9702ae0",
+      "hash": "sha256:30ec1512e8026c98b3350dc01142f66108d23c23f76aec2af202a8f69edaa700",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -169,12 +176,12 @@
         "position": [
           49.785000000000004,
           40.775,
-          83.47619999999999
+          83.42049999999999
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -192,28 +199,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6bb740ac964b0bf1651c8e38108e36e5aeaf1497370fcfc324801f25ff6c6e86",
+      "hash": "sha256:7b1f2c9a5d19b7e9b7508fe977ce92ee209a684ad474ef715b723daa54c3f466",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -222,12 +229,12 @@
         "position": [
           49.785000000000004,
           40.775,
-          83.47619999999999
+          83.42049999999999
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -245,28 +252,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b99e78e99680479be69c146d46604df8b24aa9fbf9dd381abae0b12e232ea909",
+      "hash": "sha256:d787958d64bb283a236ac096565992d01b22b269135131042ed4691be35961c7",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -275,12 +282,12 @@
         "position": [
           49.785000000000004,
           40.775,
-          83.47619999999999
+          83.42049999999999
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -298,28 +305,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7ea35da736bd66d2b4d0781cb7c62c8eca1b7adbefb8c589a6fb76893acade91",
+      "hash": "sha256:03eca291a1f3eed501d9ffa222cb97c06ebd5b80395f8e809c83fa35429d4a3f",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:ceac6ee047b1732bf72a77ea1058c770aae445c3b7598af00f5af5feec97a50e",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:ee676a36777bc1781849adae4a47ef8c21a40577c29975b75e3e152188b2e3f9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35100,
+        "triangles": 35330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -328,12 +335,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -351,28 +358,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4ab9c9bc58bac761472fc565e25af0bc19315537f10cbde1d6a0860144315196",
+      "hash": "sha256:6d846c733217e66b5a5067e80f4dc0ad42083c337fde9b49e84fbe93d17d828d",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:ceac6ee047b1732bf72a77ea1058c770aae445c3b7598af00f5af5feec97a50e",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:ee676a36777bc1781849adae4a47ef8c21a40577c29975b75e3e152188b2e3f9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35100,
+        "triangles": 35330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -381,12 +388,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -404,28 +411,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:09de36f93e63eea0980ce7275ce9db7a0c7a8629bec23084a6e66fd0cddec004",
+      "hash": "sha256:dd8e4e533378047cdebe1976dfdc3f5cf8ff155beff06eb76b47f5b706b499ec",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:ceac6ee047b1732bf72a77ea1058c770aae445c3b7598af00f5af5feec97a50e",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:ee676a36777bc1781849adae4a47ef8c21a40577c29975b75e3e152188b2e3f9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35100,
+        "triangles": 35330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -434,12 +441,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -457,28 +464,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:29b62dbb16d55563b6a7eab7d4db359e67aa4f48c5d76d7e102cece4c300f4c8",
+      "hash": "sha256:0baa2783c5ff13253ca7293306018fa7140a422910a12f23567478ad838255d5",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:ceac6ee047b1732bf72a77ea1058c770aae445c3b7598af00f5af5feec97a50e",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:ee676a36777bc1781849adae4a47ef8c21a40577c29975b75e3e152188b2e3f9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35100,
+        "triangles": 35330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -487,12 +494,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -510,28 +517,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:79d2e9ba281763b4ce3cf56e237150c4a2aad56cd447371fa03ed94aa59d5fdc",
+      "hash": "sha256:ae083aa43410059a859a9eb08594aa02c1862d1ff9279b8d7c6bacb72c5df9a7",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 32226,
+        "triangles": 32330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -540,12 +547,12 @@
         "position": [
           198.70499999999998,
           116.255,
-          341.5362
+          341.4805
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -563,28 +570,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0057e308dc9008760a11fc706cbbb6004d8ac7a7f6c97a99f95551122fe3ff10",
+      "hash": "sha256:a07e9d7e14ddd802e04ed4dcd5f27465c95baf3140129f4b7f0842fec1e5c509",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32226,
+        "triangles": 32330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -593,12 +600,12 @@
         "position": [
           198.70499999999998,
           116.255,
-          341.5362
+          341.4805
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -616,28 +623,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6f3255e586000ef8902de6072f36e9c75a590e40692865fce0f6f5d1b920a335",
+      "hash": "sha256:7a4c1bd6c7bc2d205b9cf3cbde2673787bebc6c136194c1d8b558e50b53fd48d",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 32226,
+        "triangles": 32330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -646,12 +653,12 @@
         "position": [
           198.70499999999998,
           116.255,
-          341.5362
+          341.4805
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -669,28 +676,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5ed54e81225bab9488799295ebb4ca3294566ec90046b1f0c11b862b54f314ff",
+      "hash": "sha256:068affb8ba5d0ecb86681021d38f0e7676e981c4d1e8f88ea6ee11898cca1faf",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32226,
+        "triangles": 32330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -699,12 +706,12 @@
         "position": [
           198.70499999999998,
           116.255,
-          341.5362
+          341.4805
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -722,28 +729,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:79686d907257fa373ade6e00bc05aa97bc6825dd0840c8be5440358b4768c16e",
+      "hash": "sha256:144740e42c3380fc1cd0e7a8ab88693156ad4e2fdba8c9635df8fcb1efa1a645",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 25986,
+        "triangles": 26090,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -752,12 +759,12 @@
         "position": [
           198.70499999999998,
           116.255,
-          341.5362
+          341.4805
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -775,28 +782,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/amrumer-strasse.png",
-      "hash": "sha256:2efa2ca2739d57e210a2dc335d155ab083df454e75b378dc6621351d76a2901b",
+      "hash": "sha256:a92d452f52621aaf5cddf743a10675773df1f604ae0cbfdeb1d189b320b40b15",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -828,28 +835,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/red-sandstone-and-copper-lantern.png",
-      "hash": "sha256:ef2c472898203e1079c5329d98d85af2711e979a83ad0ca56783ffdd9130422e",
+      "hash": "sha256:0621aa24852203e20efe9a5f26d2b9bbe6f4aea88e0d79734d8a9953a0e7bbcb",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -881,28 +888,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-curved-stair-projection.png",
-      "hash": "sha256:963aead9c33ce2e6d972780d69fae673bcb7e62eb8d69e88cdbcafa00f8693f3",
+      "hash": "sha256:8f08ed0652a082a1b95b5fb9ded46040b73501f9f411bce1a1c10fbd315b5008",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -934,28 +941,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sugar-museum-berlin-skyline.png",
-      "hash": "sha256:ab6af236fcb6583026baafe83a575fb1db46182f02b6f77e579ff8f5f01581fc",
+      "hash": "sha256:e35697a4ccfd958bac6c5057926fd6e83fbc5f3f458244f46b55e6f0c5613430",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32226,
+        "triangles": 32330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -987,28 +994,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sugar-museum-berlin-district.png",
-      "hash": "sha256:24c14dd7fbcf157ea9f1a5d6d0f1506e381c6ee69f8d7bc8ac73122befc0936d",
+      "hash": "sha256:06acdc98cc8cca5f4bddb88c7dd00339ea2761a3960e85d2b6c3a1d6797bbf97",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:ceac6ee047b1732bf72a77ea1058c770aae445c3b7598af00f5af5feec97a50e",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:ee676a36777bc1781849adae4a47ef8c21a40577c29975b75e3e152188b2e3f9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35100,
+        "triangles": 35330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -1040,28 +1047,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sugar-museum-berlin-street.png",
-      "hash": "sha256:d52d859220fc74e5b394ab0307cf107a79034a82defff6db92c2a1dacde22084",
+      "hash": "sha256:2c5309ddb38e24bab0b25ffaa39e6872d3df4d27ea0479b9568da046b7ea06f0",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:f9440bd5aab9db9f7d59f0e3a2499aba26b1356343104fca84eb0e74dc5f9211",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:6b3023bbe3c020f69905f99b709b2b9c282ea96cf6debd2017097339a8903551",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41446,
+        "triangles": 44462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -1093,28 +1100,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sugar-museum-berlin-closeup.png",
-      "hash": "sha256:2efa2ca2739d57e210a2dc335d155ab083df454e75b378dc6621351d76a2901b",
+      "hash": "sha256:a92d452f52621aaf5cddf743a10675773df1f604ae0cbfdeb1d189b320b40b15",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -1146,28 +1153,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5123e06075def4f1e81b1b611942d18aa71639639af750257e8d3344b9f88148",
+      "hash": "sha256:033ab3a49eef0860b73fdd843ea80c22d78a7d141ed664591c9b538492fa6580",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:8c3c739bfa535dc981c6a4b712739f360bfc172159352892a5f4c05f3fbc45f3",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:254d94495c106a828683561401d4eb5513614ce3acd48df1f590ea1ed5dd50c3",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 32226,
+        "triangles": 32330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -1176,12 +1183,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1199,28 +1206,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4ab9c9bc58bac761472fc565e25af0bc19315537f10cbde1d6a0860144315196",
+      "hash": "sha256:6d846c733217e66b5a5067e80f4dc0ad42083c337fde9b49e84fbe93d17d828d",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:ceac6ee047b1732bf72a77ea1058c770aae445c3b7598af00f5af5feec97a50e",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:ee676a36777bc1781849adae4a47ef8c21a40577c29975b75e3e152188b2e3f9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35100,
+        "triangles": 35330,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -1229,12 +1236,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1252,28 +1259,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:920974f4b21369946c9dce2120393d8fe06b687b626109108a6122929e8154b2",
+      "hash": "sha256:a4a7fa3a8465240415ae903bdce7c46e2f45dcf1aff101ce6058ff126e5c63fa",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:f9440bd5aab9db9f7d59f0e3a2499aba26b1356343104fca84eb0e74dc5f9211",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:6b3023bbe3c020f69905f99b709b2b9c282ea96cf6debd2017097339a8903551",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41446,
+        "triangles": 44462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -1282,12 +1289,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1305,28 +1312,28 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c767f7bd1bfa0fb20313b239842a380530ef83df7360e749ec5683e8bfb324c4",
+      "hash": "sha256:8168f5b6bb2c165ecf808fcb99faaf35c4e5277fa0edb0bf68607257747a5bd8",
       "state": {
         "assetId": "molen.worldgen.structure.sugar_museum_berlin",
-        "runtimeHash": "sha256:f26efcae396745ce971ff8070c6233dfef46bf71a1aecb6de35e6c3c820fe1b1",
-        "lodHash": "sha256:7300817926110983771820f639f9c9fc7d29d1a8f3fce90767f0d41ff5565920",
+        "runtimeHash": "sha256:30d875bad72fb74c03bc752b42ba210f0bf08f53b879180f6332bbb68380786f",
+        "lodHash": "sha256:0c54a0bf941c0a0d55d5502dedf35e01d598018f3f70d1658155ce34817d36c4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41546,
+        "triangles": 44602,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/sugar_museum_berlin/terrain-review.terrain.json",
@@ -1335,12 +1342,12 @@
         "position": [
           99.765,
           77.495,
-          170.17620000000002
+          170.12050000000002
         ],
         "lookAt": [
           0.825,
           25.475,
-          -1.1838
+          -1.2395
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1358,13 +1365,13 @@
         "reviewCenter": [
           0.825,
           14.255,
-          -1.1838
+          -1.2395
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

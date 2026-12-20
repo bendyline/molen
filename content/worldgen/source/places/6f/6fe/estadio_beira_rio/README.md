@@ -14,7 +14,7 @@ Specific Estádio Beira-Rio renovated stadium: own mapped oval body/open oval ro
 
 ## Model and axes
 
-44,903 triangles; 134,709 vertices; 5 material groups; 5,391,776 bytes. Native bounds: -124.228, -2.967, -133.336 to 130.617, 34.000, 132.665. Source hash: `sha256:07587a606aace981c4107e32eb28deadc3ba8f19fb70dfe8451baed08e265d32`.
+44,915 triangles; 134,745 vertices; 5 material groups; 5,393,216 bytes. Native bounds: -124.228, -2.967, -133.336 to 130.617, 34.000, 132.665. Source hash: `sha256:f0b93d1526e98f49bb1306238746b623c169b1eb1595f0cc06ab710859aff2dd`.
 
 {"x":"east","y":"up","z":"south"}
 

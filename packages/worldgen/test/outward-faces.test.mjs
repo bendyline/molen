@@ -48,6 +48,12 @@ describe('outward', () => {
     expect(seen.every((face) => looksOut(face, 10))).toBe(true);
   });
 
+  it('hands on normals at unit length, as glTF asks', () => {
+    const floor = (out) => out.addQuad('paving', 'ref', ring(1, 3), [0, 4.2, 0], undefined, white);
+    for (const { normal } of drawn(outward(floor)))
+      expect(Math.hypot(...normal)).toBeCloseTo(1, 12);
+  });
+
   it('gives a sheet seen from both sides a back, once', () => {
     const screen = (out) =>
       quad(
@@ -686,5 +692,96 @@ describe('outward', () => {
       });
       expect(turned.points[0][2]).toBeCloseTo(4.98, 6);
     });
+
+    describe('under a roof one can stand beneath', () => {
+      const flat = (slot, y, up, [x0, x1, z0, z1]) => ({
+        slot,
+        points: [
+          [x0, y, z0],
+          [x1, y, z0],
+          [x1, y, z1],
+          [x0, y, z1],
+        ],
+        normal: [0, up, 0],
+      });
+      const facing = (faces, slot, up) =>
+        faces.filter((face) => face.slot === slot && face.normal[1] * up > 0);
+      // Paving wider than the roof, so every way down from the ceiling ends on it.
+      const paving = flat('paving', 0.2, 1, [-30, 30, -30, 30]);
+
+      it('keeps a ceiling over the paving looking down, though its back is open', () => {
+        const portico = build(paving, flat('ceiling', 5, -1, [-4, 4, -2, 2]));
+        const faces = drawn(outward(portico));
+        expect(facing(faces, 'ceiling', -1)).toHaveLength(1);
+        expect(facing(faces, 'ceiling', 1)).toHaveLength(1);
+      });
+
+      it('gives a porch roof over the paving an underside, but not in a level seen from afar', () => {
+        const porch = build(paving, flat('roof', 5, 1, [-4, 4, -2, 2]));
+        expect(facing(drawn(outward(porch)), 'roof', -1)).toHaveLength(1);
+        expect(facing(drawn(outward(porch, { maxTriangles: 4000 })), 'roof', -1)).toHaveLength(0);
+      });
+
+      it('does not take a bank that crosses a kerb for a ceiling over its roof', () => {
+        // Grass drawn from beneath, over paving seen through the bank's open ends; a kerb runs under it.
+        const bank = build(
+          paving,
+          flat('grass', 3, -1, [-6, 6, -6, 6]),
+          flat('kerb', 2.9, 1, [-6, 6, -0.8, 0.8]),
+        );
+        const tops = facing(drawn(outward(bank)), 'grass', 1);
+        expect(tops).toHaveLength(1);
+        for (const [, y] of tops[0].points) expect(y).toBeCloseTo(3, 6);
+      });
+
+      it('does not turn a wide roof that shows only in a gap between those over it', () => {
+        const over = (bounds) => flat('high', 5.3, 1, bounds);
+        const faces = drawn(
+          outward(
+            build(
+              flat('low', 5, 1, [-20, 20, -20, 20]),
+              over([-22, 22, -22, -17]),
+              over([-22, 22, -14, 22]),
+              over([-22, 1, -17, -14]),
+              over([4, 22, -17, -14]),
+            ),
+          ),
+        );
+        expect(facing(faces, 'low', 1)).toHaveLength(1);
+      });
+    });
   });
+});
+
+it('keeps the seats of a bowl, which see the sky only low under the roof', () => {
+  const flat = (y, [x0, x1], [z0, z1]) => [
+    [x0, y, z1],
+    [x1, y, z1],
+    [x1, y, z0],
+    [x0, y, z0],
+  ];
+  const build = (out) => {
+    const quad = (slot, points, normal) =>
+      out.addQuad(slot, 'palette:#ffffff', points, normal, [], [1, 1, 1]);
+    quad('seat', flat(10, [-1, 1], [-2, 2]), [0, 1, 0]);
+    quad('roof', flat(13, [-60, 20], [-60, 60]), [0, 1, 0]);
+    // The far stand, which leaves a strip of sky between five and eight degrees.
+    const far = [
+      [100, 0, -90],
+      [100, 0, 90],
+      [100, 18.8, 90],
+      [100, 18.8, -90],
+    ];
+    quad('stand', far, [-1, 0, 0]);
+  };
+  const seatsUp = (options) => {
+    let up = 0;
+    const add = (slot, _ref, _points, normal) => {
+      if (slot === 'seat' && normal[1] > 0.9) up++;
+    };
+    outward(build, options)({ addQuad: add, addTriangle: add, addConvexPolygon: add });
+    return up;
+  };
+  expect(seatsUp({})).toBe(0);
+  expect(seatsUp({ bowl: true })).toBe(1);
 });

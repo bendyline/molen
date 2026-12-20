@@ -18,4 +18,4 @@ Same exact already-cleared published Coste 1840/1867 engraving, creator died 187
 
 Independent missing annex, ordinary geographic descriptive identity; not a claim of native proper name. Southern cut meets accepted core envelope without duplicating original southern route. Four LODs preserve complete annex walls, gallery roofs, hall volume, both open ends and mapped cross-passages. No accepted asset modified; parent remains unfinished pending western marketplace.
 
-Build: `node content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 7892 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 7946 triangles; 5 materials; no embedded photographs.

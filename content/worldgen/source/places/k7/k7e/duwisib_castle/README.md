@@ -12,4 +12,4 @@ The outer walls and exterior details are the focus. Courtyard dimensions, roof s
 
 Interiors, detached farm buildings and the riding arena are outside the placement.
 
-Build: `node content/worldgen/source/places/k7/k7e/duwisib_castle/models/generate-duwisib-castle.mjs`. Add `--check` to verify exact regeneration. 14675 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/k7/k7e/duwisib_castle/models/generate-duwisib-castle.mjs`. Add `--check` to verify exact regeneration. 15126 triangles; 6 materials; no embedded photographs.

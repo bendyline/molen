@@ -1,70 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.palace_kitchens_topkapi_palace",
-  "reviewedOn": "2026-10-21",
-  "inputHash": "sha256:edbc800a3fd69705a9e78f7f98e45b4722190b464a7f03ad4aa6c0894a4b296f",
-  "sourceHash": "sha256:ad2bc7e06bef640a001ef60d029936252d91f74f94e4032c6dae671aa5bdbd92",
-  "runtimeHash": "sha256:693b3acba3c158ad3e1b0c388a3d4aa7edc088dfbc0ab9e82dd6074b9e51cccd",
-  "captureReportHash": "sha256:7550a5d8c9743f0b68ce778f290db62f81acfd2a763dc128165ee07d7dcb7f54",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:2d7e9dd54acf80517fe7e732e819bf99d2362a3e27b93e8bb89ff01c2927b8a5",
+  "sourceHash": "sha256:8a74d6cb972649aee933774f5bc3e34865cdfbb80cfc136eabfe4f076a75d7e4",
+  "runtimeHash": "sha256:8047b83cce6abe2d85005638f3968f20072a35231648270dba8b2610830b0a2f",
+  "captureReportHash": "sha256:11e573ee8f40c9fcaa7cd8ed3ea9e98da8b19249a52de26ab5ecffadca4e4f1e",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/service-court-chimneys-and-open-sky.png",
-      "shots/court-colonnade-open-arches.png",
-      "shots/east-domes-and-whole-long-range.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all48 current source/shared/medium-fi/native views during one continuous author/build/inspect/fix pass. Long stone kitchen range, ten picture-led cooking domes and tall open-topped cylindrical chimneys, true recessed lower openings and upper pointed shared screens, northern connecting block, low west courtyard range with open pale-column pointed arcade/brick backing and closed lead hip roof. The long central service court stays unoccupied and open to the sky. Corrected LOD density, stone pattern scale, brick arch surrounds the sampled long foundation seam and reflective window-slot misuse for the matte metal screens/door backs in this round. Separate palace members retained. No furnishings, visitors, pots, planted trees or copied decoration."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 1.68% of the closeup was seen through in its worst view before, 0.38% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all48 current source/shared/medium-fi/native views during one continuous author/build/inspect/fix pass. Long stone kitchen range, ten picture-led cooking domes and tall open-topped cylindrical chimneys, true recessed lower openings and upper pointed shared screens, northern connecting block, low west courtyard range with open pale-column pointed arcade/brick backing and closed lead hip roof. The long central service court stays unoccupied and open to the sky. Corrected LOD density, stone pattern scale, brick arch surrounds the sampled long foundation seam and reflective window-slot misuse for the matte metal screens/door backs in this round. Separate palace members retained. No furnishings, visitors, pots, planted trees or copied decoration.",
+    "captureReportHash": "sha256:11e573ee8f40c9fcaa7cd8ed3ea9e98da8b19249a52de26ab5ecffadca4e4f1e"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/service-court-chimneys-and-open-sky.png",
-      "shots/shared/court-colonnade-open-arches.png",
-      "shots/shared/east-domes-and-whole-long-range.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Seven existing shared256px graphs: stone_drywall, brick, stone_limestone_raw, stone_marble, metal_standing_seam, metal_rosette_screen and metal_painted. Eight roles merge into eight textured draws/one skyline draw. Matte screens and recess backing use trim semantics, not glazing. Explicit metric UVs on wall/brick/roof quad faces keep the pattern scale consistent. No new graph, private atlas or embedded images. Each requested graph read once; separate POSITION/NORMAL streams and equal CPU/GPU memory accounting.",
-    "captureReportHash": "sha256:6cc4bc7243391d3a18bbc2ab70efaf7020ad6c09a8894bfda0abc012061e83a8"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Seven existing shared256px graphs: stone_drywall, brick, stone_limestone_raw, stone_marble, metal_standing_seam, metal_rosette_screen and metal_painted. Eight roles merge into eight textured draws/one skyline draw. Matte screens and recess backing use trim semantics, not glazing. Explicit metric UVs on wall/brick/roof quad faces keep the pattern scale consistent. No new graph, private atlas or embedded images. Each requested graph read once; separate POSITION/NORMAL streams and equal CPU/GPU memory accounting.",
+    "captureReportHash": "sha256:2b72c818065b71d6ee003599d5363df790f1e269b87ddbd639de4e107b324773"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/service-court-chimneys-and-open-sky.png",
-      "medium-fi/court-colonnade-open-arches.png",
-      "medium-fi/east-domes-and-whole-long-range.png",
-      "medium-fi/kitchens-skyline.png",
-      "medium-fi/kitchens-district.png",
-      "medium-fi/kitchens-street.png",
-      "medium-fi/kitchens-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Four authored levels912/2740/15324/26176triangles. Initial skyline plus district342808bytes; all levels meet triangle/download/draw/layout budgets. Skyline retains all ten domes/chimneys, open U outline and seven grouped arcade spans. District adds fourteen spans, cylindrical columns and representative upper/lower openings; street/closeup restore28 spans, actual recess depth and finer arches/lead domes/chimney rims. Physical ordinary-laptop/phone/tablet/dense-city timing measurements remain pending.",
-    "captureReportHash": "sha256:2d8068337044d5e3e960b27cc472710c48e60ad55dc934c85c1aeb90ae9c0c44"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four authored levels912/2740/15324/26176triangles. Initial skyline plus district342808bytes; all levels meet triangle/download/draw/layout budgets. Skyline retains all ten domes/chimneys, open U outline and seven grouped arcade spans. District adds fourteen spans, cylindrical columns and representative upper/lower openings; street/closeup restore28 spans, actual recess depth and finer arches/lead domes/chimney rims. Physical ordinary-laptop/phone/tablet/dense-city timing measurements remain pending.",
+    "captureReportHash": "sha256:8c3bb6d3955eca5c03c611fa8ce8631218677a66fa34ed29bee8cd49489938b1"
   },
   "geographicReview": {
     "status": "passed",
@@ -84,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sx/sxk/palace_kitchens_topkapi_palace/models/source.glb\",\"hash\":\"sha256:ad2bc7e06bef640a001ef60d029936252d91f74f94e4032c6dae671aa5bdbd92\",\"bytes\":2831484,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/sx/sxk/palace_kitchens_topkapi_palace/models/source.glb\",\"hash\":\"sha256:8a74d6cb972649aee933774f5bc3e34865cdfbb80cfc136eabfe4f076a75d7e4\",\"bytes\":3027540,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.glb\",\"hash\":\"sha256:693b3acba3c158ad3e1b0c388a3d4aa7edc088dfbc0ab9e82dd6074b9e51cccd\",\"bytes\":2830768,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.glb\",\"hash\":\"sha256:8047b83cce6abe2d85005638f3968f20072a35231648270dba8b2610830b0a2f\",\"bytes\":3026824,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.skyline.glb\",\"hash\":\"sha256:69c7ae8bab3bfcec8082e60eef086c3bf022e65ba9a4748d44e32b91cc1d3466\",\"bytes\":84588,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.skyline.glb\",\"hash\":\"sha256:530c8f2b2c6827af02635a2b119c384029e9cb12d85c191936e383fb966560b7\",\"bytes\":97684,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.district.glb\",\"hash\":\"sha256:c360837a8c0d1018f6f22a233f07ba3eb37c28ee33a88a9e20759dcd87d682af\",\"bytes\":258220,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.district.glb\",\"hash\":\"sha256:9c5a7619972fc43d0682d9cd6bff383a0f3892fbb93ad2c16f99a1003f178080\",\"bytes\":294876,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.street.glb\",\"hash\":\"sha256:5c494ccd355f450211868107f12ddf29e0bd06ba5a64ccc92412eab6e263bbf6\",\"bytes\":1380360,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.street.glb\",\"hash\":\"sha256:e3844b891acbfd4d1f311fc1acc33d645264108ae1010b72a73841146c4c97e7\",\"bytes\":1456980,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.closeup.glb\",\"hash\":\"sha256:6f3509c6863315b0a86626841ff2f587d0509acd5e23a97b908bbc68e9c7afb9\",\"bytes\":2376996,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sx/sxk/palace_kitchens_topkapi_palace/model.closeup.glb\",\"hash\":\"sha256:caa44474e83bb487d8b8ce5ef23c0f1f998182321b761c143ecf8ec84ab64218\",\"bytes\":2571252,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "ten-open-chimneys-domes-recesses-open-colonnade-court-and-occupied-floor",

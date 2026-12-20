@@ -266,6 +266,13 @@ function outerWalls(out, lod) {
       }
       continue;
     }
+    if (index === 6) {
+      // The bell tower stands on this line: the wall shows only beside it.
+      const beside = Math.max(a[0], b[0]) - towerBounds.x1,
+        start = a[0] > b[0] ? 0 : f.length - beside;
+      panel(out, 'wall', f, start, start + beside, 0.16, height, plaster);
+      continue;
+    }
     panel(
       out,
       'wall',
@@ -276,7 +283,7 @@ function outerWalls(out, lod) {
       height,
       index === 4 || index === 5 ? limestone : plaster,
     );
-    if (index === 6 || f.length < 6) continue;
+    if (f.length < 6) continue;
     if (index === 1) {
       const northAtEast = facade([30.4, 0], [0, -1]);
       panel(out, 'wall', northAtEast, -29.22, -13.91, height, 15.83, plaster);
@@ -303,7 +310,26 @@ function roofs(out, lod) {
   const aboveAnnex = facade([-27.87, 0], [0, 1]);
   panel(out, 'wall', aboveAnnex, 24.67, 27.91, 8.86, 16.57, plaster);
   const innerCrossWing = facade([-14.45, 0], [0, 1]);
-  panel(out, 'wall', innerCrossWing, 13.91, 29.27, 10.84, 15.83, plaster);
+  panel(out, 'wall', innerCrossWing, 13.91, 29.27, 8.8, 15.83, plaster);
+  // The long west range goes on past the court at both ends, over the two lower ranges.
+  for (const [x, a, b] of [
+    [-7.147, -13.91, -1.95],
+    [-6.74, 22.2, 32.38],
+  ])
+    panel(out, 'wall', facade([x, 0], [0, -1]), a, b, 10.6, 15.91, plaster);
+  // The east range stands a little higher than the range south of the court.
+  const eastRange = facade([16.2, 0], [0, 1]);
+  panel(out, 'wall', eastRange, 2, 13.91, 10.6, 11.46, plaster);
+  // The east wall bows out past its straight eave: a tiled gutter closes the sliver between them.
+  const [northEast, bow, southEast] = outline;
+  tri(
+    out,
+    'roof',
+    [northEast[0] - 0.1, 11.33, northEast[1]],
+    [southEast[0] - 0.1, 11.33, southEast[1]],
+    [bow[0], 11.33, bow[1]],
+    agedClay,
+  );
   const tallWingBack = facade([0, 13.91], [-1, 0]);
   panel(out, 'wall', tallWingBack, -30.5, 14.45, 10.84, 15.83, plaster);
   // Independently pitched ranges meet at the four sides of the open cloister.
@@ -312,7 +338,7 @@ function roofs(out, lod) {
   hipped(out, -6.76, 16.65, -32.42, -21.9, 11.47, 14.47);
   gable(out, [4.5, 2.04], [4.5, 14.07], 23.6, 10.86, 13.81, agedClay);
   hipped(out, -14.45, 30.5, 13.91, 29.27, 15.83, 18.52, agedClay);
-  hipped(out, -27.89, -14.39, 28.78, 37.1, 8.93, 11.11);
+  hipped(out, -27.89, -14.39, 27.9, 37.1, 8.93, 11.11);
   if (lod >= 2) {
     for (const [x, z, y, width] of [
       [-18.46, -15.9, 19.36, 0.55],
@@ -478,10 +504,21 @@ function cloister(out, lod) {
       });
       panel(out, 'trim', f, u - b, u + b, y1, 5.13, ashlar);
       if (lod >= 2) {
+        // The wall the window is set in, across the whole arch, and the sill before it.
+        quad4(
+          out,
+          'trim',
+          f.P(u - width / 2, 5.13, 0),
+          f.P(u + width / 2, 5.13, 0),
+          f.P(u + width / 2, 5.13, -0.385),
+          f.P(u - width / 2, 5.13, -0.385),
+          ashlar,
+        );
+        panel(out, 'trim', f, u - width / 2, u + width / 2, 5.13, y2 - 0.3, limestone, -0.385);
         windowAt(out, f, u, 5.33, width - 0.29, 2.99, lod, { d: -0.37, head: 'round' });
         sill(out, f, u - a - 0.13, u + a + 0.13, y1 - 0.22, y1 - 0.05, 0.19);
       } else {
-        panel(out, 'dark', f, u - width / 2 + 0.09, u + width / 2 - 0.09, 5.28, 8.46, pane, -0.4);
+        panel(out, 'dark', f, u - width / 2, u + width / 2, 5.13, y2 - 0.3, pane, -0.4);
       }
     }
     panel(out, 'wall', f, 0, length, y2, top, plaster);

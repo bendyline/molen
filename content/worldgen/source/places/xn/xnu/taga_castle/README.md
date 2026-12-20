@@ -12,4 +12,4 @@ The modeled scope covers the present central archaeological enclosure and immedi
 
 The visible plinth and bank heights use the native terrain and exterior photographs. Small marker stones, gravel edges and individual stair risers are representative.
 
-Build: `node content/worldgen/source/places/xn/xnu/taga_castle/models/generate-taga-castle.mjs`. Add `--check` to verify exact regeneration. 23016 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xnu/taga_castle/models/generate-taga-castle.mjs`. Add `--check` to verify exact regeneration. 23017 triangles; 4 materials; no embedded photographs.

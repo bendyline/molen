@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-    "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac"
+    "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c"
   },
-  "sourceHash": "sha256:228445dbe7e8fb917cc0e0b124807f3009b5c44214bf00cae785875150858be0",
-  "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:1d18eef2dc7d8aa071701d68848f10f1381d4cf896132f143dc89305d0d21df3",
+  "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
-      "bytes": 74696,
-      "gzipBytes": 17353,
-      "triangles": 892,
-      "cpuBytes": 67272,
-      "gpuBytes": 67272,
+      "hash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
+      "bytes": 83340,
+      "gzipBytes": 19438,
+      "triangles": 1000,
+      "cpuBytes": 75912,
+      "gpuBytes": 75912,
       "errorMeters": 0.94,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3aa3687d587ab3cbb0347bf2a3e634a46a017d7aace231d9997ee6b5bb4daf7d",
-      "bytes": 187556,
-      "gzipBytes": 38636,
-      "triangles": 2507,
-      "cpuBytes": 180104,
-      "gpuBytes": 180104,
+      "hash": "sha256:82134414686adb9cc697a5b06704155c64bdf412f7e55cb4eb2f66f99b6b9323",
+      "bytes": 239428,
+      "gzipBytes": 48733,
+      "triangles": 3164,
+      "cpuBytes": 231960,
+      "gpuBytes": 231960,
       "errorMeters": 0.55,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2661fcbd79d2f288a92ad6e124c0533ebc60a4beb76a72fdb4f78a76a168078c",
-      "bytes": 648204,
-      "gzipBytes": 176944,
-      "triangles": 8923,
-      "cpuBytes": 640700,
-      "gpuBytes": 640700,
+      "hash": "sha256:7668ad126a3136619e5dd242a6e82b2af1da5c9fa3e874d64e8a7d6a850399cf",
+      "bytes": 860436,
+      "gzipBytes": 240390,
+      "triangles": 11672,
+      "cpuBytes": 852924,
+      "gpuBytes": 852924,
       "errorMeters": 0.23,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
-      "bytes": 793936,
-      "gzipBytes": 222251,
-      "triangles": 11131,
-      "cpuBytes": 786428,
-      "gpuBytes": 786428,
+      "hash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
+      "bytes": 1036276,
+      "gzipBytes": 297680,
+      "triangles": 14266,
+      "cpuBytes": 1028760,
+      "gpuBytes": 1028760,
       "errorMeters": 0.061,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ee7ee713a5c702728d749aa726845d0d73a21bf0c7cf3e8219550c571bb2d963",
+      "hash": "sha256:0fc57afb142ca47341e7972a1019df2b34dd4a6593fbf9e95c60c7419322af7f",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:70b03e7d05c2d9ece1205a8c37da2c950bb71d7c35197725bdab85b4aaed8e41",
+      "hash": "sha256:5891738099f585ba9b4c1de584c676251a316fcf7247afbe8b4847db67581256",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:049d6570ef4b90d9335a0f46e305ab35b1cc14694c8fdd9d91ba041a7095e4d2",
+      "hash": "sha256:f9397fb4cbb66c736f6dd1783157ed380519651b603412ad12a9d107494544e6",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6bc6c97bb9d088023ecc947ca7813ef67d7de180c57a14450a5cb63917f43d75",
+      "hash": "sha256:5ba5dd4ef823566b551b15ac9c49743be759b09155fff915e20fd05c09c66fd6",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ccd8d28635ea7a334d175c2567936c9866644a9731cfaf319a5273ee86bbff93",
+      "hash": "sha256:e51530987e73ae325a8d3f9c33944e8fc36110c0257bdf3379023be4529fe426",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:3aa3687d587ab3cbb0347bf2a3e634a46a017d7aace231d9997ee6b5bb4daf7d",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:82134414686adb9cc697a5b06704155c64bdf412f7e55cb4eb2f66f99b6b9323",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41517,
+        "triangles": 42174,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:08672769fdb15e05e6bab3e1755bdfab31a9f487e5553a23fa0001f8d3d354cf",
+      "hash": "sha256:5157dbd37ac2b520dc79545cbd7ff02dabd77cac13817cc44475a5eff93fe9ea",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:3aa3687d587ab3cbb0347bf2a3e634a46a017d7aace231d9997ee6b5bb4daf7d",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:82134414686adb9cc697a5b06704155c64bdf412f7e55cb4eb2f66f99b6b9323",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41517,
+        "triangles": 42174,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5b3abbc6c6d0908583f79e0c9aefc415a130c92fb4f87e81e1f515466ccaf727",
+      "hash": "sha256:5a2c29f1d06aab95703ea459941872578af90f4cc4a3c673e2d158ebe0801ce1",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:3aa3687d587ab3cbb0347bf2a3e634a46a017d7aace231d9997ee6b5bb4daf7d",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:82134414686adb9cc697a5b06704155c64bdf412f7e55cb4eb2f66f99b6b9323",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41517,
+        "triangles": 42174,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ff93239ff750132a736387aaea8c9707dd99eb656f4c7af21bcef09c0ee8f71b",
+      "hash": "sha256:26a29f60f31f38d1fb8ba8d7f56dde6a8392700c51df234f785caacd29f0c9ec",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:3aa3687d587ab3cbb0347bf2a3e634a46a017d7aace231d9997ee6b5bb4daf7d",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:82134414686adb9cc697a5b06704155c64bdf412f7e55cb4eb2f66f99b6b9323",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41517,
+        "triangles": 42174,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cf569912f362e3a00a7f89504a26c88c321373abbe6c972289c2a38bd0a2317f",
+      "hash": "sha256:85193623f50561c152004a899955099438ba61fe6431c78b92e577716e3e7192",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39902,
+        "triangles": 40010,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7240044bf6428ae10f1ac6baf8928b7b40681b6ba940861fc7bac5c1f69dac5d",
+      "hash": "sha256:a716e4f6c37a1c64fd0ea58faa611551898e4435696d2a6ecd9d345378d01137",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39902,
+        "triangles": 40010,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b3adabadfaab8135bc9fa94ca6348e2eae4ee26eab2037a6173537697c0cf0e8",
+      "hash": "sha256:9bc299a9a0a2324c546e8bfa1f6cfe81d5e3882bf850edbfd6bf3977c3e346d4",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39902,
+        "triangles": 40010,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dfb7d8c61c61830f5d5285e065cbc6f57b4e1e90e7c986eb987d602de76fb396",
+      "hash": "sha256:a673b24ce36f3a81a62e87d17d9147d8d20f36541522e5fe8fdc9d0fd846b666",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39902,
+        "triangles": 40010,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2f13475e8c648f5cd4d5b7714a13106897aba724acd17a3cb847ec4ff241326d",
+      "hash": "sha256:6c687a0a28836ac991a826476060479e5e57e43b57b10bdbfbab19d6200b3c89",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33662,
+        "triangles": 33770,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-spires-and-porch.png",
-      "hash": "sha256:60bdf2b9bbfcbab60e852fc62a000eee516de131f5c7467e4f9b3568958ed34e",
+      "hash": "sha256:049b6cb3f791fc89b10552a6b963d235e196f01931ab22c2d0ad259ac170e35e",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-arches-and-ornament.png",
-      "hash": "sha256:a2f46e24a6274553f63e6b8b80dc436a8986e039070e5466aa921cac0efd3db7",
+      "hash": "sha256:ab733bef2061a68c901285400b9ea4fe4137335a52f8fa78ad066a81bfc39df9",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cross-roof-and-four-crowns.png",
-      "hash": "sha256:f4b27ff56045dba2d0103f1d208e8ce3c8a07fc185749857243b7e485537d232",
+      "hash": "sha256:e7a8c40ed473eeef8cb90dd3f1bb1c0597b417dc8915f63ee4fe996b5fba3988",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aizawl-temple-skyline.png",
-      "hash": "sha256:9297671b8ad76a21669b5eef1895875369cc2fc364a7d911061405c8d97b2a05",
+      "hash": "sha256:eb9ccfacf7a1183dcba7573b8ea66931c0297661c01cc6feb0136f51d0451f9b",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39902,
+        "triangles": 40010,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aizawl-temple-district.png",
-      "hash": "sha256:942ace14fc92aea1fb61bad42852286918aacb913813d415e7f1b39a28510058",
+      "hash": "sha256:7c9c7a15db14beed794a18022dab07e9519a1e524e5a69d477ea97e59083451e",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:3aa3687d587ab3cbb0347bf2a3e634a46a017d7aace231d9997ee6b5bb4daf7d",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:82134414686adb9cc697a5b06704155c64bdf412f7e55cb4eb2f66f99b6b9323",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41517,
+        "triangles": 42174,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aizawl-temple-street.png",
-      "hash": "sha256:a8ddf98cf0f7af5c804d5ac16f26ff0d8140d5cc5a5d06f4c02ac5e608580803",
+      "hash": "sha256:3b3bedb4e41b81b12567e3b946812cf264aefcbe8bfe85e6ab620558f88a4fdd",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:2661fcbd79d2f288a92ad6e124c0533ebc60a4beb76a72fdb4f78a76a168078c",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:7668ad126a3136619e5dd242a6e82b2af1da5c9fa3e874d64e8a7d6a850399cf",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47933,
+        "triangles": 50682,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aizawl-temple-closeup.png",
-      "hash": "sha256:5a677712eed491b43d1bec6dc267e9e293692050a1694208cc39e7cc30b48a79",
+      "hash": "sha256:dae3a9357a53140f477ca551c76065dd1c67fb695fcc4bbd2618ffba0ddb8119",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a99d5b97621220de6cd7345f7848da162303b9c3993fcb4596169e6ce63ad904",
+      "hash": "sha256:96247165b784d486006a0793c3627ad769e430e2f8f8d4c959e9848fb7450abe",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:7b5f38e58ed1101bc152039097681b0bf0eabd46916e0f267aeccb6cca40806a",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:bd7d037907133c3258e55e6f7fb033470a9d762e0e75738c33feb8451c15233a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39902,
+        "triangles": 40010,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:08672769fdb15e05e6bab3e1755bdfab31a9f487e5553a23fa0001f8d3d354cf",
+      "hash": "sha256:5157dbd37ac2b520dc79545cbd7ff02dabd77cac13817cc44475a5eff93fe9ea",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:3aa3687d587ab3cbb0347bf2a3e634a46a017d7aace231d9997ee6b5bb4daf7d",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:82134414686adb9cc697a5b06704155c64bdf412f7e55cb4eb2f66f99b6b9323",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41517,
+        "triangles": 42174,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c0980ca3df1ab8a120b97d5622429eb4a063f0c67283895aa6bfcdf2fd052109",
+      "hash": "sha256:dde118782b911489d4f8a7d39647bad7272621dc6db6319180cc0b8e6269444c",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:2661fcbd79d2f288a92ad6e124c0533ebc60a4beb76a72fdb4f78a76a168078c",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:7668ad126a3136619e5dd242a6e82b2af1da5c9fa3e874d64e8a7d6a850399cf",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47933,
+        "triangles": 50682,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e75ba49a129d2d780a0dfa441210311de5f607ead37d39acdd527097af61090f",
+      "hash": "sha256:a9d81e1dc5522a399dc4469e668768be3a67619a581a41b9be40e1b4ee5823b5",
       "state": {
         "assetId": "molen.worldgen.structure.solomon_s_temple_aizawl",
-        "runtimeHash": "sha256:7b4c9f5ded4dd22fdd0d8d32ea81fb48b7f141d565bd9434f96e55a2a953cfac",
-        "lodHash": "sha256:8b30fc6c8c6d70d724d7d7b98197b2a16a3bafbb7c4cedbacf7de086afbf3fe7",
+        "runtimeHash": "sha256:2a850e5bb18964139a92478d4564ac00afce974421a58c9bc4a4c4ccef7db68c",
+        "lodHash": "sha256:8438acf28b0151a650561ce1800d7bdf28fe40509d71d740ef790988f3bb9821",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50141,
+        "triangles": 53276,
         "groundY": -69,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh1/solomon_s_temple_aizawl/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

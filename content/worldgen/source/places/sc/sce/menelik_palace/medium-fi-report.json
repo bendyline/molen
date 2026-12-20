@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.menelik_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.menelik_palace",
-    "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6"
+    "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469"
   },
-  "sourceHash": "sha256:0965f23c5dc07ab3359c912fa51b980b20fcfd320bbe8494a73ad8c1984b97d2",
-  "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:016bd03c7b905581bf61be5381e639d77bad0079b79c50355e4b9a7625b8d570",
+  "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5fcdb14e1e8911ea253823e066bdb0738ca8f5c8d0ee92c46a71e1c8219a32c7",
+      "hash": "sha256:25a7ea16455ef082ef6f4a724823bc1f9656481d9ec94a75339a088f132a7160",
       "bytes": 220832,
-      "gzipBytes": 64151,
+      "gzipBytes": 64196,
       "triangles": 2856,
       "cpuBytes": 210964,
       "gpuBytes": 210964,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3c06c655a34094fc6034ce7fee66f95ddbcf3abfe955cfebb283ec5810793a44",
+      "hash": "sha256:b1c135e8b7db4781a5962a5115cab25c73ba5e52f951d251fec80c74ebfd0159",
       "bytes": 769680,
-      "gzipBytes": 235307,
+      "gzipBytes": 235465,
       "triangles": 10115,
       "cpuBytes": 759780,
       "gpuBytes": 759780,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+      "hash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
       "bytes": 1072356,
-      "gzipBytes": 332681,
+      "gzipBytes": 332784,
       "triangles": 14335,
       "cpuBytes": 1062444,
       "gpuBytes": 1062444,
@@ -104,11 +111,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:46c08ec2c675f3d0a99ad11c187160b49082ac72b34321494c246b76b3aa46e8",
+      "hash": "sha256:9432a1056901f44c6a85a94289ce24133344a3e40eb2be11f397798102ec063d",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -154,16 +161,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:027858471733021254cd92c453200443dc25acf099df1dda79e6b22245ade766",
+      "hash": "sha256:34eb1b472c80ad2a8b64eca56e12830f96fb1493ebcd19fd816eafb7a1e36b0d",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -209,16 +216,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:44165295d9f763b897dce7f17a445cc987fdd9d7d723784a5b90ae74bcbaeb36",
+      "hash": "sha256:689b58aac9564fb32057c02668ba0b63ff7c906711c7149e7b7c04e1e9e4a40f",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -264,16 +271,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c8f6f0abe2da983693fba2680e7888491118c6703ee4fb8a8546856d2c0f2d01",
+      "hash": "sha256:9f5d7a91bc50258c52a9c3148b49b9c2ef3b826c36804aefcb7299beb92c35a8",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -319,16 +326,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e667d1efc41108a6d6016db08f6707403f6b2bbda138cf705c4b07446b697a72",
+      "hash": "sha256:f82b13ce86dc8ac4f121b3a27b7f3884ab3edb306c5e0bc3741d6fa7bdee964f",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:5fcdb14e1e8911ea253823e066bdb0738ca8f5c8d0ee92c46a71e1c8219a32c7",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:25a7ea16455ef082ef6f4a724823bc1f9656481d9ec94a75339a088f132a7160",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -374,16 +381,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b679a93723f5e9457b30e0b2fd52648c13a9f810bfe3dedd20536b077fd9768f",
+      "hash": "sha256:b4f4e058c173ee6442f1c6afc48cd42242bdb51f390d280d86fde3fe5897170c",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:5fcdb14e1e8911ea253823e066bdb0738ca8f5c8d0ee92c46a71e1c8219a32c7",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:25a7ea16455ef082ef6f4a724823bc1f9656481d9ec94a75339a088f132a7160",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -429,16 +436,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:94a955420fdbd915ee7f507fcc214e19ca9f711a4c179330b57d65dbebe34478",
+      "hash": "sha256:6b134ca5225b3d074d021c3a5c53c10e2221eb575bf78fa87b9ddf865f60e7de",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:5fcdb14e1e8911ea253823e066bdb0738ca8f5c8d0ee92c46a71e1c8219a32c7",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:25a7ea16455ef082ef6f4a724823bc1f9656481d9ec94a75339a088f132a7160",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -484,16 +491,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:29eb3a6ee52d72eaa410de1e01a8c60eee15c7f6ef4bffdd0e67afbbc4c2772c",
+      "hash": "sha256:52d01cfa28041e6107fcc92e12b580fe7797eeeb3f02697e2f90e1ba9745925a",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:5fcdb14e1e8911ea253823e066bdb0738ca8f5c8d0ee92c46a71e1c8219a32c7",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:25a7ea16455ef082ef6f4a724823bc1f9656481d9ec94a75339a088f132a7160",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -539,15 +546,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4fa00cb05d036ec4054d09f56dd195cd8cb69291aee963a094673ff6a3f30cf2",
+      "hash": "sha256:d181f4e346672056356309be0bf935e2e89607e2318dc7a575daf9b59cf9404b",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
         "lodHash": "sha256:63aae8f745594e4bfcb931375153610f0e8f4c0d7dadaf94ff77df578f88394b",
         "level": "skyline",
         "distance": "skyline",
@@ -594,15 +601,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f14359cbf72842e1cfe56231bbd227c324899c255924efbfce52dc38a560ab71",
+      "hash": "sha256:f5917bcf4af984318762b217b1dd21688b887435c48dedc0dedf048672267e74",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
         "lodHash": "sha256:63aae8f745594e4bfcb931375153610f0e8f4c0d7dadaf94ff77df578f88394b",
         "level": "skyline",
         "distance": "skyline",
@@ -649,15 +656,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:81fddd84ab63e4203dd2827c57be5b11e3a3198889159a5b136b7452d397edcb",
+      "hash": "sha256:c233dd1c034ec365596d13595579368f933480b395068fe06e45d21b985595f1",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
         "lodHash": "sha256:63aae8f745594e4bfcb931375153610f0e8f4c0d7dadaf94ff77df578f88394b",
         "level": "skyline",
         "distance": "skyline",
@@ -704,15 +711,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0f297d2f207b8e1de576ba2c307bf69070f5ded9f809ecf3c4d05fdf75d9c907",
+      "hash": "sha256:f1db767a18f0158ef003bde24cfd1d257531fb156059ed6ea0f9ba69d85a3cba",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
         "lodHash": "sha256:63aae8f745594e4bfcb931375153610f0e8f4c0d7dadaf94ff77df578f88394b",
         "level": "skyline",
         "distance": "skyline",
@@ -759,15 +766,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5956d4bef532c7dd06d5d327b2e2b4ec0f635b75128888040c409cac505faf35",
+      "hash": "sha256:398427ac203d544929455205a422adfac65a35aacf3e418a4bb7dca139a00de7",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
         "lodHash": "sha256:63aae8f745594e4bfcb931375153610f0e8f4c0d7dadaf94ff77df578f88394b",
         "level": "skyline",
         "distance": "skyline",
@@ -814,16 +821,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-hill-and-halls.png",
-      "hash": "sha256:a4b357360d1389c37316e18ef9526b8c2e56a3dd1f2b857d70be45bb240df43c",
+      "hash": "sha256:5d29431c87fb040e5c28d9940b4e9b182edd829650832185cf86238c80f50fbc",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -869,16 +876,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baeta-maryam-domes-and-arcade.png",
-      "hash": "sha256:fae34411eb7f6a196b50f3ae3bfc47a485dc040b8571719ba4a932cd8d920473",
+      "hash": "sha256:e303c9ea003ea196f12e538e9803aae7fa3161c71f631493d30f6a76321c4941",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -924,16 +931,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/residence-and-throne-house.png",
-      "hash": "sha256:1ed0b635b842878b8492c9e75de4a554b33258d8a14f4f56cb9f3c531a67143f",
+      "hash": "sha256:8d560ee1daddcc53bffd991445efd3a609b197b8df3b65128cee5dc889b3859f",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -979,16 +986,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/banquet-hall-roofs.png",
-      "hash": "sha256:051742508d5c624c34ed25332973890dae3c88735d19035248bb5f8bd512ab06",
+      "hash": "sha256:d969532ce430f687c53d7269b0d3fe3f9ad804c423ad93ad804afa4b2b2df4b1",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1034,15 +1041,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/menelik-palace-skyline.png",
-      "hash": "sha256:256e3525b497b1ad3a7013012f0b6f3ad279cf54567dd0a983e9120d1b188c4e",
+      "hash": "sha256:5ddbb07a4c11e029cda786fc3436360a8f13aa3f43e8a4da45cb4331696b4149",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
         "lodHash": "sha256:63aae8f745594e4bfcb931375153610f0e8f4c0d7dadaf94ff77df578f88394b",
         "level": "skyline",
         "distance": "street",
@@ -1089,16 +1096,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/menelik-palace-district.png",
-      "hash": "sha256:17d239c8295cb8c9d06c73e2b395d9002d2b313a22c1d04279b05e328b7755c5",
+      "hash": "sha256:10b79d63fe26fccce8f5d6b58b3296f7fac4b2ac4afc0900287e4c7c758f3db5",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:5fcdb14e1e8911ea253823e066bdb0738ca8f5c8d0ee92c46a71e1c8219a32c7",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:25a7ea16455ef082ef6f4a724823bc1f9656481d9ec94a75339a088f132a7160",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1144,16 +1151,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/menelik-palace-street.png",
-      "hash": "sha256:0a5f4e22d3ef8cc5f556381386b378226912f35918ede23309ce6afbc9a74ada",
+      "hash": "sha256:4de9f933729a3d6ff7c3112be1ec8128f815ef764b7e26e0fd6d6d2f6cc3435e",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:3c06c655a34094fc6034ce7fee66f95ddbcf3abfe955cfebb283ec5810793a44",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:b1c135e8b7db4781a5962a5115cab25c73ba5e52f951d251fec80c74ebfd0159",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1199,16 +1206,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/menelik-palace-closeup.png",
-      "hash": "sha256:7f69c903c8bf7747002316a4fa2de9198498c6cab524c1e6112bafabbc707918",
+      "hash": "sha256:2c8a0c15cd8e2022b02f06870a515a12a246f3e73042505ef7334e412dcba1c1",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1254,15 +1261,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2a7b18190434bf8c1b8e281608236bd31376b93b7de660a36716ab16749d58f5",
+      "hash": "sha256:cb200f0f8315ee10ff772810a56ea24b49927d76ea78d02c7fe4f6541c057128",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
         "lodHash": "sha256:63aae8f745594e4bfcb931375153610f0e8f4c0d7dadaf94ff77df578f88394b",
         "level": "skyline",
         "distance": "block",
@@ -1309,16 +1316,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b679a93723f5e9457b30e0b2fd52648c13a9f810bfe3dedd20536b077fd9768f",
+      "hash": "sha256:b4f4e058c173ee6442f1c6afc48cd42242bdb51f390d280d86fde3fe5897170c",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:5fcdb14e1e8911ea253823e066bdb0738ca8f5c8d0ee92c46a71e1c8219a32c7",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:25a7ea16455ef082ef6f4a724823bc1f9656481d9ec94a75339a088f132a7160",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1364,16 +1371,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b122b28ae82b47559233325c60829c6f0c66262d726764ba368240621c8a8b13",
+      "hash": "sha256:29f2647ea15f3d708adc6cffef4bf7874dc9954e929188becbbdee041dd0cfbd",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:3c06c655a34094fc6034ce7fee66f95ddbcf3abfe955cfebb283ec5810793a44",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:b1c135e8b7db4781a5962a5115cab25c73ba5e52f951d251fec80c74ebfd0159",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1419,16 +1426,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8369b0a66918f2e4d70dbfd4b02f8bbe6f68db1a7599e486771b2c7228876abc",
+      "hash": "sha256:19f7a9ed6ea3f597305e083c0b6f51a51dfb16a687f2c07acd110c0d9c3387a5",
       "state": {
         "assetId": "molen.worldgen.structure.menelik_palace",
-        "runtimeHash": "sha256:2fd1795a1c03abd00a2bd280a0adfeaa1b743156f35dd3021ced7f5188aa09e6",
-        "lodHash": "sha256:c07aee792a77e9febe397c8bd411f575a3998fe6a51371fa86c663b61c6fd689",
+        "runtimeHash": "sha256:40bdf7e6f9106bfe1fc7c537070e885a6d593238911dc4376ea13c7ed4286469",
+        "lodHash": "sha256:ed34c1dc0a3b1d0f7ec2367a4741403c244a050524c736b35ee5ab0c21915123",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1474,7 +1481,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.03,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

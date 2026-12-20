@@ -1,5 +1,6 @@
 /** Wembley: mapped current stadium, operator dimensions and Aurecon roof/arch construction. */
 import { beam, cross, normalize } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { transformed } from './lighthouse-models.mjs';
 import { chair, curve, face, soccerPitch } from './stadium-models.mjs';
 import { box, tube } from './structure-mesh.mjs';
@@ -669,7 +670,7 @@ export const wembleyStudy = {
   key: 'wembley_stadium',
   title: 'Wembley Stadium',
   wikidataId: 'Q128468',
-  build: buildWembley,
+  build: layered(buildWembley, { over: ['metal'] }),
   metricTriangleUv: true,
   smoothNormalSlots: ['trim', 'foundation', 'wall', 'roof'],
   size: [323, 133, 309],

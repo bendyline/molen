@@ -1,6 +1,7 @@
 /** Budgeted silhouettes of the retained Victory Bridge master; merged transverse vaults. */
 import './install-deterministic-math.mjs';
 import { normalFor, sphere } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const MEANS = {
@@ -197,7 +198,7 @@ function circle(o, x, y, z, r, w, n) {
     o.addQuad('iron', 'palette:#ffffff', q.toReversed(), [0, 0, -1], null, iron);
   }
 }
-export const buildHaghtanakSkyline = (out) => build(out, false);
-export const buildHaghtanakDistrict = (out) => build(out, true);
+export const buildHaghtanakSkyline = layered((out) => build(out, false));
+export const buildHaghtanakDistrict = layered((out) => build(out, true));
 export const buildHaghtanakMediumFi = (out) => build(out, true, true);
-export const buildHaghtanakStreet = (out) => build(out, true, 'street');
+export const buildHaghtanakStreet = layered((out) => build(out, true, 'street'));

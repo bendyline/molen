@@ -1,19 +1,18 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-  "inputHash": "sha256:8687aea23f0affeeeb4e054a5ebd1e6968071a8747d17aaf9489a0f42ff325de",
-  "sourceHash": "sha256:e9f06769fbf6757336ba74f1bc3f26a9abb10ae3dea05d4b4c8f9a3c24c2cc5a",
-  "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
+  "inputHash": "sha256:ecb4def31fc07819dea87a470d70c05a92db8a5e4bedf8031ea594cf1610273a",
+  "sourceHash": "sha256:0bad0fb2581f5948119c9fea293e259902b09768b87488fb7b7af041341ff30b",
+  "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
-  "viewingDate": "1918-01-01",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:5c32b0ea9566d0d471f3a4c60d4455e859c238aff71cf626bc9e64143f60c125",
   "footprintLabel": "Eighteen mapped outer points around the historic tower; the NPS survey controls the building diameter",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:01094217d08fe72dbc79dd11b5191419d1c771a2b6e1e3810c264fba02e6d94f",
+  "placementHash": null,
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_limestone_weathered": {
       "path": "materials/stone_limestone_weathered.matgraph.json",
@@ -35,36 +34,24 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:780dc7b6248995accc31a71125d22152137491805f75a83c79cacb8bc987b25b",
+      "hash": "sha256:2105c850fc0ee6e3c3e697d0c55c1536b8796a3271dc76de813925efbfdf0ea3",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -63.999999998137355,
           0,
-          -64.43079466675408
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2880,
+        "triangles": 3106,
         "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -3.0650370121002197,
             -0.46000000834465027,
@@ -78,78 +65,66 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6e1d2b96-5683-4148-83b5-500aa2f09226",
+          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "85c6fb78-c00a-4cb0-b6e1-8576acb64466",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "b65e3791-7527-4813-b459-561de4a62fd3",
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "b923a94a-6bd8-409c-8329-d22cbb3d0eb2"
         },
         "loads": [
           "molen.worldgen.structure.blackbeard_s_castle"
         ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.shingle_cedar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.brick_flemish": 1
         },
         "draws": 6,
-        "renderedTriangles": 2882
+        "renderedTriangles": 3108
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:ba5a948e4fabf9ce0dbeace98ede8a75281ad2f63e34c0ce1908b2535a15f416",
+      "hash": "sha256:5606978e85693244ef11e52075ab8d6a83c77ee8f372512de4329d6768b732f1",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -63.999999998137355,
           0,
-          -64.43079466675408
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2880,
+        "triangles": 3106,
         "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -3.0650370121002197,
             -0.46000000834465027,
@@ -163,78 +138,66 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6e1d2b96-5683-4148-83b5-500aa2f09226",
+          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "85c6fb78-c00a-4cb0-b6e1-8576acb64466",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "b65e3791-7527-4813-b459-561de4a62fd3",
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "b923a94a-6bd8-409c-8329-d22cbb3d0eb2"
         },
         "loads": [
           "molen.worldgen.structure.blackbeard_s_castle"
         ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.shingle_cedar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.brick_flemish": 1
         },
         "draws": 6,
-        "renderedTriangles": 2882
+        "renderedTriangles": 3108
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:4094c87ca3aced003bc98ff0c621929567acf93f2ca1016ddf33328bc3d2dd3d",
+      "hash": "sha256:5496e67a62c3cc16aab198f37efa199b6a39e33abc7ea5c0a9f5026698a98e20",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -63.999999998137355,
           0,
-          -64.43079466675408
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2880,
+        "triangles": 3106,
         "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -3.0650370121002197,
             -0.46000000834465027,
@@ -248,78 +211,66 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6e1d2b96-5683-4148-83b5-500aa2f09226",
+          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "85c6fb78-c00a-4cb0-b6e1-8576acb64466",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "b65e3791-7527-4813-b459-561de4a62fd3",
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "b923a94a-6bd8-409c-8329-d22cbb3d0eb2"
         },
         "loads": [
           "molen.worldgen.structure.blackbeard_s_castle"
         ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.shingle_cedar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.brick_flemish": 1
         },
         "draws": 6,
-        "renderedTriangles": 2882
+        "renderedTriangles": 3108
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:d170900cce211e089d02976e356f652868b1da26f45ba3e9a02e73969bf11dc1",
+      "hash": "sha256:27bb7c6d11d3e0ac2bd13c8abda6bd9ee35873236919adc374e1f318c5754b0b",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -63.999999998137355,
           0,
-          -64.43079466675408
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2880,
+        "triangles": 3106,
         "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -3.0650370121002197,
             -0.46000000834465027,
@@ -333,49 +284,49 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6e1d2b96-5683-4148-83b5-500aa2f09226",
+          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "85c6fb78-c00a-4cb0-b6e1-8576acb64466",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "b65e3791-7527-4813-b459-561de4a62fd3",
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "b923a94a-6bd8-409c-8329-d22cbb3d0eb2"
         },
         "loads": [
           "molen.worldgen.structure.blackbeard_s_castle"
         ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.shingle_cedar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.brick_flemish": 1
         },
         "draws": 6,
-        "renderedTriangles": 2882
+        "renderedTriangles": 3108
       }
     },
     {
       "path": "shots/shared/north-entry-and-tapered-masonry.png",
-      "hash": "sha256:32ad534488113cfb0821b6daf45fcc55773765d9ce8f5cd1fe850c057bf9fb5f",
+      "hash": "sha256:1055929d809db58a791c4f986d11ecda389424b14ce470592738ada726f3cc68",
       "camera": {
         "name": "north-entry-and-tapered-masonry",
         "position": [
@@ -391,29 +342,17 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -63.999999998137355,
           0,
-          -64.43079466675408
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2880,
+        "triangles": 3106,
         "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -3.0650370121002197,
             -0.46000000834465027,
@@ -427,49 +366,49 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6e1d2b96-5683-4148-83b5-500aa2f09226",
+          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "85c6fb78-c00a-4cb0-b6e1-8576acb64466",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "b65e3791-7527-4813-b459-561de4a62fd3",
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "b923a94a-6bd8-409c-8329-d22cbb3d0eb2"
         },
         "loads": [
           "molen.worldgen.structure.blackbeard_s_castle"
         ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.shingle_cedar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.brick_flemish": 1
         },
         "draws": 6,
-        "renderedTriangles": 2882
+        "renderedTriangles": 3108
       }
     },
     {
       "path": "shots/shared/gun-ports-and-wood-observatory.png",
-      "hash": "sha256:0d80d2ea24500f6899d4b41da17c4737b2c0f6b8c5bc55a544b140a443466532",
+      "hash": "sha256:196e5b10e1939ec82ee0ca5ae97a5e3ef46f526ceb1650781acea6c07ea08b0a",
       "camera": {
         "name": "gun-ports-and-wood-observatory",
         "position": [
@@ -485,29 +424,17 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -63.999999998137355,
           0,
-          -64.43079466675408
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2880,
+        "triangles": 3106,
         "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -3.0650370121002197,
             -0.46000000834465027,
@@ -521,49 +448,49 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6e1d2b96-5683-4148-83b5-500aa2f09226",
+          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "85c6fb78-c00a-4cb0-b6e1-8576acb64466",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "b65e3791-7527-4813-b459-561de4a62fd3",
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "b923a94a-6bd8-409c-8329-d22cbb3d0eb2"
         },
         "loads": [
           "molen.worldgen.structure.blackbeard_s_castle"
         ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.shingle_cedar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.brick_flemish": 1
         },
         "draws": 6,
-        "renderedTriangles": 2882
+        "renderedTriangles": 3108
       }
     },
     {
       "path": "shots/shared/north-arch-and-stone-steps.png",
-      "hash": "sha256:230ec787c8a55e62c33c3074b767d056fa64d7bf400b00a5723289e25d11ada6",
+      "hash": "sha256:dbf42959bd7f6f0ace5be9303814b8a2b048a1630a9ce658f1916c6fa1d838cf",
       "camera": {
         "name": "north-arch-and-stone-steps",
         "position": [
@@ -579,29 +506,17 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -63.999999998137355,
           0,
-          -64.43079466675408
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2880,
+        "triangles": 3106,
         "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -3.0650370121002197,
             -0.46000000834465027,
@@ -615,129 +530,44 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6e1d2b96-5683-4148-83b5-500aa2f09226",
+          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "85c6fb78-c00a-4cb0-b6e1-8576acb64466",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "b65e3791-7527-4813-b459-561de4a62fd3",
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "b923a94a-6bd8-409c-8329-d22cbb3d0eb2"
         },
         "loads": [
           "molen.worldgen.structure.blackbeard_s_castle"
         ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.shingle_cedar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.brick_flemish": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2750
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:48ac6a007fd7d6fce9471a100fdf65ede9cc2d63d5c6014f6b7a5fb6d69befc6",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.blackbeard_s_castle",
-        "mode": "geographic-flat-terrain",
-        "placementId": "blackbeard-s-castle",
-        "position": [
-          -63.999999998137355,
-          0,
-          -64.43079466675408
-        ],
-        "heading": 0,
-        "meshes": 5,
-        "triangles": 2880,
-        "bounds": {
-          "min": [
-            -3.0650367718189955,
-            -0.46000000834465027,
-            -3.8499993786681443
-          ],
-          "max": [
-            3.0650405902415514,
-            11.960000038146973,
-            2.9884100451599807
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -3.0650370121002197,
-            -0.46000000834465027,
-            -3.8499999046325684
-          ],
-          "max": [
-            3.0650370121002197,
-            11.960000038146973,
-            2.9884111881256104
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "2806d049-cc63-4804-9dfb-afb00587edc5",
-          "worldgen:matgraph:molen.worldgen.material.wood_weatherboard": "a329d72e-9b1f-485b-aade-3de26c179634",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3186ea1a-fe26-42dc-8849-34d969f5317d",
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "cbe12511-3762-4618-9c8c-9561ffa4972c"
-        },
-        "loads": [
-          "molen.worldgen.structure.blackbeard_s_castle"
-        ],
-        "selectionBounds": [
-          -64.93019355054545,
-          18.343286597168934,
-          -64.92898214945453,
-          18.344436440706854
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "blackbeard-s-castle",
-            "coordinate": [
-              -64.92958784999999,
-              18.34389070785124
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "blackbeard-s-castle"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.brick_flemish": 1
-        },
-        "draws": 7,
-        "renderedTriangles": 2882
+        "draws": 6,
+        "renderedTriangles": 3108
       }
     }
   ],

@@ -12,4 +12,4 @@ Individual Roman repairs, reliefs and restored stone profiles are simplified. Th
 
 Seating row placement and heights are interpreted between documented section sizes. Modern temporary event fixtures and crowds are omitted.
 
-Build: `node content/worldgen/source/places/sp/spg/arena_of_nimes/models/generate-arena-of-nimes.mjs`. Add `--check` to verify exact regeneration. 50813 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sp/spg/arena_of_nimes/models/generate-arena-of-nimes.mjs`. Add `--check` to verify exact regeneration. 51303 triangles; 4 materials; no embedded photographs.

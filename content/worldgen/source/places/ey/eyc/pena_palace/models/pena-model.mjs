@@ -7,6 +7,7 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.89 },
@@ -853,7 +854,7 @@ export function buildPenaLevel(out, level) {
   for (const r of layout.roofs) dome(out, r, tier);
   clocks(out, tier);
 }
-export const buildPenaSkyline = (out) => buildPenaLevel(out, 'skyline');
-export const buildPenaDistrict = (out) => buildPenaLevel(out, 'district');
-export const buildPenaStreet = (out) => buildPenaLevel(out, 'street');
-export const buildPenaCloseup = (out) => buildPenaLevel(out, 'closeup');
+export const buildPenaSkyline = layered((out) => buildPenaLevel(out, 'skyline'));
+export const buildPenaDistrict = layered((out) => buildPenaLevel(out, 'district'));
+export const buildPenaStreet = layered((out) => buildPenaLevel(out, 'street'));
+export const buildPenaCloseup = layered((out) => buildPenaLevel(out, 'closeup'));

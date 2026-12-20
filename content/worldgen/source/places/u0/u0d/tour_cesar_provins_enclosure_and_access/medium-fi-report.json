@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-    "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c"
+    "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e"
   },
-  "sourceHash": "sha256:a5fa0b58ed54063ea02964242c4609659e149a80b19fe7ac6948291da1c9a594",
-  "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:fbd197d57b4ee8509ddb8fbaaf7086b4a5ea9945364105df8ef236ace0e13cc7",
+  "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:25d530bfab1e59f334dcdd2f487906fe1e3bc5fecc79e74af3335aec0d5667c9",
-      "bytes": 25140,
-      "gzipBytes": 9556,
-      "triangles": 272,
-      "cpuBytes": 21216,
-      "gpuBytes": 21216,
+      "hash": "sha256:fac79133c5ba3746bc1dd5b77c2e623c445e182ece71e1109b528a1cfadec2fb",
+      "bytes": 43864,
+      "gzipBytes": 14938,
+      "triangles": 512,
+      "cpuBytes": 39936,
+      "gpuBytes": 39936,
       "errorMeters": 0.8,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:befb5c24d59a3eb35d89092ebd15b721828b1089401800f990f34e384bd9e5d5",
-      "bytes": 48100,
-      "gzipBytes": 19888,
-      "triangles": 512,
-      "cpuBytes": 43104,
-      "gpuBytes": 43104,
+      "hash": "sha256:f424e053c02b4f0fe1d00a0306226b137de8f201125c0417eab1396f1078c098",
+      "bytes": 78684,
+      "gzipBytes": 29809,
+      "triangles": 904,
+      "cpuBytes": 73680,
+      "gpuBytes": 73680,
       "errorMeters": 0.35,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f39668a6c3c49a65003b30f4447ded94a7817b2859bdd82a23669618343e52b8",
-      "bytes": 59960,
-      "gzipBytes": 25742,
-      "triangles": 664,
-      "cpuBytes": 54960,
-      "gpuBytes": 54960,
+      "hash": "sha256:055a0047ebb27fd23ba54587cc1620257fedda91c4742cafb1ce49f392fe6975",
+      "bytes": 102084,
+      "gzipBytes": 38625,
+      "triangles": 1204,
+      "cpuBytes": 97080,
+      "gpuBytes": 97080,
       "errorMeters": 0.13,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
-      "bytes": 83676,
-      "gzipBytes": 35833,
-      "triangles": 968,
-      "cpuBytes": 78672,
-      "gpuBytes": 78672,
+      "hash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
+      "bytes": 149684,
+      "gzipBytes": 56480,
+      "triangles": 1814,
+      "cpuBytes": 144660,
+      "gpuBytes": 144660,
       "errorMeters": 0.045,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5c8ccd7eef5411d77b5297bbbe4b552aa2dfc27b01b22cd181471992c3a32f4b",
+      "hash": "sha256:e240a5747512e24e84e29ac0be45773b53b9a2bade3a1de2e94e50dac3839aaa",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -154,17 +161,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4c661f2f915991c8d32fc13bd365834f173a5370c7a59af8e6b823125bb1e1bc",
+      "hash": "sha256:1a9da91d8519fe2e12e1d08595da1310f7d27d713c9d60b617476866b2837acd",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -204,17 +211,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5dea02a527dfe362ec93fe22ab9b3d2af3bfd0c48d6aa0501c18363c43aba7e3",
+      "hash": "sha256:80c432b1c273714d5851ae45cf26a5023e34d0f48fb674969ff24b63f912b009",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -254,17 +261,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6cc9c1a4e080a8737d81076eb939769dd98178baf5bd01c1110fa7e7e8e594ae",
+      "hash": "sha256:095d3d06be6208e3db8ec79efec4e63d4e0d500e89a8ae9f39f8495b9dac5335",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -304,17 +311,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e00b3efbed9242c38c2163593fac40313d1916635998744ddc48e95055bcedc1",
+      "hash": "sha256:f71e0acb007770b6d249cf2b09177b9acc0909c029f73a39b9b30f4dad21702b",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:befb5c24d59a3eb35d89092ebd15b721828b1089401800f990f34e384bd9e5d5",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:f424e053c02b4f0fe1d00a0306226b137de8f201125c0417eab1396f1078c098",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 14946,
+        "triangles": 15338,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -354,17 +361,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e561cc42803abe1fb7121a80779da2a2bb6d20e32234156c60232225f156811d",
+      "hash": "sha256:414f47abbd7e0dff0b474780d35d8073a6cfa1aaad05b72656e852267fa9006a",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:befb5c24d59a3eb35d89092ebd15b721828b1089401800f990f34e384bd9e5d5",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:f424e053c02b4f0fe1d00a0306226b137de8f201125c0417eab1396f1078c098",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14946,
+        "triangles": 15338,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -404,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:06980e0425c72515794aab90591fb483a656ebd3b6fb9bb6c2b00480b0a4d2fc",
+      "hash": "sha256:d4764d6714dcbde492c7e021b0ecf62540d118d7f424f1c333cd8d0e697d250c",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:befb5c24d59a3eb35d89092ebd15b721828b1089401800f990f34e384bd9e5d5",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:f424e053c02b4f0fe1d00a0306226b137de8f201125c0417eab1396f1078c098",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 14946,
+        "triangles": 15338,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -454,17 +461,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cdc9fb316cb898ac3dfdbd4911bafc492f163b5a655461fdac3b4711422eded3",
+      "hash": "sha256:7d6c89832454deacf038b654e2c13339b170e0e74e5fadf8693db173dbcbc52d",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:befb5c24d59a3eb35d89092ebd15b721828b1089401800f990f34e384bd9e5d5",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:f424e053c02b4f0fe1d00a0306226b137de8f201125c0417eab1396f1078c098",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 14946,
+        "triangles": 15338,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -504,17 +511,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:df526a28205246d7f66b2af9e6ad6db0e7f08ad9aeefe4e86522aab815fda8d0",
+      "hash": "sha256:b4447741ecb326a58727f1f1fde3c156fc4f8827ef78ef93ea10101c998d675e",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:25d530bfab1e59f334dcdd2f487906fe1e3bc5fecc79e74af3335aec0d5667c9",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:fac79133c5ba3746bc1dd5b77c2e623c445e182ece71e1109b528a1cfadec2fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 14706,
+        "triangles": 14946,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -554,17 +561,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:edf9a88e2e6bd8b3639af56529eba34eb636574febe7c0110a1e7d3cd50fe4bc",
+      "hash": "sha256:f40f44128f8a02ebfdb4464df874350105cbc58a78a0d356f5befa6575a5826e",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:25d530bfab1e59f334dcdd2f487906fe1e3bc5fecc79e74af3335aec0d5667c9",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:fac79133c5ba3746bc1dd5b77c2e623c445e182ece71e1109b528a1cfadec2fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 14706,
+        "triangles": 14946,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -604,17 +611,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e645ec619ab40ef22f4b9c4e2dd6c9fd59436a7b0ca3e997038a688278a96b9a",
+      "hash": "sha256:3a210e27ef03948197cabd06cdb9caff7544bd02b3f765cd059f7c9b7a32e740",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:25d530bfab1e59f334dcdd2f487906fe1e3bc5fecc79e74af3335aec0d5667c9",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:fac79133c5ba3746bc1dd5b77c2e623c445e182ece71e1109b528a1cfadec2fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 14706,
+        "triangles": 14946,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -654,17 +661,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f542d71adbe748f49d20bda46f323fe2dfb2ae8a5073e32284713115410e068d",
+      "hash": "sha256:ee0009858fc7e82f6f12ad0d981e7f42ef0deefe8a8b5f97bf1eee2717972268",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:25d530bfab1e59f334dcdd2f487906fe1e3bc5fecc79e74af3335aec0d5667c9",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:fac79133c5ba3746bc1dd5b77c2e623c445e182ece71e1109b528a1cfadec2fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 14706,
+        "triangles": 14946,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -704,17 +711,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:39a542632b7b89ff36a8af027b163fcaeee5d3c33f8d4c7fc415f1f62e0d8926",
+      "hash": "sha256:386382ce6218f537af4f2de3fa135d4f8bc841bc052b9eca9415c50e3df23411",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:25d530bfab1e59f334dcdd2f487906fe1e3bc5fecc79e74af3335aec0d5667c9",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:fac79133c5ba3746bc1dd5b77c2e623c445e182ece71e1109b528a1cfadec2fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 8466,
+        "triangles": 8706,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -754,17 +761,17 @@
     },
     {
       "path": "medium-fi/stone-curtain-and-walled-approach.png",
-      "hash": "sha256:d86689a90fa36b650456ff2c078c9a009b7d13146b16f5101fe52c4fd93eafd1",
+      "hash": "sha256:d8da9b6dc7f3dc50bdaa70ef03231ada6c5ba5acf32dd3038c9a049bc067ded6",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -804,17 +811,17 @@
     },
     {
       "path": "medium-fi/weathered-masonry-at-the-western-foot.png",
-      "hash": "sha256:65d3d841e2e453f3bb752e286423998663167cfca6c72bb7d613aeaf242585df",
+      "hash": "sha256:d3a027367c6db9237386e51cd5b5195f6302380649d61e3745514b427a8809b6",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -854,17 +861,17 @@
     },
     {
       "path": "medium-fi/outer-loop-and-terrace.png",
-      "hash": "sha256:3d0310b24fbf3c0aed5233d9d7ad659dbd451c37acbcd2997959b9da51dd9a1a",
+      "hash": "sha256:a27483dcc3e18da14caf83990f5d2ba1e932ab9d6982b1f97ef31e2b94a9ac37",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -904,66 +911,16 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:58495490543ca62de859837877509b9cfc22e3554eeb0884024ddd067f16b820",
+      "hash": "sha256:83924d74a10350af373fff375961b17c44dfc10643d7c9284a7e50b96a034a3c",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:25d530bfab1e59f334dcdd2f487906fe1e3bc5fecc79e74af3335aec0d5667c9",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:fac79133c5ba3746bc1dd5b77c2e623c445e182ece71e1109b528a1cfadec2fb",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 14706,
-        "groundY": -11,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.height.png"
-        },
-        "position": [
-          97,
-          61.3,
-          175
-        ],
-        "lookAt": [
-          0,
-          10.3,
-          7
-        ],
-        "graphReads": {
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.stone_limestone": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
-        "reviewCenter": [
-          0,
-          -0.7,
-          7
-        ],
-        "cameraFar": 3000,
-        "cameraNear": 0.1,
-        "waterFixture": null,
-        "cameraYaw": 0,
-        "reflections": "none"
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e561cc42803abe1fb7121a80779da2a2bb6d20e32234156c60232225f156811d",
-      "state": {
-        "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:befb5c24d59a3eb35d89092ebd15b721828b1089401800f990f34e384bd9e5d5",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 10,
         "triangles": 14946,
         "groundY": -11,
         "terrainFixture": {
@@ -1003,18 +960,68 @@
       }
     },
     {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:776b1ff7417929297f606af86cebae714e1c58c48e2ff181bd2a1b6d1ca68593",
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:414f47abbd7e0dff0b474780d35d8073a6cfa1aaad05b72656e852267fa9006a",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:f39668a6c3c49a65003b30f4447ded94a7817b2859bdd82a23669618343e52b8",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:f424e053c02b4f0fe1d00a0306226b137de8f201125c0417eab1396f1078c098",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 15338,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          61.3,
+          175
+        ],
+        "lookAt": [
+          0,
+          10.3,
+          7
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          -0.7,
+          7
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:39d9837d056ec1ab454bf5a10fb8aa027f2589987209e00500a5eb20949d9891",
+      "state": {
+        "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:055a0047ebb27fd23ba54587cc1620257fedda91c4742cafb1ce49f392fe6975",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15098,
+        "triangles": 15638,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",
@@ -1054,17 +1061,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ae34ae62a49d4ad13f2885b8dcbcc62c106e8bbf4b4d37278e976a68efb4a1e2",
+      "hash": "sha256:9525e5d79b66ace0a37a1120f43aa9c4589695e01871758facd27022220b4d59",
       "state": {
         "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
-        "runtimeHash": "sha256:de96bb2302b3463caf0a4aa862a2db7e9448a94e37171d816400e318b4a3f43c",
-        "lodHash": "sha256:3056480564bc688da103abbff8ecf853effb303d65bf18688cd2e0752fa114c0",
+        "runtimeHash": "sha256:8dfc86453fd7e6f837d8a594e6191eea02b044aa4c70870b8ff71e1055013d5e",
+        "lodHash": "sha256:83d4461d4a7501d7f7a2bde869019a6a49d64d1f89611cd047e59e3ec66fce8e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15402,
+        "triangles": 16248,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/terrain-review.terrain.json",

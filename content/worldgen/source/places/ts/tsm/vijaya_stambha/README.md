@@ -25,6 +25,5 @@ Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs vij
 - The exterior includes original shallow sculptural figures with robes, halos and crowns; individual deity identities, hand attributes, damaged inscriptions and carving faces are not represented as exact replicas. No fabricated legible inscription text is used.
 - The documented height, maximum base and nine levels govern scale. The lower shaft width and upper setbacks follow primary historical dimensions and photographs; intermediate floor elevations, dome profile and mouldings remain proportional reconstruction.
 - The source is current restored exterior appearance as in official tourism photographs. Interior stairs and chambers, separate fort buildings and gardens are outside the asset. Mapped upper-roof evidence fixes the center and axis; the ground terrace retains the independently documented larger dimensions.
-- Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending.
 
 Named near/far cameras are included for lit visual review. A valid export is not maximum-fidelity certification.

@@ -1,768 +1,834 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.herrenchiemsee",
-  "inputHash": "sha256:2b78e8f48747b04a7cc966a946766e6593b656e78b15605becbaa96322d11218",
-  "sourceHash": "sha256:10998d6991a788ebb6aa4a9fb6876a99c9dfabb4aed3b7222fc1421c92d08ef5",
-  "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.herrenchiemsee",
     "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c"
   },
+  "sourceHash": "sha256:10998d6991a788ebb6aa4a9fb6876a99c9dfabb4aed3b7222fc1421c92d08ef5",
+  "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:847c189a14eac9996e000384dd712411782310ef7c4c0e62601571562a5d751e",
-      "bytes": 65672,
-      "gzipBytes": 18006,
-      "triangles": 732,
-      "cpuBytes": 58248,
-      "gpuBytes": 58248,
+      "hash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+      "bytes": 82996,
+      "gzipBytes": 21963,
+      "triangles": 954,
+      "cpuBytes": 75564,
+      "gpuBytes": 75564,
       "errorMeters": 1.45,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fb806934d75bb0bba0b0e4973b76e07354205271cb3bd588e27d8fc1b80fd59b",
-      "bytes": 271540,
-      "gzipBytes": 71432,
-      "triangles": 3272,
-      "cpuBytes": 264036,
-      "gpuBytes": 264036,
+      "hash": "sha256:60b513d46172e0e5006a73269acdf15731b5ffe5053b9ac339666528c1d3d6c3",
+      "bytes": 328368,
+      "gzipBytes": 87856,
+      "triangles": 4000,
+      "cpuBytes": 320860,
+      "gpuBytes": 320860,
       "errorMeters": 0.65,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9d3dd32f1670757f86e5f3db4fc1182195fa834e6c387c9f3f493e2ac21b0ae1",
-      "bytes": 879700,
-      "gzipBytes": 281093,
-      "triangles": 10808,
-      "cpuBytes": 870996,
-      "gpuBytes": 870996,
+      "hash": "sha256:5bcb0c8e3640d18c8c576e036a5f068429a3621bd360c601df224f8683d24f2d",
+      "bytes": 1077520,
+      "gzipBytes": 348375,
+      "triangles": 13350,
+      "cpuBytes": 1068804,
+      "gpuBytes": 1068804,
       "errorMeters": 0.26,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9e4f20bce65173a2bab0371345401da09e139fc0ba2e0ad5113ba25c2d44a6c0",
-      "bytes": 1937332,
-      "gzipBytes": 662977,
-      "triangles": 24064,
-      "cpuBytes": 1928580,
-      "gpuBytes": 1928580,
+      "hash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+      "bytes": 2492848,
+      "gzipBytes": 887510,
+      "triangles": 31192,
+      "cpuBytes": 2484096,
+      "gpuBytes": 2484096,
       "errorMeters": 0.1,
       "drawCalls": 7
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:1193c71dc1e2d0b6d126b15db82f38fe2dc90a524773886a63d792e96ab48c16"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:ea7d2e9dd84a45bb70b2374ebfd3ec713aede65876e94bc99d21eb1da67aca82"
+    }
   },
-  "fixtureHash": "sha256:8264043598da28f5ea1bda6b75acf0b2e285bf416bc2e120af66bafd42f2d1d2",
+  "focus": {
+    "center": [
+      0,
+      9,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d4e1a73a5b1a96a4450d03da9f6297a0021496d9f82e350f8eddc1452ae1f264",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -111,
-          76,
-          -169
-        ],
-        "lookAt": [
-          0,
-          8,
-          -29
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:847c189a14eac9996e000384dd712411782310ef7c4c0e62601571562a5d751e",
-        "level": "skyline",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 243258,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3a516a04fba2ebb2e1736e51498d50dace454aae6ed996a3bc3496c44a2fb785",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -162,
-          126,
-          -233
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:847c189a14eac9996e000384dd712411782310ef7c4c0e62601571562a5d751e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 243258,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bbf9589f8608fbb660cd7149659449a32cdd65d7bc234408ebb4b3443e80ba67",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -162,
-          126,
-          -233
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:847c189a14eac9996e000384dd712411782310ef7c4c0e62601571562a5d751e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 243258,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fb7e24baeda81e8b6377e9743ef09bbd9bd23f41bd64cca7711f6e0b6b3680f3",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -162,
-          126,
-          -233
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.41,
-          0.44,
-          0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:847c189a14eac9996e000384dd712411782310ef7c4c0e62601571562a5d751e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 243258,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:83527c989a131c30025227de26f20d2982f3f0d4c635c6e9edf7d6013806246a",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -162,
-          126,
-          -233
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.41,
-          0.44,
-          0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:847c189a14eac9996e000384dd712411782310ef7c4c0e62601571562a5d751e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 243258,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:78cef8ba8da7cb43eff8fae38bc53a3da202f6ba785c0dc327758ad4ab637e32",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -111,
-          76,
-          -169
-        ],
-        "lookAt": [
-          0,
-          8,
-          -29
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:fb806934d75bb0bba0b0e4973b76e07354205271cb3bd588e27d8fc1b80fd59b",
-        "level": "district",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 245798,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:623a0acecfa0a37338e90c3a0153fb93baab94be7372b8e7a239f9ec2e1a9957",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -95,
-          62,
-          -151
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:fb806934d75bb0bba0b0e4973b76e07354205271cb3bd588e27d8fc1b80fd59b",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 245798,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cce4da12286547a080277b3db13de4c99946116df36f95c3926732ac6cb6e8cd",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -95,
-          62,
-          -151
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:fb806934d75bb0bba0b0e4973b76e07354205271cb3bd588e27d8fc1b80fd59b",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 245798,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ff42f556994bba77210e7759d86db02b83d40b1e63ed62b41695c1497d31e66c",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -95,
-          62,
-          -151
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.41,
-          0.44,
-          0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:fb806934d75bb0bba0b0e4973b76e07354205271cb3bd588e27d8fc1b80fd59b",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 245798,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b5ab531a4ff35695dd4a748f7173acad639d47c8d89d998667e9d8379a027dca",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -95,
-          62,
-          -151
-        ],
-        "lookAt": [
-          0,
-          9,
-          -25
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.41,
-          0.44,
-          0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:fb806934d75bb0bba0b0e4973b76e07354205271cb3bd588e27d8fc1b80fd59b",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 6
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 245798,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:97d2f4958c2ca4bdbfc67378caed518b763ca7153714f0da5180004f803da5a0",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -111,
-          76,
-          -169
-        ],
-        "lookAt": [
-          0,
-          8,
-          -29
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:9d3dd32f1670757f86e5f3db4fc1182195fa834e6c387c9f3f493e2ac21b0ae1",
-        "level": "street",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 253334,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5bff7447820ef2c1d0b79fe135e2dc60b31fa81f2f2de29e25cb2ae1126639e0",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          3,
-          10.2,
-          -106
-        ],
-        "lookAt": [
-          0,
-          10,
-          -43
-        ],
-        "fov": 64,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:979a06d18c2892d4814d73a5b5f6dcd157957b2e8f48a0c85a4c3ff5f359da9c",
       "state": {
         "assetId": "molen.worldgen.structure.herrenchiemsee",
         "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:9d3dd32f1670757f86e5f3db4fc1182195fa834e6c387c9f3f493e2ac21b0ae1",
-        "level": "street",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 253334,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 7
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          35,
+          83
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:71f31e13db207d3a2d37edabbf4fbe0cf80943cde393648f0ea2de8eca77aa55",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          3,
-          10.2,
-          -106
-        ],
-        "lookAt": [
-          0,
-          10,
-          -43
-        ],
-        "fov": 64,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:5544d279d5cc9b58468e096d391eb2a1f82e833e66646a24ef2f97906617d2f3",
       "state": {
         "assetId": "molen.worldgen.structure.herrenchiemsee",
         "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:9d3dd32f1670757f86e5f3db4fc1182195fa834e6c387c9f3f493e2ac21b0ae1",
-        "level": "street",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 253334,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 7
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          35,
+          83
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:dfdcb6a557b33abb0180b015774a6d3a4b239e9640c25889232f93531bc1cd5d",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          3,
-          10.2,
-          -106
-        ],
-        "lookAt": [
-          0,
-          10,
-          -43
-        ],
-        "fov": 64,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.41,
-          0.44,
-          0.52
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:445d265e0f8d3f9edfbfb23cef3f6409e04813054aaf5f470dab25e83eda0710",
       "state": {
         "assetId": "molen.worldgen.structure.herrenchiemsee",
         "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:9d3dd32f1670757f86e5f3db4fc1182195fa834e6c387c9f3f493e2ac21b0ae1",
-        "level": "street",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 253334,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 7
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          35,
+          83
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b2d8af0722c8a2106116d69f59b1d2d45999eef50f6950ba926d142ae7a1e5cf",
-      "camera": {
-        "name": "main-street-late-high",
+      "hash": "sha256:e423b813f8794886261bc65feb6308dcba2817480732af0a181c1a23a4d22050",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          48,
+          35,
+          83
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:6a023f94913b69dd8597b70dd511fc433bb1b526aa08df4c818ed44180237f58",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:60b513d46172e0e5006a73269acdf15731b5ffe5053b9ac339666528c1d3d6c3",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 90242,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          71,
+          168
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:3c35add5e0f1840c29eab04d0983dded548dfd8f9de02ea60a329c4eb86ab2b8",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:60b513d46172e0e5006a73269acdf15731b5ffe5053b9ac339666528c1d3d6c3",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 90242,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          71,
+          168
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:e83e05f502bcc4a702cda1bd828fc33d7ea67a9cafc03f87169142ccf392c48a",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:60b513d46172e0e5006a73269acdf15731b5ffe5053b9ac339666528c1d3d6c3",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 90242,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          71,
+          168
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:c2305cd38f355893d6361037156d3cff94aed26c0089d40f02c932ce3029be15",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:60b513d46172e0e5006a73269acdf15731b5ffe5053b9ac339666528c1d3d6c3",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 90242,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          71,
+          168
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:2729b2ad1ece96681986da3af1a9a3807251d25524bde119fd78ac07b9a239ce",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 87196,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          109,
+          336
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:b1f0631c0ed3be73a6c0b4b573adb911f1196dcdd2d8ffb72fec2c7ba08ae0a3",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 87196,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          109,
+          336
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:c882bea3a4a2c03bce24f444839dc60e793cdd9955fcb9fc215e82b3d399f619",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 87196,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          109,
+          336
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:e27de7d57ee094143913e872ce3cf359cc9fe007f2a9827fd82d6302ecf370ca",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 87196,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          109,
+          336
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:88cbefd534659c2ca6806caaa493f3401ea083f9e898db184f70bd35f298c4c6",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 8,
+        "triangles": 80956,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          109,
+          336
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/garden-front-and-grand-order.png",
+      "hash": "sha256:85d922ec1a5ba7daeca98e82984f7acff228384658392be35d2dcd862cb20fb8",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
         "position": [
           3,
           10.2,
@@ -773,132 +839,734 @@
           10,
           -43
         ],
-        "fov": 64,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.41,
-          0.44,
-          0.52
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
         ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/east-court-and-three-entrances.png",
+      "hash": "sha256:883246434fd346c6056dc9b57105d6d6bc7732ded502d301ab8dcf2a227b7536",
       "state": {
         "assetId": "molen.worldgen.structure.herrenchiemsee",
         "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:9d3dd32f1670757f86e5f3db4fc1182195fa834e6c387c9f3f493e2ac21b0ae1",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          0.1,
+          7.6,
+          34
+        ],
+        "lookAt": [
+          0.1,
+          12,
+          -16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/clock-crest-and-balcony.png",
+      "hash": "sha256:ef514acbce987925af91a0cf87492de51f5e1cd584787f7c057b547f359bfb66",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          -9.5,
+          20.5,
+          8.9
+        ],
+        "lookAt": [
+          0.1,
+          15,
+          -17.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/flat-roofs-and-open-court.png",
+      "hash": "sha256:e37c8751528bbeabf60f73804c3b104561325602eb2eab26aa313af52060131f",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          23,
+          110,
+          62
+        ],
+        "lookAt": [
+          0,
+          7,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/garden-arcades-and-balustrade.png",
+      "hash": "sha256:b55c2222ab5db35352938c1f176d602b9734d13aff5b1bd018878cc141f6f9ad",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          -31,
+          12.8,
+          -57
+        ],
+        "lookAt": [
+          -0.1,
+          11.3,
+          -44.8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/side-pavilion-and-court-opening.png",
+      "hash": "sha256:87041a2171ed55a997a2816d86e4323ba9e81b12b54313100e6dbdb1e976558b",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          38,
+          58
+        ],
+        "lookAt": [
+          25,
+          8,
+          14
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/herrenchiemsee-skyline.png",
+      "hash": "sha256:10af819f98a094ee5523b49df850b17afa50a10df69debc192c8b9911d21bd42",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 87196,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          -111,
+          76,
+          -169
+        ],
+        "lookAt": [
+          0,
+          8,
+          -29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/herrenchiemsee-district.png",
+      "hash": "sha256:9417b83dd0f0c4d6fce818da5ea3c8545a6ce2ba14c50c5918b8ebe872543e4b",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:60b513d46172e0e5006a73269acdf15731b5ffe5053b9ac339666528c1d3d6c3",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 90242,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          -111,
+          76,
+          -169
+        ],
+        "lookAt": [
+          0,
+          8,
+          -29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/herrenchiemsee-street.png",
+      "hash": "sha256:d2b9e210286b2547edf0d854269dc6cc9670b53a974f6fa3ac5874b673f591e6",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:5bcb0c8e3640d18c8c576e036a5f068429a3621bd360c601df224f8683d24f2d",
         "level": "street",
         "distance": "street",
-        "time": "late",
+        "time": "noon",
         "mode": "high",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 253334,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 7
+        "drawCalls": 13,
+        "triangles": 99592,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          -111,
+          76,
+          -169
+        ],
+        "lookAt": [
+          0,
+          8,
+          -29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/herrenchiemsee-closeup.png",
+      "hash": "sha256:e9cae1021be6cc2d81c8f9a57557e2654439ac1d58039d002a04da25470ce066",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          -111,
+          76,
+          -169
+        ],
+        "lookAt": [
+          0,
+          8,
+          -29
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:72b02954b5640a645b8307d6f15e71abfa21b7315910df1703008b79020cc93b",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:1ebd2c6fdd777b67a35f5a0f6ff37b4f90d03d4a355be17b7b651bf3df2511cc",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 87196,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          71,
+          168
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:3c35add5e0f1840c29eab04d0983dded548dfd8f9de02ea60a329c4eb86ab2b8",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:60b513d46172e0e5006a73269acdf15731b5ffe5053b9ac339666528c1d3d6c3",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 90242,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          71,
+          168
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:968f5cb0b968ebf930f3d376f42ea55bf7cb3a08297f6a186d8bf44844489dab",
+      "state": {
+        "assetId": "molen.worldgen.structure.herrenchiemsee",
+        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
+        "lodHash": "sha256:5bcb0c8e3640d18c8c576e036a5f068429a3621bd360c601df224f8683d24f2d",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 99592,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          71,
+          168
+        ],
+        "lookAt": [
+          0,
+          20,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0317c5fb1948339af170e7bdcd8ee1dd6d5bd19446ad50f57ed93b7b7f79e667",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -111,
-          76,
-          -169
-        ],
-        "lookAt": [
-          0,
-          8,
-          -29
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ]
-      },
+      "hash": "sha256:d0e2e82701d59005ac861465a42d8a706a3c56b7a6ce60954aacd3cd4e53deb9",
       "state": {
         "assetId": "molen.worldgen.structure.herrenchiemsee",
         "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:9e4f20bce65173a2bab0371345401da09e139fc0ba2e0ad5113ba25c2d44a6c0",
+        "lodHash": "sha256:1dc9173d14be4c05c18e81bc2152fec0bdd43552cfeeec8d27897ce3d340e1a4",
         "level": "closeup",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 266590,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 7
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 117434,
+        "groundY": -21.700000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u28/herrenchiemsee/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7b07debad2ef60798968e1ab24b146b8845e5f67633f9fa51219cef142249752",
-      "camera": {
-        "name": "main-silhouette",
         "position": [
-          -111,
-          76,
-          -169
+          97,
+          71,
+          168
         ],
         "lookAt": [
           0,
-          8,
-          -29
+          20,
+          0
         ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.58,
-          1,
-          -0.35
-        ],
-        "silhouette": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.herrenchiemsee",
-        "runtimeHash": "sha256:4c74f44dd3a869cba5f1449d709f460c7aa1720edee9d49e56b1ebf2c2a4211c",
-        "lodHash": "sha256:9e4f20bce65173a2bab0371345401da09e139fc0ba2e0ad5113ba25c2d44a6c0",
-        "level": "closeup",
-        "placementId": "herrenchiemsee",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 266590,
-        "visibleMemberDraws": {
-          "herrenchiemsee": 7
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The U-shaped palace, open gravel court, three flat roof ranges and west terrace hold their form across four levels. The closer tiers add the columned balcony, door arches, sculpted crest, urns, glazed window frames and gravel court stair details."
+  "errors": []
 }

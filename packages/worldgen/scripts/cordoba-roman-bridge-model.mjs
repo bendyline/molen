@@ -444,6 +444,22 @@ function shrine(out) {
     box(out, 'stone', [xx - 0.14, y, 6.58], [xx + 0.14, y + 0.97, 10.24], light);
   box(out, 'stone', [4.22, y, 10.02], [10.45, y + 0.97, 10.26], light);
 }
+/** Dimensions and parts the browser levels share with the master. */
+export const cordobaParts = {
+  arches,
+  archPoint,
+  center,
+  clip,
+  colors: { stone, pale, mortar },
+  deck,
+  downstream,
+  ends: [xmin, xmax],
+  floorAt,
+  planSlice,
+  shrine,
+  statue,
+  upstream,
+};
 export function buildCordobaBridge(out) {
   const stops = [
     ...new Set([

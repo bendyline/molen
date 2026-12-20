@@ -16,7 +16,7 @@ Full mapped Van Gogh Museum exterior: stepped Rietveld gray-beige brick volumes 
 
 ## Model and axes
 
-2,554 triangles; 7,226 vertices; 6 material groups; 294,696 bytes. Native bounds: -37.463, -0.840, -36.045 to 42.313, 20.200, 65.358. Source hash: `sha256:a501c74f81e51b4c3a0fb783b4a452b0dddf7cc8e7b87085ca5c62617b67f432`.
+2,556 triangles; 7,232 vertices; 6 material groups; 294,936 bytes. Native bounds: -37.463, -0.840, -36.045 to 42.313, 20.200, 65.358. Source hash: `sha256:d2f68f85529196ae76633d2fab3f49899b44579146bf2ab3b178a5a16ff4d838`.
 
 {"x":"east","y":"up","z":"south"}
 

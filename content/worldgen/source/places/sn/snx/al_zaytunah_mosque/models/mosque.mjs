@@ -411,8 +411,8 @@ function build(surface, detail) {
   minaret(out, detail);
 }
 
-export const buildSkyline = outward((out) => build(out, 0), { grade: -5 });
-export const buildDistrict = outward((out) => build(out, 1), { grade: -5 });
-export const buildStreet = outward((out) => build(out, 2), { grade: -5 });
+export const buildSkyline = outward((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -5, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -5, maxTriangles: 16000 });
 export const buildCloseup = outward((out) => build(out, 3), { grade: -5 });
 export const buildMaster = buildCloseup;

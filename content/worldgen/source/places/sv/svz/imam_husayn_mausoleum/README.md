@@ -15,7 +15,7 @@ Six existing shared 256² stucco, raw limestone, lime plaster, marble, cast bron
 
 ## Model and axes
 
-50,808 triangles; 152,424 vertices; 7 material groups; 6,101,216 bytes. Native bounds: -60.657, -3.159, -68.867 to 84.605, 43.905, 86.758. Source hash: `sha256:ae7a3982a393f4a48c3910d22fd6fc860be9eacdb60ffd7644878d8390450b9d`.
+50,808 triangles; 152,424 vertices; 7 material groups; 6,101,216 bytes. Native bounds: -60.657, -3.159, -68.867 to 84.605, 43.905, 86.758. Source hash: `sha256:3cf14aa1e9c4ab03cc78ef025da563554a62de8da75fcedd8c4c9466b2e52fb4`.
 
 {"x":"east-southeast along core front","y":"up","z":"south-southwest toward minarets"}
 

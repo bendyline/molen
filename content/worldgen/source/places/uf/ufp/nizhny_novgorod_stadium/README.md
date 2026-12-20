@@ -14,7 +14,7 @@ Specific Nizhny Novgorod Stadium: own mapped circular perimeter/tall triangular 
 
 ## Model and axes
 
-61,844 triangles; 185,532 vertices; 5 material groups; 7,424,720 bytes. Native bounds: -158.298, -3.547, -159.363 to 156.732, 53.600, 157.961. Source hash: `sha256:2a95f48ef785ddbc1c4cc024c3f4eedfe71f49331b5e8b6c7527dfa587096dbe`.
+62,321 triangles; 186,963 vertices; 5 material groups; 7,481,960 bytes. Native bounds: -158.298, -3.547, -159.363 to 156.732, 53.600, 157.961. Source hash: `sha256:d53235669c4563bc32e071d90939f97ecf24b9f0b248faedaac3d995eea9be5a`.
 
 {"x":"east","y":"up","z":"south"}
 

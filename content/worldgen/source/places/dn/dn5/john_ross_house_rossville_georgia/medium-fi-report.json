@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-    "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232"
+    "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02"
   },
-  "sourceHash": "sha256:7abf196a09879ba99dfe8d1ee39bfc8b691f54d6d8b3e0ba50835bb851464221",
-  "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:b302d85f9a862a73acc5233e1eb6f2c6355ffcb4ed3e6c7f14d3a8390baff971",
+  "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:95391326ffc7a872872677bc032bd7dce2595d844adbb69839226783dcaf1604",
+      "hash": "sha256:995e02b76814ae6106f1c0af022330bc3942e25abd445d081e17dad1255d9c1b",
       "bytes": 207424,
-      "gzipBytes": 38794,
+      "gzipBytes": 38845,
       "triangles": 2778,
       "cpuBytes": 198900,
       "gpuBytes": 198900,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3198c0a0441c7214de83c3eac333d8035b0922e55ef14119f1e29aa5ba2eac41",
+      "hash": "sha256:70e2183e3019e4ffbc6bdb51916c4e9c93879528f7467d6a8578fd91932439da",
       "bytes": 513928,
-      "gzipBytes": 82390,
+      "gzipBytes": 82648,
       "triangles": 6692,
       "cpuBytes": 504192,
       "gpuBytes": 504192,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+      "hash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
       "bytes": 517672,
-      "gzipBytes": 83160,
+      "gzipBytes": 83409,
       "triangles": 6740,
       "cpuBytes": 507936,
       "gpuBytes": 507936,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:903f5489b6ad8c1018775d41e44ae5f18cdb6027fdc40feda6c76ed3b76b88df",
+      "hash": "sha256:95f03c1cf381d4db989c2087f3d3dc68b615caaa28e370688c7ab0067f8d8750",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -146,16 +153,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0ae3d62a8f4dd1bd3ba92e1cbc1aa17db0d6050e5c9ffd2f49ed486d0ee56c8d",
+      "hash": "sha256:b39fe4e854e0b2cc9c273d8832e0145c6d4af5096bf9818ae6bb37ac0e023603",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -200,16 +207,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6b85cf24593e44e9e1c8d2f99dd93d7d12c7aaa12102375aa849d27a7609390d",
+      "hash": "sha256:2e6e90e259aadd5b4e09a428ac016a11e9bb86323858f7038632cfb0ee1119bf",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -254,16 +261,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c5a552c7383ab33c301bcb325077cfbaff9bdfadb3b84628b3842bd12e4d71f4",
+      "hash": "sha256:3ddb37e26c3796300df43ed3e6deb019cbb2842c4dd93b96dc4a505f2cd3a3f3",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -308,16 +315,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c44a3d208fa752c9f191839a91988dee5b11d323c20c5891aecc435d4225f3a1",
+      "hash": "sha256:444c70ef5f0a0aded4062b8d59b24bcf456860c303047f5eaa5cb1180ff4f195",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:95391326ffc7a872872677bc032bd7dce2595d844adbb69839226783dcaf1604",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:995e02b76814ae6106f1c0af022330bc3942e25abd445d081e17dad1255d9c1b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -362,16 +369,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4bcfd0dc125d65b3f7931d6761595af9656f0586dd8ea8f1e208cb9fd86d43e0",
+      "hash": "sha256:a790cb833d809bf02b18771c6ae822d9296fe5eb8fd650dba9c6159041291200",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:95391326ffc7a872872677bc032bd7dce2595d844adbb69839226783dcaf1604",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:995e02b76814ae6106f1c0af022330bc3942e25abd445d081e17dad1255d9c1b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -416,16 +423,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cf71eddb84dd8224f10ac538c6d48e1d317e2d65537138067d8535463dee1288",
+      "hash": "sha256:73e2a267311922fd225a57f579a6fa8d31ac0d7c77689f691c991e1d30b5f962",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:95391326ffc7a872872677bc032bd7dce2595d844adbb69839226783dcaf1604",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:995e02b76814ae6106f1c0af022330bc3942e25abd445d081e17dad1255d9c1b",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -470,16 +477,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3e108b91afddacb0a098372ee9585246faf91817adfcd4e91f1b0a540be2e17d",
+      "hash": "sha256:472de16c396febb887bd8ead50b2e8f6ae24181d067b137fe4715fc948bf330d",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:95391326ffc7a872872677bc032bd7dce2595d844adbb69839226783dcaf1604",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:995e02b76814ae6106f1c0af022330bc3942e25abd445d081e17dad1255d9c1b",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -524,15 +531,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1f969a45df8b56e5c3fbfb7844307c81450bac1c2d644703627abad47425a361",
+      "hash": "sha256:9265511624c0442f59f5a5c72772097ac69d8f1c49ae45650fb6098578ab4abd",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
         "lodHash": "sha256:08a703227e366ba4c46524ad3576b9eb69a5afb8a91577ca79866a4bfc41caf7",
         "level": "skyline",
         "distance": "skyline",
@@ -578,15 +585,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1dcac4d7b8932a20cc81d8dbbef35e66eef02444c287aece72fe1a7d0b009fe3",
+      "hash": "sha256:b16f8e904767e4fefee4b4b6c422f05c167eea3b8b848fd1818f1743f029cb60",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
         "lodHash": "sha256:08a703227e366ba4c46524ad3576b9eb69a5afb8a91577ca79866a4bfc41caf7",
         "level": "skyline",
         "distance": "skyline",
@@ -632,15 +639,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ff813d47565b71bf3dbeb36c25d1fc8923b430571bddb1a7f79a30f656b45474",
+      "hash": "sha256:5b8b8f3f7617dd305705c0257a3bbbd5f2d1bd89f08028b68ccc3d538eb08703",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
         "lodHash": "sha256:08a703227e366ba4c46524ad3576b9eb69a5afb8a91577ca79866a4bfc41caf7",
         "level": "skyline",
         "distance": "skyline",
@@ -686,15 +693,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c2a574b0efb5ddf3e0e04c7078ba865f1ea3bcb278ece6f62ef5a03a9ed94ded",
+      "hash": "sha256:e468c631196bebb38786c2467715ee801244230a846abcbcc6a7105ec27df94b",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
         "lodHash": "sha256:08a703227e366ba4c46524ad3576b9eb69a5afb8a91577ca79866a4bfc41caf7",
         "level": "skyline",
         "distance": "skyline",
@@ -740,15 +747,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8a99d989561276f82e7fbcd507f6bd2302166d575269bf3b99462f53628e805b",
+      "hash": "sha256:b4b96ce17b2ddf831cdf7e6437c9d99ef92c724958c7fcd8b96343e9d332e065",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
         "lodHash": "sha256:08a703227e366ba4c46524ad3576b9eb69a5afb8a91577ca79866a4bfc41caf7",
         "level": "skyline",
         "distance": "skyline",
@@ -794,16 +801,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-dogtrot-and-stone-chimney.png",
-      "hash": "sha256:146ac06691f9d6693bd407d7e2a13b0178354d9023f1d79aaa8d2f00cfb162e2",
+      "hash": "sha256:db3cd49fb35237eb5313e3130b779d34f3efbfb303f4b0bdff428fb5fd2ed03b",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -848,16 +855,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-shakes-and-porch.png",
-      "hash": "sha256:f33e22f81029b92cc730fb47042c9f926dc30a2dfdf29a8f1edf70e0918b498a",
+      "hash": "sha256:9abf499bb450ae1d62ca2d79b939b39ca21b0b8b260c9165f98e5ec77193eb46",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -902,16 +909,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-dogtrot-and-two-log-rooms.png",
-      "hash": "sha256:1fdb99e948fe4759bfd2837e963262b3ae1cc7bccbd5f849881f33b4b2eca5b7",
+      "hash": "sha256:483c32aab66da84bd52ca2743c82b8093f18081ce5dac1088d312448a8a9ab4d",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -956,15 +963,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/john-ross-house-rossville-georgia-skyline.png",
-      "hash": "sha256:adac07425c330067246fad7d6c3296ecdbeb230181950418a96a46e3379cfb35",
+      "hash": "sha256:d4902da2509499f81010b8b0342d1df01d30b5a6457c2fc98ab1ba5a8defa412",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
         "lodHash": "sha256:08a703227e366ba4c46524ad3576b9eb69a5afb8a91577ca79866a4bfc41caf7",
         "level": "skyline",
         "distance": "street",
@@ -1010,16 +1017,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/john-ross-house-rossville-georgia-district.png",
-      "hash": "sha256:21772a95d787caf854998b614134a55df62cda41b290e515835d530e8d13c34a",
+      "hash": "sha256:fe0cf3d6f06db045fba18c0ee61ed84027701f2c3a734350f88addad650d9996",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:95391326ffc7a872872677bc032bd7dce2595d844adbb69839226783dcaf1604",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:995e02b76814ae6106f1c0af022330bc3942e25abd445d081e17dad1255d9c1b",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1064,16 +1071,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/john-ross-house-rossville-georgia-street.png",
-      "hash": "sha256:17ac5756c90f7ebc41b07c416d11298db65ba71206344e93f69d7c8d0f6d4118",
+      "hash": "sha256:6928defb90207fd0f2801b245da79fe8704eb65ac075eeb777cf6f5cf2a7ba9b",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:3198c0a0441c7214de83c3eac333d8035b0922e55ef14119f1e29aa5ba2eac41",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:70e2183e3019e4ffbc6bdb51916c4e9c93879528f7467d6a8578fd91932439da",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1118,16 +1125,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/john-ross-house-rossville-georgia-closeup.png",
-      "hash": "sha256:b126ae7843a88ea7fc8b75e0be135341d729a74d147129d28f937eb6e88171c9",
+      "hash": "sha256:e862103242a2807476e4b1444a9fe7ab958d11a6c398a32184dd8008e5cb7baa",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1172,15 +1179,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2c0ed863cd010c5b80dc54f2ccda989b99156366c86e6c038d3dcd987e08436e",
+      "hash": "sha256:022d4905c6527bfae8efaab4cfcddf65701d1b58e530ad39138cbc1d21aff231",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
         "lodHash": "sha256:08a703227e366ba4c46524ad3576b9eb69a5afb8a91577ca79866a4bfc41caf7",
         "level": "skyline",
         "distance": "block",
@@ -1226,16 +1233,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4bcfd0dc125d65b3f7931d6761595af9656f0586dd8ea8f1e208cb9fd86d43e0",
+      "hash": "sha256:a790cb833d809bf02b18771c6ae822d9296fe5eb8fd650dba9c6159041291200",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:95391326ffc7a872872677bc032bd7dce2595d844adbb69839226783dcaf1604",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:995e02b76814ae6106f1c0af022330bc3942e25abd445d081e17dad1255d9c1b",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1280,16 +1287,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c42fca599ab77845b43019265253c21ed1bb3623f2ae40b135f197aead3b0a28",
+      "hash": "sha256:b6c9b6e5da2a08dfcf506acee405f2121b5fd938730f299f52b56728d0df77d0",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:3198c0a0441c7214de83c3eac333d8035b0922e55ef14119f1e29aa5ba2eac41",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:70e2183e3019e4ffbc6bdb51916c4e9c93879528f7467d6a8578fd91932439da",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1334,16 +1341,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d2f36d83d8e6319af39b1cc3f15c58e5c53b13de0b2594d0ad5b96aabfbe09f0",
+      "hash": "sha256:185886c7c4cdc91a1e9793272951cf2d079b1a1dfe680689db9a5c8262c01aff",
       "state": {
         "assetId": "molen.worldgen.structure.john_ross_house_rossville_georgia",
-        "runtimeHash": "sha256:46a8dda79ab1467993cf50b7c71ddcf847c6423090b7e38d0d17e120f02b3232",
-        "lodHash": "sha256:014b01b9508ee29af15f08994893f3af455b9ff6a02b90b98952faa790cc86ef",
+        "runtimeHash": "sha256:84d850dff6db0bd060fc02b276ade444109bc816760e1386a349b2a1ae29dd02",
+        "lodHash": "sha256:17ca4b30f4f10f9e46ec8e9319364ab1edfd7379cf96e4192ed578958a96e01e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1388,7 +1395,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

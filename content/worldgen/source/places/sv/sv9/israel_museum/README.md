@@ -14,4 +14,4 @@ The model includes the standing gallery and visitor buildings and the Shrine of 
 
 The Shrine’s exterior profile uses the photographer’s verified CC0 original. The wall dimensions recorded by Kiesler include the portion beside the sunken court. Its above-terrace height, wall orientation and any local terrain contact are estimates.
 
-Build: `node content/worldgen/source/places/sv/sv9/israel_museum/models/generate-israel-museum.mjs`. Add `--check` to verify exact regeneration. 16409 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sv/sv9/israel_museum/models/generate-israel-museum.mjs`. Add `--check` to verify exact regeneration. 17217 triangles; 6 materials; no embedded photographs.

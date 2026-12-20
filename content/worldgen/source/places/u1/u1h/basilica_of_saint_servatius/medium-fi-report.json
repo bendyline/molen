@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-    "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710"
+    "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf"
   },
-  "sourceHash": "sha256:a729d590178d96f4fe3ef3bc016d98bcdb3087a53e894e9535d75d1802595f9f",
-  "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:7210e6a7e38fbd2351e70da19fe511c207bd0aad5d7490cf4f4f6c2b8e244063",
+  "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
-      "bytes": 76988,
-      "gzipBytes": 15162,
-      "triangles": 890,
-      "cpuBytes": 70860,
-      "gpuBytes": 70860,
+      "hash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
+      "bytes": 86436,
+      "gzipBytes": 17357,
+      "triangles": 1000,
+      "cpuBytes": 80308,
+      "gpuBytes": 80308,
       "errorMeters": 1.8,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a7883d4731146ec3af9a571a99fe35179dd24866b53667a94fbd402205db2f3d",
-      "bytes": 241568,
-      "gzipBytes": 48217,
-      "triangles": 2934,
-      "cpuBytes": 235404,
-      "gpuBytes": 235404,
+      "hash": "sha256:f6ec5db41628868b4c01080bee60954faa7908f79fe50f2f452bb288a71a5e94",
+      "bytes": 267000,
+      "gzipBytes": 54632,
+      "triangles": 3224,
+      "cpuBytes": 260836,
+      "gpuBytes": 260836,
       "errorMeters": 0.8,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:be54d32364d3612f9b67d4c8a444bb742cc62e100e8151ddf670f4536aa3244d",
-      "bytes": 1077312,
-      "gzipBytes": 268835,
-      "triangles": 14036,
-      "cpuBytes": 1071120,
-      "gpuBytes": 1071120,
+      "hash": "sha256:d9e27f63dd2028d06e25d1af576c8b7efdc595540c03c1a4b563454bd5824d3e",
+      "bytes": 1227208,
+      "gzipBytes": 319130,
+      "triangles": 16000,
+      "cpuBytes": 1221004,
+      "gpuBytes": 1221004,
       "errorMeters": 0.29,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
-      "bytes": 1792184,
-      "gzipBytes": 463912,
-      "triangles": 23600,
-      "cpuBytes": 1785972,
-      "gpuBytes": 1785972,
+      "hash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
+      "bytes": 2330548,
+      "gzipBytes": 641566,
+      "triangles": 30617,
+      "cpuBytes": 2324336,
+      "gpuBytes": 2324336,
       "errorMeters": 0.08,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d140ebc7664059f5be268af8af7eae7d8901821377386d497860881257cb216c",
+      "hash": "sha256:180e9a179a8842ba18661c8007618d5e6c4ffb92d75b0aae755e590ef0931ab8",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:005c1684ee8cf5a86c082e2c93a07cc8bd79d4b168e9b4209dd5848a2bbaaf94",
+      "hash": "sha256:8167233486e0fd2daac6f60b63fe104efb5ef26953979794e303862df3d2c977",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a5f45da0b24fdc66fe3c6c894ef850f4a19805a2f5a7a587ac37c9822b2ab90b",
+      "hash": "sha256:87d2fc075232fe3756634477fca3f949139e9e4662b6f994519ce85fbb36d87e",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:fabd9732f98e4ea2fed5d850a2fd512de9e835f2d6819c7d6be21fcaf1174ee3",
+      "hash": "sha256:34e526dd87071d4f7a3d943b72d3ea7665618b246cdb9b91bee6dfbff0c4f27c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:486677cc410aac6264371f5166e9fc5ace0eb824f6841dad921c4e54dc2a6cf4",
+      "hash": "sha256:6b9b0383c761fd0068815a51467b99b348b89ba09f9e7e7106f596868a0af494",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:a7883d4731146ec3af9a571a99fe35179dd24866b53667a94fbd402205db2f3d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:f6ec5db41628868b4c01080bee60954faa7908f79fe50f2f452bb288a71a5e94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41944,
+        "triangles": 42234,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5ff1d85e7b669d6c5358bfba8d075944d7d22c6db5a72583c6ba13398d5bc8f0",
+      "hash": "sha256:77f055605ca07afe2816d0891e016ee006bdb2214d503deabf4926430ea5c5c5",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:a7883d4731146ec3af9a571a99fe35179dd24866b53667a94fbd402205db2f3d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:f6ec5db41628868b4c01080bee60954faa7908f79fe50f2f452bb288a71a5e94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41944,
+        "triangles": 42234,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6e210f7eb0f7ae729c9a464a13381fdcba568268856147aed27ce9d0f65f9741",
+      "hash": "sha256:e8919a4d01c5a8b762d5e38abf197cf41c2c225a014ecf7f266cdf6fc699fbee",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:a7883d4731146ec3af9a571a99fe35179dd24866b53667a94fbd402205db2f3d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:f6ec5db41628868b4c01080bee60954faa7908f79fe50f2f452bb288a71a5e94",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41944,
+        "triangles": 42234,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d5ab136979fb615e95cc85b8b8ed03b3452f98ec4883d7b2f64e72cb8c0de0ec",
+      "hash": "sha256:639c0f1cfbad43d8acc1c6ccf5f82f3f4c13a65d98320259a6dc88ddfba2d60e",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:a7883d4731146ec3af9a571a99fe35179dd24866b53667a94fbd402205db2f3d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:f6ec5db41628868b4c01080bee60954faa7908f79fe50f2f452bb288a71a5e94",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41944,
+        "triangles": 42234,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fb63fcaeef45b552f4aa8eaf84afb4961604dd3520c66807c68ea0ebaa981744",
+      "hash": "sha256:e41107c4925018817474457bc54b213901ee4f244d6e20bf46b85e5862c1b19e",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e2f51d48eb2674e6868ba52a092a972dd003b2b5eae64622686565e2b61a1690",
+      "hash": "sha256:2c810969756f8fb771ec8a9efd6b39e32df27a6215af0411844d5f71a9a30c25",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b06405371477c9fe1be3327515c204ca04f9cb2382e2373430919860dd89bdbc",
+      "hash": "sha256:a162291d8202e4b3ac3df944e73a0211d1cae35b294697b708d899c08990b7df",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6c9ff3d13a0b529ad969dbd1fb4da2f09624f2ab91d08385ce49664e9719d706",
+      "hash": "sha256:77dc3aaf3f09789d20817ceb2b11526ab76ca1349e5d6167556a07f99fc22445",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3e26702fdd15b86e7987255ce5d4e5f96b803a76ac36e5b0472ce78514236479",
+      "hash": "sha256:2244ee8be7b7504062440a876aeeb7df2453270582552f8b9352261488438f44",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33660,
+        "triangles": 33770,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwest-towers-and-portal.png",
-      "hash": "sha256:921bb7722b23f9c0f76b470da7cdfdbec38eb9d12aaa291ab0ddd0ed91676277",
+      "hash": "sha256:ca597349d222c2bbed26fbd001fda68accef623a5fc56dda887cf0067cc2afe7",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bergportaal-and-southern-chapels.png",
-      "hash": "sha256:28a3ac1e54fecea7330a50f36472dab3bc0efc14951a6ed5b48e4c3f25566edc",
+      "hash": "sha256:f4372f4cef7efd141de7187959d6536fea0b3c7e0c571b186859160270a76d91",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/apse-and-two-choir-towers.png",
-      "hash": "sha256:862fbf53ab3bcb41922915ee4ee96d3872af1d208ce145a28460c88ab9534c60",
+      "hash": "sha256:2467c5be5150137523c84b9330dff10fc440332864913ec7dd1ff4bb2d043f28",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cloister-court-and-westwork.png",
-      "hash": "sha256:6288a187cd69d2c2f63e00154b6e1771fc957856a3089e3ebc95c20f2bef8439",
+      "hash": "sha256:c35158687347bb1011886046d11b17afe7b9790cec888f0e27613e9e263d4251",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/basilica-skyline.png",
-      "hash": "sha256:8f05e78aba2fa3dc91552afe98a78873a90bbaefdfefae68ff2a7cd971939ee6",
+      "hash": "sha256:4b917f7cbcf2dc0a1930a19041e6538a48f536017e02c93f740a9daf8a5a777c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/basilica-district.png",
-      "hash": "sha256:d04c1a93f691285919690883da5bf6364d13d765ad6e2c81cde4d4bfc015b0f7",
+      "hash": "sha256:e9b81561981d3f4e91541d2be19140844f9278e5f02e4a5fb576e3a7b96d6cde",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:a7883d4731146ec3af9a571a99fe35179dd24866b53667a94fbd402205db2f3d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:f6ec5db41628868b4c01080bee60954faa7908f79fe50f2f452bb288a71a5e94",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41944,
+        "triangles": 42234,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/basilica-street.png",
-      "hash": "sha256:8a9b11b00fbd412599c93fe4c78e1a3aa3b3f11a832ced0e1534ca6cde57f828",
+      "hash": "sha256:84671b50f3c5b8a4e8a8263f35edb1ede7c5007da89b6d85f79c164c5729d92d",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:be54d32364d3612f9b67d4c8a444bb742cc62e100e8151ddf670f4536aa3244d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:d9e27f63dd2028d06e25d1af576c8b7efdc595540c03c1a4b563454bd5824d3e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53046,
+        "triangles": 55010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/basilica-closeup.png",
-      "hash": "sha256:921bb7722b23f9c0f76b470da7cdfdbec38eb9d12aaa291ab0ddd0ed91676277",
+      "hash": "sha256:ca597349d222c2bbed26fbd001fda68accef623a5fc56dda887cf0067cc2afe7",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:687996a2220636af7be6ba406c296533554bc86ac6c887401a2460270bb06249",
+      "hash": "sha256:a647bb2b5d55d128a7dc73e0c7703a7b03a1e3c552608a79426db785fb0902a6",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:51168d469d1e9adce0911f376e0144d3375a0fb61a5242703b197fa39e3dc6eb",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:a063f4e0966645667f87a1188eda80ee8be1ab7387224d475d867071e3a21b8b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5ff1d85e7b669d6c5358bfba8d075944d7d22c6db5a72583c6ba13398d5bc8f0",
+      "hash": "sha256:77f055605ca07afe2816d0891e016ee006bdb2214d503deabf4926430ea5c5c5",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:a7883d4731146ec3af9a571a99fe35179dd24866b53667a94fbd402205db2f3d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:f6ec5db41628868b4c01080bee60954faa7908f79fe50f2f452bb288a71a5e94",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41944,
+        "triangles": 42234,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ac19632945a6f36cee489625f64cb1155dc6d4d8c407763897d5d3fda4a247e4",
+      "hash": "sha256:1ec63cedc0870b62eea0bb8f6872eec3436e48b8360182853bd82f16305cd63c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:be54d32364d3612f9b67d4c8a444bb742cc62e100e8151ddf670f4536aa3244d",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:d9e27f63dd2028d06e25d1af576c8b7efdc595540c03c1a4b563454bd5824d3e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53046,
+        "triangles": 55010,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e0275767bc6f6d8b73f162d8e2f38d2df440d1b93c64762e29e2e523e76261cc",
+      "hash": "sha256:c967df71b8f7315f9af4c51cbe4b02d34f6ff808b6f19284179babc42fc3bf43",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_saint_servatius",
-        "runtimeHash": "sha256:25ffe7541195fcc582be3d70b413b7b1eccd3c2ea766861e4fb612140b5c6710",
-        "lodHash": "sha256:2daa5913b96af5bda0dd253499801a7039edb39f8e48c12e270b9333e758d6e1",
+        "runtimeHash": "sha256:e596b4b463f3f934b8d6d196fec24b184ad14b1f87dbf2c047ac7bc152ce30bf",
+        "lodHash": "sha256:8b3c916d83ffea149fbcc9a683400add0a7a95a2831aac1c7b1dd9207ae3ebf4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62610,
+        "triangles": 69627,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.3,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

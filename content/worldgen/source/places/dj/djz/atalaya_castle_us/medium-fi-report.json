@@ -8,73 +8,82 @@
   },
   "sourceHash": "sha256:844c9a6b1f27f06917b744afa6b4e74d61879a2033ac2638587620bb90d9a652",
   "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
-      "bytes": 71604,
-      "gzipBytes": 15202,
-      "triangles": 869,
-      "cpuBytes": 66560,
-      "gpuBytes": 66560,
+      "hash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
+      "bytes": 85968,
+      "gzipBytes": 18000,
+      "triangles": 1000,
+      "cpuBytes": 80920,
+      "gpuBytes": 80920,
       "errorMeters": 1.4,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:70999e679c0583c7de464a03f44a94cbc2a303ce401499a176238e65dbdaae63",
-      "bytes": 330508,
-      "gzipBytes": 73016,
-      "triangles": 3943,
-      "cpuBytes": 323036,
-      "gpuBytes": 323036,
+      "hash": "sha256:7756c45197d3c711bab45717a22c5363ddec2b10872fea28727c8b6040bf21c4",
+      "bytes": 347556,
+      "gzipBytes": 81810,
+      "triangles": 4000,
+      "cpuBytes": 340084,
+      "gpuBytes": 340084,
       "errorMeters": 0.7,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4878f5a556a0e240e542487691489df6372d1bccf5c4914ed0ca72b0e3b7a1f0",
-      "bytes": 1233928,
-      "gzipBytes": 248660,
-      "triangles": 14641,
-      "cpuBytes": 1226420,
-      "gpuBytes": 1226420,
+      "hash": "sha256:fb31f48ccd290c9f66aedeb75c11496edac1e2ac05b953bf75cf03a9d9593904",
+      "bytes": 1268448,
+      "gzipBytes": 257275,
+      "triangles": 15072,
+      "cpuBytes": 1260940,
+      "gpuBytes": 1260940,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
-      "bytes": 5244384,
-      "gzipBytes": 1457422,
-      "triangles": 51561,
-      "cpuBytes": 5236844,
-      "gpuBytes": 5236844,
+      "hash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
+      "bytes": 5291052,
+      "gzipBytes": 1469255,
+      "triangles": 52186,
+      "cpuBytes": 5283512,
+      "gpuBytes": 5283512,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4403d21d83cc0b563cb707a083ec148ed61ef676dc29d69479d79f763fa2c14c",
+      "hash": "sha256:b99e930958d60d9b677a0cfd70a24c4e9b4429b5628033157f086aa47e20b0ae",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -133,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fd1c62461722fd65bf8afc6a3712c2436c218206f34655e48ee5c00825d16258",
+      "hash": "sha256:483872c383941e260942bb9c13bf0b3cb620877515a1d51363fbc7d3cbdab51f",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -177,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5cf09b7208787694c6aaa40fc0dd77768d4948cc466d7b78a54a294c2c50ece1",
+      "hash": "sha256:d95d8a98e0eb5efe86623af1008d7587e6340580bfd866782ebd17e8f2711887",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -221,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4b7939e219fabd347d652e703fccf06f778c844459eac3e01822d337f5c9da85",
+      "hash": "sha256:8563f9da5fa094b45f0241d3c6fd5db507602026eba2ba7de32c93f516c4b9cb",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -265,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:271cb3984952592a8463b8ad3592ae937b86fda6d39df75d7b684492554ad66b",
+      "hash": "sha256:8c967fed43766dfd2ea5bf8a66dabe6e2554a0c9913ea88def2c2b178dfc0d64",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:70999e679c0583c7de464a03f44a94cbc2a303ce401499a176238e65dbdaae63",
+        "lodHash": "sha256:7756c45197d3c711bab45717a22c5363ddec2b10872fea28727c8b6040bf21c4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42953,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -309,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:556cffe21cdec65ed426ce48141eefa3c6df0cb327729468abf34e3503c9bbce",
+      "hash": "sha256:896fa45e7b5c155e9c247442ac97d72929ab34efa4cbee957072d0075813891b",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:70999e679c0583c7de464a03f44a94cbc2a303ce401499a176238e65dbdaae63",
+        "lodHash": "sha256:7756c45197d3c711bab45717a22c5363ddec2b10872fea28727c8b6040bf21c4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42953,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -353,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d909af39d5e8b679be4b7c91951e2304c7887bee797ec9741835e422ab35ca4e",
+      "hash": "sha256:1db404cf22b94dc57afd3c7246958c36d3181a8d82dd8fd7de6c25d61a2352af",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:70999e679c0583c7de464a03f44a94cbc2a303ce401499a176238e65dbdaae63",
+        "lodHash": "sha256:7756c45197d3c711bab45717a22c5363ddec2b10872fea28727c8b6040bf21c4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42953,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -397,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:07574187fa0897b7318368fc1b279a27e88380cf94947269d5760d07cc4dbb69",
+      "hash": "sha256:f72ded7406e61cd2e074ed6621664a930adae5d58c2ef28bb25ba5afd8fddc82",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:70999e679c0583c7de464a03f44a94cbc2a303ce401499a176238e65dbdaae63",
+        "lodHash": "sha256:7756c45197d3c711bab45717a22c5363ddec2b10872fea28727c8b6040bf21c4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42953,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -441,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:bc2f78761a7c97d943d8af880bafeaef13255f5affcbd0ee7d2fd9d6ea94389b",
+      "hash": "sha256:6b6f42016a53cf3c312402557554e0b1aaa60404deedf4dbb4ad5efd3a90857d",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
+        "lodHash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39879,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -485,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cf8eb0f14a24e73e36f0eb4c2773f2a9f7464247fa1436b7ea910428ddcb3a0d",
+      "hash": "sha256:d9ec983d0b99cfac9477eb26dc3401638cfbf2b8216fbf269fe5d3241fff89ab",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
+        "lodHash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39879,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -529,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8dba5d8f2605113326a4e5dd5b020c9fdc16de4f3f9c80e99546b3e2736bb4fb",
+      "hash": "sha256:f349e1f147e0c9fb6318152f70a223c3183ace4ecbd289ae0c7cad5d9d5b5f05",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
+        "lodHash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39879,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -573,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ad830fc8a8482cfcc83bf0635bce45ab1a92781247e1eb0b782e008198c34b65",
+      "hash": "sha256:481b66834da7fc44e5b2a0caafc1aeda3a394745c3b4ee6e035ef9646ca0773f",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
+        "lodHash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39879,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -617,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6af53ce91512faec6571212a7d8bd9c776f089c7e6f3431a02b39f0cfb6d8654",
+      "hash": "sha256:9b949b09c2f507e6fecf8681491de67c517d1c5ff11d7c37a9328702618d1f88",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
+        "lodHash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33639,
+        "triangles": 33770,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -661,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-house-four-native-parts-both-open-courts.png",
-      "hash": "sha256:27e041148a7cb501ee7ac10e0874a83b4432a2805a81e79a70b4e4dcc7ef84c3",
+      "hash": "sha256:8fe138749814382d45ea34bdc1ca21f4382ab3365dfcfc08e6a2ec2196945723",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
+        "lodHash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39879,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -705,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-entry-service-wings-arcade-and-square-water-tower.png",
-      "hash": "sha256:4a01af0b4d8f3392bc5066e2f874772df41876b4d8e72a349e3ccfac72fb2754",
+      "hash": "sha256:79cda3f2999c71bed16f0e6662825e97eea856673c948b9e90e52aa78b71ca93",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -749,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-open-round-arches-pierced-lattice-tower.png",
-      "hash": "sha256:7daf882115e6ada5416b0549b9ed137118c75c24a12ccc1a2bd41c6748a8e25c",
+      "hash": "sha256:9bcdbc1195d8cbda6fc5b87c06b952b66528b5b87400b6725713b343be36dcde",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -793,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-recessed-facade-projecting-green-basket-grilles.png",
-      "hash": "sha256:6733c8416e4a3ee36f8d03d305b5f2e9c9df92ba5934a4041f49e54a09b62173",
+      "hash": "sha256:83aa415a5018a5054e9fa525d6b3574c16df68c3eb46b01c5d573f415c235a8b",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -837,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-studio-skylight-and-copper-chimney-cowls.png",
-      "hash": "sha256:b4ece7edd94aa38f66e67bb7ad0e3065e32042b83a1685bcdb2ae01962652a84",
+      "hash": "sha256:add6b5d536cc1d866cb6df679f42119c0a3a345bb3826654e1d7aab420e59b81",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -881,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c7d5a2ec78938cf17647869391525937e3fe87a56c243061ed67c5f9e34518b6",
+      "hash": "sha256:982a8d6ccf0a3511c3fa0effe452cbc7d8c4c2d93c86ed57fe9811c4e125479d",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:7964c007b1062e752a2c462c7ee835ef15cde01744fa8a420073d1ca1417a2ac",
+        "lodHash": "sha256:793e2b7d33e7ba430ccc96957dda1929b28e9be99ac02575ee09f159c4a69354",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39879,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -925,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:556cffe21cdec65ed426ce48141eefa3c6df0cb327729468abf34e3503c9bbce",
+      "hash": "sha256:896fa45e7b5c155e9c247442ac97d72929ab34efa4cbee957072d0075813891b",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:70999e679c0583c7de464a03f44a94cbc2a303ce401499a176238e65dbdaae63",
+        "lodHash": "sha256:7756c45197d3c711bab45717a22c5363ddec2b10872fea28727c8b6040bf21c4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42953,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -969,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4a5644aaa9af0d7a2948b02238e721b5d7692395ed15d1d8104defdb21891e0f",
+      "hash": "sha256:119fcc523a032a0686a53c47a346e1fa59e31b5e8f105c9b159cab803a15756a",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:4878f5a556a0e240e542487691489df6372d1bccf5c4914ed0ca72b0e3b7a1f0",
+        "lodHash": "sha256:fb31f48ccd290c9f66aedeb75c11496edac1e2ac05b953bf75cf03a9d9593904",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53651,
+        "triangles": 54082,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -1013,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8a839a79048466eaf84d198ca9e8e7ffe82e498cff582561c6d6ded75dc745c2",
+      "hash": "sha256:57d50b33bfe87cd21150f620fc70977485d69cdd578d3e5d397983c34d813465",
       "state": {
         "assetId": "molen.worldgen.structure.atalaya_castle_us",
         "runtimeHash": "sha256:d003e0458a1440ce8319c15e6aea93620ba245163c4d3de7dd23ec694967cb9a",
-        "lodHash": "sha256:52c9a71400a9f15f95573867642dfb8d9c2e7bf3134fd785ba35f999a3454db4",
+        "lodHash": "sha256:8b80cb7fca924915001fc6a0aa915d09f18f27a6146511b8ca7d948609181219",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90571,
+        "triangles": 91196,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/djz/atalaya_castle_us/terrain-review.terrain.json",
@@ -1057,6 +1234,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.6,
+        "reviewCenter": [
+          -0.0092,
+          6.036,
+          0.7054
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

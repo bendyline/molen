@@ -19,7 +19,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-57,385 triangles; 128,179 vertices; 7 material groups; 5,307,316 bytes. Native bounds: -174.000, -19.390, -94.200 to 175.019, 61.539, 78.200. Source hash: `sha256:1d97816eb981d0488e6cf01589b58b5f70463bda674568a5abc5d6e3c227883e`.
+57,525 triangles; 128,461 vertices; 7 material groups; 5,319,148 bytes. Native bounds: -174.000, -19.390, -94.200 to 175.030, 61.539, 78.200. Source hash: `sha256:78479c620f0d763bcc7c0bce6f49b16be8342f009df7ff4d2978e625affc038d`.
 
 {"up":"+Y","longitudinal":"+X 48.909 degrees south of east","front":"Danube frontage toward native -Z; north A pavilion toward -X","origin":"Signed palace anchor; Y0 decoded152.564 m working datum."}
 

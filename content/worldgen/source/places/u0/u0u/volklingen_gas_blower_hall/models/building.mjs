@@ -192,6 +192,19 @@ const sections = [
   { a: -9, b: 39, h: 15.7, rise: 2.4, kind: 'oculus' },
   { a: 39, b: 77.7, h: 15.9, rise: 2.7, kind: 'rectangular' },
 ];
+// The mapped outline cuts the hall's north corner off between these two points, in [x, z].
+const cutBack = parts[0].outline.at(-2),
+  cutEnd = parts[0].outline.at(-1);
+/** A sloping roof over an outline in [x, z], its height read from z. */
+function slope(out, slot, ring, height, color) {
+  const ids = earcut(ring.flat(), [], 2);
+  for (let i = 0; i < ids.length; i += 3) {
+    const p = ids.slice(i, i + 3).map((n) => [ring[n][0], height(ring[n][1]), ring[n][1]]);
+    const up = (p[1][2] - p[0][2]) * (p[2][0] - p[0][0]) - (p[1][0] - p[0][0]) * (p[2][2] - p[0][2]);
+    if (up < 0) [p[1], p[2]] = [p[2], p[1]];
+    tri(out, slot, ...p, color);
+  }
+}
 function hall(out, tier) {
   prism(out, 'concrete', parts[0].outline, -2.0, 0.4, rgb('817f74'));
   for (const S of sections) {
@@ -200,7 +213,7 @@ function hall(out, tier) {
       out,
       S.kind === 'concrete' ? 'concrete' : 'brick',
       ring,
-      -1.8,
+      0.4,
       S.h,
       S.kind === 'concrete' ? cement : brick,
     );
@@ -210,12 +223,26 @@ function hall(out, tier) {
       z1 = 6.17,
       mid = (z0 + z1) / 2,
       peak = S.h + S.rise;
-    upward(out, 'roof', [a, S.h, z0], [b, S.h, z0], [b, peak, mid], [a, peak, mid], roof);
+    const cut = b > cutEnd[0],
+      rise = (z) => S.h + (S.rise * (z - z0)) / (mid - z0);
+    if (cut)
+      slope(out, 'roof', [[a, z0], cutBack, [b, cutEnd[1]], [b, mid], [a, mid]], rise, roof);
+    else upward(out, 'roof', [a, S.h, z0], [b, S.h, z0], [b, peak, mid], [a, peak, mid], roof);
     upward(out, 'roof', [a, peak, mid], [b, peak, mid], [b, S.h, z1], [a, S.h, z1], roof);
     for (const [x, sign] of [
       [a, -1],
       [b, 1],
     ]) {
+      if (cut && sign > 0) {
+        // The end gable stops at the cut corner, whose wall goes up to the slope as well.
+        const edge = rise(cutEnd[1]);
+        const under = [b, S.h, cutEnd[1]];
+        const eave = [b, edge, cutEnd[1]];
+        tri(out, 'brick', under, eave, [b, peak, mid], brick);
+        tri(out, 'brick', under, [b, peak, mid], [b, S.h, z1], brick);
+        tri(out, 'brick', [cutBack[0], S.h, z0], eave, under, brick);
+        continue;
+      }
       const p = [
         [x, S.h, z0],
         [x, peak, mid],
@@ -257,8 +284,9 @@ function hall(out, tier) {
       );
     }
     for (const sign of [-1, 1]) {
-      const F = facade([sign > 0 ? a : b, sign > 0 ? 6.19 : -28.81], [sign, 0]),
-        L = b - a,
+      const end = cut && sign < 0 ? cutBack[0] : b;
+      const F = facade([sign > 0 ? a : end, sign > 0 ? 6.19 : -28.81], [sign, 0]),
+        L = end - a,
         n = Math.round(L / (S.kind === 'oculus' ? 6.2 : 7.2));
       if (!tier) {
         pane(out, F, L / 2, 3.6, L - 1.1, 4.8, 0);
@@ -268,6 +296,8 @@ function hall(out, tier) {
       }
       for (let i = 0; i <= n; i++) {
         const u = (i * L) / n;
+        // The brick hall's own pilaster stands where the concrete extension meets it.
+        if (S.kind === 'concrete' && i === (sign > 0 ? n : 0)) continue;
         fbox(
           out,
           S.kind === 'concrete' ? 'concrete' : 'brick',
@@ -304,11 +334,17 @@ function hall(out, tier) {
 }
 function annexes(out, tier) {
   // Both annexes are within the same mapped owner. The taller utility structures beyond it are not.
-  const southeast = clip(clip(parts[0].outline, 0, -50.35, true), 1, 6.17, false),
+  const southeast = [
+      ...clip(clip(parts[0].outline, 0, -50.35, true), 1, 6.17, false).filter(([, z]) => z > 6.2),
+      parts[0].outline[9],
+      [sections[0].a, 3.47],
+      [sections[0].a, 6.17],
+      [-50.359, 6.17],
+    ],
     northwest = clip(clip(parts[0].outline, 0, 38.83, false), 1, 6.17, false);
   for (const [i, ring] of [southeast, northwest].entries()) {
     const h = i ? 6.6 : 6.0;
-    prism(out, 'brick', ring, -1.8, h, brick2);
+    prism(out, 'brick', ring, 0.4, h, brick2);
     const r = outwardRing(ring);
     for (let j = 0; j < r.length; j++) {
       const F = wallFace(r[j], r[(j + 1) % r.length]);
@@ -328,11 +364,38 @@ function annexes(out, tier) {
         z1 = 17.6,
         mid = (z0 + z1) / 2,
         top = 10;
-      upward(out, 'tile', [a, h, z0], [b, h, z0], [b, top, mid], [a, top, mid], tile);
-      upward(out, 'tile', [a, top, mid], [b, top, mid], [b, h, z1], [a, h, z1], tile);
+      // Its end wall steps out 2 m beyond `step`: the roof follows, its own gable stays behind.
+      const inner = 77.62,
+        step = 13.54,
+        slopeY = (z) => h + (top - h) * (1 - Math.abs(z - mid) / ((z1 - z0) / 2));
+      upward(out, 'tile', [a, h, z0], [inner, h, z0], [inner, top, mid], [a, top, mid], tile);
+      slope(
+        out,
+        'tile',
+        [
+          [a, mid],
+          [inner, mid],
+          [inner, step],
+          [b, step],
+          [b, z1],
+          [a, z1],
+        ],
+        slopeY,
+        tile,
+      );
+      tri(out, 'brick', [b, h, step], [b, slopeY(step), step], [b, h, z1], brick2);
+      quad4(
+        out,
+        'brick',
+        [b, h, step],
+        [inner, h, step],
+        [inner, slopeY(step), step],
+        [b, slopeY(step), step],
+        brick2,
+      );
       for (const [x, sign] of [
         [a, -1],
-        [b, 1],
+        [inner, 1],
       ]) {
         const p = [
           [x, h, z0],
@@ -346,18 +409,16 @@ function annexes(out, tier) {
         if (tier >= 2) {
           for (let j = 0; j < 10; j++) {
             const z = z0 + ((j + 0.5) * (z1 - z0)) / 10,
-              y = h + (top - h) * (1 - Math.abs(z - mid) / ((z1 - z0) / 2));
-            beam(
-              out,
-              F.P(sign > 0 ? z1 - z : z - z0, y, 0.1),
-              F.P(sign > 0 ? z1 - z : z - z0, y + 0.12, 0.1),
-              0.1,
-              brick2,
-            );
+              y = slopeY(z),
+              wall = sign > 0 && z > step ? b : x;
+            beam(out, [wall + sign * 0.1, y, z], [wall + sign * 0.1, y + 0.12, z], 0.1, brick2);
           }
         }
       }
-    } else abox(out, 'roof', [-73.76, h, 6.17], [-50.53, h + 0.2, 25.95], roof);
+    } else {
+      abox(out, 'roof', [-73.76, h, 6.17], [-50.53, h + 0.2, 25.95], roof);
+      abox(out, 'roof', [-73.76, h, 3.7], [sections[0].a, h + 0.2, 6.17], roof);
+    }
   }
 }
 function intake(out, tier) {
@@ -396,7 +457,7 @@ function intake(out, tier) {
 function details(out, tier) {
   if (tier < 2) return;
   for (const z of [-28.9, 6.3])
-    for (let x = -64; x < 76; x += 19.5) {
+    for (let x = -64; x < (z < 0 ? cutBack[0] : 76); x += 19.5) {
       beam(out, [x, 0, z], [x, 14, z], 0.075);
       if (tier === 3)
         for (let y = 1; y < 14; y += 2.4)
@@ -405,11 +466,15 @@ function details(out, tier) {
   for (let x = -48; x < 76; x += 4.5) {
     beam(out, [x, 16.8, -9], [x, 16.8, -5], 0.035);
   }
-  for (const [x, z] of [
-    [58, 18],
-    [-61, 26],
+  // The doors stand on the annexes' own walls, between two windows.
+  const { outline } = parts[0];
+  for (const [from, to, share] of [
+    [outline[4], outline[3], 0.5],
+    [outline[8], outline[7], 0.5],
   ]) {
-    const F = facade([x, z], [1, 0]);
+    const wall = wallFace(from, to);
+    const at = wall.P(wall.length * share, 0, 0);
+    const F = facade([at[0], at[2]], wall.along);
     fbox(out, 'steel', F, -1.3, 1.3, 0.5, 3.3, 0.01, 0.09, steel);
     if (tier === 3) {
       for (const s of [-1, 1])

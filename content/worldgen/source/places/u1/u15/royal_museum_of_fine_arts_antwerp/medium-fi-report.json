@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-    "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef"
+    "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c"
   },
-  "sourceHash": "sha256:9ac382d8bd09d85180caa194837d69e8dc52a682c9d76e926fb4e6bde9d6494f",
-  "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:f244a76a2235f838d2f6d86a1772fdc66722d9b1de244a4eb573486f00b7fe74",
+  "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
-      "bytes": 88152,
-      "gzipBytes": 17991,
+      "hash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
+      "bytes": 87128,
+      "gzipBytes": 18715,
       "triangles": 1000,
-      "cpuBytes": 79656,
-      "gpuBytes": 79656,
+      "cpuBytes": 78616,
+      "gpuBytes": 78616,
       "errorMeters": 0.73,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:41bce24bbc5d1995d79e558ae63ca10f8c323aa42092b6671c5d71ddfb0095ad",
-      "bytes": 309708,
-      "gzipBytes": 68647,
-      "triangles": 3956,
-      "cpuBytes": 300000,
-      "gpuBytes": 300000,
+      "hash": "sha256:49641c28b840e5a7b98208b53bf714bad5e76df1ac5916eef2ce68ef72bf2844",
+      "bytes": 313052,
+      "gzipBytes": 74286,
+      "triangles": 4000,
+      "cpuBytes": 303328,
+      "gpuBytes": 303328,
       "errorMeters": 0.35,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e12342cdb3025c720d1128c1016cd23f15cae4bcb00752bc18a392e7fe0b416e",
-      "bytes": 924320,
-      "gzipBytes": 197463,
-      "triangles": 11720,
-      "cpuBytes": 914592,
-      "gpuBytes": 914592,
+      "hash": "sha256:622aa0c6c99de484258fbed155683b999bfa1a89ff485c5a30ad9763b3963f09",
+      "bytes": 1035980,
+      "gzipBytes": 229130,
+      "triangles": 13190,
+      "cpuBytes": 1026228,
+      "gpuBytes": 1026228,
       "errorMeters": 0.14,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
-      "bytes": 2020736,
-      "gzipBytes": 450978,
-      "triangles": 26000,
-      "cpuBytes": 2010972,
-      "gpuBytes": 2010972,
+      "hash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
+      "bytes": 2452648,
+      "gzipBytes": 578086,
+      "triangles": 31610,
+      "cpuBytes": 2442864,
+      "gpuBytes": 2442864,
       "errorMeters": 0.05,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9cc25965bcffb53aae44b752a559e04708dfab26ab0533f9bd9081c3c14062b5",
+      "hash": "sha256:12a8729ea09b3c1d436ef3d1bf4845c3667c29437a83f986c335e1355c3a4b07",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cc70b03cd139fcefc19f739b2b57f1a2d2c9fddc7a1678c5dcc02ff832b9f9bb",
+      "hash": "sha256:148d55b701d5d9913310963eb5a50d609fc518e5ac8c08d304353d1893910de0",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ceda5a797849c1b306ff1ac0acb7e69049809dc1d5609e3176f14f8c61bd56d4",
+      "hash": "sha256:9d947a6a076ab7dbbd5060c87f2ca44407e3d8bce991c5e964da4f47552a55c5",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:def021b70eed326b45bf100f94b4d219e59e9a0b4a4e47581e024f80c9b7333c",
+      "hash": "sha256:36fa13490763c6ff67885c6c34d2c27c2b76c349bfa853a3646933976f09a74d",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:5a4f9cd5258fb2716c693ba2ddbf4840f09f5a854519af97fb59fd42e541e9b4",
+      "hash": "sha256:497f4619c5f32a75fa74bc4ca46d863554cc77a51cb55b35bd066f88b0bb609d",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:41bce24bbc5d1995d79e558ae63ca10f8c323aa42092b6671c5d71ddfb0095ad",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:49641c28b840e5a7b98208b53bf714bad5e76df1ac5916eef2ce68ef72bf2844",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42966,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f24a0bab590f4c3d227742c2312ace92bdd97113eaf63dc0bc88a984e0e5f6c1",
+      "hash": "sha256:cfadcc592a6bfd2c0529206f6c408571fc8ba65ce54fe96564352f74f129d38b",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:41bce24bbc5d1995d79e558ae63ca10f8c323aa42092b6671c5d71ddfb0095ad",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:49641c28b840e5a7b98208b53bf714bad5e76df1ac5916eef2ce68ef72bf2844",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42966,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cc8f7090d558cd3e2594fe6c868be824d93b09002e269e7ab85b747796868b2b",
+      "hash": "sha256:7432d847ddec0a67bff063ccf00506ea674a77e0eb4cc5b0484187efd5ad992f",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:41bce24bbc5d1995d79e558ae63ca10f8c323aa42092b6671c5d71ddfb0095ad",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:49641c28b840e5a7b98208b53bf714bad5e76df1ac5916eef2ce68ef72bf2844",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42966,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ebc7e19b5e50fe7fc0b2be9a287f682d0716298f749b2c45842f75ebcb100782",
+      "hash": "sha256:0657b026cb281e1bca036f49f3c049d1c673f6617bd0cf66526d3967f7ae7ae5",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:41bce24bbc5d1995d79e558ae63ca10f8c323aa42092b6671c5d71ddfb0095ad",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:49641c28b840e5a7b98208b53bf714bad5e76df1ac5916eef2ce68ef72bf2844",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42966,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -508,16 +515,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a7393a12e86dd65f8972bf8fe209e604b98006c3403f812601a43d56d15b74ea",
+      "hash": "sha256:8c695532ad6b0c725189a3d87665cae1374a892202e76df938fba24c1abcc337",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -560,16 +567,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:779b816cea97a79777081043ed90cb14968185368fa1b3f86ece0097b1054dd7",
+      "hash": "sha256:63c0ac451140e851b6da293e04e88fe6358316e750f923a3167606a9d8bdb563",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -612,16 +619,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3fe8b0ada47c17e703165bfb88e290fb2f964bc403defca4a660efa4b4127d61",
+      "hash": "sha256:cbca0986cc1e8aca093e244ea5814b749afcef6525631acc38d67cb8f78890b7",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -664,16 +671,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:105a1c893f608775fec8aded08384954d14ef65d307f2b53463922f17f9be92e",
+      "hash": "sha256:b604366e62c8cdbeb936e0549d9bfbe456e3c806067fcbbb2d74865a96c9182c",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -716,16 +723,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9265cf76b52f8ac27975548b9686f858b5aa367c16c004998d9f36e6e6c63b4c",
+      "hash": "sha256:15787df2ac4353904cdba81865ef624d810795a502be2eb5edc5faf1cf9df609",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/leopold-de-waelplaats-elevation.png",
-      "hash": "sha256:f16c782c5d054cde81e793a0f61b59443c9a16bf6c80287612c76e35edbb52a0",
+      "hash": "sha256:c29333d1f3fd0225a24fb7f23a8c83d5e651bd3363d8a9575a5f02ba48ffd355",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/corinthian-portico-and-chariots.png",
-      "hash": "sha256:972bba044053a3c2f514c10980cbce1b74e38174c970531c8ff5d1a9cae0e8c2",
+      "hash": "sha256:e8bb9c6074b007c33b296e1f57cbe14e69b53cea797a4145052c9ee54bfef4e4",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/copper-roofs-and-daylight-structures.png",
-      "hash": "sha256:89fc4aa0d998442979ac643eeb5dac77a84738f6d512938027e378d2f90b0606",
+      "hash": "sha256:526022fdbd76315b9d628af37ddbac7486638b89a3e57cee926e30f471bbce1a",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -924,16 +931,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/antwerp-royal-museum-skyline.png",
-      "hash": "sha256:88d92efb0bfc3fd39256da7182129894a0f33963f8dd59c30f864d7b33ac634f",
+      "hash": "sha256:cf854bff8252d66958fcc405b7a0c227a9dd189d39ff801260d6687f83d64741",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/antwerp-royal-museum-district.png",
-      "hash": "sha256:cad4935089e99b8df7e4bcfaeaec723a676f530b1b3d1c725513caf4cec38304",
+      "hash": "sha256:6583aa023c9c7f8245cf4ce503639fdd4a70b7d82995fb3ac465978413a0ea14",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:41bce24bbc5d1995d79e558ae63ca10f8c323aa42092b6671c5d71ddfb0095ad",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:49641c28b840e5a7b98208b53bf714bad5e76df1ac5916eef2ce68ef72bf2844",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42966,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/antwerp-royal-museum-street.png",
-      "hash": "sha256:a79ff65d66e31b45f7fd318bfa15770f9e61d6ee2e1dbad458f9995deecde677",
+      "hash": "sha256:6020692387c141779788c81a619d743b1505d4812ee76791268ccc6e76a4e501",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:e12342cdb3025c720d1128c1016cd23f15cae4bcb00752bc18a392e7fe0b416e",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:622aa0c6c99de484258fbed155683b999bfa1a89ff485c5a30ad9763b3963f09",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 50730,
+        "triangles": 52200,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/antwerp-royal-museum-closeup.png",
-      "hash": "sha256:8f5f390acdf48a7912361b855916bb222514175ef31fd77b544ade8b0af3dcdf",
+      "hash": "sha256:dd268ae9e85c0aba98f41be2f0eacc1c5b460fc96913bb4012f73911ebe85981",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -1132,16 +1139,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5b2166a23016002bff939047d5860b2a95f895e3370f0d52aa6219fbb9fa506a",
+      "hash": "sha256:b847e78df464d87d1dcf8b2d3a6ccade954ceb9312c1515492d34a816b86801a",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:655db44461ae83b0f39af41dcc3b0f7b9a5b6b586c76ac70d8072a33cb1d25ea",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:188d24d2cdee2b7fde3d5cf03668ae0ed0a8f50ac5124ffd42b0b5dd12e5c002",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f24a0bab590f4c3d227742c2312ace92bdd97113eaf63dc0bc88a984e0e5f6c1",
+      "hash": "sha256:cfadcc592a6bfd2c0529206f6c408571fc8ba65ce54fe96564352f74f129d38b",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:41bce24bbc5d1995d79e558ae63ca10f8c323aa42092b6671c5d71ddfb0095ad",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:49641c28b840e5a7b98208b53bf714bad5e76df1ac5916eef2ce68ef72bf2844",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42966,
+        "triangles": 43010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0f15d0bfda298cb6d3d7766b1db0b4543af4619ef19b136b04066ac86179bd8b",
+      "hash": "sha256:fed39b362879509598ea20f75929030ae115efbf477bf4023c81bc20c0d320aa",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:e12342cdb3025c720d1128c1016cd23f15cae4bcb00752bc18a392e7fe0b416e",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:622aa0c6c99de484258fbed155683b999bfa1a89ff485c5a30ad9763b3963f09",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 50730,
+        "triangles": 52200,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fe81a31dbb1a03e02fa1655c7a79c248925a9b571e69391715999f190242923f",
+      "hash": "sha256:281152e85fc1a8a74b1f84b0c1dc110ef2345c5b4e083d9018f73c73242d8c36",
       "state": {
         "assetId": "molen.worldgen.structure.royal_museum_of_fine_arts_antwerp",
-        "runtimeHash": "sha256:b1e49ac3979b36a6deaef22064e4471a5bca06baabe040ea3c196f5e4b9b4fef",
-        "lodHash": "sha256:3407f6ec3c09eb7a5e7edb064c93a920592e55f59e2bdf0a38b03825e80854e1",
+        "runtimeHash": "sha256:59509e983c738566255f41eac6f2cc157ef289ddf7a3da3de1229a6d6587ef1c",
+        "lodHash": "sha256:dd679c24228bd53e184f0c29237ea4c17a9fb175509d55f90e2b270091759e41",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65010,
+        "triangles": 70620,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -15,7 +15,7 @@ Four existing shared256-square limestone/raw-stone/standing-seam/wood graphs, me
 
 ## Model and axes
 
-15,521 triangles; 46,563 vertices; 6 material groups; 1,866,320 bytes. Native bounds: -82.100, -0.684, -52.256 to 81.899, 63.700, 42.866. Source hash: `sha256:a5a9f4e507c8ee960e87cefc9c69a4dd036756bbd6e80ac2a7a538c6688eff64`.
+15,529 triangles; 46,587 vertices; 6 material groups; 1,867,280 bytes. Native bounds: -82.100, -0.684, -52.256 to 81.899, 63.700, 42.866. Source hash: `sha256:f4e4b28b3917a39b0a0d084e4301034dcc33548b959cddbdcfa00e0067d0d842`.
 
 {"x":"east along nave from twin western towers","y":"up","z":"south across nave"}
 

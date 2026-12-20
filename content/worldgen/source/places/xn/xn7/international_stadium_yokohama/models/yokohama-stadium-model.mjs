@@ -71,8 +71,8 @@ function build(out, level) {
   southPromenade(out, frame, level);
 }
 
-export const buildSkyline = outward((out) => build(out, 0), { ground: ['turf'], grade: -10 });
-export const buildDistrict = outward((out) => build(out, 1), { ground: ['turf'], grade: -10 });
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['turf'], grade: -10, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['turf'], grade: -10, maxTriangles: 4000 });
 export const buildStreet = outward((out) => build(out, 2), { ground: ['turf'], grade: -10, maxTriangles: 16000 });
-export const buildCloseup = outward((out) => build(out, 3), { ground: ['turf'], grade: -10 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['turf'], grade: -10, maxTriangles: 64000 });
 export const buildMaster = buildCloseup;

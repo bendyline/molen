@@ -1,5 +1,6 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const controls = {
   anchor: [44.671849458, 48.825970788],
   heading: -0.419222746019,
@@ -466,7 +467,7 @@ function navigation(o, c, l) {
         prism(o, c, P, x, x + 0.32, z + 7, z + 7.18, top + 6.4, top + 9, 'trim');
   }
 }
-export function buildDamLevel(o, level = 'master') {
+function drawLevel(o, level = 'master') {
   const c = cfg[level];
   if (!c) throw Error('Unknown Volga tier ' + level);
   approachesAndDeck(o, c);
@@ -474,7 +475,8 @@ export function buildDamLevel(o, level = 'master') {
   gatedSpillway(o, c);
   for (const lock of locks) navigation(o, c, lock);
 }
-export const buildDamSkyline = outward((o) => buildDamLevel(o, 'skyline'), { ground: ['earth'], grade: -16, maxTriangles: 1000 });
-export const buildDamDistrict = outward((o) => buildDamLevel(o, 'district'), { ground: ['earth'], grade: -16, maxTriangles: 4000 });
-export const buildDamStreet = outward((o) => buildDamLevel(o, 'street'), { ground: ['earth'], grade: -16 });
-export const buildDamCloseup = outward((o) => buildDamLevel(o, 'closeup'), { ground: ['earth'], grade: -16 });
+export const buildDamLevel = layered(drawLevel);
+export const buildDamSkyline = layered(outward((o) => drawLevel(o, 'skyline'), { ground: ['earth'], grade: -16, maxTriangles: 1000 }));
+export const buildDamDistrict = layered(outward((o) => drawLevel(o, 'district'), { ground: ['earth'], grade: -16, maxTriangles: 4000 }));
+export const buildDamStreet = layered(outward((o) => drawLevel(o, 'street'), { ground: ['earth'], grade: -16 }));
+export const buildDamCloseup = layered(outward((o) => drawLevel(o, 'closeup'), { ground: ['earth'], grade: -16 }));

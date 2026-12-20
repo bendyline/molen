@@ -16,6 +16,7 @@ import {
   trimBlock,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const surfaces = {
   granite: surface('wall', 'stone_ashlar'),
@@ -368,7 +369,7 @@ const terminal = pavilion(
       { name: 'fremont-wing-and-rear-deck', position: [-169, 55, -100], lookAt: [-44, 6, 0] },
     ],
   },
-  outward(draw, { grade: -3 }),
+  layered(outward(draw, { grade: -3 })),
 );
 export const { skyline, district, street, closeup } = terminal;
 export const model = {

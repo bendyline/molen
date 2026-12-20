@@ -2,6 +2,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const controls = {
   anchor: [-122.41956532001495, 40.71888375385666],
   heading: -0.693792792373768,
@@ -512,7 +513,7 @@ function station(out, d) {
     }
   }
 }
-export function buildDamLevel(out, name) {
+function drawLevel(out, name) {
   const d = levels[name];
   if (d === undefined) throw Error('Unknown Shasta Dam detail level: ' + name);
   wings(out, d);
@@ -521,6 +522,7 @@ export function buildDamLevel(out, name) {
   for (const pipe of pipes) pressurePipe(out, d, pipe);
   station(out, d);
 }
+export const buildDamLevel = layered(drawLevel);
 export const buildDamSkyline = (out) => buildDamLevel(out, 'skyline');
 export const buildDamDistrict = (out) => buildDamLevel(out, 'district');
 export const buildDamStreet = (out) => buildDamLevel(out, 'street');

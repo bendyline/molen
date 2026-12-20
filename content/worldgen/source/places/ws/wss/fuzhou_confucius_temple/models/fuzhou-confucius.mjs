@@ -5,6 +5,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const surfaces = {
   stone: { slot: 'foundation', graph: 'stone_granite', roughness: 0.93 },
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.96 },
@@ -118,10 +119,12 @@ function hall(out, detail, z, w, dep, eave, ridge, floor, split) {
 function build(out, detail) {
   hall(out, detail, -20.0, 15.2, 7.8, 9.55, 13.44, 1.4, true);
   hall(out, detail, 39.1, 11.4, 4.6, 5.81, 8.42, 0.52, false);
-  abox(out, 'stone', [-16.5, 0, -16.5], [16.5, 1.4, -7.5], pale);
+  // The terrace stands against the hall's base, its paving runs on over the base to the hall's front.
+  abox(out, 'stone', [-16.5, 0, -10.3], [16.5, 1.4, -7.5], pale);
+  abox(out, 'stone', [-16.5, 1.3, -16.5], [16.5, 1.4, -10.3], pale);
   for (let i = 0; i < 5; i++) {
     const y = i * 0.28;
-    abox(out, 'stone', [-4.02, y, -8.0 - i * 0.33], [4.02, y + 0.3, -4.75 - i * 0.33], stoneDark);
+    abox(out, 'stone', [-4.02, y, i ? -8.0 - i * 0.33 : -7.5], [4.02, y + 0.3, -4.75 - i * 0.33], stoneDark);
   }
   if (detail !== 'skyline')
     for (const side of [-1, 1]) {
@@ -134,6 +137,6 @@ function build(out, detail) {
       }
     }
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = layered((out) => build(out, 'master'));
+export const buildDistrict = layered((out) => build(out, 'district'));
+export const buildSkyline = layered((out) => build(out, 'skyline'));

@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.archaeological_site_of_atapuerca",
-  "inputHash": "sha256:431732c28ea3d6f13c0ab6adb559779bc10cc5012ed5b9ccac2466d49ff07ffe",
-  "sourceHash": "sha256:7d2c44683f9ecee1a24fbf283f4af02c1798b85591d1aa7a66adbcf2d5331f59",
-  "runtimeHash": "sha256:4ffe8108eda7e9db92aa99f876b5f0429f9bdfdb162138e09fda68173247c79d",
+  "inputHash": "sha256:f653275f6e5468d88d2087ea0776ff79a4e51e4a3fbf77b87c80730e957f5184",
+  "sourceHash": "sha256:c52a9e0d34ec1fdae9ca846ae8884e315cbacbbf4d527c2af8892a43f091ca0a",
+  "runtimeHash": "sha256:4b639ab386ec14a4df21279f03c15d902ae8c1cd94b8b8cded5acdc9ac92e351",
   "reviewGroundY": -13.224359,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:ebc61b1d263c45dcfd3fdcca4fe2a21218b4a26645dba737c75a08a7f7a4ce44",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:0a0718ea724910fd6b06fdfed881b672f349ee9922255b7a60e9f0ee5cf1f746",
@@ -41,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:afaf9367ab8d4c531998bd805c58d60f943d68152a84fdb0c33dd02e32515eb1",
+      "hash": "sha256:f8ef7d3dcb18ecf387af931098dc7a519d0ee839c643b840f7293ab63ab2be76",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,7 +57,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -84,12 +84,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -108,20 +108,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:5656e22375fdc3f87e9e2ad9fd3073fdea6fd5ec18acc045b01e48c000fc6f9a",
+      "hash": "sha256:a8295e515fb4c3066726d7982b9ee91fb3dd64493ee963dc4349d7c1004868de",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -137,7 +147,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -164,12 +174,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -188,20 +198,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:e1cd3a6126e212ded33e1da5ee89bd39822fe7e3010f0287721997f9b7c847a5",
+      "hash": "sha256:1c98ce3e4868b3b082a47e32685e8a9a17071dbcadf296806b6c63a842f971ae",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -217,7 +237,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -244,12 +264,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -268,20 +288,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:36e546435f24cfb8fd151ba863f5ea417dde067bb032d2a7bbc3509c5198e1bf",
+      "hash": "sha256:8c287712d506e327d36a9f054368f6cbc6f72fe9f6fb9897516f901d3de87b30",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -297,7 +327,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -324,12 +354,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -348,20 +378,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/railway-cutting-and-gran-dolina.png",
-      "hash": "sha256:ab15f445d830f17558d5804ce592203debff514a2cc9c715a86f0997618ff02a",
+      "hash": "sha256:d933deec273c2e018ba0d539d5cd11434ac6bb1b2e9fbd8dc6a2666ba2b977db",
       "camera": {
         "name": "railway-cutting-and-gran-dolina",
         "position": [
@@ -387,7 +427,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -414,12 +454,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -438,20 +478,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/sima-elefante-terrace-and-crossing.png",
-      "hash": "sha256:0dbe2172be4b7dad36074db665f8ff830898adfbff89ff6378accc9282c949ee",
+      "hash": "sha256:61f2b3d76a443f67a66c5b61496d9371e90b2a1d7b26007f229142d0d6f56f74",
       "camera": {
         "name": "sima-elefante-terrace-and-crossing",
         "position": [
@@ -477,7 +527,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -504,12 +554,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -528,20 +578,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/galeria-scaffold-and-stratified-rock.png",
-      "hash": "sha256:f3ae7eb0eddf6102b278964787766eeeb014adf6577e0c46637fe95edfc298a2",
+      "hash": "sha256:8cb13b5d7d336555e743d0de99f87215ef4163225da34059b42723b9eaca0e5e",
       "camera": {
         "name": "galeria-scaffold-and-stratified-rock",
         "position": [
@@ -567,7 +627,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -594,12 +654,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -618,20 +678,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/fantasma-cover-underground-opening.png",
-      "hash": "sha256:30dfcbdcc1dd00c4fdc8aa5690f9a894f59f808e073032e4c296df199c52dfb4",
+      "hash": "sha256:def7bc7162ba064c91a42fca29dd7adb26c51db8a86588cf43abb71000b5655a",
       "camera": {
         "name": "fantasma-cover-underground-opening",
         "position": [
@@ -657,7 +727,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -684,12 +754,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -708,20 +778,30 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 8,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:b16bad986b266bb43c9c157ee56a0d5d14d0cc53bf09e614e03cefd0d7890330",
+      "hash": "sha256:58082f0cefdd6ad51e00e3ca1cc2fea440500b799e40db3b0c86dbe021e8e4f0",
       "camera": {
         "name": "placement",
         "placement": true
@@ -737,7 +817,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 18229,
+        "triangles": 20422,
         "bounds": {
           "min": [
             -175.8261260986328,
@@ -764,12 +844,12 @@
         },
         "reviewGroundY": -13.224359,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "446c53d8-2a01-4a5f-b5f0-70a2907e3fd9",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "af7650f6-733f-4e61-860d-c4d2c8c2aabb",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f570b421-d3d6-4f2c-a6a3-0d6e444b9cd3",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a149bf78-e87b-4bcb-9f89-1227f9e0ae47",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "20d9e74f-b68f-4966-9f67-30673036fc22",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "91b6d4e9-4e52-45c5-9f51-48294dac350c"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "ca396e02-c15d-4e21-b815-23f633a1fffe",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ec8f321a-6790-4627-aece-8427bcd40dd3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "fa357bc4-c7b7-480d-9787-a346921d713c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "892a5629-98a0-491a-b563-34be55c3056f",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "f3363692-a056-433c-b0df-662c86af5218",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "ef85220c-65a8-4513-89a3-6e0d1a2217c5"
         },
         "loads": [
           "molen.worldgen.structure.archaeological_site_of_atapuerca"
@@ -788,15 +868,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 5,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
           "molen.worldgen.material.metal_corrugated": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.gravel": 1
         },
         "draws": 9,
-        "renderedTriangles": 18858
+        "renderedTriangles": 20938
       }
     }
   ],

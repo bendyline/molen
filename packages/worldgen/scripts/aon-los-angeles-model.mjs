@@ -3,7 +3,7 @@ import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { face, tau, transform } from './heritage-tower-detail-mesh.mjs';
 import { box } from './structure-mesh.mjs';
 
-const perimeter = [
+export const perimeter = [
   [-26.667, -13.499],
   [-25.071, -13.523],
   [-25.08, -14.83],

@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-  "inputHash": "sha256:5d5df527f9cd4c963d5a8bbb60c3866770468ab513831ed785a0ec488e9ede78",
-  "sourceHash": "sha256:ec3be6a34d4e99eaf49ad5bef46038cd3bb0cf12cf96f54604b241540adddfa5",
-  "runtimeHash": "sha256:57632410379d181f60d00fc99b126742550a1d12dfaf7a5b4661251769bedf6e",
+  "inputHash": "sha256:b09ffffc9f7b65fdf55d2876be4d5700165beb8973576c55fb18b0e9675dfe78",
+  "sourceHash": "sha256:429898c2e0c26f16689a460ea139e652f2878a325fcf3fda7ff9fb34c063994c",
+  "runtimeHash": "sha256:c1f2987d6764b3ea3407ad92dfb641fe1061e22e8b389e9de6e90970ffd2d9ee",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:d4cca4bcbeed95b17fea534c56abfb6617df00fa682ea7633d39b8b267650910",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:36aa6096554c8b8f42060e8e37d24acb20429b031c64f85a43695b0dec722277",
@@ -33,7 +33,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:e0edb31da66a368090d852edc563c2eee0b6d83aa6d4986fdcb8ddb032312962",
+      "hash": "sha256:b70159b890a830438e47d63000cdc77cd70fa44ca9f95229b5c7016bc004685d",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -49,7 +49,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -76,16 +76,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -110,20 +107,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 6,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:87f09e055d2118620a95e4501c22427a8a0c23b152653db69b283ff17d96ee17",
+      "hash": "sha256:ed7295631cf202d003e961db3508cffcd2acff76bffa28d12af63f54288456b4",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -139,7 +147,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -166,16 +174,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -200,20 +205,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 6,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:c062d6d90349a28afbba93f86dd445d624fa51f37f25d47093d427a7dd9ff74b",
+      "hash": "sha256:a05a2b2b507c9e946e77fc33d8b94706499218328503fa16e045bcdeb371cc92",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -229,7 +245,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -256,16 +272,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -290,20 +303,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 6,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:7e102bdfd52478e8c2d6606f6753d7ce48f6cbb44f6859b1de20b9a9d2acf0ec",
+      "hash": "sha256:06d0a0e593cef5dcfe1e6fe49d11a2ff0588b2fd21f5cbea1e40c35d79c6b033",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -319,7 +343,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -346,16 +370,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -380,20 +401,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 6,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     },
     {
       "path": "shots/shared/shelter-cap-and-hillside.png",
-      "hash": "sha256:1356cd70f5ac7cebf1036d70644e290e2b7349963e496ff3566d979469c06de3",
+      "hash": "sha256:049be7475f418e20f92cf94dfeaab1e263b6550b7b3832e239633af67565b549",
       "camera": {
         "name": "shelter-cap-and-hillside",
         "position": [
@@ -419,7 +451,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -446,16 +478,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -480,20 +509,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 6,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     },
     {
       "path": "shots/shared/paired-vault-mouths-and-guard.png",
-      "hash": "sha256:47d04ecb2ba2e467f6143474d0486921c13d734a2522c43eea296888fd5ba8b0",
+      "hash": "sha256:8b4465986a920c75d05f4cdd7d0e6f62c0c42e0d2df207d47a93716e3ef95c90",
       "camera": {
         "name": "paired-vault-mouths-and-guard",
         "position": [
@@ -519,7 +559,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -546,16 +586,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -580,20 +617,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 6,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     },
     {
       "path": "shots/shared/open-shelter-and-supports.png",
-      "hash": "sha256:3509fe98b52f9ce2f607a9dbcf4a9762aec731ddd6a02a3e6aa5a9de197e294f",
+      "hash": "sha256:5d5e088235a2d51b3c889a0b5ce877d29ae28dd076d11daa08eaf15aebb76972",
       "camera": {
         "name": "open-shelter-and-supports",
         "position": [
@@ -619,7 +667,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -646,16 +694,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -680,20 +725,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
-        "renderedTriangles": 2636
+        "renderedTriangles": 2746
       }
     },
     {
       "path": "shots/shared/cap-apertures-and-canopy-outline.png",
-      "hash": "sha256:205a34c43fca20f6776ff2892c4fd1265089734a8f5ee54693868798eea2f451",
+      "hash": "sha256:a4b8b346286f13bfa276cace908d2ca71cc7dbf96e9ddac6948e667964d26558",
       "camera": {
         "name": "cap-apertures-and-canopy-outline",
         "position": [
@@ -719,7 +775,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -746,16 +802,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -780,20 +833,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 6,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:08ece67313ec6f983c9dbc021df8c6e9682d79a0a7f9327728c4b20bcc5bc885",
+      "hash": "sha256:707fb8e4d7570664413563be09197f087011f2a18e6b9e2fe8c2d01d2c59d1a1",
       "camera": {
         "name": "placement",
         "placement": true
@@ -809,7 +873,7 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 2646,
+        "triangles": 2756,
         "bounds": {
           "min": [
             -8.875475777778774,
@@ -836,16 +900,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "7e03d4fc-2149-4116-9a5b-f4597230b4f6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "88d4fc0b-1779-4765-bcf8-27151cbab713",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "2dae69e4-2ac9-421f-9b0d-db231afbde96",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c14c1a04-e3ab-41f7-940a-ce92935cf3a0"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4c1f4978-1872-4e5b-966a-5685d72ff80d",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfaab794-ef96-4bd2-898c-f0f5274dba9b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cad098e6-0c3c-4d26-95f6-8b262438ba05",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da693504-6885-4cb6-a2f1-ac47d9afa2cb"
         },
         "loads": [
-          "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
-          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern",
-          "molen.worldgen.structure.epidaurus_maleatas_temple"
+          "molen.worldgen.structure.epidaurus_maleatas_roman_cistern"
         ],
         "selectionBounds": [
           23.08514919533333,
@@ -870,15 +931,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_board_batten": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.gravel": 1
         },
         "draws": 7,
-        "renderedTriangles": 2648
+        "renderedTriangles": 2758
       }
     }
   ],

@@ -94,8 +94,61 @@ function arc(out, slot, r1, r2, y, a, b, samples, color) {
   }
 }
 
+/** The back of a block of seats where the one behind it starts further round, down to the ground. */
+function rim(out, lod, a, b, r, y) {
+  const n = RIM_FACETS[lod];
+  for (let i = 0; i < n; i++)
+    riser(
+      out,
+      'rock',
+      a + ((b - a) * i) / n,
+      a + ((b - a) * (i + 1)) / n,
+      r,
+      s.foundation,
+      y,
+      tone(tint.rock, i),
+      true,
+    );
+}
+
 function orchestra(out, lod) {
   const n = [9, 24, 44, 68][lod];
+  // The paving goes on to the foot of the stage, and the half circle's two ends stand on the ground.
+  const half = s.lowerRadius;
+  face(
+    out,
+    'setts',
+    [
+      [-half, s.floor, s.stageFront],
+      [half, s.floor, s.stageFront],
+      [half, s.floor, 0],
+      [-half, s.floor, 0],
+    ],
+    up,
+    tint.orchestra,
+  );
+  for (const [a, side] of [
+    [0, -1],
+    [pi, 1],
+  ]) {
+    edge(out, 'rock', a, 6.63, s.honourRadius, s.floor + 0.36, tint.rock, side);
+    edge(out, 'rock', a, s.honourRadius, half, 1.13, tint.rock, side);
+    const x = Math.cos(a) * half;
+    face(
+      out,
+      'rock',
+      [
+        [x, s.foundation, s.stageFront],
+        [x, s.foundation, 0],
+        [x, s.floor, 0],
+        [x, s.floor, s.stageFront],
+      ],
+      [Math.sign(x), 0, 0],
+      tint.rock,
+    );
+    const b = side < 0 ? LOWER[0] : LOWER[1];
+    rim(out, lod, Math.min(a, b), Math.max(a, b), half, 1.13);
+  }
   for (let i = 0; i < n; i++) {
     const a = (pi * i) / n,
       b = (pi * (i + 1)) / n;
@@ -107,7 +160,7 @@ function orchestra(out, lod) {
       tone(tint.orchestra, i, 0.035),
     );
     band(out, 'marble', a, b, 6.43, 6.63, s.floor + 0.025, tint.marble);
-    band(out, 'setts', a, b, 10.07, s.lowerRadius, 1.13, tone(tint.grey, i));
+    band(out, 'setts', a, b, 10.07, s.lowerRadius + [0.5, 0.1, 0.05, 0.03][lod], 1.13, tone(tint.grey, i));
     band(out, 'marble', a, b, 10.07, 10.22, 1.15, tint.marble);
     const seats = lod ? 3 : 1;
     let prev = s.floor;
@@ -122,10 +175,18 @@ function orchestra(out, lod) {
   }
 }
 
+/** Where the lower, the middle and the upper seats start and end round the orchestra, radians. */
+const LOWER = [0.065, pi - 0.04],
+  MIDDLE = [0.23, 2.91],
+  UPPER = [0.46, 2.684];
+
+const UPPER_FACETS = [10, 26, 44, 72],
+  RIM_FACETS = [1, 2, 3, 4];
+
 function lowerCavea(out, lod) {
-  const divisions = [1, 4, 7, 12][lod];
+  const divisions = [2, 4, 7, 12][lod];
   const stairs = [0.36, 0.84, 1.57, 2.29, 2.78];
-  const angles = [0.065, ...stairs, pi - 0.04];
+  const angles = [LOWER[0], ...stairs, LOWER[1]];
   const stride = [8, 4, 2, 1][lod];
   const top = s.lowerFirstY + s.lowerRows * s.lowerRise;
   for (let j = 0; j < s.lowerRows; j += stride) {
@@ -133,6 +194,8 @@ function lowerCavea(out, lod) {
     const r2 = r + stride * s.lowerTread;
     const y = s.lowerFirstY + (j + stride) * s.lowerRise;
     const prev = s.lowerFirstY + j * s.lowerRise;
+    // The first row stands on the orchestra's outer ring.
+    const foot = j ? prev : 1.1;
     const gap = lod === 0 ? 0 : 0.48 / ((r + r2) / 2);
     for (let k = 0; k < angles.length - 1; k++) {
       const a = angles[k] + (k ? gap : 0),
@@ -141,7 +204,7 @@ function lowerCavea(out, lod) {
       for (let i = 0; i < divisions; i++) {
         const from = a + ((b - a) * i) / divisions,
           to = a + ((b - a) * (i + 1)) / divisions;
-        riser(out, 'rock', from, to, r, prev, y, tone(tint.rock, j + k * 7 + i));
+        riser(out, 'rock', from, to, r, foot, y, tone(tint.rock, j + k * 7 + i));
       }
     }
     if (lod) {
@@ -150,38 +213,49 @@ function lowerCavea(out, lod) {
           half = (y + prev) / 2;
         band(out, 'setts', a - gap, a + gap, r, mid, half, tint.walk);
         band(out, 'setts', a - gap, a + gap, mid, r2, y, tint.walk);
-        riser(out, 'rock', a - gap, a + gap, r, prev, half, tint.chips);
+        riser(out, 'rock', a - gap, a + gap, r, foot, half, tint.chips);
         riser(out, 'rock', a - gap, a + gap, mid, half, y, tint.chips);
+        // The seats beside the lower of the two steps stand half a row over it.
+        for (const side of [-1, 1]) {
+          const b = a + side * gap;
+          face(
+            out,
+            'rock',
+            [polar(b, r, half), polar(b, mid, half), polar(b, mid, y), polar(b, r, y)],
+            [Math.sin(b) * side, 0, -Math.cos(b) * side],
+            tint.rock,
+          );
+        }
       }
     }
     edge(out, 'rock', angles[0], r, r2, y, tint.rock, -1);
     edge(out, 'rock', angles.at(-1), r, r2, y, tint.rock, 1);
   }
-  arc(
-    out,
-    'setts',
-    s.lowerRadius + s.lowerRows * s.lowerTread,
-    s.lowerWalkEdge,
-    top + 0.025,
-    angles[0],
-    angles.at(-1),
-    [14, 24, 42, 64][lod],
-    tint.walk,
-  );
+  // The walk keeps to the facets of what stands behind it, and goes on a little over the last row.
+  const inner = s.lowerRadius + s.lowerRows * s.lowerTread - [0.5, 0.15, 0.06, 0.03][lod];
+  for (const [a, b, n] of [
+    [LOWER[0], MIDDLE[0], RIM_FACETS[lod]],
+    [MIDDLE[0], MIDDLE[1], UPPER_FACETS[lod]],
+    [MIDDLE[1], LOWER[1], RIM_FACETS[lod]],
+  ])
+    arc(out, 'setts', inner, s.lowerWalkEdge, top + 0.025, a, b, n, tint.walk);
+  const seats = s.lowerRadius + s.lowerRows * s.lowerTread;
+  edge(out, 'rock', LOWER[0], seats, s.lowerWalkEdge, top + 0.025, tint.rock, -1);
+  edge(out, 'rock', LOWER[1], seats, s.lowerWalkEdge, top + 0.025, tint.rock, 1);
+  rim(out, lod, LOWER[0], MIDDLE[0], s.lowerWalkEdge, top + 0.025);
+  rim(out, lod, MIDDLE[1], LOWER[1], s.lowerWalkEdge, top + 0.025);
 }
 
 function upperCavea(out, lod) {
-  const n = [10, 26, 44, 72][lod];
-  const rimStart = 0.46,
-    rimEnd = 2.684;
+  const n = UPPER_FACETS[lod];
   const layers = [
     {
       from: 27.73,
       to: 34.45,
       low: 7.6,
       top: 10.32,
-      start: 0.23,
-      end: 2.91,
+      start: MIDDLE[0],
+      end: MIDDLE[1],
       rows: [2, 3, 6, 8][lod],
     },
     {
@@ -189,8 +263,8 @@ function upperCavea(out, lod) {
       to: s.upperWallInner,
       low: 10.32,
       top: 14.67,
-      start: rimStart,
-      end: rimEnd,
+      start: UPPER[0],
+      end: UPPER[1],
       rows: [2, 3, 6, 9][lod],
     },
   ];
@@ -254,8 +328,9 @@ function upperCavea(out, lod) {
       edge(out, 'rock', end, r, r + dr, y + wear(j, end), tint.rock, 1);
     }
   }
-  const a0 = rimStart,
-    a1 = rimEnd;
+  const [a0, a1] = UPPER;
+  rim(out, lod, MIDDLE[0], a0, s.middleEdge, layers[0].top);
+  rim(out, lod, a1, MIDDLE[1], s.middleEdge, layers[0].top);
   for (let i = 0; i < n; i++) {
     const a = a0 + ((a1 - a0) * i) / n,
       b = a0 + ((a1 - a0) * (i + 1)) / n;
@@ -360,10 +435,10 @@ function stage(out, lod) {
       out,
       i % 3 ? 'rock' : 'seat',
       x,
-      0.65,
+      s.foundation + 0.1,
       s.stageFront + 0.1 + (i % 4) * 0.11,
       (w / count) * 0.83,
-      0.62 + ((i * 7) % 9) * 0.092,
+      1.17 - s.foundation + ((i * 7) % 9) * 0.092,
       0.95 + (i % 3) * 0.18,
       tone(tint.rock, i, 0.2),
     );
@@ -383,10 +458,10 @@ function stage(out, lod) {
       out,
       'rock',
       x,
-      0.82,
+      s.foundation + 0.2,
       -11.1 + (Math.round(x) % 3) * 0.21,
       w,
-      height,
+      height + 0.62 - s.foundation,
       2.07,
       tone(tint.darkRock, Math.round(x + 25)),
     );
@@ -414,12 +489,14 @@ function stage(out, lod) {
   for (const dir of [-1, 1]) {
     const x = dir * 23.65;
     box(out, 'rock', x, s.foundation, -5.4, 2.3, 4.28, 11.9, tint.rock);
-    box(out, 'setts', dir * 25.15, 0.62, 1.45, 4.5, 0.16, 5.4, tint.walk);
+    box(out, 'setts', dir * 25.15, s.foundation + 0.3, 1.45, 4.5, 0.48 - s.foundation, 5.4, tint.walk);
     box(out, 'rock', dir * 29.8, s.foundation, 3.8, 2.33, 7.2, 11.1, tint.darkRock);
   }
   for (const x of [20.7, 26.07]) {
-    box(out, 'seat', x, 0.58, -4.15, 1.08, 3.98, 0.92, tint.seat);
+    box(out, 'seat', x, s.foundation + 0.4, -4.15, 1.08, 4.16 - s.foundation, 0.92, tint.seat);
   }
+  // The column beside the stage stands on a footing of its own.
+  box(out, 'rock', 22.29, s.foundation + 0.5, -8.66, 1.1, 0.15 - s.foundation, 1.1, tint.rock);
   box(out, 'marble', 23.4, 4.55, -4.15, 6.44, 0.49, 0.73, tint.marble);
 }
 

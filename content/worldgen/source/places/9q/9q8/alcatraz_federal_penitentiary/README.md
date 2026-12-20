@@ -17,4 +17,4 @@ Main prison exterior only. Cell interiors, subterranean Citadel, recreation yard
 
 Original USGS field remains unchanged. One-metre source and sampling do not certify ground classification at paving/hidden foundations or default coarse Earth terrain compatibility.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=alcatraz_federal_penitentiary`. Add `--check` to verify exact regeneration. 42058 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=alcatraz_federal_penitentiary`. Add `--check` to verify exact regeneration. 42209 triangles; 4 materials; no embedded photographs.

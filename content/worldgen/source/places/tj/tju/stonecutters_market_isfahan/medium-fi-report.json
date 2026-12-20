@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-    "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671"
+    "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c"
   },
-  "sourceHash": "sha256:fcde429c423fad3c3422457a198cccf8f1d6c219d028f6de9bbd73280b640c19",
-  "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:5766caaf97cc5f8e03bebab0622ca2468bb296f41f92591c228114aa7e34b5bd",
+  "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
-      "bytes": 46288,
-      "gzipBytes": 17535,
-      "triangles": 550,
-      "cpuBytes": 42396,
-      "gpuBytes": 42396,
+      "hash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
+      "bytes": 69752,
+      "gzipBytes": 24369,
+      "triangles": 854,
+      "cpuBytes": 65856,
+      "gpuBytes": 65856,
       "errorMeters": 0.7,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e2605fe655a668c999c0f53e0c3811d76c86bdc005f62fef019b7e00086f4c4d",
-      "bytes": 221980,
-      "gzipBytes": 75474,
-      "triangles": 2570,
-      "cpuBytes": 218064,
-      "gpuBytes": 218064,
+      "hash": "sha256:bad7cafc962651161df93dd63817b4abb83040ea62b6944a41978d4bdf6de542",
+      "bytes": 345436,
+      "gzipBytes": 115225,
+      "triangles": 3999,
+      "cpuBytes": 341516,
+      "gpuBytes": 341516,
       "errorMeters": 0.4,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a20602dc5e12d70f2ae576315098f4967a507d6a2bab6f4c42ef26bacc1164c2",
-      "bytes": 620648,
-      "gzipBytes": 212893,
-      "triangles": 7687,
-      "cpuBytes": 614348,
-      "gpuBytes": 614348,
+      "hash": "sha256:2ac847aa4f4a58327821f94d6d220f6003d45947e1ab104e1b4b771a52212108",
+      "bytes": 942276,
+      "gzipBytes": 337741,
+      "triangles": 11604,
+      "cpuBytes": 935968,
+      "gpuBytes": 935968,
       "errorMeters": 0.2,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
-      "bytes": 2656564,
-      "gzipBytes": 916937,
-      "triangles": 33575,
-      "cpuBytes": 2650208,
-      "gpuBytes": 2650208,
+      "hash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
+      "bytes": 2852548,
+      "gzipBytes": 1001871,
+      "triangles": 35705,
+      "cpuBytes": 2846192,
+      "gpuBytes": 2846192,
       "errorMeters": 0.01,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3e1f33d575918741bdd807386a2e4dee89adf0843e275fb2d250014ed1275d6f",
+      "hash": "sha256:a2b34add8795520bfbadb62f8f2f764ea9a1c3b435cfad09185704e11c9b1dd8",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9b82a0a30ad4ef990495490b36b2afdebd124c19b5f7e7e0fe53b73f7380cfbe",
+      "hash": "sha256:4efb0694322ad22611070d6117391209f666ca74197f4ce5caf58d16ff8f8930",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e5754d39f178fa68a1ce11f8e5c47ef97e92f20aa45ab2ab1bcd9bd3fe8ca813",
+      "hash": "sha256:7d800c25de3931aa2f852f48fa5b4169d7121e756c59117d90dafbc9f146a5eb",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:11ae88c533691855fe40d42f28b7e31746f78ee61e8700e745c22868dddb810f",
+      "hash": "sha256:4e031ee6032e5270ad4120d9f5cf0f23a4f9cc036673b8c2ab0a1ac0a1942469",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:aba82596c777257355d2b8e222101edb914990a1a0b29c14cc34012483dd16ff",
+      "hash": "sha256:af45afe31fa02c747214e5db6048a4439d8cf7a07e0998833a72b6eb72c282fb",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:e2605fe655a668c999c0f53e0c3811d76c86bdc005f62fef019b7e00086f4c4d",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:bad7cafc962651161df93dd63817b4abb83040ea62b6944a41978d4bdf6de542",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 41580,
+        "triangles": 43009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2c2ada2e1ec758990e19a4c7e3250b98837c91bccc269e061e0282a4cc9e44ce",
+      "hash": "sha256:bbac1d1e12874176a0882499f0f74ebe03f74af237cf7e23be51468c0a61b9a9",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:e2605fe655a668c999c0f53e0c3811d76c86bdc005f62fef019b7e00086f4c4d",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:bad7cafc962651161df93dd63817b4abb83040ea62b6944a41978d4bdf6de542",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41580,
+        "triangles": 43009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ae61ec764b928d3cbe18423078d52f0a12047817f2f670eb22dc0cf0123c48e7",
+      "hash": "sha256:a5066bbae6f0d3d094cc048d3d60608f47fcc0550de0a7515033dc64f4c05389",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:e2605fe655a668c999c0f53e0c3811d76c86bdc005f62fef019b7e00086f4c4d",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:bad7cafc962651161df93dd63817b4abb83040ea62b6944a41978d4bdf6de542",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 41580,
+        "triangles": 43009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e890e72872a1c12f411c2d726a2901ea3c946c9d7b1b665955c9d3d6110c42a0",
+      "hash": "sha256:bfd29b87ebde1df3caa267c08a555a9c0bdce4aa57492b2dd465057c94082210",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:e2605fe655a668c999c0f53e0c3811d76c86bdc005f62fef019b7e00086f4c4d",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:bad7cafc962651161df93dd63817b4abb83040ea62b6944a41978d4bdf6de542",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41580,
+        "triangles": 43009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f98677bd34f1e10084b4be75ef74b65e779383c0bc4a83b4788a9cf55700b4a7",
+      "hash": "sha256:f3b66d799fff255160a5bf6c20a565a2aa9dab9f5e7d249cfd86c08fe9d77d68",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39560,
+        "triangles": 39864,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:80e5514ee051a0318a90bd5e1c22ee9b7c9d7b4e9290ace770a225b2d7bca98c",
+      "hash": "sha256:7adb11d3ee05c7f2cb0e2586d1719bc872a0ed2d4f1db2b7fc29b6640a2be97f",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39560,
+        "triangles": 39864,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:27b55276441dd7e16ac355626bb784087a357c4fb68b26c36af7443e0625b393",
+      "hash": "sha256:40a9324e20da469791d7257d41138d3b565dc95bdbe43102186769976b653855",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39560,
+        "triangles": 39864,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:91592c9cefc09e2431fbd9cbf7e428c76b849fafd48aa6df2a6eeef62c4be31f",
+      "hash": "sha256:05df2c475b774b95bda7eec4d3db32ab35493a5989097bff46f26fb19e9dfb05",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39560,
+        "triangles": 39864,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:11021762e5124413614c7d918c7b98795dc8f68c2e068d46592062462be37d76",
+      "hash": "sha256:ef42410b740cc17ace267f96c7774e8fa8821cc9663810725b117908bad621fd",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33320,
+        "triangles": 33624,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northeast-end-opening-and-whole-covered-roof.png",
-      "hash": "sha256:2b41341836c26091d22436887d81e4a316ccf1e3c3a9576769333de4e65549e9",
+      "hash": "sha256:70d052c54a4df424741784e1bdf394dc8d5abb33b2d9e3ce24a5366f429fcba5",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-original-bends-and-junctions.png",
-      "hash": "sha256:222b76a450fc047f968e7c4ae9001351d4b28f601a297a8fe6762bf19cd9b569",
+      "hash": "sha256:0d3a4e57711b89dfff6c548850db6f5414459e9f067c77fdb195deee48b159a0",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-crossstreet-portals-and-oculus-vaults.png",
-      "hash": "sha256:7bb26d2373d9b5a124b96b019a888b5f6da2c7ac5d0138c62710f785eae48da2",
+      "hash": "sha256:af43586b747df14e4d6dcdf12b2620cc58b02bf55c30852d503c87af79324cba",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-skyline.png",
-      "hash": "sha256:2fc362c10bfd1113272daef6477322f623f6322003e16d845228c24b8cd1fdf5",
+      "hash": "sha256:329f99197e75cf2275ccd8480dfead3ebd4be1d7b22bdae343a8c86ef7437178",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39560,
+        "triangles": 39864,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-district.png",
-      "hash": "sha256:4b96ad0dc79b714f503f6ca10d4dfb14457b5379eaca064d4475b07eab96f31c",
+      "hash": "sha256:ada0c7ec85491853e07a3895e0031674798fd8450bda6a7e201aa17324696f0e",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:e2605fe655a668c999c0f53e0c3811d76c86bdc005f62fef019b7e00086f4c4d",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:bad7cafc962651161df93dd63817b4abb83040ea62b6944a41978d4bdf6de542",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41580,
+        "triangles": 43009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-street.png",
-      "hash": "sha256:16734b6a7934e0430009e4e836c22ff3f345e63430b01019b6c1c49ce63a5889",
+      "hash": "sha256:9a4f727e0b908142c85164fe7b28db769438d19d12ae03950e3e50597b30b632",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:a20602dc5e12d70f2ae576315098f4967a507d6a2bab6f4c42ef26bacc1164c2",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:2ac847aa4f4a58327821f94d6d220f6003d45947e1ab104e1b4b771a52212108",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46697,
+        "triangles": 50614,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-closeup.png",
-      "hash": "sha256:712907dbc3d0dbc74a1aa5f0fd2f5971c0ca81ae92e3ac38c6776bafddfc690a",
+      "hash": "sha256:daaa16c52aca9b6c0f40ab4cc80aa62a848745c6be73d7d331c959f5fcd68d3a",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:63152a0db7b291a3dbd632450c24d84e954f0afceabb08d378f2ee50da5b1421",
+      "hash": "sha256:2a93f9f2f82047c00c216bee489d933fe409dcdc8e3f6c437fafbf7065568081",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:dfcd86563ce98b469a1da764bdca2c25627658a63b234443a38c0cd48d66d958",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:29cc84acaa08213eaf6db6d7c8bee29733878e0c56b6fa23e0b24ae20b780503",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39560,
+        "triangles": 39864,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2c2ada2e1ec758990e19a4c7e3250b98837c91bccc269e061e0282a4cc9e44ce",
+      "hash": "sha256:bbac1d1e12874176a0882499f0f74ebe03f74af237cf7e23be51468c0a61b9a9",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:e2605fe655a668c999c0f53e0c3811d76c86bdc005f62fef019b7e00086f4c4d",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:bad7cafc962651161df93dd63817b4abb83040ea62b6944a41978d4bdf6de542",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41580,
+        "triangles": 43009,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7511f8a7750583aa59942c5b3413f8744a0741cde2b9076dd30ad45156082ba4",
+      "hash": "sha256:a39a32f759b373a37f07a064bde609b6cb8d05b81074da6f1a1252b58ed401dc",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:a20602dc5e12d70f2ae576315098f4967a507d6a2bab6f4c42ef26bacc1164c2",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:2ac847aa4f4a58327821f94d6d220f6003d45947e1ab104e1b4b771a52212108",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46697,
+        "triangles": 50614,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:481139a249ae47900de261dc6e2b027a3de0fa392c67fcedc319185346bc95a8",
+      "hash": "sha256:80296484ddf8f152e6b7bdac206c56e632147b6cebe9a3a66d562e0edd1ae6cb",
       "state": {
         "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
-        "runtimeHash": "sha256:7fd9a3a94cdcc7e10b18d9082928b0a2a0483cab16e274b3c25fa6ecfa10a671",
-        "lodHash": "sha256:b7ede3aaa386ef8c5b325dffcc764d034c2ff159b9d70537c5f033742064a9ca",
+        "runtimeHash": "sha256:34bcc7eed8fb454f0425d6324b73d0fd5366f812f838ff1f944b8318ace33d8c",
+        "lodHash": "sha256:b3018371a0d8b09cffa08b657dec98e19592324ed01e5de2edce124803242def",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72585,
+        "triangles": 74715,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/stonecutters_market_isfahan/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.3361,
+          1.6719,
+          10.122
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

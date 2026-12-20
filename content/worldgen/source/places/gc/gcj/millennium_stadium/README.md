@@ -18,7 +18,7 @@ Specific Millennium/Principality Stadium: exact mapped rounded body/rectangular 
 
 ## Model and axes
 
-37,224 triangles; 111,672 vertices; 5 material groups; 4,470,320 bytes. Native bounds: -145.410, -15.490, -140.568 to 135.114, 80.768, 143.229. Source hash: `sha256:7c227e9b476873770515beeec3f51d8b1edad61b860a85cf46a4479495a6f3d5`.
+37,615 triangles; 112,845 vertices; 5 material groups; 4,517,240 bytes. Native bounds: -145.410, -15.490, -140.568 to 135.114, 80.768, 143.229. Source hash: `sha256:fa6ecae5e39831e5bcc3ee17e9caedc055a3bfd4379d1de38339bd0350e7d389`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -12,4 +12,4 @@ The outer footprint and central atrium follow the native mapped outlines. The un
 
 The modeled extent includes the standing museum and its entry terrace. The yard exhibits, artwork, interior displays, and neighboring Byzantine and Christian Museum are outside its scope.
 
-Build: `node content/worldgen/source/places/sw/swb/athens_war_museum/models/generate-athens-war-museum.mjs`. Add `--check` to verify exact regeneration. 2631 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sw/swb/athens_war_museum/models/generate-athens-war-museum.mjs`. Add `--check` to verify exact regeneration. 2653 triangles; 7 materials; no embedded photographs.

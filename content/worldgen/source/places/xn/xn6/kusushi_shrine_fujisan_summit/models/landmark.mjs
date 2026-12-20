@@ -47,6 +47,18 @@ function roofY(s, [u, v]) {
   return s.eave + s.step * (u - s.u[0]) + s.pitch * (vMax - Math.abs(v - s.mid));
 }
 
+/**
+ * The outline with a corner wherever it passes under the ridge, so an end wall rises to its gable.
+ * Each corner also names the wall that starts there: both halves of an end wall look alike.
+ */
+function underRidge(s, ring) {
+  return ring.flatMap((a, i) => {
+    const b = ring[(i + 1) % ring.length],
+      t = (s.mid - a[1]) / (b[1] - a[1]);
+    return t > 0.001 && t < 0.999 ? [[...a, i], [a[0] + (b[0] - a[0]) * t, s.mid, i]] : [[...a, i]];
+  });
+}
+
 function cap(out, slot, polygon, height, color) {
   const indices = earcut(polygon.flat());
   for (let i = 0; i < indices.length; i += 3) {
@@ -68,7 +80,7 @@ function shell(out, s, detail) {
       const q = perimeter[(i + 1) % perimeter.length];
       return t + p[0] * q[1] - q[0] * p[1];
     }, 0);
-    const ring = signed > 0 ? perimeter : perimeter.toReversed();
+    const ring = underRidge(s, signed > 0 ? perimeter : perimeter.toReversed());
     for (const [i, a] of ring.entries()) {
       const b = ring[(i + 1) % ring.length];
       if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.001) continue;
@@ -82,14 +94,15 @@ function shell(out, s, detail) {
         normal(b, y),
         normal(b, roofY(s, b) - 0.003),
         normal(a, roofY(s, a) - 0.003),
-        frontWall ? concrete : basalt[i % 6],
+        frontWall ? concrete : basalt[a[2] % 6],
       );
     }
   }
   for (const [i, ring] of s.roofs.entries())
     cap(out, 'zinc', ring, (q) => roofY(s, q), roof[i % 4]);
   if (detail < 1) return;
-  for (const ring of s.footing)
+  for (const outline of s.footing) {
+    const ring = underRidge(s, outline);
     for (const [i, a] of ring.entries()) {
       const b = ring[(i + 1) % ring.length];
       const len = Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -101,9 +114,10 @@ function shell(out, s, detail) {
         P(b[0], roofY(s, b) - 0.091, b[1]),
         0.13,
         0.075,
-        i % 6 === 2 ? rust : concrete,
+        a[2] % 6 === 2 ? rust : concrete,
       );
     }
+  }
 }
 
 function gable(out, detail) {
@@ -118,6 +132,8 @@ function gable(out, detail) {
     right = P(hi, y, v),
     crown = P(u, rise, v);
   tri(out, 'painted', left, crown, right, concrete);
+  // Over the main roof the porch gable ends as it begins, in an upright face.
+  tri(out, 'painted', P(lo, 1.8, back), P(hi, 1.8, back), P(u, 2.52, back), concrete);
   quad4(out, 'zinc', left, P(lo, 1.8, back), P(u, 2.52, back), crown, roof[1]);
   quad4(out, 'zinc', crown, P(u, 2.52, back), P(hi, 1.8, back), right, roof[0]);
   const fascia = (a, b, tint) =>

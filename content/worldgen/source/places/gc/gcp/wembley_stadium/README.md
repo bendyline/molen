@@ -25,7 +25,7 @@ Published primary pictures and engineering figures inform an original component-
 
 ## Authored geometry and materials
 
-827,246 triangles, 1,736,992 vertices, 7 surface groups; 72,462,592 source bytes. SHA-256: `sha256:4eb0209f0210255192da7fdaf2c0ed50105a0ce920096275a7e7b4aa1a7766c6`. Actual bounds: -160.700, 0.000, -171.500 to 160.700, 133.294, 133.540 m.
+827,262 triangles, 1,737,024 vertices, 7 surface groups; 72,463,936 source bytes. SHA-256: `sha256:e0adb74a47d47139ba55a7228be081ba62e48fcadf2768ded00c4d16d9e04331`. Actual bounds: -160.700, 0.000, -171.500 to 160.700, 133.294, 133.540 m.
 
 Shared canonical material graphs with metric UV repeats in extras.molenSurface; portable glTF PBR factors and vertex colors remain. Dark recesses/lantern panels retain local fallback materials. Shared references: `matgraph:molen.worldgen.material.metal_standing_seam` (2.5 × 3 m), `matgraph:molen.worldgen.material.metal_painted` (2 × 2 m), `matgraph:molen.worldgen.material.concrete_plain` (2 × 2 m). Model-native axes: {"up":"+Y","front":"-Z","origin":"Mapped pitch center at playing-field/structural-foot gradeY0. Native+X east along the goal axis; +Zsouth. The inclined arch stands on the northern side."}.
 

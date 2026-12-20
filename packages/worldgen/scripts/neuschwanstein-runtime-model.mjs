@@ -1,6 +1,7 @@
 /** Neuschwanstein reviewed occupied plan. Original master recipe remains intact. */
 import earcut from 'earcut';
 import { beam } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { neuschwansteinMeshHelpers } from './neuschwanstein-castle-model.mjs';
 import { outward } from './outward-faces.mjs';
 import { box, tube } from './structure-mesh.mjs';
@@ -708,83 +709,93 @@ function build(out, detail) {
   northRanges(o);
   gatehouse(o);
 }
-export const buildNeuschwansteinReviewedMaster = outward((out) => build(out, 'closeup'), {
-  grade: -2,
-});
-export const buildNeuschwansteinReviewedCloseup = outward((out) => build(out, 'closeup'), {
-  grade: -2,
-  maxTriangles: 64000,
-});
-export const buildNeuschwansteinReviewedStreet = outward((out) => build(out, 'street'), {
-  grade: -2,
-  maxTriangles: 16000,
-});
-export const buildNeuschwansteinReviewedDistrict = outward(
-  function buildNeuschwansteinReviewedDistrict(out) {
-    const o = { ...out, detail: 'district', runtimeLevel: 'district' };
-    farMasses(o);
-    const facade = (x, z, a, xs, ys, w = 2.4, h = 2.2) => {
-      const f = transformed(o, x, 0, z, a);
-      for (const y of ys) for (const xx of xs) opening(f, { x: xx, y, width: w, height: h });
-    };
-    for (const [z, a] of [
-      [10.26, 0],
-      [-4.91, Math.PI],
-    ])
-      facade(-34, z, a, [-11.2, -5.6, 0, 5.6, 11.2], [9, 14.5, 20, 25.5, 31.2, 36.8]);
-    facade(-16.99, 2.67, Math.PI / 2, [-5, 0, 5], [9, 14.5, 20, 25.5, 31.2, 36.8]);
-    const west = transformed(o, -64.15, 0, 6.82, 0.208);
-    for (const [z, a] of [
-      [11.06, 0],
-      [-11.06, Math.PI],
-    ])
-      for (const y of [9, 14.5, 20, 25.5, 31.2, 36.8])
-        for (const x of [-5.8, -1.9, 1.9, 5.8])
-          opening(transformed(west, x, 0, z, a), { x: 0, y, width: 2.3, height: 2.1 });
-    for (const [z, a] of [
-      [13.19, Math.PI],
-      [21.01, 0],
-    ])
-      facade(-3.35, z, a, [-8.5, -4.25, 0, 4.25, 8.5], [8, 14, 20]);
-    facade(6.75, -9.29, 0, [-18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18], [8.8, 15.8]);
-    facade(0.65, -18.81, Math.PI, [-3, 0, 3], [7, 13.6, 20.3]);
-    const g = transformed(o, 58.7, -5.5, 3.4, Math.PI / 2);
-    for (const [z, a] of [
-      [3.41, 0],
-      [-3.41, Math.PI],
-    ])
-      for (const y of [8.8, 15.2])
-        for (const x of [-14.6, -8.6, 8.6, 14.6])
-          opening(transformed(g, 0, 0, z, a), { x, y, width: 2.2, height: 2.3 });
-    for (const [z, a] of [
-      [4.21, 0],
-      [-3.76, Math.PI],
-    ])
-      for (const y of [17, 22])
-        for (const x of [-3.1, 0, 3.1])
-          opening(transformed(g, 0, 0, z, a), { x, y, width: 1.15, height: 1.7 });
-  },
-  { grade: -2 },
+export const buildNeuschwansteinReviewedMaster = layered(
+  outward((out) => build(out, 'closeup'), {
+    grade: -2,
+  }),
 );
-export const buildNeuschwansteinReviewedSkyline = outward(
-  function buildNeuschwansteinReviewedSkyline(out) {
-    const mapped = Object.fromEntries(
-      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
-        name,
-        (slot, ref, p, n, uv, color) =>
-          out[name](
-            slot,
-            ref,
-            p,
-            n,
-            uv,
-            color.map((v, i) => v * (means[slot]?.[i] ?? 1)),
-          ),
-      ]),
-    );
-    farMasses({ ...mapped, detail: 'skyline', runtimeLevel: 'skyline' });
-  },
-  { grade: -2, maxTriangles: 1000 },
+export const buildNeuschwansteinReviewedCloseup = layered(
+  outward((out) => build(out, 'closeup'), {
+    grade: -2,
+    maxTriangles: 64000,
+  }),
+);
+export const buildNeuschwansteinReviewedStreet = layered(
+  outward((out) => build(out, 'street'), {
+    grade: -2,
+    maxTriangles: 16000,
+  }),
+);
+export const buildNeuschwansteinReviewedDistrict = layered(
+  outward(
+    function buildNeuschwansteinReviewedDistrict(out) {
+      const o = { ...out, detail: 'district', runtimeLevel: 'district' };
+      farMasses(o);
+      const facade = (x, z, a, xs, ys, w = 2.4, h = 2.2) => {
+        const f = transformed(o, x, 0, z, a);
+        for (const y of ys) for (const xx of xs) opening(f, { x: xx, y, width: w, height: h });
+      };
+      for (const [z, a] of [
+        [10.26, 0],
+        [-4.91, Math.PI],
+      ])
+        facade(-34, z, a, [-11.2, -5.6, 0, 5.6, 11.2], [9, 14.5, 20, 25.5, 31.2, 36.8]);
+      facade(-16.99, 2.67, Math.PI / 2, [-5, 0, 5], [9, 14.5, 20, 25.5, 31.2, 36.8]);
+      const west = transformed(o, -64.15, 0, 6.82, 0.208);
+      for (const [z, a] of [
+        [11.06, 0],
+        [-11.06, Math.PI],
+      ])
+        for (const y of [9, 14.5, 20, 25.5, 31.2, 36.8])
+          for (const x of [-5.8, -1.9, 1.9, 5.8])
+            opening(transformed(west, x, 0, z, a), { x: 0, y, width: 2.3, height: 2.1 });
+      for (const [z, a] of [
+        [13.19, Math.PI],
+        [21.01, 0],
+      ])
+        facade(-3.35, z, a, [-8.5, -4.25, 0, 4.25, 8.5], [8, 14, 20]);
+      facade(6.75, -9.29, 0, [-18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18], [8.8, 15.8]);
+      facade(0.65, -18.81, Math.PI, [-3, 0, 3], [7, 13.6, 20.3]);
+      const g = transformed(o, 58.7, -5.5, 3.4, Math.PI / 2);
+      for (const [z, a] of [
+        [3.41, 0],
+        [-3.41, Math.PI],
+      ])
+        for (const y of [8.8, 15.2])
+          for (const x of [-14.6, -8.6, 8.6, 14.6])
+            opening(transformed(g, 0, 0, z, a), { x, y, width: 2.2, height: 2.3 });
+      for (const [z, a] of [
+        [4.21, 0],
+        [-3.76, Math.PI],
+      ])
+        for (const y of [17, 22])
+          for (const x of [-3.1, 0, 3.1])
+            opening(transformed(g, 0, 0, z, a), { x, y, width: 1.15, height: 1.7 });
+    },
+    { grade: -2 },
+  ),
+);
+export const buildNeuschwansteinReviewedSkyline = layered(
+  outward(
+    function buildNeuschwansteinReviewedSkyline(out) {
+      const mapped = Object.fromEntries(
+        ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
+          name,
+          (slot, ref, p, n, uv, color) =>
+            out[name](
+              slot,
+              ref,
+              p,
+              n,
+              uv,
+              color.map((v, i) => v * (means[slot]?.[i] ?? 1)),
+            ),
+        ]),
+      );
+      farMasses({ ...mapped, detail: 'skyline', runtimeLevel: 'skyline' });
+    },
+    { grade: -2, maxTriangles: 1000 },
+  ),
 );
 
 function farMasses(o) {

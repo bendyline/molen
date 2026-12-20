@@ -12,4 +12,4 @@ The exterior depicts the standing building. The fountain sculpture, plaza fixtur
 
 Mapped level differences establish the taller stage volume. Exterior heights, upper facade detail and the service-wing window spacing are estimated.
 
-Build: `node content/worldgen/source/places/ub/ub8/dnipro_opera_and_ballet_theatre/models/generate-dnipro-opera-and-ballet-theatre.mjs`. Add `--check` to verify exact regeneration. 2809 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ub/ub8/dnipro_opera_and_ballet_theatre/models/generate-dnipro-opera-and-ballet-theatre.mjs`. Add `--check` to verify exact regeneration. 2825 triangles; 5 materials; no embedded photographs.

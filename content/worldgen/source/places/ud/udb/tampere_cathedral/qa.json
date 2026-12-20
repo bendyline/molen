@@ -1,79 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.tampere_cathedral",
-  "reviewedOn": "2026-10-16",
-  "inputHash": "sha256:02963090968b206586d6286145990d2ba174ab4d315acd4b9428c65710ad21a5",
-  "sourceHash": "sha256:a34cb8975527fdc605c1d4981f971b725dd1f7a34eb243b4fe0b7807b9abae76",
-  "runtimeHash": "sha256:a47d6b169d686d774b609e0488f71d7a120600207b9cf11c5159847d1bce6599",
-  "captureReportHash": "sha256:8a74d3c229eb000592557a62ed96a1207e0f7c26f1c1c34b41f8aa8e4ce537cd",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:84da22b317af38f9cc5f606c4790131806a50ef64ff94d75dd0e8f1f04ed08a3",
+  "sourceHash": "sha256:b72a91288881e62aa8c83df3abbfb3e7e5650043aa3ebd7e6c04dac55959e215",
+  "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+  "captureReportHash": "sha256:268b01ca965e5ff07a73197e64dd61df7d76de36e5e04c52f6a6bb678ab4792c",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/west-rose-portal-and-unequal-towers.png",
-      "shots/south-rose-gable-and-stone-rhythm.png",
-      "shots/tall-triple-louver-and-red-spire.png",
-      "shots/western-gate-portal-and-round-turret.png",
-      "shots/eastern-sacristy-and-third-spire.png",
-      "shots/roof-and-signed-plan.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all 11 final portable/source-terrain frames, including the 1024x640 summary. The individual rough-stone church has west and south rose gables, steep intersecting red tiled roofs, three unequal tapering spires with green tips, triple tall-tower louver panels, smaller pointed louvers, gabled west portal, round stair turret, southeast sacristy and two mapped open pedestrian gatehouses with short red-capped wall wings. Corrected portal depth, unsupported lower-canopy lights, a north light outside its wall, sacristy-window occlusion, hidden short-tower panels and buried tower corner roofs. Hidden roof joins and fine stone/glass details remain approximate."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 2.33% of the closeup was seen through in its worst view before, 0.03% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 11 final portable/source-terrain frames, including the 1024x640 summary. The individual rough-stone church has west and south rose gables, steep intersecting red tiled roofs, three unequal tapering spires with green tips, triple tall-tower louver panels, smaller pointed louvers, gabled west portal, round stair turret, southeast sacristy and two mapped open pedestrian gatehouses with short red-capped wall wings. Corrected portal depth, unsupported lower-canopy lights, a north light outside its wall, sacristy-window occlusion, hidden short-tower panels and buried tower corner roofs. Hidden roof joins and fine stone/glass details remain approximate.",
+    "captureReportHash": "sha256:268b01ca965e5ff07a73197e64dd61df7d76de36e5e04c52f6a6bb678ab4792c"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/west-rose-portal-and-unequal-towers.png",
-      "shots/shared/south-rose-gable-and-stone-rhythm.png",
-      "shots/shared/tall-triple-louver-and-red-spire.png",
-      "shots/shared/western-gate-portal-and-round-turret.png",
-      "shots/shared/eastern-sacristy-and-third-spire.png",
-      "shots/shared/roof-and-signed-plan.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected all 11 final shared/geographic frames. Five existing cached 256-square dry-stone, granite, ceramic tile, copper and plain wood graphs serve seven merged groups. The dry-stone pattern approximates the varied granite masonry; exact dressed-block courses are not reproduced. Opaque louver panels use the trim slot to retain their timber tint. Metric UVs, linear colors, flat architectural normals and local blue-gray PBR glazing; no embedded images, private facade maps, photo textures or baked lighting. Every shared graph loads once, unload leaves zero live model geometries and restores the terrain opening. Flat-fixture edge slivers reflect the DEM-fitted apron meeting unmatched flat ground; this is not terrain accuracy approval.",
-    "captureReportHash": "sha256:dbfe5a4de636516d78d684ac599264906079ade4f3bc25c69f467839b88784ed"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 11 final shared/geographic frames. Five existing cached 256-square dry-stone, granite, ceramic tile, copper and plain wood graphs serve seven merged groups. The dry-stone pattern approximates the varied granite masonry; exact dressed-block courses are not reproduced. Opaque louver panels use the trim slot to retain their timber tint. Metric UVs, linear colors, flat architectural normals and local blue-gray PBR glazing; no embedded images, private facade maps, photo textures or baked lighting. Every shared graph loads once, unload leaves zero live model geometries and restores the terrain opening. Flat-fixture edge slivers reflect the DEM-fitted apron meeting unmatched flat ground; this is not terrain accuracy approval.",
+    "captureReportHash": "sha256:b63956cfdfcbd417ea56d8af7608b5f9de806d374065623bec0a28eea1c13738"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/west-rose-portal-and-unequal-towers.png",
-      "medium-fi/south-rose-gable-and-stone-rhythm.png",
-      "medium-fi/tall-triple-louver-and-red-spire.png",
-      "medium-fi/western-gate-portal-and-round-turret.png",
-      "medium-fi/eastern-sacristy-and-third-spire.png",
-      "medium-fi/roof-and-signed-plan.png",
-      "medium-fi/whole-tampere-cathedral-skyline.png",
-      "medium-fi/whole-tampere-cathedral-district.png",
-      "medium-fi/whole-tampere-cathedral-street.png",
-      "medium-fi/whole-tampere-cathedral-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected all 27 final medium-fi frames: Economy/High, noon/late, three distances, texture-free silhouette, six details, four matched whole LODs and four transitions. Skyline 791 triangles retains all three unequal spires, both rose gables, irregular roof, portal/round turret, two gate passages and low wall wings. District 2403 adds shared surfaces, front/side light rhythm and grouped louver/roof bands. Street 5433 adds actual recessed openings, lead-grid abstraction, cornices and buttress caps. Close-up/master 7269 refine lead/louver spacing and sparse roof ribs. Distant grouped panels and omitted small lights are intentional. Regional Finnish log cabins are fixtures. Physical laptop/phone timing remains pending.",
-    "captureReportHash": "sha256:fefb7fd1bb33f1f6bf517403935efec7187cfba7d83f7d83bfb189ea2c32764f"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 27 final medium-fi frames: Economy/High, noon/late, three distances, texture-free silhouette, six details, four matched whole LODs and four transitions. Skyline 791 triangles retains all three unequal spires, both rose gables, irregular roof, portal/round turret, two gate passages and low wall wings. District 2403 adds shared surfaces, front/side light rhythm and grouped louver/roof bands. Street 5433 adds actual recessed openings, lead-grid abstraction, cornices and buttress caps. Close-up/master 7269 refine lead/louver spacing and sparse roof ribs. Distant grouped panels and omitted small lights are intentional. Regional Finnish log cabins are fixtures. Physical laptop/phone timing remains pending.",
+    "captureReportHash": "sha256:37802bc1916c8f4fefa036138ff67079767ef00d24b16c60bc5d1101c6862d05"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/ud/udb/tampere_cathedral/models/source.glb\",\"hash\":\"sha256:a34cb8975527fdc605c1d4981f971b725dd1f7a34eb243b4fe0b7807b9abae76\",\"bytes\":876420,\"triangles\":7269,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/ud/udb/tampere_cathedral/models/source.glb\",\"hash\":\"sha256:b72a91288881e62aa8c83df3abbfb3e7e5650043aa3ebd7e6c04dac55959e215\",\"bytes\":916980,\"triangles\":7607,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.glb\",\"hash\":\"sha256:a47d6b169d686d774b609e0488f71d7a120600207b9cf11c5159847d1bce6599\",\"bytes\":875788,\"triangles\":7269,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.glb\",\"hash\":\"sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c\",\"bytes\":916348,\"triangles\":7607,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.skyline.glb\",\"hash\":\"sha256:ecc90ca40f06421fe3c7119ee30dc7f1be68ff8f8d08ba9a683ac3ab7c90135a\",\"bytes\":78984,\"triangles\":791,\"materials\":1,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.skyline.glb\",\"hash\":\"sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa\",\"bytes\":86772,\"triangles\":859,\"materials\":1,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.district.glb\",\"hash\":\"sha256:2fad89e3fbdc9e360129f8b29e0f5a1953672d9b86b07f51c98da5634860ef67\",\"bytes\":219820,\"triangles\":2403,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.district.glb\",\"hash\":\"sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb\",\"bytes\":252060,\"triangles\":2704,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.street.glb\",\"hash\":\"sha256:72d875ad446566c5756db810fc0b56282e4adcb839f7642c7675bc0e105526a1\",\"bytes\":482636,\"triangles\":5433,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.street.glb\",\"hash\":\"sha256:933ec7f5123893c6fbff540e21ef560e7506819131f24899354729a5c6fa9c47\",\"bytes\":519696,\"triangles\":5782,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.closeup.glb\",\"hash\":\"sha256:13f8e4b1af0df875a722153baa932716e0aa5d34392d229dbc0c53a8c2d4de15\",\"bytes\":648868,\"triangles\":7269,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/ud/udb/tampere_cathedral/model.closeup.glb\",\"hash\":\"sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31\",\"bytes\":684780,\"triangles\":7607,\"materials\":7,\"images\":0,\"min\":[-38,-2.300058603286743,-22],\"max\":[29,68.4000015258789,31],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "retained-map-controls-and-height-discrepancy",

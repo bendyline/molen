@@ -12,6 +12,10 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['glass', 'steel'];
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -382,10 +386,22 @@ function build(out, lod) {
   workPlatforms(out, lod);
   towerCranes(out, lod);
 }
-export const jeddahSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
-export const jeddahDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
-export const jeddahStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
-export const jeddahCloseup = outward((out) => build(out, 3), { grade: -3 });
+export const jeddahSkyline = layered(
+  outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 }),
+  { over: LAYERS },
+);
+export const jeddahDistrict = layered(
+  outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 }),
+  { over: LAYERS },
+);
+export const jeddahStreet = layered(
+  outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 }),
+  { over: LAYERS },
+);
+export const jeddahCloseup = layered(
+  outward((out) => build(out, 3), { grade: -3 }),
+  { over: LAYERS },
+);
 const recipe = 'jeddah-tower-model.mjs';
 const camera = [470, 295, 700],
   lookAt = [0, 274, 0];

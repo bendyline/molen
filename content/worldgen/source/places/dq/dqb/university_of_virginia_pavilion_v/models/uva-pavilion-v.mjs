@@ -392,6 +392,9 @@ function frontHouse(out, lod) {
     cornice(out, F, eave - 0.752, lod);
   for (const F of [wallFace([back, n], [back, -4.95]), wallFace([back, 5.87], [back, s])])
     face(out, F, 0, F.length, -0.88, 7.238, C.brickShade);
+  // Between them the rear wall shows above the flat roof of the link.
+  const overLink = wallFace([back, -4.95], [back, 5.87]);
+  face(out, overLink, 0, overLink.length, 5.3, 7.238, C.brickShade);
   box(out, 'plaster', front, edge, head, eave - 0.06, n, s, C.panels, true);
   hippedRoof(out, back - 0.208, edge + 0.294, n - 0.292, s + 0.27, eave, 10.51);
   for (const [i, x] of [3.91, 10.22].entries()) {
@@ -544,7 +547,9 @@ function rearWing(out, lod) {
     );
     cornice(out, F, e - 0.759, lod);
   }
-  for (const F of [wallFace([k, b], [k, a])]) face(out, F, 0, F.length, 5.24, top, C.brickShade);
+  const linkSide = wallFace([k, b], [k, a]);
+  face(out, linkSide, 0, linkSide.length, 5.24, top, C.brickShade);
+  cornice(out, linkSide, e - 0.759, lod);
   hippedRoof(out, r - 0.177, k + 0.173, a - 0.21, b + 0.21, e, 8.32);
   const link = wallFace([k, b], [back, b]);
   const opposite = wallFace([back, a], [k, a]);

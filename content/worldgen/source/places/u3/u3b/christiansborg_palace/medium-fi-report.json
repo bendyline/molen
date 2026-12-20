@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.christiansborg_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.christiansborg_palace",
-    "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d"
+    "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f"
   },
-  "sourceHash": "sha256:15964ff1965dfba015471df9adf03359f15ac1ba394f6b4a1ca1ba8320762bfa",
-  "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:244054f958212675073cf5f02128718cd2b6ca98d09a72e060ddd22f91e174c5",
+  "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
-      "bytes": 78492,
-      "gzipBytes": 25440,
-      "triangles": 855,
-      "cpuBytes": 77060,
-      "gpuBytes": 77060,
+      "hash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
+      "bytes": 91708,
+      "gzipBytes": 29506,
+      "triangles": 1000,
+      "cpuBytes": 90276,
+      "gpuBytes": 90276,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:429d8248b87515a37d2eba352570a44e0f21c3daf630b963b635a7545fba7008",
-      "bytes": 361616,
-      "gzipBytes": 105602,
-      "triangles": 3846,
-      "cpuBytes": 355360,
-      "gpuBytes": 355360,
+      "hash": "sha256:980e7dae05f4c2104bc28165f4c6e2ad781f5300fcc34b83d9b7af0cfdb97ea8",
+      "bytes": 378208,
+      "gzipBytes": 112002,
+      "triangles": 4000,
+      "cpuBytes": 371948,
+      "gpuBytes": 371948,
       "errorMeters": 1.5,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:990617c34381a7c5209aa8b1b146c826aa06ad907ff06b4e9172830fef252adc",
-      "bytes": 1410112,
-      "gzipBytes": 386076,
-      "triangles": 15065,
-      "cpuBytes": 1403820,
-      "gpuBytes": 1403820,
+      "hash": "sha256:2f5c53ad944fced5da36ab8032ee8e7fe521d8b9d3110e570fd50574c1f4f05a",
+      "bytes": 1501084,
+      "gzipBytes": 416341,
+      "triangles": 16000,
+      "cpuBytes": 1494788,
+      "gpuBytes": 1494788,
       "errorMeters": 0.7,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
-      "bytes": 5277736,
-      "gzipBytes": 1378472,
-      "triangles": 56671,
-      "cpuBytes": 5270244,
-      "gpuBytes": 5270244,
+      "hash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
+      "bytes": 5720824,
+      "gzipBytes": 1535380,
+      "triangles": 61288,
+      "cpuBytes": 5713328,
+      "gpuBytes": 5713328,
       "errorMeters": 0.25,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:84486296252dc788c4bcb46ce35529eab20d64b82010465c13e5e33e2c626caf",
+      "hash": "sha256:5dc7a2d2f26a34e0831b2285018067dd72aebd0e87ee6d27793153a4b2eb075f",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -135,8 +142,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -152,17 +167,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bdbd512afc3223344d7300419101915795bae3cbe1fc9d5aba10cb2b4598116c",
+      "hash": "sha256:acc44701d68df7ddc056d12ab6918dfabbcbf2e741949e247f16331493a552ce",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -190,8 +205,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -207,17 +230,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6006802c2ce2e68cc4cdb5206e6ba2e329d1af017175afdb9b1ddc8711378e6c",
+      "hash": "sha256:240cf6b5ec21ac38d82911c2297e07ba0d010abd36bfa1da880a4d10c30c24e5",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -245,8 +268,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -262,17 +293,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f4f9701cdbbfbb2938b47e0166c8b523670a76fab2af4c3f85a009919f63dd31",
+      "hash": "sha256:ead33c44784565b56b69bd39cfccf389277621b92432d3aaa2a96365e8f0bfa9",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -300,8 +331,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -317,17 +356,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1a1b87706344421959815f3385afbd743c89b341389336c276ed08a8a9755395",
+      "hash": "sha256:ac11442fa4e7002352e4da60a0d81336d7b10403549ee8ee431cfde51c2052cd",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:429d8248b87515a37d2eba352570a44e0f21c3daf630b963b635a7545fba7008",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:980e7dae05f4c2104bc28165f4c6e2ad781f5300fcc34b83d9b7af0cfdb97ea8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42458,
+        "triangles": 42359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -355,8 +394,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -372,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f08c24d34cc871805718ad8baf2c3d44f4e23cb11399356d2723805caaa194e0",
+      "hash": "sha256:08b8e00fab2041cbf633af5f92509e1788f222da257f1e33efad88f3c4b4b5a4",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:429d8248b87515a37d2eba352570a44e0f21c3daf630b963b635a7545fba7008",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:980e7dae05f4c2104bc28165f4c6e2ad781f5300fcc34b83d9b7af0cfdb97ea8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42458,
+        "triangles": 42359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -410,8 +457,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -427,17 +482,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ea774369a737778d9b2b84965dd76c929e1f5348fa7bbe3545db1a4e24d126f1",
+      "hash": "sha256:b0569db4f1ff18639a1af1cb314d2e94e7f5bac8d621963787a6bb45a8bc8d44",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:429d8248b87515a37d2eba352570a44e0f21c3daf630b963b635a7545fba7008",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:980e7dae05f4c2104bc28165f4c6e2ad781f5300fcc34b83d9b7af0cfdb97ea8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42458,
+        "triangles": 42359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -465,8 +520,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -482,17 +545,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:34d1230d6ac19703d5cb908188b4e724b1f92479cfd5eb947cf414340792c7ae",
+      "hash": "sha256:87736e77f350fa10fdefbe890ef243afabdfa5c635b7b34400a3e989f9f93987",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:429d8248b87515a37d2eba352570a44e0f21c3daf630b963b635a7545fba7008",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:980e7dae05f4c2104bc28165f4c6e2ad781f5300fcc34b83d9b7af0cfdb97ea8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42458,
+        "triangles": 42359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -520,8 +583,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -537,17 +608,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6e6a104eebd1ac3f07bed07eb49b4f298de51f203c74421779aeb187f0cc67b8",
+      "hash": "sha256:e93a77c50ff18ef6fe0b275bbadea3e4c3a004a6ffba9991cf8fe861a303b705",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39467,
+        "triangles": 39359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -575,8 +646,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -592,17 +671,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ba93d431b8e05a42f9d1c0858cf18666e85ec6904555176ea463597c70e7d97e",
+      "hash": "sha256:f45ae79855e8b1f121b09f983e72c8484f37d5444ddd99d261da5f2e43688fd9",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39467,
+        "triangles": 39359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -630,8 +709,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -647,17 +734,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:47da3c8caf73e8f334f74a67e09a956d06a1bc60e2cee3cf7ea22a996ffeeda1",
+      "hash": "sha256:49e824a09c62cc91fa83b2be381fe26182f47341a8f3e5a0495d75aa1ff69c41",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39467,
+        "triangles": 39359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -685,8 +772,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -702,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c1b2f1cd043ed7e070972fa8943aabb101fa76ebc33f59130ac0fd82f1a52f4c",
+      "hash": "sha256:43f1b7e41a12f2a77c743b5ba995b415dd80741049ca86dd3e30039f660ef3a0",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39467,
+        "triangles": 39359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -740,8 +835,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -757,17 +860,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d22b5b0c422273d8580fb1942d3cc9555f7cf59da9bbae40a1ce764eea7bd04b",
+      "hash": "sha256:6ba4a60d15afae0231a20b69c9954ee58298c85af096c3832ee7c8e50a041910",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33771,
+        "triangles": 33663,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -795,8 +898,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -812,17 +923,17 @@
     },
     {
       "path": "medium-fi/whole-outer-slotsplads-range-tower-and-returned-wings.png",
-      "hash": "sha256:b6856b6e89dcaab9388f15cf55c9065d10e6ef94b8dd9b73552328650b4deb04",
+      "hash": "sha256:094fa845f2d2375617de01e443c20483b4ca85e0c470d31ea59786e0547c35c2",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -850,8 +961,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -867,17 +986,17 @@
     },
     {
       "path": "medium-fi/main-court-white-glazing-tower-and-open-passage.png",
-      "hash": "sha256:8e65f651e47d871cdd671e701df89c6a5bdc79991f1a651ef01c3dabd9667aa1",
+      "hash": "sha256:64ecb124726c88ced0b2ec44cf315278270ecb7c39e194f278494f83f09e3eec",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -905,8 +1024,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -922,17 +1049,17 @@
     },
     {
       "path": "medium-fi/native-through-passage-and-supported-inner-approach.png",
-      "hash": "sha256:2b4ef37e03018a6b7ccbf67aaa10b72533ff731ab4287812788942db5dcde608",
+      "hash": "sha256:30fb94e99ac49411165ea14d5dfc2bd3d42dd55b3ce2e8558fb04022e2fbcd59",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -960,8 +1087,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -977,17 +1112,17 @@
     },
     {
       "path": "medium-fi/open-arched-tower-stage-curved-shoulders-and-lantern.png",
-      "hash": "sha256:65e1f56b1a598f3b0f5951ac1c352ae9d96978a52a5176762613c366113350a8",
+      "hash": "sha256:4b1b84a6b872222148ac760b77ec278e01e55cd379c10c927d9110dab05ae20e",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1015,8 +1150,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1032,17 +1175,17 @@
     },
     {
       "path": "medium-fi/curved-stable-arcades-open-riding-precinct.png",
-      "hash": "sha256:f20d5825164a67b8ec0f8eb39952a4cfffde54fb3e56bab0311ec452c6f5e137",
+      "hash": "sha256:89f353091c5e5af99e8ab9439ab94cdc80c4ad62bc387d5ac0b166b08c5b2b31",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1070,8 +1213,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1087,17 +1238,17 @@
     },
     {
       "path": "medium-fi/twin-riding-halls-full-low-links-and-stable-roofs.png",
-      "hash": "sha256:94a1c445361632afefb51e82a075deebc65b41a804dbbfc1435d1601276b3100",
+      "hash": "sha256:a83eda4f14ea85d2fc1fcdc743771ae3a921c0672fefeba0bb80f764c5f31468",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1125,8 +1276,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1142,17 +1301,17 @@
     },
     {
       "path": "medium-fi/whole-signed-plan-open-main-court-and-riding-grounds.png",
-      "hash": "sha256:c794c463c36bc84418d8dfd971dba685d59d705192bc2f0049ed59845c96720e",
+      "hash": "sha256:d20f7b7abec3c5ba96dd3c89d405ced50dc4b29b63d9874f70c19f7cfec88ae6",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1180,8 +1339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1197,17 +1364,17 @@
     },
     {
       "path": "medium-fi/whole-palace-skyline.png",
-      "hash": "sha256:5a409e4b2720f813c755fe190964c81baefe9cb657bfc48aa7e0f2aeaf1bdbf4",
+      "hash": "sha256:48b848d9704694dba4f2e0cdbb2db42166a0bd8ac315e0ef3bb8b39ec4822b30",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39467,
+        "triangles": 39359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1235,8 +1402,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1252,17 +1427,17 @@
     },
     {
       "path": "medium-fi/whole-palace-district.png",
-      "hash": "sha256:ef2bf49012c62ea5186e5b65f1d0b0ee88fbfb061e96ccf7c72e5b237e91d280",
+      "hash": "sha256:a15abb3bc700995d18a85c1385f76c3a9acb752f022e43b92fb464e8cd0fdf41",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:429d8248b87515a37d2eba352570a44e0f21c3daf630b963b635a7545fba7008",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:980e7dae05f4c2104bc28165f4c6e2ad781f5300fcc34b83d9b7af0cfdb97ea8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42458,
+        "triangles": 42359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1290,8 +1465,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1307,17 +1490,17 @@
     },
     {
       "path": "medium-fi/whole-palace-street.png",
-      "hash": "sha256:715d78f9bd00f00e7bb29b05fcdf0ff29f00c16330c1ad3d935a5d4ac4fce524",
+      "hash": "sha256:a09f718277d0b1729822902a15f5c32551ea97215235fe3266ba567768f4c851",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:990617c34381a7c5209aa8b1b146c826aa06ad907ff06b4e9172830fef252adc",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:2f5c53ad944fced5da36ab8032ee8e7fe521d8b9d3110e570fd50574c1f4f05a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53677,
+        "triangles": 54359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1345,8 +1528,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1362,17 +1553,17 @@
     },
     {
       "path": "medium-fi/whole-palace-closeup.png",
-      "hash": "sha256:b6856b6e89dcaab9388f15cf55c9065d10e6ef94b8dd9b73552328650b4deb04",
+      "hash": "sha256:094fa845f2d2375617de01e443c20483b4ca85e0c470d31ea59786e0547c35c2",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1400,8 +1591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1417,17 +1616,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:81e99b4a7fa5a59d0778c9280972342c1eeffb639f7cc0202df60e7ddadc692f",
+      "hash": "sha256:d8e6a16595fca2c8ced4d51d366adea9813e188bc55bfa8292170a8648487123",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:62fcb2ece640f7c97669d78e2bccaf089da42ebbc705536db0f008398ba64a57",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:98fcc9e03777bd171b224cbdd1b2086b11facdbc07fe5880c5649680e8d803ac",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39467,
+        "triangles": 39359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1455,8 +1654,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1472,17 +1679,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f08c24d34cc871805718ad8baf2c3d44f4e23cb11399356d2723805caaa194e0",
+      "hash": "sha256:08b8e00fab2041cbf633af5f92509e1788f222da257f1e33efad88f3c4b4b5a4",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:429d8248b87515a37d2eba352570a44e0f21c3daf630b963b635a7545fba7008",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:980e7dae05f4c2104bc28165f4c6e2ad781f5300fcc34b83d9b7af0cfdb97ea8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42458,
+        "triangles": 42359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1510,8 +1717,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1527,17 +1742,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7cca66ba774ebeb7454a76d68767c3be92b74a1288663484bf3ff091517a1eec",
+      "hash": "sha256:154fae938714c0012f53dabf6ad98ae0aced1d94e1f1a0a3906ed503da1ef06c",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:990617c34381a7c5209aa8b1b146c826aa06ad907ff06b4e9172830fef252adc",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:2f5c53ad944fced5da36ab8032ee8e7fe521d8b9d3110e570fd50574c1f4f05a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53677,
+        "triangles": 54359,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1565,8 +1780,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,
@@ -1582,17 +1805,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:58a8ca249c0175fb888d850b98b171d0afa755dcf5e45c6229cb921a34e1b00e",
+      "hash": "sha256:6d77a03e7de63a6bf9ebce8be147c3bce0ad7d1d681a8603f64276f639a1b2e3",
       "state": {
         "assetId": "molen.worldgen.structure.christiansborg_palace",
-        "runtimeHash": "sha256:1bfa3aafb57bc563cd8f1a158012ed62b1927dda38ddfe0cd6d9b8858a88e45d",
-        "lodHash": "sha256:ff3025f74cdf5efc51039582c1dcab2e35a2700532b2b1f1aff86143b4b2531d",
+        "runtimeHash": "sha256:c775b4b9e4654a6dbe4195f9ea7f1cfa272783908b5fc276acac10d8921fe42f",
+        "lodHash": "sha256:0909a53108680352d69245acfcfe272836dbfef7f238c7fe982c52794fe88daf",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95283,
+        "triangles": 99647,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3b/christiansborg_palace/terrain-review.terrain.json",
@@ -1620,8 +1843,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          0.0276,
+          48.15,
+          -3.15
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 160,
           "outlines": 6,

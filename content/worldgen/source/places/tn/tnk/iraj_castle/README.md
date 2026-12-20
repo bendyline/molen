@@ -14,4 +14,4 @@ Ninara’s southwestern view covers one part of the wall. The remaining sides an
 
 The terrain remains an unmodified Terrarium composite, including its low-resolution signal from the rampart. The wall uses nearby terrain samples for its base. Only the surviving circuit and open interior are represented.
 
-Build: `node content/worldgen/source/places/tn/tnk/iraj_castle/models/generate-iraj-castle.mjs`. Add `--check` to verify exact regeneration. 21794 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnk/iraj_castle/models/generate-iraj-castle.mjs`. Add `--check` to verify exact regeneration. 21997 triangles; 4 materials; no embedded photographs.

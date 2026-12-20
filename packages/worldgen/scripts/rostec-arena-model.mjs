@@ -21,7 +21,7 @@ const outline = rostecPlan.outer.slice(0, -1),
     ),
   );
 const perimeter = lengths.reduce((a, b) => a + b, 0);
-function outer(t, y = 0, inset = 0) {
+export function outer(t, y = 0, inset = 0) {
   let d = (((t % 1) + 1) % 1) * perimeter;
   for (let i = 0; i < outline.length; i++) {
     if (d <= lengths[i] || i === outline.length - 1) {
@@ -32,7 +32,7 @@ function outer(t, y = 0, inset = 0) {
     d -= lengths[i];
   }
 }
-function rounded(a, hx, hz, r, y = 0) {
+export function rounded(a, hx, hz, r, y = 0) {
   const dx = Math.abs(Math.sin(a)),
     dz = Math.abs(Math.cos(a));
   let t = Math.min(hx / (dx || 1e-9), hz / (dz || 1e-9));
@@ -44,7 +44,7 @@ function rounded(a, hx, hz, r, y = 0) {
   }
   return [t * Math.sin(a), y, t * Math.cos(a)];
 }
-function roofPoint(t, f) {
+export function roofPoint(t, f) {
   const q = outer(t, 33.8),
     a = Math.atan2(q[0], q[2]),
     p = rounded(a, 44.7, 63.45, 3, 32.3);
@@ -191,7 +191,7 @@ function roof(out) {
     );
   }
 }
-function seat(a, t, row) {
+export function seat(a, t, row) {
   return rounded(
     a,
     t ? 62 + row * 0.84 : 38 + row * 0.8,

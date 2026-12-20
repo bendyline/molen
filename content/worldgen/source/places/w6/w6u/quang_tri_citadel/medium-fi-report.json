@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.quang_tri_citadel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.quang_tri_citadel",
-    "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23"
+    "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf"
   },
-  "sourceHash": "sha256:9abe2a0736dea6e8102c8a88c7f884793c6544905ac2dbb2eb9f35bf59c3fcda",
-  "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:2c1a6c7a7d0203883b85c7e03d15316b2647fa506e01feb990b5d973245d05b8",
+  "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
-      "bytes": 79876,
-      "gzipBytes": 25800,
-      "triangles": 960,
-      "cpuBytes": 70348,
-      "gpuBytes": 70348,
+      "hash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
+      "bytes": 83032,
+      "gzipBytes": 26916,
+      "triangles": 1000,
+      "cpuBytes": 73504,
+      "gpuBytes": 73504,
       "errorMeters": 2.46,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0c759cfbdaa0620b5232af2711470e3e26e5a3f6462a81b1c869173ae6820836",
-      "bytes": 286736,
-      "gzipBytes": 76230,
-      "triangles": 3744,
-      "cpuBytes": 277132,
-      "gpuBytes": 277132,
+      "hash": "sha256:5d88b114f9abb37744154f2ad65d687242c1508e6fb13d098f153faa203b5922",
+      "bytes": 302728,
+      "gzipBytes": 82282,
+      "triangles": 3998,
+      "cpuBytes": 293128,
+      "gpuBytes": 293128,
       "errorMeters": 1.25,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5c0b3721587d415c04c1c09baefc200fe4f63d176266e491bdfd4a795b5ab87f",
-      "bytes": 534560,
-      "gzipBytes": 135698,
-      "triangles": 7102,
-      "cpuBytes": 524944,
-      "gpuBytes": 524944,
+      "hash": "sha256:1dce0b816fd4985a24b8f817cb881d5d845fc8528beff77e1ffbdc5077776e18",
+      "bytes": 640972,
+      "gzipBytes": 160450,
+      "triangles": 8649,
+      "cpuBytes": 631352,
+      "gpuBytes": 631352,
       "errorMeters": 0.48,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
-      "bytes": 646944,
-      "gzipBytes": 162201,
-      "triangles": 8624,
-      "cpuBytes": 637324,
-      "gpuBytes": 637324,
+      "hash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
+      "bytes": 761312,
+      "gzipBytes": 190248,
+      "triangles": 10309,
+      "cpuBytes": 751688,
+      "gpuBytes": 751688,
       "errorMeters": 0.14,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cb26a5628194083a9bef121a419d747e5b47fe5393239c2f7236338fb77669de",
+      "hash": "sha256:95a3df3b725c04a6073f35e6ee3c39abcf39e2b6be1ecff3cce38377a7705a4e",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 47610,
+        "triangles": 49279,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0e52e19b39d5c90203e57f951aa2fa8ac9fb31d076d9ddf9c86bd7fa32a56944",
+      "hash": "sha256:90708b900f8595e3dee0aa1be83d64130514d8c489cfc35a2fca4b236dae01bc",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47610,
+        "triangles": 49279,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8bf011813984450f9260a18030c58c6915d839a176c0c008d8ec00108cddb92e",
+      "hash": "sha256:6506b27f6f723b07b74530a3bd32342360bb7bbf34750e7fe3cff965a3ffd03d",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 47610,
+        "triangles": 49279,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3f1dce45af83332c5aeea0d063b9e67267b89542ff2c605ddf1ba784f3537073",
+      "hash": "sha256:85574c3ddaba9c6a9fd8375321ba9c9b1eadf23496508fec7a1c89134ab8da68",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47610,
+        "triangles": 49279,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:071eda2224bfc65b93df1ff0c955f529a7449c0f442475b41c4a8a28908386f5",
+      "hash": "sha256:9f0ba210cbcb838b8f14ea5ca283bd9a77bf35eb07fcd1cbaa78ffdefa4d5af7",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:0c759cfbdaa0620b5232af2711470e3e26e5a3f6462a81b1c869173ae6820836",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:5d88b114f9abb37744154f2ad65d687242c1508e6fb13d098f153faa203b5922",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42754,
+        "triangles": 43008,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a96f921a121b73d90f6e4ea123647b52ae3eebe4702026a8555355f5efd18b3a",
+      "hash": "sha256:37165ea67ec8c403901effcaa4a017027bb6c46b490ffb2fcaf489aa944fa508",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:0c759cfbdaa0620b5232af2711470e3e26e5a3f6462a81b1c869173ae6820836",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:5d88b114f9abb37744154f2ad65d687242c1508e6fb13d098f153faa203b5922",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42754,
+        "triangles": 43008,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a32bdf006d04a849226368fb703456e715347a5e5984fa2a22ccdf8b4fd6ecb5",
+      "hash": "sha256:5c40ebc94b4a735d7d93b656bc71c19c1758497cf67d47b67071c93bbdb01714",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:0c759cfbdaa0620b5232af2711470e3e26e5a3f6462a81b1c869173ae6820836",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:5d88b114f9abb37744154f2ad65d687242c1508e6fb13d098f153faa203b5922",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42754,
+        "triangles": 43008,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9139569db67e12e620e1554aa703b5857f9a2d922ff1cceead4d0632488c9d6b",
+      "hash": "sha256:3060f619f874245a02223c458758900f0229343f3ee47b1273ec9505ad9a8c8e",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:0c759cfbdaa0620b5232af2711470e3e26e5a3f6462a81b1c869173ae6820836",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:5d88b114f9abb37744154f2ad65d687242c1508e6fb13d098f153faa203b5922",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42754,
+        "triangles": 43008,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e5cff50ce323656cc5eef91bbee07369ed0e4816c60cf4995943b63522173d11",
+      "hash": "sha256:1405e2ad8af4a47ffd7f84c807c6366534fd431733025994c7982b005eb9b6c8",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39970,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f9cebe505f4fb63ebb3c2371a2ca516ca9a747b160fe25330c447b10390ce595",
+      "hash": "sha256:95aaaf45b213e6e8bf93f6f895aa45e599f720dc279d4c1165f25abd8b00729a",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39970,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d3183458937c362eb7519d3fe12f2fc3d8c3c6b15c8aea606c272203c3b92f18",
+      "hash": "sha256:df030c2cf8a779ca41f0e0ede9a584ca7b732d61adf439b804ba949c32f9de37",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39970,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7eef0ee404c81f9c887736aa7c6e6759b1a3d45c407c047258e76eee670538be",
+      "hash": "sha256:bd941603bbbcfca6814ce2a81a8dfe4664fa6a9c39e6bd7afab64560e4b29551",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39970,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:952b2a3b5dc258dac1f3ac4a85c62f37c7f57d3fde3a2c73d92b063e1127accf",
+      "hash": "sha256:eb959d9eac10806cbbff3f523a7a9e8a865ae2d914ebe760bacf5a00cf031bde",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 33730,
+        "triangles": 33770,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-gate-and-bridge.png",
-      "hash": "sha256:4f2baa0c53e6f1fe9e5fdad8d8bf8c8150d8001016a3ead2457b6a703155d94e",
+      "hash": "sha256:3b73ee978a6c37a8936248ccee242725271a64ae8d9da452681c7752540dbb0e",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47610,
+        "triangles": 49279,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/memorial-mound-stairs-and-lamp.png",
-      "hash": "sha256:256aca009ccf411b238be08f40c515a5feb508ab995ed26236b256b2196c87db",
+      "hash": "sha256:76ec20264d0ee5cce66ee0219e59e8760d629cbea0f961480c0c19d242471458",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47610,
+        "triangles": 49279,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northeast-student-memorial.png",
-      "hash": "sha256:3cda752041e3c216f51b23bb1c59011d1ba82fd5b8508fd233fb6d92223fa8ff",
+      "hash": "sha256:c9bb33c51686fecd8eb88b2fecd8719bebfd0d93ce8a0b464949d07e80f567be",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47158,
+        "triangles": 48763,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/remaining-walls-and-north-gate.png",
-      "hash": "sha256:31592ba7fe75f0ea7710d760652998511eeb51373d4424f2f4f6e4059f381987",
+      "hash": "sha256:47ddd72da90c5f8d4a4ca4b67e68502712da2277463b3fb1ad4a275bb59730fb",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47134,
+        "triangles": 48723,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/quang-tri-citadel-skyline.png",
-      "hash": "sha256:ccb83ebbcf443a2407e07a2f495516b2bb40147c01a51aa89bd6e027ede3e382",
+      "hash": "sha256:35279db36d181ddd0d65c87d3f0b640f2c93a5251cf590b0261965595e352ccc",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39970,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/quang-tri-citadel-district.png",
-      "hash": "sha256:cc133e751fe1311e1651a9944789b6e768c890682abef41ad1d4a14427912106",
+      "hash": "sha256:431e176c9af9d0a0789fcc7c25da0eed7b36bd2633ee9942739ea3d33111cf48",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:0c759cfbdaa0620b5232af2711470e3e26e5a3f6462a81b1c869173ae6820836",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:5d88b114f9abb37744154f2ad65d687242c1508e6fb13d098f153faa203b5922",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42754,
+        "triangles": 43008,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/quang-tri-citadel-street.png",
-      "hash": "sha256:3e041747e532a8292598d97d3841b07ed349c8b6c655b3500995e168caf375ca",
+      "hash": "sha256:fd2e74878d2305b1bb0aba414d0601bcf8ae98f7d274a572576dd422b3c965ba",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:5c0b3721587d415c04c1c09baefc200fe4f63d176266e491bdfd4a795b5ab87f",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:1dce0b816fd4985a24b8f817cb881d5d845fc8528beff77e1ffbdc5077776e18",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46112,
+        "triangles": 47659,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/quang-tri-citadel-closeup.png",
-      "hash": "sha256:69bf76f50dd15dc6901fe4239ea0010e4eb7c7dbfd6ceaa36732bcd0f117fd35",
+      "hash": "sha256:494dc71d3cfc7598408a902ecf35de95d47a88995288fdb37775d6cb1d6c2bed",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47634,
+        "triangles": 49319,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:63c35cb8e76d96098ef7136f645b4278dfd31d0d6c1870a147222ceba8771e7f",
+      "hash": "sha256:5009d39dae0125dc5b7b886093cf71be775dd67ba9f268289bd897ec8f781b00",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:f18cfc45645437820f44136edddd93ace22d73efcb02dff5e3cc5888483e2205",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:47d90d40eb185d8bd0fac3cae86cc22378cd41c501013a1eae78eba1cb20ae8a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39970,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a96f921a121b73d90f6e4ea123647b52ae3eebe4702026a8555355f5efd18b3a",
+      "hash": "sha256:37165ea67ec8c403901effcaa4a017027bb6c46b490ffb2fcaf489aa944fa508",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:0c759cfbdaa0620b5232af2711470e3e26e5a3f6462a81b1c869173ae6820836",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:5d88b114f9abb37744154f2ad65d687242c1508e6fb13d098f153faa203b5922",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42754,
+        "triangles": 43008,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0d7a287b02b13ebad0b74ea2ee1ad213947eb99dbe527acbbbe3671fc01cdbb5",
+      "hash": "sha256:5474045b5288688704f4961c730c37a12ef6baf4eafb99ffce24ca5bd5f2dd24",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:5c0b3721587d415c04c1c09baefc200fe4f63d176266e491bdfd4a795b5ab87f",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:1dce0b816fd4985a24b8f817cb881d5d845fc8528beff77e1ffbdc5077776e18",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46112,
+        "triangles": 47659,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1340,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:67485ee0aca4cdce4e7f285942ecf38e7f13b281af61e150e3836271cde58503",
+      "hash": "sha256:c34946394fec67711e66da095b4141384454ab175e684d49d42fc0e76def9c8b",
       "state": {
         "assetId": "molen.worldgen.structure.quang_tri_citadel",
-        "runtimeHash": "sha256:20d4caea065cd252be324111e0fcb2d8b7153dba33fb4dca376a198ff5b02f23",
-        "lodHash": "sha256:cfa100af8c932bc7aa7d5b039314fec2ff22ef0420c0b4ac26fcc0a0d52dfd8b",
+        "runtimeHash": "sha256:9ddc5b7b1307abf191cc188ec6f9832cc3b3c1dab648929b32fb77335f469cdf",
+        "lodHash": "sha256:cf9e8c807a11983b54195d35e2eaab4633cdc39b57174e09d75102fca8777bae",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 47634,
+        "triangles": 49319,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6u/quang_tri_citadel/terrain-review.terrain.json",
@@ -1392,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

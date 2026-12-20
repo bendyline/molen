@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.nesvizh_castle",
-  "sourceHash": "sha256:37818a259aa66f8895ecef0e369094c9a4d2da06c0fd832c2c64582c0a4fb3b3",
-  "runtimeHash": "sha256:80e7560d0a596f5a529b1aa9df1a9ce72f300bbab829ec763b1ed50d71dcccce",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.nesvizh_castle",
+    "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c"
+  },
+  "sourceHash": "sha256:1a6b719b6f78aa706850a02796f862822ec9339bc240fc6a80c361371dc62201",
+  "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dff718be38b505804fa085932bacaa177a22428526897a35e93ff82545282e17",
-      "bytes": 95224,
-      "gzipBytes": 19530,
-      "triangles": 998,
-      "cpuBytes": 93792,
-      "gpuBytes": 93792,
+      "hash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
+      "bytes": 95776,
+      "gzipBytes": 20021,
+      "triangles": 1000,
+      "cpuBytes": 94344,
+      "gpuBytes": 94344,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ce9c8c89cc3b14622f41bf22928b7c439bc2d20e10c4c99cfaa383755b1210e3",
-      "bytes": 224840,
-      "gzipBytes": 71793,
-      "triangles": 2825,
-      "cpuBytes": 217548,
-      "gpuBytes": 217548,
+      "hash": "sha256:acce6203787c8e58ad0c33cc68945f1e154c5fbbab3fc005ca49104f4144dcaa",
+      "bytes": 321852,
+      "gzipBytes": 101971,
+      "triangles": 4000,
+      "cpuBytes": 314556,
+      "gpuBytes": 314556,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:96f2d1489b74381b5c1ba0afa8c9ae6bedb1345f9897b4e37032390a779a7cbf",
-      "bytes": 662780,
-      "gzipBytes": 183815,
-      "triangles": 9859,
-      "cpuBytes": 655464,
-      "gpuBytes": 655464,
+      "hash": "sha256:3c8c3f00508e4cb2e0b4251f61c447aba56fc15959661b6615413e4343826af5",
+      "bytes": 928172,
+      "gzipBytes": 258562,
+      "triangles": 13830,
+      "cpuBytes": 920848,
+      "gpuBytes": 920848,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3d64bc37a6083041150b845fc1ff85d0a39b9c0c8e14464c47631e679931a0d1",
-      "bytes": 2532820,
-      "gzipBytes": 621682,
-      "triangles": 34364,
-      "cpuBytes": 2524268,
-      "gpuBytes": 2524268,
+      "hash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
+      "bytes": 2969904,
+      "gzipBytes": 744060,
+      "triangles": 40569,
+      "cpuBytes": 2961348,
+      "gpuBytes": 2961348,
       "errorMeters": 0.2,
       "drawCalls": 7
     }
@@ -77,7 +91,7 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:5f184a54b7ef4554cc8545fad1af1d7ce4c9b4aa17ff9af7c90b2ed72a99c615"
+      "hash": "sha256:421e9683ba53cdc32821e13e643d46c43b083a3d334c3878438740fa7a96c4b5"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:467c7b3fdeae1a9011dbe0da6e2afbb4850515c583e7573fe63758a999eb10f5",
+      "hash": "sha256:20dd2613a14a2d773749a6431d0aca0ee2140bf11fe11b9f7b915614f1eb3fe0",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -125,19 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e8de1f11ebd41745422393b62797ffc5185cfdc712fccdcbe4801eff1340098f",
+      "hash": "sha256:f6243f4010cb235b0cadbaa7b9d7cf248a9f663c11b8caf4d935924579fb3243",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -165,19 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ee0cc207dbbb7e8802bb61fc10915e1b14a1a30aad89a1f6be222a1406838e2d",
+      "hash": "sha256:2928b97ab073185d314dfbfc00d894b6f24605bcdd3bd060ddef0480f6394e90",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -205,19 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:77bb1ad5ec51c3398cb2cb2d0db9fe0701b6753fa0985a3f5fe8a06e2cd8444e",
+      "hash": "sha256:ee33e195241a32f25d4c62d84dd1237951f96216c1e8383393c10d2f55fb5314",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -245,19 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b3635d1963cd0c91cf19c41d04d83da5dba8cf567bead269cef5e0be0f21f78d",
+      "hash": "sha256:760e894dbfba9fc20d9d25f8bd83b047512fd952712f4c63e37ad867c57b0864",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:acce6203787c8e58ad0c33cc68945f1e154c5fbbab3fc005ca49104f4144dcaa",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42859,
+        "triangles": 44034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -285,19 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ea74d3a7fec92a170d8068af53a7254995a477f9b2d71e1581f47dd565c754a6",
+      "hash": "sha256:aecf9142c06def5b88a356a457274fb294825ab96ef6107c9661b329d928fcd1",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:acce6203787c8e58ad0c33cc68945f1e154c5fbbab3fc005ca49104f4144dcaa",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42859,
+        "triangles": 44034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -325,19 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e6e6fb74d298b2fc097671fc0ffe41715aa4656d14c461378ff87c0cf85c4322",
+      "hash": "sha256:7284e96d261c9aa1d615b47d1cc67092c002dc58d0d9f040e6532b4d5da4408e",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:acce6203787c8e58ad0c33cc68945f1e154c5fbbab3fc005ca49104f4144dcaa",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42859,
+        "triangles": 44034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -365,19 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:141b6cdebe0ef81b0341e0688c18cf7c032cd05233addaa8416623f849b40b88",
+      "hash": "sha256:b8f5c37ecd47cbc54fa3883052fea8fec83e4789ce626a283161c95192200eff",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:acce6203787c8e58ad0c33cc68945f1e154c5fbbab3fc005ca49104f4144dcaa",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42859,
+        "triangles": 44034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -405,19 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ca2c2363b132e0bbe9a3f713d81038facd9383dda8a95d8bd33c76de63432faa",
+      "hash": "sha256:82d3719f7022c2383250abee4582bc946c99d5a980c664954f3236b82bd74263",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 41032,
+        "triangles": 41034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -445,19 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:905f0020f7533cca86720b128ea3d0c001c76780a50cd6c8c22cb95175af90b9",
+      "hash": "sha256:502d67881d75986e425967c9c00a5664488cb152be94ce079cfd0dc8d58c4d97",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41032,
+        "triangles": 41034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -485,19 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ab992576a35a2bc7c8eb92ca1bfba5744ba4b8889c4e1b962f5baab4b133d134",
+      "hash": "sha256:f00529a8daaf8581f22ec199836eb14da84b2dab14c30fb3821823d8c1d907e2",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 41032,
+        "triangles": 41034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -525,19 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d0af4fbc7c74e70d84dc38015c48a2a8350af7b69e840a4dff7291e31a654bbf",
+      "hash": "sha256:b3a53443eb72bd3070d83d69e8c7a47ee8bf985737b20b9a24e888a992533e17",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41032,
+        "triangles": 41034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -565,19 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3fc9e8283bd415413f56b77022ed763e62a49293ee1f81a4b1e76a0ce0e77167",
+      "hash": "sha256:57ef556c0a7801860835af92197bef2ee5190077d5252128492a159e58611932",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34792,
+        "triangles": 34794,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -605,19 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-six-sided-courtyard.png",
-      "hash": "sha256:94165b3e2832c302b33fa96ffe7cf37050745c52e56b48d88624672b96093e6f",
+      "hash": "sha256:c624f497c4a14afa99de54f664577609ba598e21cae937d13afb3aaac6b85d81",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -645,19 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-gate-and-arch-bridge.png",
-      "hash": "sha256:f3223dd44e1b17d5b6d8f0c2c99338ea8dc4935e586f07acfc149f6f7e3c20c7",
+      "hash": "sha256:2482dd41dd3b9de08c92bc7005d50eab9530e96837fd30402a6a48b7ce87905b",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -685,19 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gate-tower-crown.png",
-      "hash": "sha256:5e6b9d1eb178c7cb90d5e08e1022a52b3ac818a2538269c9c168125d75158e30",
+      "hash": "sha256:c838003cb5e1d6bd51d1755f0c90f51e7432fd8eb3f0c873b3fdd3f1f74bf5ac",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -725,19 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-central-risalit.png",
-      "hash": "sha256:ab1e2877101c6d0810cd0aaa9f7975534edc2eec615de79064cb63ec62b54e1e",
+      "hash": "sha256:7dadce3c9512bc39dbdb64c056f2bcab5376dd98729a533173da6d6adcfa97e3",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -765,19 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southern-wing-and-tower.png",
-      "hash": "sha256:7b01c29eb2c859625cc564b95a9ece4d844a113d3bb7e78af94dc67c63d6afd8",
+      "hash": "sha256:09371d55d74315ddd749bc2548a7451b2eceb3f45c76443e378259bbe73c6a07",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -805,19 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-tower-crown.png",
-      "hash": "sha256:de99f709c667d84886f0e8f5e35e1242a20466aa1882176fbe7f721b4ed08ad0",
+      "hash": "sha256:b6cc2118f211c1339d249959270ae60f7b2d66dd3f86039f42fbfe84026aabd7",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -845,19 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-court-gallery.png",
-      "hash": "sha256:7cb7f46ae54fb33bfe4ac8dc23930cb184dde595425a0faad1f5e73231e3f1cf",
+      "hash": "sha256:b19650710736a757dda1db9a40d56e231fb37dec401e05ba97dd9abe03bda7e6",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -885,19 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eastern-palace-and-service-wing.png",
-      "hash": "sha256:ec587adaccceeece17ec678898f78aff5e556d5d1b5261d16eb32ba2b8c9ea0c",
+      "hash": "sha256:364628c864d8f23cb5ff7e8fa1298585e6c1cee57df8b3393984a23fd81eff20",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -925,19 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/earth-bastions-and-moat-edge.png",
-      "hash": "sha256:e9d59a58cac8f5ab437ac9675d000a711835fe004b9343a7d5044cb81b04db40",
+      "hash": "sha256:324fe9f424e7fea05c661458d27678caf2663adf03554e6e682233aef3c36e5a",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -965,19 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fitted-open-west-entrance.png",
-      "hash": "sha256:b5218dd2c399eb3267de269a0a47f78c0898a49d780e5052767a89b481626736",
+      "hash": "sha256:4bf5971a2eda13c0f7e044231557101ab317fcebbf1a015713087f135576121c",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1005,19 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-arches-clear-vaults.png",
-      "hash": "sha256:3d1fd843a7d93371766a574677902614ebbfadda40e5d01ad2aaf3f692631f74",
+      "hash": "sha256:fe51a7e21f483cf0221e7990058096b01947ce75dff480891f094289e44ee653",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 74270,
+        "triangles": 80469,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1045,19 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bounded-bank-and-outer-toe.png",
-      "hash": "sha256:c045ad48e1febdd60fee70a65095b5a53ac509087b60bfd9e61975ff67c953bc",
+      "hash": "sha256:7b7ffab48a78a6774bc2dc969aaf618422d8ce93c0aef553a025f3de3b23bba9",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1085,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nesvizh-skyline.png",
-      "hash": "sha256:2c76a257a1d23fdc240f92a0d616701199c654178fffda1cd07902b51a2c878e",
+      "hash": "sha256:8c4e0d914a1751ffe2749e011029467de24ff84972fb2989a8affa6b37b509a6",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41032,
+        "triangles": 41034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1125,19 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nesvizh-district.png",
-      "hash": "sha256:15d752a5841b5e71ac2c6edac3b86e4394e36de2387e8e431237f729e19cb85a",
+      "hash": "sha256:f8ad2f18d3df403c0ddceb3b4febc006c615d95f9b770c24b7b035e27bf32aa5",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:acce6203787c8e58ad0c33cc68945f1e154c5fbbab3fc005ca49104f4144dcaa",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42859,
+        "triangles": 44034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1165,19 +1494,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nesvizh-street.png",
-      "hash": "sha256:eb607c200ad34d817081b1b1914f0330eb7497aaecb9e930162a7e8f27edbd5f",
+      "hash": "sha256:41766897cff31ef570fbd7a5d33e68c3ae57274a76aeea86e39ccf2f0f0320d3",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:3c8c3f00508e4cb2e0b4251f61c447aba56fc15959661b6615413e4343826af5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49893,
+        "triangles": 53864,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1205,19 +1546,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nesvizh-closeup.png",
-      "hash": "sha256:85f041f381111bf1cb6849fd57723d17e5b479f3334ee33eea6f2cb51212699b",
+      "hash": "sha256:376f36799f2d75b38c45f76643ddc30a035b03a277a0ecbcdbb11556ca776169",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1245,19 +1598,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:26acb0279164345ab4cbe61c26f1ba6fefc7a305891e1722fe523951ad412f0b",
+      "hash": "sha256:e7b131bd3db6109248106aff949c1af5cb9a20ba401808a63eb8d3a71fb9f840",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:6aa69ca2f875088e5753db75d611d341c04ab19aed60774be326c6ed23b89f75",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41032,
+        "triangles": 41034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1285,19 +1650,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ea74d3a7fec92a170d8068af53a7254995a477f9b2d71e1581f47dd565c754a6",
+      "hash": "sha256:aecf9142c06def5b88a356a457274fb294825ab96ef6107c9661b329d928fcd1",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:acce6203787c8e58ad0c33cc68945f1e154c5fbbab3fc005ca49104f4144dcaa",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42859,
+        "triangles": 44034,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1325,19 +1702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3b185d34f5c94c545eb68cafeaf52f2a1cd83d26cc02e3494298ec293a863fd7",
+      "hash": "sha256:8549a863c20f9b5c03cc2b2b2bf1e71093eed0befaacf5cf9c9a7d2fe59d5d1a",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:3c8c3f00508e4cb2e0b4251f61c447aba56fc15959661b6615413e4343826af5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49893,
+        "triangles": 53864,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1365,19 +1754,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3565f604ba71c2a20fa0842b7c64d3d21a0a687bedf23e742796c2ee35b56785",
+      "hash": "sha256:82d32b10e6748b6e52efb6fafc138ac190fc34f0b558c147c1aafde6024254b1",
       "state": {
+        "assetId": "molen.worldgen.structure.nesvizh_castle",
+        "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+        "lodHash": "sha256:e071f1ae740ce125840acb2e3b81265fe3d1ce7c8ea822e61429b243252e0cfe",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 74398,
+        "triangles": 80603,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u96/nesvizh_castle/terrain-review.terrain.json",
@@ -1405,7 +1806,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -13.9287,
+          13.0168,
+          3.0933
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
