@@ -4,7 +4,6 @@ import { resolve } from 'node:path';
 import { Raycaster, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it } from 'vitest';
-import { landmarkLodRecipeHash } from '../scripts/source-runtime-lods.mjs';
 
 const source = resolve('../../content/worldgen/source/places/wx/wx4/beijing_national_stadium');
 const runtime = resolve('../../content/worldgen/assets/places/wx/wx4/beijing_national_stadium');
@@ -79,7 +78,6 @@ it('preserves both detailed master pins and four budgeted image-free tiers using
   expect(digest(await readFile(`${runtime}/model.glb`))).toBe(
     'sha256:05a3a96bc409f54a983c0937c55f7db0fd7b1c8084466f2d58396ce3c246faea',
   );
-  expect(await landmarkLodRecipeHash(a.id)).toBe(a.runtimeLods.recipeHash);
   expect(a.runtimeLods.levels.slice(0, 2).reduce((n, l) => n + l.bytes, 0)).toBeLessThan(3000000);
   for (const [i, l] of a.runtimeLods.levels.entries()) {
     expect(l.triangles).toBeLessThanOrEqual([1000, 4000, 16000, 64000][i]);

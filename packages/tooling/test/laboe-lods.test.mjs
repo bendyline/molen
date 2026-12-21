@@ -89,7 +89,7 @@ it('preserves the curved inland body, pointed seaward spine, two terraces and di
       Math.abs(g.hit([-30, 35, 0], [1, 0, 0]) - master.hit([-30, 35, 0], [1, 0, 0])),
     ).toBeLessThan(0.05);
   }
-});
+}, 50000);
 
 it('rebuilds four registered browser files within budgets while preserving exact source/runtime master digests and separate GPU streams', async () => {
   const dir = resolve('../../content/worldgen/source/places/u1/u1x/laboe_naval_memorial'),

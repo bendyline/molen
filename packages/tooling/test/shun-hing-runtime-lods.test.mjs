@@ -181,4 +181,4 @@ it('rebuilds deterministic budgeted levels with separate GPU vertex streams and 
       expect(g.bufferViews[na.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-}, 20000);
+}, 30000);

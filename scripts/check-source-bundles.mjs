@@ -235,7 +235,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error(error.message);
     process.exitCode = 1;
   }
-  // A model rebuilt since it last passed check-structure-models.mjs.
+  // A new model that has never passed check-structure-models.mjs. A rebuilt one keeps its pass.
   const problem = uncheckedProblem(
     uncheckedModels(await structureModels(root), await readModelChecks(root)),
   );
@@ -244,7 +244,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     process.exitCode = 1;
   } else
     console.log(
-      'Every structure model has passed the model check since its last build, or stands with known faults.',
+      'Every structure model has passed the model check once, or stands with known faults.',
     );
   // The authoring index is checked whatever the bundles showed, so one run reports both.
   const index = spawnSync(

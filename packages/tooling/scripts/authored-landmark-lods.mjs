@@ -149,6 +149,7 @@ import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { NodeIO, VertexLayout } from '@gltf-transform/core';
 import { prune, weld } from '@gltf-transform/functions';
@@ -326,6 +327,7 @@ import {
   buildWindsorSkyline,
 } from '../../worldgen/scripts/windsor-castle-model.mjs';
 import { buildLandmarkLods, LANDMARK_LOD_RECIPE_HASH } from './landmark-lods.mjs';
+import { recipeModulesHash } from './recipe-modules.mjs';
 
 const hash = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 const text = async (path) =>
@@ -1855,7 +1857,8 @@ export async function landmarkLodRecipeHash(id) {
           (await text(recipes[id].source)) +
           (recipes[id].data
             ? (await Promise.all([recipes[id].data].flat().map(text))).join('')
-            : ''),
+            : '') +
+          (await recipeModulesHash(fileURLToPath(new URL(recipes[id].source, import.meta.url)))),
       )
     : baseRecipeHash;
 }

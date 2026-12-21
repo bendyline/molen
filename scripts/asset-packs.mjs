@@ -9,7 +9,7 @@
 // molen/pack@1 pipeline still builds the runtime packs.
 import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import {
   copyFile,
   lstat,
@@ -26,7 +26,7 @@ import {
 import { availableParallelism } from 'node:os';
 import { dirname, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import * as tar from 'tar';
 import { assetInputs, changedInputs } from './asset-inputs.mjs';
 import { listReleases } from './github-releases.mjs';
@@ -694,7 +694,44 @@ async function sidecarProblems(root, directory, bundled) {
   return problems;
 }
 
-/** Committed sidecars whose content on disk differs from the commit, and those changes as a patch. */
+/**
+ * Whether two sidecars say the same of their GLBs: every value is equal, apart from the hash of the
+ * recipe the detail levels were built with. The order of their fields says nothing.
+ */
+function sameButRecipe(before, after) {
+  const comparable = (text) => {
+    const sidecar = JSON.parse(text);
+    if (sidecar.runtimeLods) delete sidecar.runtimeLods.recipeHash;
+    return sidecar;
+  };
+  return isDeepStrictEqual(comparable(before), comparable(after));
+}
+
+/** The committed text of each path, undefined where the commit has none; one Git process for all. */
+function committedTexts(root, paths) {
+  if (!paths.length) return [];
+  const out = execFileSync('git', ['cat-file', '--batch'], {
+    cwd: root,
+    input: `${paths.map((path) => `HEAD:${path}`).join('\n')}\n`,
+    maxBuffer: MAX_FILE,
+  });
+  let at = 0;
+  return paths.map(() => {
+    const end = out.indexOf(10, at);
+    const [, type, size] = out.toString('utf8', at, end).match(/ (\w+)(?: (\d+))?$/) ?? [];
+    at = end + 1;
+    if (type !== 'blob') return undefined;
+    const text = out.toString('utf8', at, at + Number(size));
+    at += Number(size) + 1;
+    return text;
+  });
+}
+
+/**
+ * Committed sidecars whose content on disk differs from the commit, and those changes as a patch.
+ * `recipeOnly` are those whose recipe hash or field order alone moved: a module some recipe imports
+ * was edited and every GLB came out the same, so the commit still describes the bundle.
+ */
 function changedSidecars(root) {
   const diff = (...options) =>
     execFileSync(
@@ -709,8 +746,20 @@ function changedSidecars(root) {
       ],
       { cwd: root, maxBuffer: MAX_FILE, stdio: ['ignore', 'pipe', 'pipe'] },
     );
-  const paths = diff('--name-only', '-z').toString().split('\0').filter(Boolean);
-  return { paths, patch: paths.length ? diff('--binary') : undefined };
+  const changed = diff('--name-only', '-z').toString().split('\0').filter(Boolean);
+  const recipeOnly = [];
+  const paths = [];
+  const before = committedTexts(root, changed);
+  for (const [index, path] of changed.entries()) {
+    const file = join(root, path);
+    // A sidecar the build added or removed has no other side to compare.
+    const same =
+      before[index] !== undefined &&
+      existsSync(file) &&
+      sameButRecipe(before[index], readFileSync(file, 'utf8'));
+    (same ? recipeOnly : paths).push(path);
+  }
+  return { paths, recipeOnly, patch: paths.length ? diff('--binary') : undefined };
 }
 
 /**
@@ -767,7 +816,7 @@ export async function checkAssets({
   if (errors.length) throw new Error(errors.join('\n'));
   if (committed) {
     const file = join(root, SIDECAR_PATCH);
-    const { paths, patch } = changedSidecars(root);
+    const { paths, recipeOnly, patch } = changedSidecars(root);
     if (paths.length) {
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, patch);
@@ -776,6 +825,10 @@ export async function checkAssets({
       );
     }
     await rm(file, { force: true });
+    if (recipeOnly.length)
+      log(
+        `Note: ${recipeOnly.length} committed sidecars name an older LOD recipe or order their fields differently, but every GLB they describe is unchanged. The next pnpm assets:build you commit refreshes them: ${recipeOnly.slice(0, 5).join(', ')}${recipeOnly.length > 5 ? ', …' : ''}`,
+      );
   }
   const listed = new Set(stamp.files.map((f) => f.path));
   const masters = await readMasters(root);

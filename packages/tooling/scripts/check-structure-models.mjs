@@ -1,8 +1,8 @@
 /**
- * The check every structure model passes before its review pictures are taken.
+ * The check every new structure model passes once, before its review pictures are taken.
  *
  *   node packages/tooling/scripts/check-structure-models.mjs --ids=buda_castle,wembley_stadium
- *   ... --unchecked                every model rebuilt since it last passed
+ *   ... --unchecked                every model that has never been checked
  *   ... --ids=<id> --allow=holes --reason="the cave mouth is open by design"
  *   ... --dry-run                  report only; --all for the whole collection (half an hour)
  *
@@ -14,8 +14,9 @@
  *
  * A fault is printed with its place in the model's frame and a picture in .artifacts/model-checks/
  * (gray the model, red the fault). A model without faults is entered in MODEL-CHECKS.json
- * (scripts/structure-model-checks.mjs); `pnpm source:check` fails while a rebuilt model is missing
- * there, and capture-structure-models.mjs will not photograph it.
+ * (scripts/structure-model-checks.mjs); `pnpm source:check` fails while a new model is missing there,
+ * and capture-structure-models.mjs will not photograph it. A model that has passed stays passed: check
+ * it again with --ids when you change its shape, but faults found then are reported and block nothing.
  */
 import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -264,10 +265,9 @@ async function main() {
     const now = await readModelChecks(root);
     if (values.allow) Object.assign(now.allowed, allowed);
     for (const [id, stamp] of results) {
-      if (stamp) {
-        now.passed[id] = stamp;
-        delete now.known[id];
-      } else delete now.passed[id];
+      if (!stamp) continue;
+      now.passed[id] = stamp;
+      delete now.known[id];
     }
     await writeModelChecks(root, now);
   }

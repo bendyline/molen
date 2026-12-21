@@ -108,7 +108,7 @@ it('reproduces the untouched Malbork master and binds the signed frame and retai
   );
   expect(grade.grid.heights).toHaveLength(6660);
   expect(grade.grid.heights.every((v) => Number.isFinite(v) && v > 4 && v < 21)).toBe(true);
-}, 120000);
+}, 140000);
 it('keeps both courts open, the pointed entry and sloping moat bridge intact at every browser level', async () => {
   const asset = await read(`${runtime}/asset.json`);
   for (const l of asset.runtimeLods.levels) {

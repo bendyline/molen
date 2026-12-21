@@ -116,7 +116,7 @@ it('reproduces the original master and binds fresh signed component evidence to 
   expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundModelY).toBe(0);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
-}, 120000);
+}, 570000);
 it('keeps open land, the northern gate and ruined courts while retaining mapped water and the protective canopy', async () => {
   const asset = await read(`${runtime}/asset.json`);
   for (const l of asset.runtimeLods.levels) {

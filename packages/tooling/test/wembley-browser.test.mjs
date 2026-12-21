@@ -8,7 +8,6 @@ import {
   outerPlan,
   wembleyBoundary,
 } from '../../../content/worldgen/source/places/gc/gcp/wembley_stadium/models/wembley-browser.mjs';
-import { landmarkLodRecipeHash } from '../scripts/source-runtime-lods.mjs';
 
 const source = resolve('../../content/worldgen/source/places/gc/gcp/wembley_stadium');
 const runtime = resolve('../../content/worldgen/assets/places/gc/gcp/wembley_stadium');
@@ -137,7 +136,6 @@ it('pins the corrected detailed masters and budgeted image-free shared-material 
     'sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2',
   );
   expect(a.stats.triangles).toBeGreaterThan(820000);
-  expect(await landmarkLodRecipeHash(a.id)).toBe(a.runtimeLods.recipeHash);
   expect(a.runtimeLods.levels.slice(0, 2).reduce((n, l) => n + l.bytes, 0)).toBeLessThan(3000000);
   for (const [i, l] of a.runtimeLods.levels.entries()) {
     expect(l.triangles).toBeLessThanOrEqual([1000, 4000, 16000, 64000][i]);

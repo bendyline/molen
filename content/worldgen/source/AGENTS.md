@@ -132,12 +132,12 @@ At a batch milestone, rebuild the indexes, galleries and assets, then run the ch
   tools write them; a review binds to what you inspected. The one exception: a generator that
   asserts its own output pin (`expectedDraftMasterHash`) may have it updated to the value it
   produced.
-- **An identical model keeps its review** (the owner's rule, 2026-12-18). When only the input hash is
-  out of date, and the shipped model is byte for byte the one reviewed and the last asset build made
-  it from today's sources, the review stands without a new look. Never decide that yourself: run
-  `node packages/worldgen-earth/scripts/accept-identical-models.mjs` (add `--write`), which checks
-  the bytes and records why in `qa.json`'s `identicalModel`. It leaves the review's own hashes alone,
-  and the next edit reopens the review. A model whose bytes changed needs a real review.
+- **A model is reviewed once** (the owner's rule, 2026-12-20). After its first passed visual review and
+  model check, an edit, a rebuild, a changed shared helper or new detail levels do not reopen either.
+  Do not recapture or re-review a model only because a hash moved, and do not rewrite the review's
+  hashes: they record what was looked at. Look again when you change a model's shape or look on
+  purpose, for your own work; nothing waits for it. A model that has never passed still needs a real
+  review, and a moved placement still needs its fit checked.
 - **Do not overstate precision.** A heading chosen by rule is "approximate", with an honest
   uncertainty. Use `orientationPolicy: "approximate-visualization"` where it fits.
 - **Do not take over neighbours.** Never invent an OSM id or claim a neighbouring building.

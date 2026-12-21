@@ -1,4 +1,4 @@
-// The gate behind `pnpm source:check`: a model rebuilt since it last passed the check is named.
+// The gate behind `pnpm source:check`: a model that has never been checked is named, a rebuilt one is not.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { modelStamp, uncheckedModels, uncheckedProblem } from '../structure-model-checks.mjs';
@@ -9,17 +9,23 @@ const sidecar = (street = 'sha256:c') => ({
 });
 const model = (id, street) => ({ id, stamp: modelStamp(sidecar(street)) });
 
-test('a model passes while every file is the one that was checked', () => {
+test('a model that has passed once stays passed when it is rebuilt', () => {
   const { stamp } = model('mill');
-  assert.deepEqual(uncheckedModels([model('mill')], { passed: { mill: stamp }, known: {} }), []);
   const rebuilt = model('mill', 'sha256:d');
-  assert.deepEqual(uncheckedModels([rebuilt], { passed: { mill: stamp }, known: {} }), [rebuilt]);
+  assert.notEqual(rebuilt.stamp, stamp);
+  for (const mill of [model('mill'), rebuilt])
+    assert.deepEqual(uncheckedModels([mill], { passed: { mill: stamp }, known: {} }), []);
 });
 
-test('known faults stand only until the model is rebuilt', () => {
+test('known faults stand when the model is rebuilt', () => {
   const known = { mill: `${model('mill').stamp} flicker street` };
-  assert.deepEqual(uncheckedModels([model('mill')], { passed: {}, known }), []);
-  assert.equal(uncheckedModels([model('mill', 'sha256:d')], { passed: {}, known }).length, 1);
+  for (const mill of [model('mill'), model('mill', 'sha256:d')])
+    assert.deepEqual(uncheckedModels([mill], { passed: {}, known }), []);
+});
+
+test('a new model has to pass', () => {
+  const added = model('constructor');
+  assert.deepEqual(uncheckedModels([added], { passed: { mill: 'x' }, known: {} }), [added]);
 });
 
 test('the message names the command to run', () => {

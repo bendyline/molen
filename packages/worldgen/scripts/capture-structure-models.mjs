@@ -150,7 +150,7 @@ async function captureColorComparison(dir, id, scene, inputs) {
 }
 
 const models = await authoredModels();
-// Pictures of a model that still has to be rebuilt are wasted, and so is the look at them.
+// Pictures of a new model that still has to be mended are wasted, and so is the look at them.
 if (!colorReview && !process.argv.includes('--skip-model-check')) {
   const wanted = new Set(models.map(({ spec }) => spec.assetId));
   const built = (await structureModels(root)).filter(({ assetId }) => wanted.has(assetId));

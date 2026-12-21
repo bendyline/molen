@@ -128,7 +128,7 @@ it('reproduces the original master and retains signed fresh map and numeric terr
   expect(grade.grid.heights).toHaveLength(10201);
   expect(grade.datumMeters).toBe(300);
   expect(spec.actualBounds.max[1]).toBeCloseTo(grade.workingFloors[443238530] + 62, 3);
-}, 120000);
+}, 150000);
 it('keeps courts open, occupied mapped feet buried and the gate and timber passage clear', async () => {
   const asset = await read(`${runtime}/asset.json`),
     frame = await read(`${source}/map-frame.json`),

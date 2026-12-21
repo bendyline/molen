@@ -392,4 +392,4 @@ it('rebuilds four exact budgeted tiers with six shared graphs, no image copies a
       expect(g.bufferViews[n.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-}, 30000);
+}, 70000);

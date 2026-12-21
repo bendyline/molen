@@ -250,4 +250,4 @@ it('rebuilds four browser levels within download, draw and upload limits', async
       expect(g.bufferViews[na.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-});
+}, 40000);

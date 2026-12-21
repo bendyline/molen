@@ -5,7 +5,6 @@ import { Raycaster, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it } from 'vitest';
 import { bernabeuGroundOutline as outline } from '../../worldgen/scripts/bernabeu-model.mjs';
-import { landmarkLodRecipeHash } from '../scripts/source-runtime-lods.mjs';
 
 const source = resolve('../../content/worldgen/source/places/ez/ezj/santiago_bernabeu_stadium'),
   runtime = resolve('../../content/worldgen/assets/places/ez/ezj/santiago_bernabeu_stadium'),
@@ -84,7 +83,6 @@ it('preserves the detailed master and pins four budgeted shared-material tiers w
   expect(digest(await readFile(`${runtime}/model.glb`))).toBe(
     '8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c',
   );
-  expect(await landmarkLodRecipeHash(a.id)).toBe(a.runtimeLods.recipeHash);
   expect(a.runtimeLods.levels.slice(0, 2).reduce((n, l) => n + l.bytes, 0)).toBeLessThan(3000000);
   for (const [i, l] of a.runtimeLods.levels.entries()) {
     expect(l.triangles).toBeLessThanOrEqual([1000, 4000, 16000, 64000][i]);

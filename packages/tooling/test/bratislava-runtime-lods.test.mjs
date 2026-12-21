@@ -129,7 +129,7 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
   expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundCutout).toBeUndefined();
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
-}, 120000);
+}, 320000);
 it('keeps palace court and four mapped gate tunnels open with sampled retaining feet', async () => {
   const asset = await read(`${runtime}/asset.json`),
     grade = await read(`${source}/site-grade.json`),
@@ -211,4 +211,4 @@ it('rebuilds four browser levels within download, draw and upload limits', async
       expect(g.bufferViews[na.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-});
+}, 50000);

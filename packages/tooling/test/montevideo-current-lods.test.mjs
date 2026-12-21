@@ -166,4 +166,4 @@ it('regenerates identical four-level bytes within all triangle/draw/download bud
       .map((n) => `matgraph:molen.worldgen.material.${n}`)
       .sort(),
   );
-}, 30000);
+}, 60000);

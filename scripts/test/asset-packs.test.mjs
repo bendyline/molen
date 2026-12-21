@@ -1246,7 +1246,7 @@ async function sidecarFixture() {
   const directory = 'content/worldgen/assets/places/c2/c23/test';
   const sidecar = `${directory}/asset.json`;
   const digest = (text) => `sha256:${createHash('sha256').update(text).digest('hex')}`;
-  const build = async (main, skyline = 'skyline') => {
+  const build = async (main, skyline = 'skyline', recipe = 'recipe') => {
     await asset(root, `${directory}/model.glb`, Buffer.from(main));
     await asset(root, `${directory}/model.skyline.glb`, Buffer.from(skyline));
     await installFixture(root);
@@ -1255,6 +1255,7 @@ async function sidecarFixture() {
       files: { main: 'model.glb', variants: { skyline: 'model.skyline.glb' } },
       hash: digest(main),
       runtimeLods: {
+        recipeHash: digest(recipe),
         masterHash: digest(main),
         levels: [{ name: 'skyline', file: 'model.skyline.glb', hash: digest(skyline) }],
       },
@@ -1319,6 +1320,26 @@ test('check --committed rejects sidecars a build changed and keeps them as a pat
   commit();
   await committed();
   await assert.rejects(readFile(join(root, SIDECAR_PATCH)), { code: 'ENOENT' });
+});
+
+test('check --committed notes, and accepts, a recipe hash that moved without its GLBs', async () => {
+  const { root, sidecar, build } = await sidecarFixture();
+  const lines = [];
+  const committed = () => checkAssets({ root, committed: true, log: (line) => lines.push(line) });
+  await build('first', 'skyline', 'an edited helper');
+  await committed();
+  assert.ok(
+    lines.some((line) => line.startsWith('Note: 1 committed sidecars') && line.includes(sidecar)),
+    lines.join('\n'),
+  );
+  await assert.rejects(readFile(join(root, SIDECAR_PATCH)), { code: 'ENOENT' });
+  // Nor does the order of a sidecar's fields matter.
+  const { format, ...rest } = JSON.parse(await readFile(join(root, sidecar), 'utf8'));
+  await asset(root, sidecar, Buffer.from(JSON.stringify({ ...rest, format })));
+  await committed();
+  // A level that moved with it is still a change to commit.
+  await build('first', 'simplified again', 'an edited helper');
+  await assert.rejects(committed(), /^Error: The build changed these committed sidecars/);
 });
 
 async function sourceBundleFixture(

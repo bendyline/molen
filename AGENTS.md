@@ -177,7 +177,7 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   generate/import only the changed IDs, then pass
   `node packages/tooling/scripts/check-structure-models.mjs --ids=<ids>` before taking any picture. It
   finds what a still hides (flicker, holes, levels that come apart); `pnpm source:check` fails while a
-  rebuilt model has not passed. Validate source/runtime hashes and inspect the affected renders and
+  new model has never passed; a model that has passed once is not asked for again. Validate source/runtime hashes and inspect the affected renders and
   shared-material bindings. Compare walls, roofs and distinctive
   accents with the same daylight photos during the placed review, including at skyline and
   district distances. Record the observed colors and the basis for any muted palette in the

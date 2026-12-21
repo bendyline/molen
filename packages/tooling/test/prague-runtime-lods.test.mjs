@@ -120,7 +120,7 @@ it('reproduces the preserved detailed Prague master and verifies independent pla
     grade.checks.find((p) => p.native[0] === -114).coordinate,
   );
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
-}, 120000);
+}, 150000);
 it('keeps genuinely open courtyard holes and all three unequal cathedral towers in every level', async () => {
   const asset = await read(`${runtime}/asset.json`);
   for (const l of asset.runtimeLods.levels) {

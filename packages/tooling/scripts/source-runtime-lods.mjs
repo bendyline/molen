@@ -25,6 +25,7 @@ import {
   landmarkLodRecipeHash as baseHash,
   buildModelLandmarkLods as buildBase,
 } from './authored-landmark-lods.mjs';
+import { recipeModulesHash } from './recipe-modules.mjs';
 
 const hash = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 const withGraphFallbacks = (bytes, definition) =>
@@ -172,6 +173,7 @@ export async function landmarkLodRecipeHash(id) {
           implementation,
           definition: data.definition,
           source: hashEvidenceText(await readFile(data.path)),
+          modules: await recipeModulesHash(data.path),
         }),
       )
     : base;

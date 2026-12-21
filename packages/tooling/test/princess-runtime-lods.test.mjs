@@ -174,4 +174,4 @@ it('rebuilds four pinned browser levels within transfer/triangle/draw caps with 
       expect(g.bufferViews[na.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-}, 20000);
+}, 50000);

@@ -1,10 +1,11 @@
 /**
  * Which structure models have passed check-structure-models.mjs, and the gate that asks.
  *
- * `MODEL-CHECKS.json` names each model by a stamp of the GLB hashes in its committed sidecar, so the
- * gate needs no GLBs and runs in CI with `pnpm source:check`. A rebuilt model has a new stamp and must
- * be checked again. `known` holds the models that had faults when the check was introduced: each may
- * stand until its bytes change, and then has to pass like any other.
+ * A model is checked once, when it is first made (the owner's rule, 2026-12-20): the gate asks only for
+ * models `MODEL-CHECKS.json` has never named, so a rebuild, a shared helper's edit or new detail levels
+ * never reopen one. It needs no GLBs and runs in CI with `pnpm source:check`. `known` holds the models
+ * that had faults when the check was introduced; they stand too. Each entry's stamp, of the GLB hashes
+ * in the sidecar, records which bytes were checked and decides nothing.
  */
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -15,7 +16,7 @@ export const CHECK_COMMAND = 'node packages/tooling/scripts/check-structure-mode
 const PREFIX = 'molen.worldgen.structure.';
 const FORMAT = 'molen/structure-model-checks@1';
 
-/** What a check is bound to: the master and every detail level, as the sidecar names them. */
+/** The bytes a check saw: the master and every detail level, as the sidecar names them. */
 export const modelStamp = (sidecar) =>
   createHash('sha256')
     .update([sidecar.hash, ...sidecar.runtimeLods.levels.map(({ hash }) => hash)].join('\n'))
@@ -70,14 +71,14 @@ export async function structureModels(root) {
   return models.filter(Boolean);
 }
 
-/** The models whose present bytes have neither passed nor stood with known faults. */
+/** The models that have never been checked: neither passed nor listed with known faults. */
 export const uncheckedModels = (models, { passed, known }) =>
-  models.filter(({ id, stamp }) => passed[id] !== stamp && known[id]?.split(' ')[0] !== stamp);
+  models.filter(({ id }) => !Object.hasOwn(passed, id) && !Object.hasOwn(known, id));
 
 /** What to say about them; undefined when there are none. */
 export function uncheckedProblem(unchecked) {
   if (unchecked.length === 0) return undefined;
   const ids = unchecked.map(({ id }) => id);
   const few = ids.slice(0, 12).join(',');
-  return `${ids.length} structure model${ids.length === 1 ? ' has' : 's have'} not passed the model check since the last build: ${few}${ids.length > 12 ? ', …' : ''}\nRun ${CHECK_COMMAND} ${ids.length > 12 ? '--unchecked' : `--ids=${few}`}, mend what it finds, and keep ${LEDGER}.`;
+  return `${ids.length} structure model${ids.length === 1 ? ' has' : 's have'} never passed the model check: ${few}${ids.length > 12 ? ', …' : ''}\nRun ${CHECK_COMMAND} ${ids.length > 12 ? '--unchecked' : `--ids=${few}`}, mend what it finds, and keep ${LEDGER}.`;
 }
