@@ -10,7 +10,7 @@ import {
   type NightUniforms,
   nightScheduleIndex,
 } from '@bendyline/molen-client';
-import { markUploadOnly } from '@bendyline/molen-client/instancing';
+import { markOverlayUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshBasicNodeMaterial, Node } from 'three/webgpu';
 import type { ModelNight } from '../kernel/model-night';
@@ -982,9 +982,8 @@ export class NightWindowLighting {
       new THREE.BufferAttribute(new Uint8Array(unique * 4), 4, true),
     );
     geometry.setIndex(new THREE.BufferAttribute(index, 1));
-    geometry.computeBoundingSphere();
-    // Only the shader reads them again.
-    markUploadOnly(geometry, [NIGHT_CELL_ATTRIBUTE, NIGHT_PANE_ATTRIBUTE, NIGHT_TINT_ATTRIBUTE]);
+    // Light drawn over the glass (`mesh` below): only the shader reads any of it again.
+    markOverlayUploadOnly(geometry);
     return geometry;
   }
 

@@ -1,4 +1,4 @@
-import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, markRecoverable, markUploadOnly } from '@bendyline/molen-client/instancing';
 import { createParkedVehicleBatch } from '@bendyline/molen-client/vehicles';
 import type { FontLibrary } from '@bendyline/molen-materials/text';
 import type { VehiclePlacement } from '@bendyline/molen-schema';
@@ -88,6 +88,8 @@ interface MeshData {
   instanceColors?: Float32Array;
   /** Precompute culling bounds off-thread; avoid walking large buffers on first render. */
   sphere: [number, number, number, number];
+  /** A mesh's box, too: a flat kilometer's sphere reaches as far up as it does across. */
+  box?: [number, number, number, number, number, number];
 }
 
 interface Result {
@@ -159,6 +161,9 @@ export function installTerrainSurfaceWorker(
           } else {
             mesh.geometry.computeBoundingSphere();
             sphere = mesh.geometry.boundingSphere as THREE.Sphere;
+            mesh.geometry.computeBoundingBox();
+            const { min, max } = mesh.geometry.boundingBox as THREE.Box3;
+            data.box = [min.x, min.y, min.z, max.x, max.y, max.z];
             data.positions = mesh.geometry.getAttribute('position').array as Float32Array;
             const normal = mesh.geometry.getAttribute('normal');
             const color = mesh.geometry.getAttribute('color');
@@ -385,6 +390,11 @@ export function createTerrainSurfaceWorkerBridge(
           geometry.setAttribute('surfaceDetail', new THREE.BufferAttribute(data.surfaceDetail, 4));
         if (data.index) geometry.setIndex(new THREE.BufferAttribute(data.index, 1));
         geometry.boundingSphere = sphere;
+        if (data.box)
+          geometry.boundingBox = new THREE.Box3(
+            new THREE.Vector3(data.box[0], data.box[1], data.box[2]),
+            new THREE.Vector3(data.box[3], data.box[4], data.box[5]),
+          );
         mesh = new THREE.Mesh(geometry, material);
         mesh.userData.terrainOwnedGeometry = true;
         if (data.pavement) mesh.userData[TERRAIN_PAVEMENT] = true;
@@ -392,6 +402,9 @@ export function createTerrainSurfaceWorkerBridge(
         // Signs, street names, rails and bridge parts are drawn and collided with, never cut:
         // only a shader reads their shading again. Ground and paving are cut (ground-cutout.ts).
         else markUploadOnly(geometry, ['normal', 'color', 'surfaceDetail']);
+        // The rest is read near the player (collision) or by a cut, which both ask for it back
+        // (`recoverGeometry`). Airport paving is sampled straight from its arrays.
+        if (!isAircraftPavementMesh(data.name)) markRecoverable(geometry);
       }
       mesh.name = data.name;
       mesh.castShadow = data.castShadow;

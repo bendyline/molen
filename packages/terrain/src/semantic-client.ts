@@ -1,7 +1,7 @@
 import type { WaterWave } from '@bendyline/molen-schema';
 /** Format-neutral semantic-tile loading and default three.js mesh adapters. */
 
-import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, markRecoverable, markUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
 import { agricultureRasterColor, appendAgricultureAttributes } from './agriculture-surface';
@@ -1890,6 +1890,7 @@ function* buildingMeshSteps(
   release();
   // A shell is drawn and collided with as built: only a shader reads its shading again.
   markUploadOnly(geometry, ['normal', 'uv', 'color']);
+  markRecoverable(geometry);
   const mesh = new THREE.Mesh(
     geometry,
     options.materials?.building ??

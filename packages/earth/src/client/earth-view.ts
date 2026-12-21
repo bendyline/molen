@@ -1100,17 +1100,17 @@ export interface EarthViewOptions {
    */
   lowMemory?: boolean;
   /**
-   * Free a streamed mesh's shading data (normals, colors, texture coordinates) on the page once
-   * it is on the GPU (default: `lowMemory`; WebGL only). Only what a mesh's builder marked
-   * (`markUploadOnly`) goes: parked cars, far building shells, signs, rails and bridge parts.
-   * Positions and indices stay for collision, and so does all of the ground, roads and land
-   * cover, which are cut again when an opening changes.
+   * Free streamed geometry on the page once it is on the GPU (default true; WebGL only). What
+   * only a shader reads (normals, window lights, the shading of signs, rails and far shells) goes
+   * as soon as it is uploaded. The rest of a tile's buildings, streets and land cover goes while
+   * the tile is away from the camera, and is read back from the GPU as the camera comes near,
+   * for collision, or when the ground has to be cut again. In the low-memory profile that rest
+   * stays: only the first part goes.
    *
-   * It is for a page short of memory, not a default for every device. The copy it frees is what
-   * a browser restores a lost graphics context from, so with this on the view builds its terrain
-   * layers again after a restore (a few seconds of bare ground), and a tool reading those arrays
-   * finds them empty. Over Seattle in flight it frees about 20 MiB of the page's live data,
-   * which WebKit counts more than twice.
+   * What a browser restores a lost graphics context from is the copy this frees, so the view
+   * builds its terrain layers again after a restore (a few seconds of bare ground), and a tool
+   * reading a mesh's arrays may find them empty (`recoverGeometry` first). False keeps every
+   * array, about twice the geometry in the page.
    */
   releaseUploadedGeometry?: boolean;
   /** Cancels the mount while it is still starting. */
@@ -2474,6 +2474,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       automatic ? worldTier.cacheBytes : 192 * 1024 * 1024,
       memoryBudget,
       lowMemory,
+      renderer.uploadRelease.active,
     );
   const viewport = (): [number, number] => [
     Math.max(1, canvas.clientWidth),
@@ -2489,7 +2490,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   if (canvas.tabIndex < 0) canvas.tabIndex = 0;
   if (canvas.style.touchAction === '') canvas.style.touchAction = 'none';
   const [width, height] = viewport();
-  // Shading data given up after upload: the low-memory profile's, unless the host says.
+  // Vertex data given up after upload, where the renderer can (see `uploadRelease`).
   const viewer = await createViewer({
     canvas,
     width,
@@ -3450,6 +3451,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             prepareObject: (object, prepareSignal, parent) =>
               renderer.prepareObject(object, prepareSignal, parent),
             createTileGroup: () => renderer.createRenderGroup(),
+            ...(profile.pageCopies !== undefined && renderer.uploadRelease.active
+              ? { pageCopies: profile.pageCopies }
+              : {}),
             morphMilliseconds: 180,
             ...earthTerrainFades(lowMemory),
             shadows: shadowsOn,
@@ -3473,8 +3477,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           stream.dispose();
         });
         if (releaseUploads && renderer.backend === 'webgl') {
-          // Shading data freed after upload is not there to restore a lost context from: build
-          // every layer again (each stays on screen until its replacement is ready).
+          // Data freed after upload is not there to restore a lost context from: build every layer
+          // again. What gave up its positions draws nothing until its replacement is ready, a few
+          // seconds of bare ground in places.
           const rebuild = (): void => {
             const all = 1e12;
             void stream.refreshLayers({ bounds: [-all, -all, all, all] }).catch(() => undefined);

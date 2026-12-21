@@ -1,4 +1,6 @@
+import { discardGeometry, markRecoverable } from '@bendyline/molen-client/instancing';
 import { emptyWorldgenStats } from '@bendyline/molen-worldgen/kernel';
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { createWorldgenTileCache, worldgenTileCacheKey } from '../src/client/cache';
 import { withWorldgenTileCache } from '../src/client/generators';
@@ -56,6 +58,17 @@ describe('worldgen tile cache', () => {
     cache.set('prepared', value);
     expect(cache.size).toBe(1);
     expect(cache.bytes).toBe(117);
+    // The tile drew from these arrays, and gave them up: there is no tile left to serve.
+    expect(cache.get('prepared')).toBe(value);
+    const drawn = new THREE.BufferGeometry();
+    const uvs = value.buildingCells?.[0]?.uvs as Float32Array;
+    drawn.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    markRecoverable(drawn);
+    discardGeometry(drawn);
+    expect(cache.get('prepared')).toBeUndefined();
+    expect(cache.size).toBe(0);
+    expect(cache.bytes).toBe(0);
+    expect(cache.misses).toBe(1);
   });
 
   it('keys tiles by pack, atlas, quality, features, and address', () => {

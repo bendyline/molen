@@ -25,6 +25,11 @@ it('plays the built Worker game under a hosting subpath and restarts cleanly', a
   });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    // As in lantern-dungeon: Playwright's page waits default to 30s, independent of vitest's budget,
+    // and a screenshot returns only after the page has drawn several more software-rendered frames.
+    // On 2026-12-21 this test took 42s of its 60s on a slow CI runner. This is a "definitely wedged"
+    // threshold, not an expected duration.
+    page.setDefaultTimeout(120_000);
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     // The player's highest point in any tick the worker reports. The page shows the world a frame

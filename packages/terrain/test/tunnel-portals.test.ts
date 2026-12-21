@@ -11,6 +11,7 @@ import {
   terrainTunnelCutting,
   terrainTunnelCuttingDepths,
   terrainTunnelCuttingLines,
+  terrainTunnelEndsWithin,
   terrainTunnelTrough,
   terrainTunnelTroughEnd,
   terrainTunnelTroughLength,
@@ -60,6 +61,49 @@ const west = (transportation: TerrainTransportationFeature[]): TerrainTunnelPort
 const flat = (): number => 0;
 
 describe('tunnel portals', () => {
+  it("says from the tunnels' own ends where no portal can be, and never where one is", () => {
+    // Seeded neighborhoods of nine tiles whose lines end inside, on and past their tiles' edges.
+    let state = 20261221;
+    const random = (): number => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 2 ** 32;
+    };
+    const coordinates = [-0.05, 0, 1e-10, 0.1, 0.3, 0.5, 0.7, 0.9, 1 - 1e-10, 1, 1.05];
+    const point = (): [number, number] => [
+      coordinates[Math.floor(random() * coordinates.length)] as number,
+      coordinates[Math.floor(random() * coordinates.length)] as number,
+    ];
+    let withPortals = 0,
+      ruledOut = 0;
+    for (let round = 0; round < 8000; round++) {
+      const tiles: { dx: number; dz: number; transportation: TerrainTransportationFeature[] }[] =
+        [];
+      for (let dz = -1; dz <= 1; dz++)
+        for (let dx = -1; dx <= 1; dx++) {
+          const transportation: TerrainTransportationFeature[] = [];
+          for (let way = 0; way < 2; way++) {
+            const [a, b, c] = [point(), point(), point()];
+            if (random() < 0.35) transportation.push(tunnel([a, b]), road([b, c]));
+            else transportation.push(road([a, b]));
+          }
+          tiles.push({ dx, dz, transportation });
+        }
+      const x = random() * 1500 - 500,
+        z = random() * 1500 - 500,
+        side = 50 + random() * 700;
+      const near: [number, number, number, number] = [x, z, x + side, z + side];
+      const found = findTerrainTunnelPortals(terrainTunnelWays(tiles, [0, 0], SIZE), near);
+      const possible = terrainTunnelEndsWithin(tiles, [0, 0], SIZE, near);
+      if (found.length > 0) {
+        withPortals++;
+        expect(possible).toBe(true);
+      }
+      if (!possible) ruledOut++;
+    }
+    expect(withPortals).toBeGreaterThan(100);
+    expect(ruledOut).toBeGreaterThan(100);
+  });
+
   it('finds both portals of an underpass and cuts each approach down by the bore it needs', () => {
     const found = portals([{ dx: 0, dz: 0, transportation: underpass() }]);
     expect(found.map((s) => [s.x, s.z])).toEqual([

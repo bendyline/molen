@@ -1,4 +1,5 @@
 /** Off-thread terrain-grid draping and vertex welding. No WebGL context is created in workers. */
+import { markRecoverable } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { terrainAirfieldPaving } from './airfield-ground';
 import { terrainUrbanGroundCoverage } from './building-coverage';
@@ -89,6 +90,9 @@ interface Result {
     landcoverDetail: Float32Array;
     indices: Uint16Array | Uint32Array;
   };
+  /** The mesh's box and sphere, worked out here rather than on the rendering thread. */
+  box?: [number, number, number, number, number, number];
+  sphere?: [number, number, number, number];
   raster?: TerrainLandcoverRasterData;
   error?: string;
 }
@@ -183,6 +187,12 @@ export function installTerrainLandcoverWorker(
           landcoverDetail: read('landcoverDetail').array as Float32Array,
           indices: mesh.geometry.index?.array as Uint16Array | Uint32Array,
         };
+        mesh.geometry.computeBoundingBox();
+        mesh.geometry.computeBoundingSphere();
+        const { min, max } = mesh.geometry.boundingBox as THREE.Box3;
+        const { center, radius } = mesh.geometry.boundingSphere as THREE.Sphere;
+        result.box = [min.x, min.y, min.z, max.x, max.y, max.z];
+        result.sphere = [center.x, center.y, center.z, radius];
         mesh.geometry.dispose();
       }
       scope.postMessage(
@@ -273,6 +283,17 @@ export function createTerrainLandcoverWorkerBridge(
       geometry.setAttribute('landcoverBlend', compactAttribute(data.landcoverBlend));
       geometry.setAttribute('landcoverDetail', new THREE.BufferAttribute(data.landcoverDetail, 2));
       geometry.setIndex(new THREE.BufferAttribute(data.indices, 1));
+      const { box, sphere } = result;
+      if (box && sphere) {
+        geometry.boundingBox = new THREE.Box3(
+          new THREE.Vector3(box[0], box[1], box[2]),
+          new THREE.Vector3(box[3], box[4], box[5]),
+        );
+        geometry.boundingSphere = new THREE.Sphere(
+          new THREE.Vector3(sphere[0], sphere[1], sphere[2]),
+          sphere[3],
+        );
+      }
       const mesh = new THREE.Mesh(geometry, job.options.materials?.landcover ?? material);
       markTerrainGroundSurface(mesh);
       mesh.name = 'semantic:landcover';
@@ -280,6 +301,8 @@ export function createTerrainLandcoverWorkerBridge(
       mesh.userData.shadowCaster = false;
       mesh.renderOrder = 1;
       mesh.userData.terrainOwnedGeometry = true;
+      // Read by collision and by cuts, which both ask for it back (`recoverGeometry`).
+      markRecoverable(geometry);
       job.resolve(mesh);
     }
     pump();

@@ -136,7 +136,7 @@ options win over its defaults.
 | Worker scratch pool (`setScratchPoolBytes`) | 32 MiB | 8 MiB in the shared worker | More allocation of large working arrays |
 | Sun shadow map reserved at mount (WebGL) | 4,096² (128 MiB on the GPU) | 1,024² (8 MiB) | Resized if the level turns shadows on |
 | Sun shadow map reserved at mount (WebGPU) | 4,096², at Balanced and above | 2,048² (32 MiB), Medium's | Kept for good: no finer shadows than it, whatever quality is set later |
-| `releaseUploadedGeometry` | Off | On (WebGL) | A lost graphics context is rebuilt, not restored |
+| `releaseUploadedGeometry` | On (WebGL): shading data at once, the rest of a tile while the camera is away from it | On (WebGL): shading data only | A lost graphics context is rebuilt, not restored |
 | Page work per frame (`earthLowMemoryAdmission`) | 2 to 4 ms, and 8 ms with 16 MiB while a view arrives | 12% of the frame: 2 ms at 60 frames a second, to 6 ms at 20 | Slower arrival |
 
 ### A view at rest sharpens into what is left
@@ -368,17 +368,33 @@ A mesh's builder marks the attributes nothing reads again once they are on the G
 (`packages/client/src/three/upload-release.ts`). A budget that counts geometry bytes reads a
 released buffer at its uploaded size (`geometryBufferBytes`), so tile selection does not change.
 
-What is marked today: parked cars, far building shells, signs, street names, rails and bridge
-parts. That frees only 10 to 15 MiB, because most of the rest is read again:
+Marked for good (`markUploadOnly`, `markOverlayUploadOnly`) is what only a shader reads: the shading
+of parked cars, far building shells, signs, street names, rails and bridge parts, generated
+buildings' normals and the indices nothing collides with, and window lights entirely.
 
-- **Positions and indices** (49 MiB): walk and vehicle collision read them for every mesh near the
-  subject.
-- **Ground, roads, kerbs and land cover** (about 22 MiB of shading data): the ground cutter reads
-  every attribute whenever an opening changes, and border normals are refreshed as neighbors load.
-- **Generated buildings** (about 8 MiB): their cell cache shares its arrays with the geometry.
+The rest is read again now and then, so it is marked `markRecoverable` instead: whoever reads it
+calls `recoverGeometry` first, which reads back from the GPU what was given up.
+
+- **Positions and indices**: walk and vehicle collision read them for every mesh near the subject.
+- **Ground, roads, kerbs and land cover**: the ground cutter reads every attribute when an opening
+  changes.
+- **Generated buildings' colors and texture coordinates**: window lights let go under memory
+  pressure are built from them again.
+
+Outside the low-memory profile the terrain stream gives that up too (its `pageCopies` option):
+a tile more than 400 m from the camera, or hidden, keeps no copy in the page, and one within 250 m
+has its copy read back, a few buffers a frame. The profile leaves it in place, because reading
+buffers back has not been proven on phones. A tile that is evicted frees its arrays at once, rather
+than at a later collection. Generated buildings are not cached on the page while this is on: a tile
+draws from the very arrays the cache would keep.
+
+A ground cut (ground with an opening for water or a tunnel) shares its arrays with the grid it was
+cut from, and the two are given up together. The stream uploads a cut that no frame has drawn yet,
+because until then it holds the only copy.
 
 After a restored graphics context the view builds its terrain layers again, since nothing is left
-to upload.
+to upload. Tiles that gave up their positions draw nothing until then: over Seattle most of the city
+was back after about six seconds.
 
 ### Paced admission
 

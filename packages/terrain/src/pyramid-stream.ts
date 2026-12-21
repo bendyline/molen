@@ -9,21 +9,26 @@
 
 import type { SceneAdmission } from '@bendyline/molen-client';
 import {
+  discardGeometry,
   expandRenderBounds,
   geometryBufferBytes,
+  isRecoverable,
   LOD_FADE_MILLISECONDS,
   RENDER_BOUNDS,
   RENDER_BOUNDS_STALE,
   RENDER_MATRICES_STALE,
+  recoverGeometry,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { TerrainDescriptor } from './descriptor-types';
 import {
   markTerrainGroundCutScope,
   markTerrainTileSurface,
+  releaseGroundCopies,
   TerrainGroundCutoutController,
   type TerrainGroundCutter,
   terrainGroundSourceGeometry,
+  terrainGroundSurfaceKind,
 } from './ground-cutout';
 import type { Heightfield } from './heightfield';
 import { hypot2, hypot3 } from './hypot';
@@ -331,6 +336,17 @@ export interface TerrainPyramidStreamOptions
     signal: AbortSignal,
     parent?: THREE.Object3D,
   ) => Promise<void>;
+  /**
+   * Keep the page's copy of tile geometry only near the camera (meters from a tile's content).
+   * Once a renderer has uploaded it, a tile's geometry is there twice, and only collision near the
+   * player and ground cuts read the page's copy again. A tile farther than `far`, or hidden, gives
+   * up what its builders marked recoverable (molen-client's upload-release.ts); one within `near`
+   * has it read back from the GPU, a few buffers a frame. A tile that is evicted gives up its
+   * arrays at once rather than at some later collection. For a WebGL renderer with
+   * `releaseUploadedGeometry`, whose host refreshes the layers after a lost graphics context.
+   * Without this every array stays, as three keeps them.
+   */
+  pageCopies?: { near: number; far: number };
   /** Optional renderer-owned tile group, e.g. a managed WebGPU render-command cache. */
   createTileGroup?: () => THREE.Group;
   material?: THREE.Material;
@@ -364,6 +380,8 @@ export interface TerrainPyramidStreamOptions
   maxHiddenBytes?: number | undefined;
   /** Leave room for incoming geometry on constrained devices (see TerrainPyramidBudget). */
   reserveForLoads?: boolean;
+  /** See TerrainPyramidBudget.maxAheadBytes. */
+  maxAheadBytes?: number | undefined;
   /** See TerrainPyramidBudget.maxSpeculativeTiles. */
   maxSpeculativeTiles?: number | undefined;
   /** See TerrainPyramidBudget.maxPendingBytes. */
@@ -705,9 +723,17 @@ export interface TerrainPyramidBudget extends TerrainPyramidSelectionOptions {
    * Soft cap on the part of those buffers held by ground the camera has left (resident, but not
    * displayed, wanted, replacing displayed ground or ahead of the camera): the warm cache that
    * makes a return instant. Without it the warm cache fills whatever `maxResidentBytes` leaves,
-   * so a large cap, meant to show more, mostly kept more hidden.
+   * so a large cap, meant to show more, mostly kept more hidden. Everything resident and not
+   * displayed counts toward it; only ground left behind is given up for it.
    */
   maxHiddenBytes?: number | undefined;
+  /**
+   * Soft cap on the part of those buffers held by ground ahead of a moving camera (`lookAhead`):
+   * the tiles it reaches soonest are built, as many as fit. Without it a computer that keeps up
+   * builds the whole look-ahead and holds it: over Seattle at Balanced, 595 MiB of tiles up to
+   * 20 s off against 350 MiB on screen, where 240 MiB of them had the detail there just as often.
+   */
+  maxAheadBytes?: number | undefined;
   /** While loading, leave half the room above displayed buffers for incoming work.
    * Only stale ground can be evicted for this. Requires both byte caps. Default false. */
   reserveForLoads?: boolean;
@@ -939,6 +965,12 @@ function requireBudget(budget: TerrainPyramidBudget): void {
   ) {
     throw new Error('terrain pyramid maxHiddenBytes must be a nonnegative safe integer');
   }
+  if (
+    budget.maxAheadBytes !== undefined &&
+    (!Number.isSafeInteger(budget.maxAheadBytes) || budget.maxAheadBytes < 0)
+  ) {
+    throw new Error('terrain pyramid maxAheadBytes must be a nonnegative safe integer');
+  }
 }
 
 function tileBounds(
@@ -976,6 +1008,24 @@ function distanceToBounds(
  * low over a city.
  */
 const CUT_BUDGET_MS = 4;
+/** How often tiles are looked over for page copies to give up or have back (`pageCopies`), ms. */
+const PAGE_COPY_CHECK_MS = 250;
+/** Main-thread time (ms) a frame spends giving copies up, and on reading them back. */
+const PAGE_COPY_BUDGET_MS = 1.5;
+/**
+ * The same once a read has waited for the GPU to catch up with the frames queued to it. The rest
+ * of the batch does not wait again, so more of it is read while that is so.
+ */
+const PAGE_COPY_STALLED_BUDGET_MS = 6;
+/** A geometry read this lately (by collision, say, for someone far from the camera) keeps its copy. */
+const PAGE_COPY_IDLE_MS = 10_000;
+/** Ground keeps its copy this long after it first shows: its cuts are made about then. */
+const PAGE_COPY_CUT_MS = 3_000;
+/** Tiles whose geometry is measured for its distance in one look. */
+const PAGE_COPY_MEASURES = 8;
+/** Between tries at a tile some of whose geometry could not be given up yet, and how many. */
+const PAGE_COPY_RETRY_MS = 1_000;
+const PAGE_COPY_TRIES = 8;
 /**
  * The same with a focus (`setFocus`), whose scene is covered: nobody sees a long frame, and the
  * focus is not finished until its water is cut in. At the ordinary budget a first view of Seattle
@@ -1390,6 +1440,13 @@ const AHEAD_ROOM_FRACTION = 0.9;
  */
 const AHEAD_RESUME_FRACTION = 0.75;
 /**
+ * How far past `maxAheadBytes` tiles already built ahead are kept. Tiles near the cap would drop
+ * out as their neighbors' layers land and come back as the camera moves on, evicted between.
+ */
+const AHEAD_KEEP_FRACTION = 1.25;
+/** How much farther ground behind a travelling camera counts when the cache gives something up. */
+const BEHIND_WEIGHT = 3;
+/**
  * Detail already drawn stays over ground the camera has turned or flown away from (see
  * `updateLayerVisibility`), so that a look back finds it. In flight that is a trail as long as
  * the view distance, and nothing lets it go: across Osaka at High detail, 104 of the finest tiles
@@ -1460,6 +1517,19 @@ interface ResidentTile {
   layers: Map<string, THREE.Object3D>;
   /** Successful empty results are resident too; retrying them can starve farther layers. */
   emptyLayers: Set<string>;
+  /** When the tile was first seen on show, for `pageCopies`. */
+  shownAt?: number;
+  /** Whether the tile has given up what it can; unset again when its content changes. */
+  copiesGiven?: boolean;
+  /** Whether some geometry of it was freed and not read back since. */
+  copiesFreed?: boolean;
+  /** Where the geometry that may be given up is, in the stream's frame. */
+  copiesBox?: THREE.Box3;
+  /** Tries so far at giving them up, and when the next is due. */
+  copiesTries?: number;
+  /** Aborts the upload of ground cuts no frame has drawn, asked for so their copies can go. */
+  copiesUpload?: AbortController;
+  copiesDue?: number;
 }
 
 interface PendingTile {
@@ -1560,6 +1630,39 @@ function collectMeshBuffers(root: THREE.Object3D, buffers: Set<ArrayBufferLike>)
       if (instanced.instanceColor) buffers.add(instanced.instanceColor.array.buffer);
     }
   });
+}
+
+/** The geometries of the meshes under `root`, once each. */
+function collectGeometries(root: THREE.Object3D): Set<THREE.BufferGeometry> {
+  const found = new Set<THREE.BufferGeometry>();
+  root.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (mesh.isMesh) found.add(mesh.geometry);
+  });
+  return found;
+}
+
+/**
+ * Where a tile's recoverable geometry is, in the tile's parent's frame: how far the camera is from
+ * needing it. The tile's render bounds will not do. They take in spheres (its water's, say), and a
+ * flat kilometer's reaches 700 m up: an airplane over a city was near every tile it flew across.
+ */
+function recoverableBounds(tile: THREE.Object3D): THREE.Box3 {
+  const bounds = new THREE.Box3();
+  tile.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh || !isRecoverable(mesh.geometry)) return;
+    if (mesh.geometry.boundingBox === null) mesh.geometry.computeBoundingBox();
+    expandRenderBounds(bounds, mesh, tile);
+  });
+  return bounds.isEmpty() ? bounds : bounds.translate(tile.position);
+}
+
+/** Whether two sets hold the same buffers. */
+function sameBuffers(a: ReadonlySet<object> | undefined, b: ReadonlySet<object>): boolean {
+  if (a?.size !== b.size) return false;
+  for (const buffer of b) if (!a.has(buffer)) return false;
+  return true;
 }
 
 function freezeStaticTransforms(root: THREE.Object3D): void {
@@ -1840,6 +1943,12 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
    * otherwise reran on every 10 Hz camera update with nothing to change.
    */
   private cutoutsDirty = true;
+  /** Work of the last look over the tiles for `pageCopies`. */
+  private copiesCheckedAt = Number.NEGATIVE_INFINITY;
+  private copiesToRead: { tile: ResidentTile; geometries: THREE.BufferGeometry[] }[] = [];
+  private copiesToGive: ResidentTile[] = [];
+  private readonly copyViewpoint = new THREE.Vector3();
+  private readonly cutsUploaded = new WeakSet<THREE.BufferGeometry>();
   /** When the current cut budget began, and the cutting it has paid for (see CUT_BUDGET_MS). */
   private cutWindowStart = Number.NEGATIVE_INFINITY;
   private cutWindowSpent = 0;
@@ -1973,6 +2082,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         ? {}
         : { maxResidentBytes: options.maxResidentBytes }),
       ...(options.maxHiddenBytes === undefined ? {} : { maxHiddenBytes: options.maxHiddenBytes }),
+      ...(options.maxAheadBytes === undefined ? {} : { maxAheadBytes: options.maxAheadBytes }),
       ...(options.maxSpeculativeTiles === undefined
         ? {}
         : { maxSpeculativeTiles: options.maxSpeculativeTiles }),
@@ -2238,9 +2348,15 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     // A new route can consume the spare slots before the next prediction tick.
     if (now - this.aheadPlannedAt < LOOK_AHEAD_INTERVAL_MS && this.ahead.size <= room) return;
     this.aheadPlannedAt = now;
+    const kept = new Set(this.ahead.keys());
     this.ahead.clear();
     const limit = Math.min(room, this.lookAhead.maxTiles ?? this.budget.maxSelectedTiles);
     if (!limit) return;
+    const cap = this.budget.maxAheadBytes;
+    const bytesOf = cap === undefined ? undefined : this.expectedTileBytes();
+    let bytes = 0;
+    // Once a tile that is not built yet does not fit, none after it (reached later) is begun.
+    let full = false;
     for (const seconds of this.lookAhead.seconds) {
       const future = this.predictedView(view, seconds);
       if (future === undefined) return;
@@ -2265,10 +2381,48 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       for (const tile of tiles) {
         if (this.ahead.size >= limit) return;
         const key = terrainPyramidTileKey(tile.address);
-        if (!this.ahead.has(key) && !this.selected.has(key) && !this.preloading.has(key))
-          this.ahead.set(key, tile);
+        if (this.ahead.has(key) || this.selected.has(key) || this.preloading.has(key)) continue;
+        if (cap !== undefined && bytesOf !== undefined) {
+          const size = bytesOf(tile.address);
+          const built = kept.has(key) && this.resident.has(key);
+          if (!built && full) continue;
+          if (bytes + size > (built ? cap * AHEAD_KEEP_FRACTION : cap)) {
+            full = true;
+            continue;
+          }
+          bytes += size;
+        }
+        this.ahead.set(key, tile);
       }
     }
+  }
+
+  /**
+   * What a tile will hold once its layers are in: the mean of the resident tiles of its level (of
+   * all of them where its level has none), or what it holds already where that is more.
+   */
+  private expectedTileBytes(): (address: TerrainPyramidTileAddress) => number {
+    const levels = new Map<number, { bytes: number; tiles: number }>();
+    const all = { bytes: 0, tiles: 0 };
+    for (const tile of this.resident.values()) {
+      let level = levels.get(tile.address.level);
+      if (level === undefined) {
+        level = { bytes: 0, tiles: 0 };
+        levels.set(tile.address.level, level);
+      }
+      for (const sum of [level, all]) {
+        sum.bytes += tile.geometryBytes + tile.decodedHeightBytes;
+        sum.tiles++;
+      }
+    }
+    return (address) => {
+      const { bytes, tiles } = levels.get(address.level) ?? all;
+      const own = this.resident.get(terrainPyramidTileKey(address));
+      return Math.max(
+        tiles > 0 ? bytes / tiles : 0,
+        own === undefined ? 0 : own.geometryBytes + own.decodedHeightBytes,
+      );
+    };
   }
 
   private plan(view: TerrainPyramidView): void {
@@ -2632,6 +2786,150 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.cutGround();
       this.refreshDisplayedBytes();
     }
+    this.tendPageCopies(performance.now());
+  }
+
+  /** See the `pageCopies` option. */
+  private tendPageCopies(now: number): void {
+    const range = this.options.pageCopies;
+    const view = this.view;
+    if (range === undefined || view === undefined) return;
+    if (now - this.copiesCheckedAt >= PAGE_COPY_CHECK_MS) {
+      this.copiesCheckedAt = now;
+      this.copiesToRead = [];
+      this.copiesToGive = [];
+      const position = this.copyViewpoint.fromArray(view.position);
+      const near: { tile: ResidentTile; distance: number }[] = [];
+      let measured = 0;
+      for (const [key, tile] of this.resident) {
+        const shown = this.visiblyRetains(key);
+        if (shown && tile.shownAt === undefined) {
+          tile.shownAt = now;
+          // Ground still waiting to be cut kept its copy until now, however often it was asked.
+          this.renewPageCopies(tile);
+        }
+        if (shown && tile.copiesBox === undefined && measured < PAGE_COPY_MEASURES) {
+          tile.copiesBox = recoverableBounds(tile.object);
+          measured++;
+        }
+        const distance = tile.copiesBox?.distanceToPoint(position) ?? 0;
+        if (shown && distance <= range.near) {
+          if (tile.copiesFreed === true) near.push({ tile, distance });
+        } else if (
+          (!shown || distance >= range.far) &&
+          tile.copiesGiven !== true &&
+          now >= (tile.copiesDue ?? 0)
+        )
+          this.copiesToGive.push(tile);
+      }
+      near.sort((a, b) => a.distance - b.distance);
+      for (const { tile } of near)
+        this.copiesToRead.push({ tile, geometries: [...collectGeometries(tile.object)] });
+    }
+    if (this.copiesToRead.length > 0) this.readPageCopies();
+    else if (this.copiesToGive.length > 0) this.givePageCopies(now);
+  }
+
+  /** Read back what tiles close to the camera gave up, nearest first, within a frame's budget. */
+  private readPageCopies(): void {
+    let started = performance.now();
+    let budget = PAGE_COPY_BUDGET_MS;
+    let first = true;
+    for (let next = this.copiesToRead[0]; next !== undefined; next = this.copiesToRead[0]) {
+      const { tile, geometries } = next;
+      for (let geometry = geometries.pop(); geometry !== undefined; geometry = geometries.pop()) {
+        recoverGeometry(geometry, Number.NEGATIVE_INFINITY);
+        const now = performance.now();
+        if (first && now - started > PAGE_COPY_BUDGET_MS * 2) {
+          started = now;
+          budget = PAGE_COPY_STALLED_BUDGET_MS;
+        }
+        first = false;
+        if (now - started > budget) return;
+      }
+      delete tile.copiesFreed;
+      this.renewPageCopies(tile);
+      this.copiesToRead.shift();
+    }
+  }
+
+  /** Give up the page copies of tiles away from the camera, within a frame's budget. */
+  private givePageCopies(now: number): void {
+    const started = performance.now();
+    for (let tile = this.copiesToGive.pop(); tile !== undefined; tile = this.copiesToGive.pop()) {
+      let waiting = false;
+      let read = false;
+      let freed = false;
+      const cutting =
+        tile.shownAt === undefined ||
+        now - tile.shownAt < PAGE_COPY_CUT_MS ||
+        this.groundCutouts.cutPending(tile.object);
+      const seen = new Set<THREE.BufferGeometry>();
+      tile.object.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        if (!mesh.isMesh || seen.has(mesh.geometry) || !isRecoverable(mesh.geometry)) return;
+        seen.add(mesh.geometry);
+        if (cutting && terrainGroundSurfaceKind(mesh) !== undefined) waiting = true;
+        else {
+          const release = releaseGroundCopies(mesh, { idleMs: PAGE_COPY_IDLE_MS, now });
+          if (release.waiting !== false) waiting = true;
+          if (release.waiting === 'read') read = true;
+          if (release.waiting === 'upload') this.uploadGroundCut(tile, mesh);
+          if (release.freed > 0) freed = true;
+        }
+      });
+      if (freed) tile.copiesFreed = true;
+      // Something being read will be left alone in time; something never uploaded may never be.
+      const tries = (tile.copiesTries ?? 0) + (read ? 0 : 1);
+      tile.copiesTries = tries;
+      if (waiting && tries < PAGE_COPY_TRIES) tile.copiesDue = now + PAGE_COPY_RETRY_MS;
+      else tile.copiesGiven = true;
+      if (performance.now() - started > PAGE_COPY_BUDGET_MS) return;
+    }
+  }
+
+  /**
+   * Send a standing ground cut to the GPU although no frame has drawn it. A tile's meshes are
+   * uploaded before they join the scene, but a cut made since is not until it is drawn, and one
+   * beside or behind the camera may never be: over Osaka the page held 145 MiB of those. It also
+   * spares the frame that turns to face them the upload.
+   */
+  private uploadGroundCut(tile: ResidentTile, mesh: THREE.Mesh): void {
+    const prepare = this.options.prepareObject;
+    const cut = mesh.geometry;
+    if (prepare === undefined || this.cutsUploaded.has(cut)) return;
+    if (terrainGroundSourceGeometry(mesh) === cut) return;
+    this.cutsUploaded.add(cut);
+    tile.copiesUpload ??= new AbortController();
+    const { signal } = tile.copiesUpload;
+    const priority = mesh.userData.admissionPriority;
+    mesh.userData.admissionPriority = 'background';
+    // Asked for once: a cut that could not be uploaded keeps its copy until it is drawn.
+    prepare(mesh, signal).then(
+      () => {
+        if (!signal.aborted) this.renewPageCopies(tile);
+      },
+      () => {
+        if (signal.aborted) this.cutsUploaded.delete(cut);
+      },
+    );
+    // Read as the call began.
+    if (priority === undefined) delete mesh.userData.admissionPriority;
+    else mesh.userData.admissionPriority = priority;
+  }
+
+  /** A tile's content changed, or its copies are back: there may be something to give up again. */
+  private renewPageCopies(tile: ResidentTile): void {
+    delete tile.copiesGiven;
+    delete tile.copiesTries;
+    delete tile.copiesDue;
+  }
+
+  /** Free a dropped object's arrays now: what no tile still holds, of what its builders marked. */
+  private discardPageCopies(geometries: ReadonlySet<THREE.BufferGeometry>): void {
+    if (this.options.pageCopies === undefined) return;
+    for (const geometry of geometries)
+      discardGeometry(geometry, (buffer) => this.allocations.has(buffer));
   }
 
   /**
@@ -2681,8 +2979,16 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     }
     const buffers = new Set<ArrayBufferLike>();
     if (!removed) collectMeshBuffers(tile.object, buffers);
+    if (!sameBuffers(tile.allocations, buffers)) {
+      this.renewPageCopies(tile);
+      delete tile.copiesBox;
+    }
     tile.allocations = buffers;
-    this.allocationsVersion++;
+    // The displayed total is of the tiles on show alone (`refreshDisplayedBytes`): a tile off
+    // screen changes nothing in it. Asking for a recount whatever the tile, every layer landing
+    // on ground still ahead had the next pass count every buffer of every tile on show again,
+    // 15 ms of each second of a flight at High.
+    if (this.countedTiles.has(terrainPyramidTileKey(tile.address))) this.allocationsVersion++;
     tile.geometryBytes = 0;
     for (const buffer of buffers) {
       tile.geometryBytes += geometryBufferBytes(buffer);
@@ -3099,11 +3405,16 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     if (object === undefined) return;
     this.layerFades.forget(object);
     this.groundCutouts.restore(object);
+    // Its cuts still waiting for upload are gone; those of the tile's other layers ask again.
+    tile.copiesUpload?.abort();
+    delete tile.copiesUpload;
+    const geometries = collectGeometries(object);
     tile.object.remove(object);
     tile.layers.delete(id);
     this.layerById.get(id)?.disposeTile?.(object);
     retireTerrainObjects(object);
     this.trackAllocations(tile);
+    this.discardPageCopies(geometries);
     this.cutoutsDirty = true;
   }
 
@@ -5091,6 +5402,55 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     );
   }
 
+  /**
+   * Where the camera is and, while it travels, where its track takes it through the look-ahead and
+   * as long again: the places eviction judges a tile's worth from.
+   */
+  private placesOnTrack(): TerrainPyramidView[] {
+    const { view } = this;
+    if (view === undefined) return [];
+    if (!this.travelling()) return [view];
+    const { seconds } = this.lookAhead;
+    const horizon = seconds.at(-1) ?? 0;
+    const places = [view];
+    for (const at of [...seconds, horizon * 1.5, horizon * 2]) {
+      const place = this.predictedView(view, at);
+      if (place !== undefined) places.push(place);
+    }
+    return places;
+  }
+
+  /**
+   * How far a tile is from being selected again, in tile widths: the nearest any of `places` comes
+   * to it. Several places are a travelling camera's, and ground behind it at one of them counts
+   * `BEHIND_WEIGHT` times as far from there. Judged from where the camera was alone, a flight gave
+   * up ground in front of it and kept ground just passed: over Seattle 16 of the 17 tiles built
+   * twice were in front when they were evicted, and 12 were wanted again within 3 s.
+   */
+  private remoteness(
+    address: TerrainPyramidTileAddress,
+    places: readonly TerrainPyramidView[],
+  ): number {
+    if (places.length === 0) return 0;
+    const bounds = tileBounds(this.descriptor, address);
+    const size = terrainPyramidTileSize(this.descriptor, address.level);
+    const [originX, originZ] = terrainPyramidTileOrigin(this.descriptor, address);
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const { position, direction } of places) {
+      let distance = distanceToBounds(position, bounds, this.descriptor.height) / size;
+      if (places.length > 1 && direction !== undefined) {
+        // Behind: its center more than half a diagonal back, so no part of it is in front.
+        const forward =
+          (originX + size / 2 - position[0]) * direction[0] +
+          (originZ + size / 2 - position[2]) * direction[2];
+        if (forward < -size * Math.SQRT1_2 * Math.hypot(direction[0], direction[2]))
+          distance *= BEHIND_WEIGHT;
+      }
+      nearest = Math.min(nearest, distance);
+    }
+    return nearest;
+  }
+
   /** Predictions can use spare space only. Keep the last quarter available to
    * turn the camera or replace a parent while its children are uploading. */
   private forecastLimit(): number | undefined {
@@ -5138,8 +5498,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           (this.budget.reserveForLoads ? this.reserveBytes() : 0) <=
           cap);
     const forecast = this.forecastLimit();
-    // Ground the camera has left is held to its own share (maxHiddenBytes). Only it: tiles ahead,
-    // wanted or replacing what is on screen stay under the total cap alone.
+    // Ground the camera has left makes way for the hidden share (maxHiddenBytes). Only it: tiles
+    // wanted or replacing what is on screen stay under the total cap alone, and tiles ahead are
+    // held to a share of their own as they are chosen (maxAheadBytes).
     const limit = this.warmLimit();
     const warmUnderCap = (): boolean =>
       limit === undefined ||
@@ -5151,19 +5512,13 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     // Nearest stays, not most recent. Least-recently-used is the worst policy for a loop: flying
     // a circle, the ground used longest ago is the ground coming up next. Distance in tile widths
     // says how far the camera is from selecting a tile again, and drops ground it has truly left.
-    const view = this.view;
+    // A travelling camera is judged by where its track takes it as well (`remoteness`).
+    const places = this.placesOnTrack();
     const remoteness = new Map<ResidentTile, number>();
     const remote = (tile: ResidentTile): number => {
       let value = remoteness.get(tile);
       if (value === undefined) {
-        value =
-          view === undefined
-            ? 0
-            : distanceToBounds(
-                view.position,
-                tileBounds(this.descriptor, tile.address),
-                this.descriptor.height,
-              ) / terrainPyramidTileSize(this.descriptor, tile.address.level);
+        value = this.remoteness(tile.address, places);
         remoteness.set(tile, value);
       }
       return value;
@@ -5300,6 +5655,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       }
     }
     this.layerFades.forgetTile(key);
+    tile.copiesUpload?.abort();
+    const geometries = collectGeometries(tile.object);
     for (const [id, object] of tile.layers) {
       this.layerById.get(id)?.disposeTile?.(object);
     }
@@ -5316,6 +5673,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     tile.surface.geometry.dispose();
     this.resident.delete(key);
     this.trackAllocations(tile, true);
+    this.discardPageCopies(geometries);
     this.decodedHeightBytes -= tile.decodedHeightBytes;
     this.displayed.delete(key);
     for (const layerTiles of this.displayedLayers.values()) layerTiles.delete(key);

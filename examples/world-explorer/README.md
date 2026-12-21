@@ -425,6 +425,7 @@ separate workers.
 `?autopilot=circle` or `?autopilot=straight` flies a repeatable path from the URL's start
 (`speed` in m/s, `radius` in meters, `dive` in radians, `start` seconds to wait first), for
 reproducing a streaming problem exactly; `?tier=N` holds one adaptive tier while comparing runs.
+`?release=0` keeps the page's copy of geometry that is on the GPU (WebGL), for comparing memory.
 `?admissionMs=N` (with `admissionMiB=`) holds one streaming budget a frame instead of the one
 that grows while work backs up, `?cull=0` walks every tile on show every frame, in view or
 not, `?drawLists=0` walks every tile in view every frame instead of drawing settled ones from

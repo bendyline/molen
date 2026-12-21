@@ -15,6 +15,7 @@ export function stubCreateViewer(actual: typeof Client) {
     const camera = new THREE.PerspectiveCamera(60, size[0] / size[1], 1, 500_000);
     const renderer = {
       backend: 'webgl' as const,
+      uploadRelease: { active: false, bytes: 0 },
       scene: new THREE.Scene(),
       worldRoot: new THREE.Group(),
       camera,

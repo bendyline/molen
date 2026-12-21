@@ -1,8 +1,13 @@
 /**
  * LRU cache of generated tile output (CPU buffers only) keyed by pack, atlas, quality, and tile
  * address, so a tile that leaves and re-enters residency is uploaded again, not regenerated.
+ *
+ * A tile's meshes draw from the very arrays kept here. A host that frees them once they are on the
+ * GPU (molen-client's upload-release.ts) leaves nothing to serve again: such an entry is a miss,
+ * and that host does better to give the cache no room (`maxBytes: 0`), as the Earth view does.
  */
 
+import { isReleasedArray } from '@bendyline/molen-client/instancing';
 import type { WorldgenTileOutput } from '../kernel/tile-generate';
 
 export interface WorldgenTileCacheOptions {
@@ -91,6 +96,19 @@ export function outputBytes(output: WorldgenTileOutput): number {
   );
 }
 
+/** Whether some of an output's arrays were freed after upload: there is no tile left in it. */
+function givenUp(output: WorldgenTileOutput): boolean {
+  return (output.buildingCells ?? []).some(
+    (cell) =>
+      isReleasedArray(cell.positions) ||
+      isReleasedArray(cell.normals) ||
+      isReleasedArray(cell.uvs) ||
+      isReleasedArray(cell.colors) ||
+      isReleasedArray(cell.indices) ||
+      isReleasedArray(cell.structuralIndices),
+  );
+}
+
 function validateLimits(count: number, size: number): void {
   if (!Number.isSafeInteger(count) || count < 1 || !Number.isFinite(size) || size < 0) {
     throw new Error(
@@ -121,7 +139,11 @@ export function createWorldgenTileCache(options: WorldgenTileCacheOptions = {}):
   return {
     get(key: string): WorldgenTileOutput | undefined {
       const entry = entries.get(key);
-      if (entry === undefined) {
+      if (entry !== undefined && givenUp(entry.output)) {
+        entries.delete(key);
+        bytes -= entry.bytes;
+      }
+      if (entry === undefined || !entries.has(key)) {
         misses++;
         return undefined;
       }

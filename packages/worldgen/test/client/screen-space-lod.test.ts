@@ -6,7 +6,11 @@ import {
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { ScreenSpaceLod, type ScreenSpaceLodPolicy } from '../../src/client/screen-space-lod';
+import {
+  endOverdueLodFades,
+  ScreenSpaceLod,
+  type ScreenSpaceLodPolicy,
+} from '../../src/client/screen-space-lod';
 
 function fixture(
   policy: ScreenSpaceLodPolicy = { viewportHeight: 1_000, maxPixelError: 1 },
@@ -201,6 +205,39 @@ describe('dissolving between levels', () => {
     expect(at(100)).toEqual([true, false]);
     expect(lod.fading).toBe(false);
     expect(isLodFading(far)).toBe(false);
+    now.mockRestore();
+  });
+
+  it('ends a fade no update comes for, once its time is a second past', () => {
+    // Fades the tests before this one left running.
+    endOverdueLodFades(Number.POSITIVE_INFINITY);
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    const { lod, near, far, at } = meshFixture();
+    const nearMaterial = near.material;
+    const farMaterial = far.material;
+    at(100);
+    expect(at(400)).toEqual([true, true]);
+    const twin = far.material;
+    // Its tile is hidden mid-fade: three walks it no more, and nothing calls `update`.
+    lod.visible = false;
+    expect(endOverdueLodFades(400)).toBe(0);
+    expect(endOverdueLodFades(1_399)).toBe(0);
+    expect(lod.fading).toBe(true);
+    expect(endOverdueLodFades(1_400)).toBe(1);
+    expect(lod.fading).toBe(false);
+    // Each mesh has its own material back, and only the level selected is left shown.
+    expect(near.material).toBe(nearMaterial);
+    expect(far.material).toBe(farMaterial);
+    expect(isLodFading(near)).toBe(false);
+    expect(isLodFading(far)).toBe(false);
+    expect(lod.levels.map((level) => level.object.visible)).toEqual([false, true]);
+    expect(endOverdueLodFades(5_000)).toBe(0);
+    // The twins went back to their pool: the next fade draws with the same one.
+    lod.visible = true;
+    now.mockReturnValue(5_000);
+    expect(at(400)).toEqual([false, true]);
+    expect(at(100)).toEqual([true, true]);
+    expect(far.material).toBe(twin);
     now.mockRestore();
   });
 

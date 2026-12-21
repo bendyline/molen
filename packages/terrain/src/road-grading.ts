@@ -79,6 +79,7 @@ import {
   terrainTunnelCutting,
   terrainTunnelCuttingDepthsFor,
   terrainTunnelCuttingLines,
+  terrainTunnelEndsWithin,
   terrainTunnelTroughEnd,
   terrainTunnelWays,
   withTerrainTunnelApproaches,
@@ -580,23 +581,30 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const around = await neighborhood(address);
       if (!around.some(({ roads: tile }) => tile.transportation.some(isInferredTerrainTunnel)))
         return [];
+      // Each step below is a few milliseconds over nine tiles of a city's roads, and they ran
+      // on from one another in the turn that read the last of those tiles: 10 ms on average over
+      // Seattle and 27 ms at worst, most of a second of each minute's flight in turns longer
+      // than a frame. Each has a turn of its own, begun after whatever resumed this.
+      await breathe();
+      if (disposed) return undefined;
       const tileSize = terrainPyramidTileSize(pyramid, address.level);
       const origin = terrainPyramidTileOrigin(pyramid, address);
-      const ways = terrainTunnelWays(
-        around.map(({ dx, dz, roads: tile }) => ({
-          dx,
-          dz,
-          transportation: tile.transportation,
-        })),
-        origin,
-        tileSize,
-      );
-      const seeds = findTerrainTunnelPortals(ways, [
+      const tiles = around.map(({ dx, dz, roads: tile }) => ({
+        dx,
+        dz,
+        transportation: tile.transportation,
+      }));
+      const near: [number, number, number, number] = [
         origin[0] - PORTAL_REACH,
         origin[1] - PORTAL_REACH,
         origin[0] + tileSize + PORTAL_REACH,
         origin[1] + tileSize + PORTAL_REACH,
-      ]);
+      ];
+      if (!terrainTunnelEndsWithin(tiles, origin, tileSize, near)) return [];
+      const ways = terrainTunnelWays(tiles, origin, tileSize);
+      await breathe();
+      if (disposed) return undefined;
+      const seeds = findTerrainTunnelPortals(ways, near);
       if (seeds.length === 0) return [];
       // The ground along each approach's profile and over each bore's first stretch, and along
       // the other carriageway's where the approach is one of a divided road's.
@@ -618,6 +626,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         options.correctReferenceGround?.(pyramid, bounds, READ_ONLY),
       );
       if (!ground) return undefined;
+      await breathe();
+      if (disposed) return undefined;
       // An approach is graded as the ways around it read their profiles together (where it
       // ends, the divided road it is part of or runs into: `roadProfiles`), and its bore begins
       // at that height.

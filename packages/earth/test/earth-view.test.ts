@@ -57,6 +57,7 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
       viewerState.fov = 60;
       const renderer = {
         backend: 'webgl' as const,
+        uploadRelease: { active: false, bytes: 0 },
         scene: new THREE.Scene(),
         worldRoot: new THREE.Group(),
         camera,

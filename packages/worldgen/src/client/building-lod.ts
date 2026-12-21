@@ -1,4 +1,13 @@
 /** Spatial building batches retain structural faces and windows at every detail level. */
+import {
+  isUploadReleased,
+  markIndexUploadOnly,
+  markOverlayUploadOnly,
+  markRecoverable,
+  markUploadOnly,
+  recoverGeometry,
+  releaseRecoverable,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import {
   cellNightSeed,
@@ -82,8 +91,9 @@ export function createBuildingCellLod(
   const lod = new ScreenSpaceLod(policy, radius);
   lod.name = `${name}:${cell.key}`;
   // The full index preserves doorway openings, steps and balconies even when a
-  // camera is far away. The collision tree only reads nearby positions and faces.
-  lod.userData.walkCollisionLevel = 0;
+  // camera is far away. The collision tree only reads nearby positions and faces. Level 1's
+  // is the prepared one: level 0's may be a copy in another order, which only drawing reads.
+  lod.userData.walkCollisionLevel = 1;
   lod.buildingCell = true;
   lod.position.copy(center);
   lod.updateMatrix();
@@ -113,6 +123,14 @@ export function createBuildingCellLod(
     levels.push(mesh);
     lod.addDetail(mesh, [0, 0.35, 0.9][detail] as number);
   }
+  // What the page may give up once a renderer has uploaded it (upload-release.ts): normals and
+  // the indices of the levels nothing collides with for good, the rest while nothing near reads
+  // it. Collision reads positions and level 1's index; window lights built again, all but normals.
+  for (const [detail, { geometry }] of levels.entries()) {
+    markUploadOnly(geometry, ['normal']);
+    if (geometry.index !== fullIndex) markIndexUploadOnly(geometry);
+    if (detail === 1) markRecoverable(geometry);
+  }
   const lighting = materials.nightWindows;
   const owner = levels[0]?.geometry;
   // Level 1 retains the original index order even when batching reordered level 0.
@@ -122,14 +140,23 @@ export function createBuildingCellLod(
   if (lighting && owner && source) {
     const ranges = cell.groups.filter((g) => g.slot === 'window');
     if (ranges.length > 0) {
-      const colors = cell.colors;
-      const positions = cell.positions;
       const build = (): THREE.Mesh[] | undefined => {
+        // Built again after dark or after memory pressure, from arrays that may be given up since:
+        // read back for this, and given up again after it. The geometry holds the arrays as they
+        // are now; the cell's own are the ones it began with.
+        const given = isUploadReleased(source.getAttribute('position'));
+        if (!recoverGeometry(source)) return undefined;
+        const colors = source.getAttribute('color').array as PreparedBuildingCell['colors'];
+        const positions = source.getAttribute('position')
+          .array as PreparedBuildingCell['positions'];
         const night = lighting.createGeometry(source, ranges, {
           rowOf: (vertex) => colors[vertex * 4 + 3] as number,
           seedOf: (vertex) => cellNightSeed(positions, vertex),
         });
+        if (given) releaseRecoverable(source);
         if (!night) return undefined;
+        // Light drawn over the glass: only the shader reads any of it again.
+        markOverlayUploadOnly(night);
         return levels.map((mesh, detail) => {
           const light = lighting.mesh(night);
           light.userData.worldgenOwnedGeometry = detail === 0;

@@ -183,6 +183,38 @@ export function terrainTunnelWays(
   return ways;
 }
 
+/**
+ * Whether `findTerrainTunnelPortals` could find a portal within `near` among the ways of these
+ * tiles (`terrainTunnelWays`): false only when it would find none. A portal is where an inferred
+ * tunnel's own line ends, so its few ends answer this, without the ways of nine tiles being cut
+ * and indexed first; most tiles with a tunnel somewhere around them have no portal in reach.
+ */
+export function terrainTunnelEndsWithin(
+  tiles: readonly {
+    dx: number;
+    dz: number;
+    transportation: readonly TerrainTransportationFeature[];
+  }[],
+  origin: readonly [number, number],
+  tileSize: number,
+  near: readonly [number, number, number, number],
+): boolean {
+  // Past the tile's own square a line's end is another tile's, or where that tile cut the line.
+  const inside = (value: number): boolean => value > 1e-9 && value < 1 - 1e-9;
+  for (const { dx, dz, transportation } of tiles)
+    for (const feature of transportation) {
+      if (!isInferredTerrainTunnel(feature)) continue;
+      for (const line of feature.lines)
+        for (const point of [line[0], line.at(-1)]) {
+          if (!point || !inside(point[0]) || !inside(point[1])) continue;
+          const x = origin[0] + (point[0] + dx) * tileSize,
+            z = origin[1] + (point[1] + dz) * tileSize;
+          if (x >= near[0] && x <= near[2] && z >= near[1] && z <= near[3]) return true;
+        }
+    }
+  return false;
+}
+
 /** A portal found in a neighborhood's ways: everything its cutting depends on but the ground. */
 export interface TerrainTunnelPortalSeed {
   /** World X/Z of the portal. */
@@ -255,11 +287,14 @@ export function findTerrainTunnelPortals(
     return found;
   };
   const CELL = 32;
-  let segments: Map<number, [number, number][]> | undefined;
-  const segmentsNear = (ax: number, az: number, bx: number, bz: number): [number, number][] => {
+  // A segment is one number, `way * SEGMENT + station`: an array apiece, thousands of them for a
+  // town's nine tiles, was the largest part of what this search allocated.
+  const SEGMENT = 2 ** 21;
+  let segments: Map<number, number[]> | undefined;
+  const segmentsNear = (ax: number, az: number, bx: number, bz: number): number[] => {
     let index = segments;
     if (!index) {
-      const built = new Map<number, [number, number][]>();
+      const built = new Map<number, number[]>();
       ways.forEach(({ points }, way) => {
         for (let s = 0; s + 3 < points.length; s += 2) {
           const x0 = Math.floor(Math.min(points[s] as number, points[s + 2] as number) / CELL),
@@ -270,26 +305,25 @@ export function findTerrainTunnelPortals(
             for (let j = z0; j <= z1; j++) {
               const key = cellKey(i, j);
               const list = built.get(key);
-              if (list) list.push([way, s]);
-              else built.set(key, [[way, s]]);
+              if (list) list.push(way * SEGMENT + s);
+              else built.set(key, [way * SEGMENT + s]);
             }
         }
       });
       segments = index = built;
     }
     const seen = new Set<number>();
-    const found: [number, number][] = [];
+    const found: number[] = [];
     for (let i = Math.floor(Math.min(ax, bx) / CELL); i <= Math.floor(Math.max(ax, bx) / CELL); i++)
       for (
         let j = Math.floor(Math.min(az, bz) / CELL);
         j <= Math.floor(Math.max(az, bz) / CELL);
         j++
       )
-        for (const entry of index.get(cellKey(i, j)) ?? []) {
-          const id = entry[0] * 2 ** 21 + entry[1];
+        for (const id of index.get(cellKey(i, j)) ?? []) {
           if (seen.has(id)) continue;
           seen.add(id);
-          found.push(entry);
+          found.push(id);
         }
     return found;
   };
@@ -429,7 +463,9 @@ export function findTerrainTunnelPortals(
               meet = Math.min(meet, t * length);
           }
         }
-        for (const [w, s] of segmentsNear(ax, az, bx, bz)) {
+        for (const id of segmentsNear(ax, az, bx, bz)) {
+          const w = Math.floor(id / SEGMENT),
+            s = id - w * SEGMENT;
           if (w === current) continue;
           const other = ways[w] as TerrainTunnelWay;
           if (other.feature.tunnel || other.feature.bridge) continue;
